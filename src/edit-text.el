@@ -541,8 +541,8 @@ only match a number inside <>."
        (concat (downcase (substring (lyskom-get-string header)
 				    0 4))
 	       (if angled
-		   ".*<\\([0-9]+\\)>"
-		 ".*[^0-9]\\([0-9]+\\)")))
+		   "[^0-9]*<\\([0-9]+\\)>"
+		 "[^0-9]*\\([0-9]+\\)")))
       (string-to-int (buffer-substring (match-beginning 1)
 				       (match-end 1)))
     nil))
