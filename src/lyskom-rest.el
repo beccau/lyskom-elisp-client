@@ -81,6 +81,8 @@
       (concat lyskom-clientversion-long
 	      "$Id$\n"))
 
+(lyskom-external-function find-face)
+
 
 ;;;; ================================================================
 ;;;;                             New errors.

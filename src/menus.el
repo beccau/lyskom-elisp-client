@@ -30,6 +30,14 @@
 ;;;;
 ;;;;
 
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
+(lyskom-external-function set-buffer-menubar)
+(lyskom-external-function popup-menu)
+(lyskom-external-function add-submenu)
+
 
 (defvar lyskom-current-menu-category nil
   "Category of menus currently used in buffer")

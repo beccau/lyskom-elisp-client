@@ -123,7 +123,7 @@ Signal lyskom-protocol-error if the next token is not a number."
     (goto-char (point-max))
     (signal 'lyskom-parse-incomplete nil))
    (t (signal 'lyskom-protocol-error
-              (list ref-no "Expected number, got " (lyskom-string-to-parse)))))
+              (list "Expected number, got " (lyskom-string-to-parse)))))
 
 )
 

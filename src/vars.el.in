@@ -521,6 +521,11 @@ A number means wrap articles shorter than the number (in bytes)."
     ("<(?text *\\([0-9]+\\)[^0-9]*)?>" text 0 1 nil)
     ("<(?person *\\([0-9]+\\)[^0-9]*)?>" pers 0 1 nil)
 
+    ;; Info node reference
+
+    ("\\*Note[ \n\t]+\\([^:]*\\):\\([^.,\t]*\\)[.,\t]" 
+     info-node 1 2 kom-url-face)
+
     )
   "List of buttons to install in the text mass of LysKOM objects. Each element is
 a list consisting of REGEXP TYPE BUTTON-MATCH BUTTON-ARG-MATCH FACE.

@@ -572,6 +572,9 @@ send. If DONTSHOW is non-nil, don't display the sent message."
           (t (setq lyskom-message-string (substring lyskom-message-string 
                                                     0 size))))))
 
+(lyskom-external-function lyskom-resize-minibuffer-mode)
+(lyskom-external-function resize-minibuffer-setup)
+
 (defun lyskom-send-message-turn-off-resize-on-exit ()
   (resize-minibuffer-mode -1)
   (remove-hook 'lyskom-send-message-exit-hook

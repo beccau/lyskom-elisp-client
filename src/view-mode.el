@@ -40,6 +40,8 @@
 
 (eval-when-compile (defvar view-mode-map nil))
 
+(lyskom-external-function view-major-mode)
+
 (defun lyskom-view-base-mode ()
   (cond ((fboundp 'view-major-mode) (view-major-mode))
         ((assq 'view-mode minor-mode-alist)

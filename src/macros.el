@@ -160,8 +160,7 @@ All the forms in BIND-LIST are evaluated before and symbols are bound."
 ;;; compiler warnings.
 ;;;
 
-;; (eval-when-compile (defvar lyskom-expected-unresolved-functions nil))
-(defvar lyskom-expected-unresolved-functions nil)
+(eval-and-compile (defvar lyskom-expected-unresolved-functions nil))
 
 (defmacro lyskom-external-function (fn)
   (` (eval-when-compile

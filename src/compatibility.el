@@ -353,6 +353,12 @@ Otherwise treat \\ in NEWTEXT string as special:
 			 newtext ""))))))
     (concat rtn-str (substring str start))))
 
+
+(lyskom-provide-function buffer-live-p (object)
+  "T of OBJECT is an editor buffer that has not been deleted."
+  (and (bufferp object)
+       (buffer-name object)))
+
 ;;; Local Variables:
 ;;; eval: (put 'lyskom-provide-macro 'lisp-indent-hook 2)
 ;;; eval: (put 'lyskom-provide-function 'lisp-indent-hook 2)

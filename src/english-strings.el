@@ -2414,6 +2414,11 @@ Lists etc.   :  [INS] Add a line   [DEL] Remove a line   [*] Modify")
      (("Open" . lyskom-button-open-url)
       ("Copy" . lyskom-button-copy-url))
      nil)
+    (info-node 
+     info-node-text
+     lyskom-button-goto-info-node
+     (("Open" . lyskom-button-goto-info-node))
+     nil)
     (email
      email-text
      lyskom-button-open-email

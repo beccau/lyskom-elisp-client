@@ -35,6 +35,9 @@
       (concat lyskom-clientversion-long
 	      "$Id$\n"))
 
+(lyskom-external-function widget-default-format-handler)
+(lyskom-external-function popup-mode-menu)
+
 ;;; ======================================================================
 ;;; Require Per Abrahamsens widget package, version 0.991 or later.
 ;;;
