@@ -2281,7 +2281,7 @@ Return-value: 'no-session if there is no suitable session to switch to
                                        (lyskom-create-aux-item-flags
                                         nil nil nil nil nil nil nil nil) 0 ""))))
                        (cache-del-text-stat text-no))))))
-    (lyskom-insert 'have-to-read)))
+    (lyskom-insert 'confusion-what-to-comment)))
 
 (def-kom-command kom-add-request-confirm (text-no)
   "Add confirmation request aux-item to a text."
@@ -2322,7 +2322,7 @@ Return-value: 'no-session if there is no suitable session to switch to
                                        (lyskom-create-aux-item-flags
                                         nil nil nil nil nil nil nil nil) 0 ""))))
                        (cache-del-text-stat text-no))))))
-    (lyskom-insert 'have-to-read)))
+    (lyskom-insert 'confusion-what-to-request-confirmation)))
 
 (def-kom-command kom-review-mail-headers (text-no)
   "Review the mail headers of an imported message"
@@ -2340,7 +2340,7 @@ Return-value: 'no-session if there is no suitable session to switch to
                              (lyskom-format-insert "%#1t" (aux-item->data el))
                              (lyskom-insert "\n")))
                          headers))))
-    (lyskom-insert 'have-to-read)))
+    (lyskom-insert 'confusion-what-to-review-mail-headers)))
 
 
 ;;; ============================================================

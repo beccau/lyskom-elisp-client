@@ -524,19 +524,24 @@ it is nil, the most recently read text is the default. The symbol
 last-written means use the text most recently written. The symbol
 last-seen-written means use the text in lyskom-last-seen-written. 
 A number means use that text as the default."
-  (let ((default (cond ((numberp default) default)
+  (let ((default (cond ((or (null default) 
+                            (zerop default))
+                        (lyskom-default-value 'lyskom-current-text))
+                       ((numberp default) default)
                        ((eq default 'last-written)
                         (or (lyskom-default-value 'lyskom-last-seen-written)
                             (lyskom-default-value 'lyskom-current-text)))
                        ((eq default 'last-seen-written)
                         (or (lyskom-default-value 'lyskom-last-seen-written)
-                            (lyskom-default-value 'lyskom-current-text)))
-                       ((null default) 
-                        (lyskom-default-value 'lyskom-current-text)))))
+                            (lyskom-default-value 'lyskom-current-text))))))
+    ;; If the default is *still* zero, then we really can't figure
+    ;; one out, so set it to nil.
+    (when (zerop default) (setq default nil))
     (cond
      ((null current-prefix-arg)
-      (if (or always-read (memq lyskom-current-command 
-                                kom-prompt-for-text-no))
+      (if (or always-read
+              (memq lyskom-current-command kom-prompt-for-text-no)
+              (null default))
           (lyskom-read-number prompt default)
         default))
      ((or (integerp current-prefix-arg)
