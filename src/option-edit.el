@@ -151,6 +151,7 @@
     [kom-follow-comments-outside-membership]
     [kom-created-texts-are-read]
     "\n"
+    [kom-saved-file-name]
     [kom-default-mark]
     [kom-membership-default-priority]
     [kom-membership-default-placement]
@@ -648,6 +649,7 @@ customize buffer but do not save them to the server."
     (kom-complete-numbers-before-names (toggle (on off)))
     (kom-keep-alive-interval (number))
     (kom-prompt-for-text-no (repeat (command nil :tag command)))
+    (kom-saved-file-name (file))
 ))
 
 (defvar lyskom-widget-functions 

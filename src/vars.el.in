@@ -1740,8 +1740,13 @@ set to that text."
 (def-kom-var lyskom-last-added-bccrcpt 0
   "The default conference when adding a bccrecipient.")
 
-(def-kom-var lyskom-saved-file-name (concat default-directory "kom-text")
-  "The default file name when saving a lyskom-text.")
+(def-kom-var kom-saved-file-name (concat default-directory "kom-text")
+  "*The default file name when saving a LysKOM text."
+  server)
+
+(def-kom-var lyskom-saved-file-name nil
+  "After saving once, the default file name when saving a LysKOM text."
+  local)
 
 (def-kom-var lyskom-mode-hook nil
   "*Hook to run when lyskom-mode is entered.")
