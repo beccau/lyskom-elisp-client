@@ -35,10 +35,10 @@
       (concat lyskom-clientversion-long
 	      "$Id$\n"))
 
-(eval-when-compile
-  (require 'lyskom-defvar "defvar.el")
-  (require 'lyskom-vars "vars.el")
-  (require 'lyskom-types "komtypes.el"))
+;;; (eval-when-compile
+;;;   (require 'lyskom-defvar "defvar.el")
+;;;   (require 'lyskom-vars "vars.el")
+;;;   (require 'lyskom-types "komtypes.el"))
 
 
 (def-kom-var lyskom-aux-item-definitions nil

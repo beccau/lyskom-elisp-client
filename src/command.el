@@ -31,11 +31,15 @@
 ;;;;
 
 
-(eval-when-compile
-  (require 'lyskom-vars "vars")
-  (require 'lyskom-services "services")
-  (require 'lyskom-language "language")
-  (require 'lyskom-clienttypes "clienttypes"))
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
+;;; (eval-when-compile
+;;;   (require 'lyskom-vars "vars")
+;;;   (require 'lyskom-services "services")
+;;;   (require 'lyskom-language "language")
+;;;   (require 'lyskom-clienttypes "clienttypes"))
 
 
 ;;; ======================================================================

@@ -187,7 +187,7 @@
       (set-buffer lyskom-buffer)
       (lyskom-start-of-command (lyskom-get-string 'saving-settings) t)
       (lyskom-insert-string 'no-changes)
-      (lyskom-edit-options-done t optbuf)))))
+      (lyskom-edit-options-done t optbuf))))))
 
 
 (defun lyskom-edit-options-send (text-no optbuf)
