@@ -279,6 +279,9 @@ string to search in."
   (make-local-variable 'enable-multibyte-characters)
   (setq enable-multibyte-characters arg))
 
+(lyskom-provide-function set-process-coding-system (proc &optional encoding decoding)
+  )
+
 ;;; ======================================================================
 ;;; Event stuff
 

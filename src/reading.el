@@ -43,9 +43,9 @@
   "Takes a MAP and enters all its listed text-nos in the conference CONF-STAT.
 This works by modifying the lyskom-to-do-list which in some cases
 also means modifying the lyskom-reading-list. The zero text-nos are skipped."
-  (let ((list (lyskom-list-unread map membership)))
-    (if (null list)
-	nil
+  (let ((list (lyskom-list-unread map membership))
+        (mship (lyskom-try-get-membership (conf-stat->conf-no conf-stat))))
+    (when (and list mship)
       (read-list-enter-read-info
        (lyskom-create-read-info 
 	'CONF conf-stat

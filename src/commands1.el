@@ -568,6 +568,7 @@ of the person."
     (cond ((null pers) (lyskom-insert-string 'error-fetching-person))
 	  ((null conf) (lyskom-insert-string 'error-fetching-conf))
           (passivate 
+           (lyskom-prefetch-cancel-prefetch-map (conf-stat->conf-no conf))
            (lyskom-format-insert 'unsubscribe-to conf)
            (set-membership-type->passive (membership->type mship) t)
            (setq reply (blocking-do 'set-membership-type
@@ -589,6 +590,9 @@ of the person."
 	     (read-list-delete-read-info (conf-stat->conf-no conf)
 					 lyskom-to-do-list)))
 	  (t
+           (when self
+             (lyskom-prefetch-cancel-prefetch-map (conf-stat->conf-no conf)))
+
 	   (if self
 	       (lyskom-format-insert 'unsubscribe-to conf)
 	     (lyskom-format-insert 'exclude-from pers conf))
