@@ -1740,7 +1740,7 @@ Du måste bli aktiv medlem för att gå till mötet.\n")
 ;;  "The swascii version of lyskom-filter-what")
 
 (lyskom-language-var lyskom-text-start sv
-  "[0-9]+ +\\(199[0-9]-[0-1][0-9]-[0-3][0-9]\\|idag\\|igår\\) +[0-2][0-9]:[0-5][0-9] +/[0-9]+ rad\\(er\\)?/ ")
+  "[0-9]+ +\\(199[0-9]-[0-1][0-9]-[0-3][0-9]\\|idag\\|igår\\) +[0-2][0-9]:[0-5][0-9] +\\([-+][0-9][0-9][0-9][0-9] +\\)?/[0-9]+ rad\\(er\\)?/ ")
 
 
 (defconst lyskom-keybindings-missing '(lyskom-previous-prefix))

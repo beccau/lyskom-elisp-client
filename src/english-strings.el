@@ -1728,7 +1728,7 @@ You must become an active member of the conference to enter it.\n")
 
 
 (lyskom-language-var lyskom-text-start en
-  "[0-9]+ +\\(199[0-9]-[0-1][0-9]-[0-3][0-9]\\|today\\|yesterday\\) +[0-2][0-9]:[0-5][0-9] +/[0-9]+ line\\(s\\)?/ ")
+  "[0-9]+ +\\(199[0-9]-[0-1][0-9]-[0-3][0-9]\\|today\\|yesterday\\) +[0-2][0-9]:[0-5][0-9] +\\([-+][0-9][0-9][0-9][0-9] +\\)?/[0-9]+ line\\(s\\)?/ ")
 
 
 (defconst lyskom-keybindings-missing nil)
