@@ -23,7 +23,10 @@
 # Please mail bug reports to bug-lyskom@lysator.liu.se.
 #
 # $Log$
-# Revision 35.12  1994/01/06 00:54:49  linus
+# Revision 38.0  1994/01/06 01:47:03  linus
+# New version
+#
+# Revision 35.12  1994/01/06  00:54:49  linus
 # Fixed bugs in install.
 #
 # Revision 35.11  1994/01/06  00:40:23  linus
