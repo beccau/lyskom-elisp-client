@@ -2959,7 +2959,7 @@ Set lyskom-current-prompt accordingly. Tell server what I am doing."
                                     lyskom-current-prompt-timestamp))))
 			  '(lyskom-prompt t))
 			 text)
-    (when executing (setq lyskom-current-prompt-timestamp (lyskom-current-client-time)))
+    (when executing (setq lyskom-current-prompt-timestamp (current-time)))
     text))
            
 

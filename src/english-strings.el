@@ -108,6 +108,7 @@
   (define-key lyskom-en-edit-prefix (kbd "C-i 9") 'kom-edit-insert-digit-text)
   (define-key lyskom-en-edit-prefix (kbd "C-i SPC") 'kom-edit-insert-text)
   (define-key lyskom-en-edit-prefix (kbd "C-i C-l") 'kom-edit-insert-link)
+  (define-key lyskom-en-edit-prefix (kbd "C-i C-i") 'kom-insert-last-info-nodename)
   (define-key lyskom-en-edit-prefix (kbd "C-a") 'lyskom-en-edit-add-prefix)
   (define-key lyskom-en-edit-prefix (kbd "C-a C-r") 'kom-edit-add-recipient)
   (define-key lyskom-en-edit-prefix (kbd "C-a C-c") 'kom-edit-add-copy)
