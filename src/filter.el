@@ -25,7 +25,7 @@
 ;;;; ================================================================
 ;;;; ================================================================
 ;;;;
-;;;; File: ignore.el
+;;;; File: filter.el
 ;;;;
 ;;;; Contains the support functions for text filtering.
 ;;;;
@@ -400,12 +400,13 @@ Returns nil if no such attribute is present."
 			 (substring (text->text-mass text) 
 				    0
 				    (match-beginning 0))
-		       ""))
+		       (text->text-mass text)))
 	       (lyskom-format-insert prompt
 				     text-stat
 				     subject
 				     (or conf-stat
-					 (text-stat->author text-stat))))))))
+					 (text-stat->author text-stat)))
+	       (lyskom-scroll))))))
   (setq lyskom-filter-hack nil))
 
 

@@ -369,7 +369,7 @@ Returns t if it was possible, otherwise nil."
   (if (null answer)
       (progn
 	(lyskom-insert-string 'nope)
-	(if (conf-type->rd_prot conf-conf-stat)
+	(if (conf-type->rd_prot (conf-stat->conf-type conf-conf-stat))
 	    ;; The conference is protected. Tell the user to contact
 	    (let ((supervisorconf (blocking-do
 				   'get-conf-stat
