@@ -2285,6 +2285,8 @@ exist."
                     prompt
                     (lyskom-maybe-frob-completion-table completions)))
              (mark-assoc (lyskom-string-assoc mark completions)))
+        (when (null mark)
+          (setq mark ""))
         (cond
          ;; Default completion.
          ((and nildefault
@@ -2302,6 +2304,7 @@ exist."
 
          ;; Incorrect completion; create new symbolic mark type.
          ((and create-nonexistent
+               (not (string= mark ""))
                (lyskom-j-or-n-p
                 (lyskom-format (lyskom-get-string
                                 'want-to-create-symbolic-mark)
