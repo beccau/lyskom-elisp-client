@@ -772,6 +772,7 @@ The message you were sending to %#1M was:
 
     (session-list-unreads-in-confs . 
 			      "You have %#2?z%[%#2d unread letter%#2?d%[%]%[s%], in total %]%[%]%#3d unread text%#3?d%[%]%[s%] in %#4d conference%#4?d%[%]%[s%] in %#1s.\n")
+    (session-list-no-unread-in . "You have no unread texts in %#1s.\n")
 
     (you-have-unreads . "You have %#1d unread text%#1?d%[%]%[s%] in %#2M\n")
     (you-have-unreads-special . "You have %#1d uncommented text%#1?d%[%]%[s%] in %#2M\n")
