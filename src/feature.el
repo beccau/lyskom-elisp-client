@@ -49,7 +49,7 @@
                 (cons (cons ',name ,default) lyskom-feature-defaults))
           (def-kom-var ,(lyskom-feature-variable name) ,default
             "LysKOM feature flag variable."
-            inherited local)))
+            inherited minibuffer local)))
 
 (defmacro lyskom-set-feature (name value)
   "Set the value of feature NAME to VALUE"
