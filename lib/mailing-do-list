@@ -53,3 +53,9 @@ ACTIVE -m hamcom@hh.se
 
 # Nixon
 ACTIVE -m nixon@lysator.liu.se
+
+# Luddarna
+ACTIVE -m luddkom@mother.ludd.luth.se
+
+# Lokalt
+ACTIVE -m lyskom@lysator.liu.se
