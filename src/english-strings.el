@@ -1793,7 +1793,7 @@ giving the command \"Save options\".\n\n")
     (using-ssh-connection . "Using ssh connection to %#1s...")
     (opening-ssh-connection . "Opening ssh connection to %#1s...")
     (ssh-cant-connect . "Unable to open ssh connection: %s")
-    (ssh-closnig . "Closing ssh connection to %#1s")
+    (ssh-closing . "Closing ssh connection to %#1s")
     (ssh-unknown-host . "unknown host")
 
     (keyboard-cancel . "Cancel")

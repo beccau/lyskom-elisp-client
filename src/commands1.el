@@ -1222,7 +1222,8 @@ Don't ask for confirmation."
     (setq mode-line-process (lyskom-get-string 'mode-line-down))
     (run-hooks 'kom-quit-hook)
 
-    (when (boundp 'lyskom-ssh-proxy)
+    (when (and (boundp 'lyskom-ssh-proxy)
+               lyskom-ssh-proxy)
       (let* ((numleft (1- (get lyskom-ssh-proxy 'num-connected)))
              (procname (symbol-name lyskom-ssh-proxy))
              (bufname (concat " *" procname "*"))

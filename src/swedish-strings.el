@@ -1806,7 +1806,7 @@ ge kommandot \"Spara variabler\".\n\n")
     (using-ssh-connection . "Använder ssh-uppkoppling till %#1s...")
     (opening-ssh-connection . "Öppnar ssh-uppkoppling till %#1s...")
     (ssh-cant-connect . "Kan inte göra ssh-uppkopplingen: %s")
-    (ssh-closnig . "Stänger ssh-uppkopplingen till %#1s")
+    (ssh-closing . "Stänger ssh-uppkopplingen till %#1s")
     (ssh-unknown-host . "okänd värd")
 
     (keyboard-cancel . "Avbryt")
