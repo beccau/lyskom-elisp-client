@@ -78,7 +78,7 @@
                                              'state-off)))
   (if kom-ansaphone-on
       (progn
-        (setq lyskom-ansaphone-when-set (current-time-string))
+        (setq lyskom-ansaphone-when-set (lyskom-client-date-string))
         (lyskom-format-insert (lyskom-get-string-sol 'ansaphone-message)
                               kom-ansaphone-default-reply))))
 
@@ -217,7 +217,7 @@ kom-ansaphone-default-reply and kom-ansaphone-replies."
   (if (not (numberp recipient))
       (setq recipient (conf-stat->conf-no recipient)))
   (setq lyskom-ansaphone-messages (cons (list sender recipient text
-                                              (current-time-string))
+                                              (lyskom-client-date))
                                         lyskom-ansaphone-messages)))
 
 

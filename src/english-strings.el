@@ -778,6 +778,7 @@ Help: \\[describe-mode] ---")
 
 ; used by lyskom-print-time
     (time-y-m-d-h-m . "%4#1d %02#3d/%02#2d  %02#4d:%02#5d ")
+    (time-hh-mm . "%02#1d:%02#2d")
     (today-time-format-string . "%#6s %02#4d:%02#5d")
     (yesterday-time-format-string . "%#6s %02#4d:%02#5d")
     (today . "today")
