@@ -23,6 +23,9 @@
 # Please mail bug reports to bug-lyskom@lysator.liu.se.
 #
 # $Log$
+# Revision 39.0  1996/03/14 18:14:56  davidk
+# Ökade revisionsnumret till 39.0.
+#
 # Revision 38.0  1994/01/06 01:47:03  linus
 # New version
 #
