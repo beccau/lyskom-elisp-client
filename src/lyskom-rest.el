@@ -834,18 +834,19 @@ CONF is the conference and NUM is the number of unread in the conference."
     (when (or (eq num 0) kom-print-number-of-unread-on-entrance faq-list)
       (lyskom-insert " - "))
 
-  (cond ((eq num 0) 
-         (lyskom-format-insert 'conf-all-read conf))
-        (kom-print-number-of-unread-on-entrance
-         (lyskom-format-insert 'enter-conf-unread num)))
+    (cond ((eq num 0) 
+	   (lyskom-format-insert 'conf-all-read conf))
+	  (kom-print-number-of-unread-on-entrance
+	   (lyskom-format-insert 'enter-conf-unread num)))
 
-  (when faq-list
-    (when (or (eq num 0) kom-print-number-of-unread-on-entrance)
-      (lyskom-insert ", "))
-    (lyskom-format-insert 'enter-conf-unread-faq (length faq-list)))
-
-  (lyskom-format-insert ".\n")
-  (lyskom-present-unread-faqs conf faq-list)))
+    (when faq-list
+      (when (or (eq num 0) kom-print-number-of-unread-on-entrance)
+	(lyskom-insert ", "))
+      (lyskom-format-insert 'enter-conf-unread-faq (length faq-list)))
+  
+    (lyskom-insert (lyskom-conf-type-marker conf))
+    (lyskom-format-insert ".\n")
+    (lyskom-present-unread-faqs conf faq-list)))
 
 
 (defun lyskom-leave-current-conf ()

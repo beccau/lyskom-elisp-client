@@ -585,7 +585,7 @@ Read all about it at http://www.lysator.liu.se/history/")
     
     (conf-for-status . "Get status of which conference? ")
     (no-such-conf . "The conference doesn't exist.\n")
-    (status-record . "Status of conference %#1M (%#1m) %#2s\n\n")
+    (status-record . "Status of conference %#1M (%#1m)%#2s\n\n")
     (change-type-prompt . "Change conference type for %#1M (%#1m) (%#2s)...")
     (Mailbox . "Mailbox")
     (Protected . "Protected")
