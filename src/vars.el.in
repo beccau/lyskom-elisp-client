@@ -1761,6 +1761,30 @@ set to that text."
   "List of patterns to filter during this session"
   local)
 
+(def-kom-var kom-prompt-for-text-no 
+  '(kom-delete-text
+    kom-view
+    kom-write-footnote
+    kom-mark-text
+    kom-unmark-text
+    kom-add-recipient
+    kom-add-copy
+    kom-add-bcc
+    kom-sub-recipient
+    kom-move-text
+    kom-add-comment
+    kom-sub-comment
+    kom-save-text-body
+    kom-add-footnote
+    kom-sub-footnote
+    kom-add-faq
+    kom-add-no-comments
+    kom-add-private-answer
+    kom-add-request-confirm)
+  "*Commands that prompt for a text number rather than assume a default"
+  server
+  inherited)
+
 
 (def-kom-var lyskom-filter-list nil
   "List of patterns that are filtered."

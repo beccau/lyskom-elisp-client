@@ -535,7 +535,8 @@ A number means use that text as the default."
                         (lyskom-default-value 'lyskom-current-text)))))
     (cond
      ((null current-prefix-arg)
-      (if always-read
+      (if (or always-read (memq lyskom-current-command 
+                                kom-prompt-for-text-no))
           (lyskom-read-number prompt default)
         default))
      ((or (integerp current-prefix-arg)

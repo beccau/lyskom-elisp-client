@@ -75,6 +75,7 @@
     [kom-presence-messages]
     [kom-presence-messages-in-buffer]
     "\n"
+    [kom-prompt-for-text-no]
     [kom-page-before-command]
     [kom-deferred-printing]
     [kom-max-buffer-size]
@@ -646,6 +647,7 @@ customize buffer but do not save them to the server."
     (kom-ansaphone-replies (ansaphone))
     (kom-complete-numbers-before-names (toggle (on off)))
     (kom-keep-alive-interval (number))
+    (kom-prompt-for-text-no (repeat (command nil :tag command)))
 ))
 
 (defvar lyskom-widget-functions 
