@@ -65,7 +65,7 @@
 (eval-and-compile
   (defun lyskom-fix-interactive-decl (decl command)
     (cond ((stringp (car (cdr decl))) decl)
-          (t `(interactive (let ((lyskom-executing-command ',command))
+          (t `(interactive (let ((lyskom-current-command ',command))
                              ,@(cdr decl)))))))
 
 
