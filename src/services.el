@@ -262,6 +262,18 @@ a conf-type (with several bits that are 't' or 'nil' that is)."
   (lyskom-send-packet kom-queue (lyskom-format-objects 24 text-no mark-type)))
 
 
+(defun initiate-find-next-text-no (kom-queue handler text-no &rest data)
+  "Find the text following the text TEXT-NO"
+  (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-num)
+  (lyskom-send-packet kom-queue (lyskom-format-objects 60 text-no)))
+
+(defun initiate-find-previous-text-no (kom-queue handler text-no &rest data)
+  "Find the text preceding the text TEXT-NO"
+  (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-num)
+  (lyskom-send-packet kom-queue (lyskom-format-objects 61 text-no)))
+
+
+
 (defun initiate-get-text (kom-queue handler text-no &rest data)
   "Get text from LysKOM server.
 Args: KOM-QUEUE HANDLER TEXT-NO &rest DATA."

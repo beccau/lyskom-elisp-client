@@ -1409,6 +1409,7 @@ If MARK-NO == 0, review all marked texts."
     ((nil  4 30 nil nil nil) . cgdag)
     ((nil  6  6 nil nil nil) . sixjune)
     ((nil  8 15 nil nil nil) . holdnose)
+    ((nil  3 29 nil nil nil) . lysbday)
 ))
 
 
@@ -1534,6 +1535,9 @@ If MARK-NO == 0, review all marked texts."
 			     "\n"))
       (lyskom-insert (lyskom-format 'total-users total-users))))
 
+;;; =====================================================================
+;;;                 Lista klienter - List clients
+;;; Author: David Kågedal
 
 		 
 (def-kom-command kom-list-clients ()
