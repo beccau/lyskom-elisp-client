@@ -847,7 +847,10 @@ This is a LysKOM button action."
   "In the LysKOM buffer buf, add self to conference ARG."
   (cond ((not (integerp arg)) nil)
         (t (pop-to-buffer buf)
-           (kom-add-self arg))))
+           (let ((conf (blocking-do 'get-conf-stat arg)))
+             (if conf
+                 (kom-add-self conf)
+               (lyskom-insert-before-prompt 'somebody-deleted-that-conf))))))
 
 (defun lyskom-button-sub-self (buf arg text)
   "In the LysKOM buffer buf, sub self from conference ARG."
