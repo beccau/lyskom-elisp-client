@@ -74,7 +74,7 @@ See lyskom-mode for details."
 	(or password (getenv "KOMPASSWORD")))
   (if (zerop (length host))
       (let* ((env-kom (getenv "KOMSERVER"))
-	     (canon (rassoc env-kom kom-server-aliases)))
+	     (canon (lyskom-string-rassoc env-kom kom-server-aliases)))
 	(setq host (or (car canon)
 		       env-kom
 		       lyskom-default-server))))
@@ -673,7 +673,7 @@ alias name is entered, the corresponding address is returned."
 	(completion-ignore-case t)
 	server)
     (setq server (completing-read prompt known-servers nil nil))
-    (or (cdr (assoc server known-servers))
+    (or (cdr (lyskom-string-assoc server known-servers))
 	server)))
       
 
