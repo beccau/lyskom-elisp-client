@@ -2661,6 +2661,10 @@ from the value of kom-tell-phrases-internal."
 	   (error "%s should not be in kom-tell-phrases" invalid)))))
 
 
+;; Build the menus
+(lyskom-build-menus)
+
+
 (or (memq 'lyskom-unread-mode-line global-mode-string)
     (setq global-mode-string
 	  (append '("" lyskom-unread-mode-line) global-mode-string)))
