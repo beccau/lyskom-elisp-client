@@ -1307,9 +1307,9 @@ On since %#8s%#9s")
     
     (agreeing . "Agreeing with text %#1n...")
     (fast-replying . "Quick reply to text %#1n...")
-    (author-fast-replies . "Information added by the author:")
+    (author-fast-replies . "Remarks by the author:")
     (author-fast-reply-aux . "  \"%#1t\"")
-    (other-fast-replies . "Added information:")
+    (other-fast-replies . "Quick replies:")
     (other-fast-reply-aux . "  \"%#1t\" /%#2P/")
     
     (faq-for-conf-aux . "FAQ for %#1M <%#1m>") 
