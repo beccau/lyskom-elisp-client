@@ -3202,10 +3202,11 @@ Uses Protocol A version 9 calls"
 
 (defun lyskom-select-friends-from-who-list (who-list)
   "Returns a list of friends in WHO-LIST"
-  (let ((result nil))
+  (let ((result nil)
+        (extended-friends (cons lyskom-pers-no kom-friends)))
     (while (not (null who-list))
       (when (memq (dynamic-session-info->person (car who-list))
-		  kom-friends)
+		  extended-friends)
 	(setq result (cons (car who-list) result)))
       (setq who-list (cdr who-list)))
     result))
