@@ -828,7 +828,9 @@ MANAGER is the URL manager that started Netscape.
 This function attempts to load the URL in a running Netscape, but failing
 that, starts a new one."
   (setq url (replace-in-string url "," "%2C"))
-  (let* ((url-string (if (eq window-system 'win32)
+  (let* ((url-string (if (or (eq window-system 'win32)
+                             (eq window-system 'mswindows)
+                             (eq window-system 'w32))
                          (list url)
                        (list "-remote"
                              (format "openUrl(%s)" url))))
