@@ -135,6 +135,22 @@ of the lyskom-provide-* functions instead."
 
 (put 'lyskom-xemacs-or-gnu 'edebug-form-spec '(form form))
 
+
+
+;;; ======================================================================
+;;; Defining keys
+;;;
+
+(lyskom-provide-macro kbd (keys)
+  "Convert KEYS to the internal Emacs key representation.
+KEYS should be a string in the format used for saving keyboard macros
+\(see `insert-kbd-macro')."
+  (if (or (stringp keys)
+	  (vectorp keys))
+      (read-kbd-macro keys)
+    `(read-kbd-macro ,keys)))
+
+
 ;;; ======================================================================
 ;;; ======================================================================
 ;;; ======================================================================
