@@ -2450,6 +2450,8 @@ See `kom-keep-alive' for more information."
         (lyskom-format-insert 'pers-will-receive-async
                               (membership-type->message-flag
                                (membership->type mship)))
+        (lyskom-format-insert 'pers-mship-priority
+                              (membership->priority mship))
         (when kom-deferred-printing
           (lyskom-format-insert 
            'pers-is-member-of-conf-2

@@ -2664,7 +2664,7 @@ function returns non-nil."
         (cond 
          ((eq text-no 'in) (setq indent (1+ indent)))
          ((eq text-no 'out) (setq indent (1- indent)))
-         (t (let (text text-stat mark)
+         (t (let (mark)
               (cond ((lyskom-mark-p text-no) 
                      (setq mark text-no text-no (mark->text-no text-no)))
                     ((numberp text-no)))

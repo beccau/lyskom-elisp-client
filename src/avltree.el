@@ -325,8 +325,7 @@
   (let* ((br (lyskom-elib-node-branch node branch))
 	 p1
 	 p2
-	 b2 
-	 result)
+	 b2)
     (cond
      ((< (lyskom-elib-avl-node-balance br) 0)
       (lyskom-elib-avl-node-set-balance br 0)
