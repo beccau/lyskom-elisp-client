@@ -242,7 +242,7 @@ Guran vill helst sätta en giftpil i dig.\n\n")
     (priority-q . "Prioritet på mötet? (0 (passivt medlemskap), 1 (låg) - 255 (hög)) ")
     (done . "klart.\n")
     (cancelled . "avbrutet.\n")
-    (nope . "Det gick inte.\n")
+    (nope . "det gick inte.\n")
     (add-already-member . "%#1P är redan medlem i %#2M.\n")
 
     (cant-find-supervisor . "Hittar inte organisatören för %#1M.\n")
