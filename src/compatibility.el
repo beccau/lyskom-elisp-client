@@ -183,7 +183,13 @@ of the lyskom-provide-* functions instead."
     (ä       . adiearesis)
     (Ä       . Adiearesis)))
 
-(defconst lyskom-gnu-keysym nil)
+(defconst lyskom-gnu-keysym
+  '((å       . ?\å)
+    (Å       . ?\Å)
+    (ä       . ?\Ä)
+    (Ä       . ?\Ä)
+    (ö       . ?\ö)
+    (Ö       . ?\Ö)))
 
 
 (defun lyskom-keys (binding)
