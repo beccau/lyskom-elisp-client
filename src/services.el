@@ -1265,6 +1265,12 @@ Args: KOM-QUEUE HANDLER SESSION-NO &rest DATA"
     (lyskom-send-packet kom-queue (lyskom-format-objects 106 pers-no flags))
     (cache-del-pers-stat pers-no)))
 
+(defun initiate-mark-as-unread (kom-queue handler conf-no text &rest data)
+  (lyskom-server-call
+    (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-void)
+    (lyskom-send-packet kom-queue (lyskom-format-objects 109 conf-no text))))
+
+
 
 
 ;;; ================================================================
