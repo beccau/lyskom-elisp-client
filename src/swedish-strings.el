@@ -1011,8 +1011,7 @@ Text:
 (defvar lyskom-swascii-filter-what nil
   "The swascii version of lyskom-filter-what")
 
-(defvar lyskom-text-start "
-[0-9]+ 199[0-9]-[0-1][0-9]-[0-3][0-9] +[0-2][0-9]:[0-5][0-9]  /[0-9]+ rad\\(er\\)?/ "
+(defvar lyskom-text-start "[0-9]+ +\\(199[0-9]-[0-1][0-9]-[0-3][0-9]\\|idag\\|igår\\) +[0-2][0-9]:[0-5][0-9] +/[0-9]+ rad\\(er\\)?/ "
   "Regexp matching beginning of a text in lyskom buffer.
 Cf. paragraph-start.")
 

@@ -1324,16 +1324,14 @@ What chars are converted to is controlled by the iso-8859-1-table."
   "Searches backwards for a text start and recenters with that text at the top."
   (interactive "p")
   (let ((paragraph-start lyskom-text-start))
-    (backward-paragraph arg))
-  (end-of-line))
+    (backward-paragraph arg)))
 
 
 (defun forward-text (&optional arg)
   "Searches forward for a text start and recenters with that text at the top."
   (interactive "p")
   (let ((paragraph-start lyskom-text-start))
-    (forward-paragraph arg))
-  (end-of-line))
+    (forward-paragraph arg)))
 
 
 (defun kom-save-text (&optional arg)

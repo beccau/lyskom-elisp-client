@@ -78,7 +78,8 @@ turn auto-reply on, off turn it off and nil toggle its state."
                                  session-no
                                  (cond ((eq state 'on) "on")
                                        ((eq state 'off) "off")
-                                       (t ""))))))
+                                       (t "")))
+			 t)))
 
 (def-kom-command kom-remote-set-message (&optional session-no message)
   "Remotely set the default reply message of another client.
@@ -97,7 +98,8 @@ Optional argument MESSAGE specifies the message."
                          (format "Remote-command: %d %d\nset message\n%s"
                                  lyskom-session-no
                                  session-no
-                                 message))))
+                                 message)
+			 t)))
 
 (def-kom-command kom-remote-list-messages (&optional session-no)
   "List messages collected from a remote auto-reply facility.
@@ -111,7 +113,8 @@ Optional argument SESSION-NO specifies the target session."
     (lyskom-send-message (session-info->pers-no info)
                          (format "Remote-command: %d %d\nlist messages\n"
                                  lyskom-session-no
-                                 session-no))))
+                                 session-no)
+			 t)))
 
 
 
@@ -127,7 +130,8 @@ Optional argument SESSION-NO specifies the target session."
     (lyskom-send-message (session-info->pers-no info)
                          (format "Remote-command: %d %d\nerase messages\n"
                                  lyskom-session-no
-                                 session-no))))
+                                 session-no)
+			 t)))
 
 
 (def-kom-command kom-remote-quit (&optional session-no)
@@ -142,7 +146,8 @@ Optional argument SESSION-NO specifies the target session."
     (lyskom-send-message (session-info->pers-no info)
                          (format "Remote-command: %d %d\nquit\n"
                                  lyskom-session-no
-                                 session-no))))
+                                 session-no)
+			 t)))
 
 ;;;============================================================
 ;;;

@@ -981,8 +981,7 @@ Text:
   "The swascii version of lyskom-filter-what")
 
 
-(defvar lyskom-text-start "
-[0-9]+ 199[0-9]-[0-1][0-9]-[0-3][0-9] +[0-2][0-9]:[0-5][0-9]  /[0-9]+ line\\(s\\)?/ "
+(defvar lyskom-text-start "[0-9]+ +\\(199[0-9]-[0-1][0-9]-[0-3][0-9]\\|today\\|yesterday\\) +[0-2][0-9]:[0-5][0-9] +/[0-9]+ line\\(s\\)?/ "
   "Regexp matching beginning of a article in LysKOM buffer.
 Cf. paragraph-start.")
 

@@ -170,7 +170,8 @@ Value returned is always nil."
 	     (cdr (car call-list)))
       (setq call-list (cdr call-list)))
     (lyskom-use 'blocking 'lyskom-blocking-do-multiple-1)
-    (while (eq lyskom-multiple-blocking-return 'not-yet-gotten)
+    (while (and (eq lyskom-multiple-blocking-return 'not-yet-gotten)
+		(not lyskom-quit-flag))
       (accept-process-output))
     lyskom-multiple-blocking-return))
 
