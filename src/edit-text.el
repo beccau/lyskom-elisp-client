@@ -403,7 +403,7 @@ Commands:
 \\[kom-edit-add-recipient]   asks for another recipient and adds him to the header.
 \\[kom-edit-add-copy]   as \\[kom-edit-add-recipient] but adds him as copy-recipient.
 
-\\[kom-edit-insert-commented]   inserts the commented of footnoted text.
+\\[kom-edit-insert-commented]   inserts the commented or footnoted text.
 \\[kom-edit-insert-text]   inserts the shown text, you tell the number.
 
 Even though this is a minor mode, it's not intended to be turned on and off,
