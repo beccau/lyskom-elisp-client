@@ -465,3 +465,34 @@ create a new FAQ."
     (when kom-auto-review-faqs
       (lyskom-do-review-faq faq-list t))))
 
+
+(def-kom-command kom-list-faqs (conf-stat)
+  "List all FAQs for a conference."
+  (interactive (list (lyskom-read-conf-stat "Conference: " 
+                                            '(conf)
+                                            nil
+                                            lyskom-current-conf
+                                            t)))
+  (lyskom-do-list-faqs conf-stat
+                       (lyskom-get-aux-item 
+                        (conf-stat->aux-items conf-stat)
+                        14)))
+
+(def-kom-command kom-list-server-faqs ()
+  "List all FAQs for a conference."
+  (interactive)
+  (lyskom-do-list-faqs
+   nil
+   (lyskom-get-aux-item (server-info->aux-item-list
+                         (blocking-do 'get-server-info)) 14)))
+
+
+(defun lyskom-do-list-faqs (conf-stat faq-list)
+  (cond (faq-list
+         (lyskom-format-insert 'all-faqs-header 
+                               (and conf-stat
+                                    (conf-stat->conf-no conf-stat)))
+         (lyskom-do-list-summary (mapcar (lambda (faq)
+                                           (string-to-int (aux-item->data faq)))
+                                         faq-list)))
+        (t (lyskom-format-insert 'conf-has-no-faq conf-stat))))

@@ -2979,6 +2979,8 @@ Users are encouraged to use their best sense of humor."
     kom-will-person-read-text
     kom-limit-import
     kom-change-message-flag
+    kom-list-faqs
+    kom-list-server-faqs
     ))
 
 ;;; ================================================================
