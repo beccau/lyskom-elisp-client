@@ -261,6 +261,10 @@ The created buffer is made a child of the current buffer."
         (progn (setq buffer (car buffers))
                (save-excursion (set-buffer buffer)
                                (let ((inhibit-read-only t))
+;;; +++ FIXME: This is that erase-buffer works if there are widgets
+                                 (setq before-change-functions
+                                       (delq 'widget-before-change
+                                             before-change-functions))
                                  (erase-buffer))
                                (kill-all-local-variables)
                                (if (equal (buffer-name (current-buffer))

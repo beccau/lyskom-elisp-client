@@ -1908,7 +1908,7 @@ If MARK-NO == 0, review all marked texts."
            (lyskom-format "%#1s och %#2s har namnsdag i dag."
                           (elt dlist 0) (elt dlist 1)))
           (t (format "%s och %s har namnsdag i dag."
-                     (mapconcat 'identity (butlast dlist 1) ", ")
+                     (mapconcat 'identity (lyskom-butlast dlist 1) ", ")
                      (elt dlist (1- (length dlist))))))))
 
 
