@@ -382,7 +382,6 @@ the priority among links that match the same text is undefined."
     (kom-status-conf (conf-for-status))
     (kom-status-session (session-for-status))
     (kom-status-person (pers-for-status))
-    (kom-set-keep-commented (conf-to-set-keep-commented-q))
     (kom-set-garb-nice (conf-to-set-garb-nice-q))
     (kom-set-super-conf (conf-to-set-super-conf-q) (new-super-conf-q))
     (kom-set-personal-label (label-what-pers) (label-what-conf))
@@ -3306,7 +3305,6 @@ Users are encouraged to use their best sense of humor."
     kom-list-server-faqs
     kom-list-new-conferences
     kom-list-new-persons
-    kom-set-keep-commented
     ))
 
 ;;; ================================================================
