@@ -2930,19 +2930,18 @@ interface (i.e. symbols whose name starts with \"lyskom\")."
         (case-fold-search t))
     (mapatoms
      (lambda (atom)
-       (let ((string nil))
-         (when (and (or (boundp atom) (fboundp atom))
-                    (or (and do-all (string-match "^lyskom-" (symbol-name atom)))
-                        (string-match "^kom-" (symbol-name atom)))
-                    (or (string-match re (symbol-name atom))
-                        (and (fboundp atom)
-                             (string-match re (or (documentation atom) "")))
-                        (and (boundp atom)
-                             (string-match re (or
-                                               (documentation-property 
-                                                atom 'variable-documentation)
-                                               "")))))
-           (setq result (cons atom result))))))
+       (when (and (or (boundp atom) (fboundp atom))
+                  (or (and do-all (string-match "^lyskom-" (symbol-name atom)))
+                      (string-match "^kom-" (symbol-name atom)))
+                  (or (string-match re (symbol-name atom))
+                      (and (fboundp atom)
+                           (string-match re (or (documentation atom) "")))
+                      (and (boundp atom)
+                           (string-match re (or
+                                             (documentation-property 
+                                              atom 'variable-documentation)
+                                             "")))))
+         (setq result (cons atom result)))))
     (setq result 
           (sort result (lambda (a b)
                          (string-lessp (symbol-name a)

@@ -103,11 +103,11 @@
   (let ((inhibit-read-only t))
     (cond ((symbolp (car data))
            (funcall (cdr (assq (car data) lyskom-help-format-handlers)) data))
-          (t (lyskom-traverse el data
-                              (let ((tag (lyskom-help-data-get-tag el))
-                                    (data (lyskom-help-data-get-data el)))
-                                (funcall (cdr (assq tag lyskom-help-format-handlers))
-                                         el)))))))
+          (t (lyskom-traverse el 
+                 data
+               (let ((tag (lyskom-help-data-get-tag el)))
+                 (funcall (cdr (assq tag lyskom-help-format-handlers))
+                          el)))))))
 
 (defun lyskom-help-format-text-properties (data props)
   (let ((start (point-marker)))

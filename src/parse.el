@@ -1226,7 +1226,10 @@ functions and variables that are connected with the lyskom-buffer."
               ;; One reply is now parsed.
               (lyskom-protocol-error
                (delete-region (point-min) (min (point-max) (1+ lyskom-parse-pos)))
-               (signal 'lyskom-protocol-error err)))
+               (signal 'lyskom-protocol-error err))
+              (lyskom-parse-incomplete (signal (car err) (cdr err)))
+              (error (delete-region (point-min) lyskom-parse-pos)
+                     (signal (car err) (cdr err))))
             (goto-char (point-min))
             (if (looking-at "[ \n]+")
                 (delete-region (match-beginning 0) (match-end 0)))
