@@ -56,6 +56,14 @@ This variable is not saved in the LysKOM server.")
 
 ;;; User flags
 
+(defvar kom-allow-incompleteness nil
+  "*If nil, commands like kom-list-news will wait for the prefetch.
+
+If this flag is set to t, some commands may give incomplete answers,
+but it might give them faster, especially during the login phase.
+
+This variable is not stored in the LysKOM server, but it should be.")
+
 (defvar kom-bury-buffers t
   "*Controls the behaviour of kom-next-kom and its cousins.
 If this variable is non-nil the current buffer is sent to the back
