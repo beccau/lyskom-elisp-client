@@ -825,6 +825,11 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
     (pers-is-not-member-of-conf . "Nej, %#1P är inte medlem i mötet %#2M.\n")
     (pers-is-member-of-conf-2 . "Antal olästa: %#2D (senast inne %#1s)\n")
     (Unknown-number . "Okänt antal")
+    (text-to-check-will-read-for . "...för medlemskap i mottagare till inlägg: ")
+    (pers-to-check-will-read-for . "Vilken person vill du kontrollera: ")
+    (pers-is-member-of-rcpt . "Ja, %#1P är medlem i minst en mottagare till inlågg %#2n.\n")
+    (pers-is-passive-member-of-rcpt . "Nja, %#1P är bara passiv medlem någon mottagare till %#2n.\n")
+    (pers-is-not-member-of-rcpt . "Nej, %#1P är inte medlem i någon mottagare till %#2n.\n")
 
     ;; +++ cant seem to find where these are used:
     (name-is-not-in-conf . "%#1s är inte närvarande i något möte.\n")
@@ -2119,6 +2124,8 @@ teckenkodning.
     (kom-stop-keep-alive      . "Avbryt håll förbindelsen aktiv")
 
     (kom-is-person-member-of-conference . "Kontrollera (om person är) medlem (i möte)")
+    (kom-will-person-read-text . "Kontrollera (om person kommer att) läsa (inlägg)")
+
     (kom-change-conf-faq      . "Ändra FAQ")
 
     (kom-make-review-mark-as-read . "Återse läsmarkerar")
