@@ -103,7 +103,6 @@ return non-nil if the item is to be included in the list."
       (setq item-list (cdr item-list)))
     (nreverse result)))
 
-                                        
 (defun lyskom-get-aux-item (item-list tag)
   "Return all aux-items in ITEM-LIST with tag TAG."
   (lyskom-match-aux-items item-list

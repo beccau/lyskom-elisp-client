@@ -525,6 +525,13 @@ lyskom-reading-list."
      (string-to-number (aux-item->data el)))
    (lyskom-get-aux-item (text-stat->aux-items text-stat) 10101)))
 
+(defun lyskom-get-text-belongs-to (text-stat)
+  "Return a list of all texts TEXT-STAT is an attachment to."
+  (mapcar
+   (lambda (el) (string-to-number (aux-item->data el)))
+   (lyskom-get-aux-item (text-stat->aux-items text-stat) 10100)))
+
+
 (defun lyskom-skip-attachments (text-no mark-as-read)
   "Skip the hierarchy of attachments starting at text-no"
   (let ((queue (list text-no))
