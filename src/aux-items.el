@@ -705,7 +705,7 @@ return non-nil if the item is to be included in the list."
                           (lyskom-aux-item-terminating-button item obj))))
 
 (defun lyskom-print-elisp-client-read-faq (item &optional obj)
-  (when kom-extended-status-information
+  (when (lyskom-extended-status-information 'read-faq)
     (when (string-match "^\\([0-9]+\\) \\([0-9]+\\)" (aux-item->data item))
       (let ((conf-no (string-to-int (match-string 1 (aux-item->data item))))
             (text-no (string-to-int (match-string 2 (aux-item->data item)))))

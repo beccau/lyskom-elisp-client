@@ -1305,8 +1305,12 @@ Args: KOM-QUEUE HANDLER SESSION-NO &rest DATA"
 
 (defun initiate-get-stats-description (kom-queue handler &rest data)
   (lyskom-server-call
-    (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-stats-description)
-    (lyskom-send-packet kom-queue (lyskom-format-objects 111))))
+    (if lyskom-stats-description
+        (progn (lyskom-call-add kom-queue 'PARSED lyskom-stats-description
+                                handler data)
+          (lyskom-check-call kom-queue))
+      (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-stats-description)
+      (lyskom-send-packet kom-queue (lyskom-format-objects 111)))))
 
 (defun initiate-get-stats (kom-queue handler what &rest data)
   (lyskom-server-call
@@ -1315,8 +1319,12 @@ Args: KOM-QUEUE HANDLER SESSION-NO &rest DATA"
 
 (defun initiate-get-boottime-info (kom-queue handler &rest data)
   (lyskom-server-call
-    (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-static-server-info)
-    (lyskom-send-packet kom-queue (lyskom-format-objects 113))))
+    (if lyskom-static-server-info
+        (progn (lyskom-call-add kom-queue 'PARSED lyskom-static-server-info
+                                handler data)
+          (lyskom-check-call kom-queue))
+      (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-static-server-info)
+      (lyskom-send-packet kom-queue (lyskom-format-objects 113)))))
 
 
 ;;; ================================================================
