@@ -498,9 +498,9 @@
    (lyskom-aux-item-terminating-button item obj)))
 
 (defun lyskom-print-creating-software (item &optional obj)
-  concat
-  (lyskom-format 'creating-software-aux (aux-item->data item))
-  (lyskom-aux-item-terminating-button item obj))
+  (concat
+   (lyskom-format 'creating-software-aux (aux-item->data item))
+   (lyskom-aux-item-terminating-button item obj)))
 
 
 (provide 'lyskom-aux-items)

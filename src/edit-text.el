@@ -562,7 +562,15 @@ so it's not as clean as it ought to be."
                          'lyskom-create-text-handler
                          full-message
                          misc-list
-                         aux-list
+			 ;; Wait a minute, this should not be done on
+			 ;; anonymous articles.
+                         (cons (lyskom-create-aux-item
+				0 15 0 0
+				(lyskom-create-aux-item-flags
+				 nil nil nil nil nil nil nil nil)
+				0 (concat "lyskom.el "
+					  lyskom-clientversion))
+			       aux-list)
                          buffer
                          never-mark-as-read))))
             (lyskom-undisplay-buffer)
