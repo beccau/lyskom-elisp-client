@@ -2689,7 +2689,6 @@ See `kom-keep-alive' for more information."
                   (lyskom-replace-deferred 
                    defer-info (lyskom-get-string 'Unknown-number))
                 (let ((conf-stat (defer-info->data defer-info)))
-                  (lyskom-get-read-texts-for-membership (or pers-no lyskom-pers-no) membership)
                   (lyskom-replace-deferred defer-info 
                                            (number-to-string 
                                             (- (+ (conf-stat->first-local-no conf-stat)
