@@ -314,7 +314,9 @@ Args: TEXT-STAT TEXT MARK-AS-READ TEXT-NO."
 
 
 (defun lyskom-mark-as-read (text-stat)
-  "Mark a text as read in all conferences that are recipients."
+  "Mark a text as read in all conferences that are recipients.
+Tell the server that it is read. This function does not remove
+the text from the internal structures of the client."
   (let ((misc-info-list (text-stat->misc-info-list text-stat)))
     (lyskom-traverse
      misc-info misc-info-list
