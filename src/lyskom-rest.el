@@ -1668,5 +1668,9 @@ One parameter - the prompt string."
 	(mapcar 
 	 (function (lambda (pair)
 		     (list (car pair) (iso-8859-1-to-swascii (car (cdr pair))))))
-	 lyskom-commands)))
+	 lyskom-commands))
+  (setq lyskom-header-separator 
+	(iso-8859-1-to-swascii lyskom-header-separator))
+  (setq lyskom-header-subject
+	(iso-8859-1-to-swascii lyskom-header-subject)))
 

@@ -45,7 +45,7 @@
 (defun lyskom (&optional host username password)
   "Start a LysKOM session.
 Optional arguments: HOST, USERNAME and PASSWORD."
-  (interactive (list (read-string (lyskom-format 'server-q
+  (interactive (list (lyskom-read-string (lyskom-format 'server-q
 					  (or (getenv "KOMSERVER")
 					      lyskom-default-server)))
 		     nil

@@ -43,6 +43,10 @@
   "*String to separate headers from text body.")
 
 
+(defvar lyskom-header-subject "Ärende: "
+  "*String to prompt for subject in the edit buffer.")
+
+
 (defconst lyskom-strings 
   '(
     ; From vars.el: 
@@ -398,7 +402,7 @@ Lyskom-sessionen är avslutad.
     (press-C-c-C-c . "Tryck C-c C-c för att skicka in texten.")
     (recipient . "Mottagare:")
     (carbon-copy . "Extra kopia:")
-    (text-mass . "Ärende: %#1s\n%#2s\n%#3s")
+    (text-mass . "%#4s%#1s\n%#2s\n%#3s")
     (comment-to-by . "%#1s till text %#2d%#3s.\n")
     (already-sent . "Du har redan skickat denna text en gång. Sänd ändå? ")
     (subject . "Ärende: ")
