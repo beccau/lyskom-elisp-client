@@ -254,7 +254,7 @@
 		    (while (stringp (cdr (car (cdr pos))))
 		      (setq pos (cdr pos)))
 		    (setcdr pos nil))))))
-    (error (lyskom-message (lyskom-get-string 'error-in-options-short))))
+    (error (lyskom-message "%s" (lyskom-get-string 'error-in-options-short))))
   (setq lyskom-options-done t))
 
 
