@@ -823,6 +823,25 @@ Do nothing if the TLIST is less than N elements long."
   :nil-safe)
 
 
+(def-komtype stats-description
+  ((what            :read-only t)
+   (when            :read-only t))
+  :nil-safe)
+
+(def-komtype stats
+  ((average         :read-only t)
+   (ascent-rate     :read-only t)
+   (descent-rate    :read-only t))
+  :nil-safe)
+
+(def-komtype server-stats
+  (&optional
+   (what            :default nil)
+   (when            :default nil)
+   (values          :default nil))
+  :nil-safe)
+
+
 ;;; ================================================================
 
 

@@ -1303,7 +1303,15 @@ Args: KOM-QUEUE HANDLER SESSION-NO &rest DATA"
     (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-void)
     (lyskom-send-packet kom-queue (lyskom-format-objects 109 conf-no text))))
 
+(defun initiate-get-stats-description (kom-queue handler &rest data)
+  (lyskom-server-call
+    (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-stats-description)
+    (lyskom-send-packet kom-queue (lyskom-format-objects 111))))
 
+(defun initiate-get-stats (kom-queue handler what &rest data)
+  (lyskom-server-call
+    (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-stats-array)
+    (lyskom-send-packet kom-queue (lyskom-format-objects 112 what))))
 
 
 ;;; ================================================================
