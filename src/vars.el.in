@@ -78,7 +78,8 @@ Dont change these. These are defined by the protocol.")
   (mapcar 'make-local-variable lyskom-local-variables)
   (mapcar 'make-local-hook lyskom-local-hooks))
 
-(def-kom-var kom-dont-read-saved-variables '(lyskom-login-hook)
+(def-kom-var kom-dont-read-saved-variables '(kom-dont-read-saved-variables
+                                             lyskom-login-hook)
   "*Non nil means don't read some variables from the server.
 t means don't read any variables. A list means don't read variables that
 are in the list.")
@@ -1339,10 +1340,6 @@ will be shown."
 
 (def-kom-var lyskom-buffer-list nil
   "List of all LysKOM buffers.")
-
-(def-kom-var lyskom-who-info-cache nil
-  "Cache of who info."
-  local)
 
 (def-kom-var lyskom-static-session-info-cache nil
   "Cache of session."

@@ -41,6 +41,7 @@
 
 ;; Just to get rid of a compiler warning
 (defvar enable-multibyte-characters)
+(defvar kom-dont-read-saved-variables)
 
 (defvar lyskom-local-variables nil
   "List of variables to make local in a LysKOM buffer")
@@ -216,14 +217,20 @@ local-hook      A hook variable that is made local in LysKOM buffers."
               (t (error "LysKOM: Strange variable argument type: %S" 
                         (car arglist))))
         (setq arglist (cdr arglist)))
-      (` (progn (defvar (, name) (, value) (, doc-string))
+
+      (` (progn (dont-compile (if (and (boundp (quote (, name)))
+                                       (listp kom-dont-read-saved-variables))
+                                  (add-to-list 'kom-dont-read-saved-variables
+                                               (quote (, name)))))
+                (defvar (, name) (, value) (, doc-string))
                 (,@ (apply 'append
                            (list inherited
                                  protected
                                  elisp-block
                                  buffer-local
                                  minibuffer
-                                 widget-spec)))))))
+                                 widget-spec
+                                 )))))))
 )
 
 (put 'def-kom-var 'edebug-form-spec
