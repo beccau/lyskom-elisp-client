@@ -1728,11 +1728,7 @@ See `kom-next-kom' and `kom-previous-kom' for related commands."
                        (vector
                         (lyskom-format "%#1P, %#2s%#3?b%[ (%#4s)%]%[%]"
                                        lyskom-pers-no
-                                       (or (cdr (assoc
-                                                 lyskom-server-name
-                                                 (append kom-server-aliases
-                                                         kom-builtin-server-aliases)))
-                                           lyskom-server-name)
+                                       (lyskom-session-nickname)
                                        (memq buffer lyskom-sessions-with-unread-letters)
                                        (lyskom-get-string 'unread-letters))
                         (list 'lyskom-switch-to-kom-buffer buffer)
@@ -2803,15 +2799,10 @@ properly in the client."
       ;; ----------------------------------------
       ;; Print header
 
-      (let ((lyskom-both-server-aliases (append kom-server-aliases
-                                                kom-builtin-server-aliases)))
-        (lyskom-format-insert 'server-status-header
-                              (cond ((cdr (lyskom-string-assoc lyskom-server-name lyskom-both-server-aliases)))
-                                    ((cdr (lyskom-string-rassoc lyskom-server-name lyskom-both-server-aliases)))
-                                    (t lyskom-server-name))
-                              (cond ((car (lyskom-string-rassoc lyskom-server-name lyskom-both-server-aliases)))
-                                    (t lyskom-server-name))
-                              lyskom-server-port))
+      (lyskom-format-insert 'server-status-header
+			    (lyskom-session-nickname)
+			    lyskom-server-name
+			    lyskom-server-port)
 
       ;; ----------------------------------------
       ;; Print software name and version
