@@ -40,7 +40,7 @@ release:
 	( cd doc; $(MAKE) release )
 
 clean:
-	rm -vf *~
+	rm -f *~
 	( cd src; ${MAKE} clean )
 	( cd doc; ${MAKE} clean )
 	( cd misc; ${MAKE} clean )

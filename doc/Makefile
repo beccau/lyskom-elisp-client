@@ -25,7 +25,7 @@
 CLIENTVERSION = 0.46-BETA-Q
 
 SHELL = /bin/sh
-RM = rm -vf
+RM = rm -f
 
 INFODIR = /usr/gnu/info
 FTPDIR = /usr/ftp/pub/lyskom/elisp-client

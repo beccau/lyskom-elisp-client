@@ -30,6 +30,6 @@ install:
 release:
 
 clean:
-	rm -vf *~
+	rm -f *~
 
 distclean: clean
