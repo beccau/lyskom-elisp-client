@@ -51,7 +51,7 @@ EMACS-BATCH = $(EMACS) -batch
 GENERIC-CLEAN = *~ *.o core
 GENERIC-DIST-CLEAN = TAGS
 
-LANGUAGE-EL=$(LANGUAGES:%=%-strings.el)
+LANGUAGE-EL=$(LANGUAGES:=-strings.el)
 EMACS-BATCH=$(EMACS) -batch
 SOURCES	 = 	$(LANGUAGE-EL) \
 		komtypes.el \
