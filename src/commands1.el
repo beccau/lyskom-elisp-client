@@ -1605,7 +1605,7 @@ the window width."
 
     
 (defun lyskom-window-width ()
-  "Returns the width of the lyskom-window of the screen-width if not displayed."
+  "Returns the width of the lyskom-window or the screen-width if not displayed."
   (let ((win (get-buffer-window (current-buffer))))
     (cond
      (win (window-width win))
