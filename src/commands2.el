@@ -821,7 +821,8 @@ on one line."
 	    ;; We really don't need the whole text.
 	    )
 	(lyskom-print-summary-line text-stat text text-no 
-				   (time->year time) (time->yday time))))))
+				   (time->year time) (time->yday time))
+	(sit-for 0)))))
 
 
 (defun lyskom-print-summary-line (text-stat text text-no year day)
