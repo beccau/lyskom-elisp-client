@@ -115,6 +115,9 @@ If the value is 'express then texts are allowed to break in the middle of a
 comment chain.  Otherwise we dont let them in until the end of the comment
 tree.")
 
+(defvar kom-after-load-hook nil
+  "Hook to run once after lyskom is loaded.")
+
 (defvar kom-login-hook nil
   "*What to do when logged in.
 This is a list of commands that are executed after we have logged in but before

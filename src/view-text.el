@@ -55,6 +55,7 @@ lyskom-reading-list to read the comments to this."
 	(todo nil))
     (cond ((eq filter 'skip-text) (lyskom-filter-prompt text-no 'filter-text)
 	   (setq todo 'next-text)
+	   (lyskom-mark-as-read (blocking-do 'get-text-stat text-no))
 	   'next-text)
 	  ((eq filter 'skip-tree)
 	   (lyskom-filter-prompt text-no 'filter-tree)

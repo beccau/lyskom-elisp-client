@@ -136,11 +136,13 @@ See lyskom-mode for details."
 (defun lyskom-connect-filter (proc output)
   "Receive connection acknowledgement from server."
   (if lyskom-debug-communications-to-buffer
-      (save-excursion
-	(set-buffer
-	 (get-buffer-create lyskom-debug-communications-to-buffer-buffer))
-	(goto-char (point-max))
-	(insert "\n" (format "%s" proc) "-----> " output)))
+      (lyskom-debug-insert proc "-----> " output)
+;;;      (save-excursion
+;;;	(set-buffer
+;;;	 (get-buffer-create lyskom-debug-communications-to-buffer-buffer))
+;;;	(goto-char (point-max))
+;;;	(insert "\n" (format "%s" proc) "-----> " output))
+    )
   (cond
    ((string-match "^LysKOM\n" output)
     (set-process-filter proc 'lyskom-filter))))
@@ -564,4 +566,5 @@ to see, set of call."
     (setq lyskom-do-when-done (cons kom-do-when-done kom-do-when-done))
     (setq lyskom-output-queue (lyskom-queue-create))
     (setq lyskom-list-of-edit-buffers nil)
+    (setq lyskom-pending-calls nil)
     (lyskom-set-mode-line (lyskom-get-string 'not-present-anywhere))))

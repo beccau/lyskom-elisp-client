@@ -357,15 +357,17 @@ with big strings."
 		 nil)
 	(file-error
 	 (if lyskom-debug-communications-to-buffer
-	     (save-excursion
-	       (set-buffer (get-buffer-create
-			    lyskom-debug-communications-to-buffer-buffer))
-	       (save-excursion
-		 (goto-char (point-max))
-		 (insert "\n" 
-			 (format "%s" process)
-			 (concat "Error: " (format "%s" err))))
-	       (set-buffer (process-buffer process))))
+	     (lyskom-debug-insert process "Error: " (format "%s" err))
+;;;	     (save-excursion
+;;;	       (set-buffer (get-buffer-create
+;;;			    lyskom-debug-communications-to-buffer-buffer))
+;;;	       (save-excursion
+;;;		 (goto-char (point-max))
+;;;		 (insert "\n" 
+;;;			 (format "%s" process)
+;;;			 (concat "Error: " (format "%s" err))))
+;;;	       (set-buffer (process-buffer process)))
+	   )
 	 (cond
 	  ((and (string= "writing to process" (car (cdr err)))
 		(or (string= "message too long" (car (cdr (cdr err))))
@@ -401,15 +403,16 @@ is sent with each packet. If STRING is longer it is splitted."
      process
      (progn
        (if lyskom-debug-communications-to-buffer
-	   (save-excursion
-	     (set-buffer (get-buffer-create 
-			  lyskom-debug-communications-to-buffer-buffer))
-	     (save-excursion
-	       (goto-char (point-max))
-	       (insert "\n"
-		       (format "%s" process)
-		       (concat ">>>>>> " string)))
-	     (set-buffer (process-buffer process))))
+	   (lyskom-debug-insert process ">>>>>> " string))
+;;;       (save-excursion
+;;;	 (set-buffer (get-buffer-create 
+;;;		      lyskom-debug-communications-to-buffer-buffer))
+;;;	 (save-excursion
+;;;	   (goto-char (point-max))
+;;;	   (insert "\n"
+;;;		   (format "%s" process)
+;;;		   (concat ">>>>>> " string)))
+;;;	 (set-buffer (process-buffer process)))
        string)))
    (t
     (let ((i 0))
