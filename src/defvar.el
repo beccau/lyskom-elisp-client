@@ -252,6 +252,8 @@ language-force  A language-variable whose value is to be forced."
                         (car arglist))))
         (setq arglist (cdr arglist)))
 
+      (if (null doc-string) (setq doc-string "This variable is not documented."))
+
       (if doc-string
         (if
           (if (or local-var-doc local-hook-doc)
@@ -270,7 +272,6 @@ since that will affect all LysKOM sessions."))))
 This variable is normally stored on a per-session basis in the
 LysKOM server, but can be set in your .emacs simply by setting
 it using setq or defvar.")))
-
 
       (` (progn (dont-compile (if (and (boundp (quote (, name)))
                                        (or (not (boundp lyskom-is-loaded))

@@ -780,8 +780,7 @@ by PERS-NO"
     ;; that we have not rejected and that we are not already members
     ;; of.
 
-    (blocking-do-multiple ((pers-conf-stat (get-conf-stat lyskom-pers-no))
-                           (pers-stat (get-pers-stat lyskom-pers-no)))
+    (let ((pers-conf-stat (blocking-do 'get-conf-stat lyskom-pers-no)))
       (lyskom-traverse rec recommendations
         (let ((conf-stat (blocking-do 'get-conf-stat (elt rec 0))))
           (when conf-stat
@@ -2127,7 +2126,6 @@ Deferred insertions are not supported."
                                             (symbol-name (car el)))
                                           content-type))
                                (lyskom-traverse-break el)))))))
-           (plaintext (eq fn t))
            (formatted (and fn (funcall fn text text-stat))))
       (or formatted text)))
 
@@ -2425,6 +2423,8 @@ in lyskom-messages."
                     (t fill-column)))
              (fill-prefix nil)
              (single-line-regexp "\\(\\S-\\)"))
+
+        (lyskom-ignore timer)
 
         ;;
         ;; Scan each line
