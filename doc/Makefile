@@ -95,3 +95,18 @@ clean: smallclean
 	$(RM) *.toc
 	$(RM) *.bbl *.blg *.idx *.ilg *.ind *.log
 	$(RM) core *~
+
+
+# Fultargets för dokumentationen. Jag har inte ens försökt att göra 
+# något som någon annan har nytta av än.
+verify:
+	nsgmls -sv -c catalog elisp-client.sgml
+
+tex:
+	jade -t tex -c catalog elisp-client.sgml
+	jadetex elisp-client.tex
+
+html:
+	openjade -t sgml \
+	         -d /local/sgml/style/dsssl/docbook/html/docbook.dsl \
+	         elisp-client.sgml
