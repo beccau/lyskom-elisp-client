@@ -441,7 +441,7 @@ Leave the conference again to unsubscribe completely.\n")
     (You . "You")
     (could-not-create-conf . "Couldn't create the conference \"%#1s\".\n")
     (created-conf-no-name . "Conference number %[%#3@%#1:m %#2:M%] has been created.\n")
-    (cant-read-textno . "You are not allowed to read text %#1:n")
+    (cant-read-textno . "You are not allowed to read text %#1:n.\n")
 
     (not-supervisor-for . "You are not the supervisor of %#1M.\n")
     (go-to-conf . "Go to conference %#1M.\n")

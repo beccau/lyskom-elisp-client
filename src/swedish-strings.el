@@ -407,7 +407,7 @@ Utträd ur mötet en gång till för gå ur helt.\n")
     (You . "Du")
     (could-not-create-conf . "Mötet \"%#1s\" kunde ej skapas.\n")
     (created-conf-no-name . "Möte nummer %[%#3@%#1:m %#2:M%], skapat.\n")
-    (cant-read-textno . "Du får inte läsa text %#1:n")
+    (cant-read-textno . "Du får inte läsa text %#1:n.\n")
 
     (not-supervisor-for . "Du är inte organisatör för %#1M.\n")
     (go-to-conf . "Gå till %#1M.\n")
