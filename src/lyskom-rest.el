@@ -2149,9 +2149,9 @@ VECTOR has to be sorted with regard to <."
   (let* ((split (/ (+ first last+1) 2))
 	 (splitval (aref vector split)))
     (cond
-     ;; This means that first = last+1 - 1, ie only one element.
-     ((= split first) (if (= num splitval) split nil))
-     ;; This is not really necesary, but it _might_ speed it up..
+     ;; Only one element
+     ((= (- last+1 first) 1) (if (= num splitval) split nil))
+     ;; This is not really necessary, but it _might_ speed it up..
      ((= num splitval) split)
      ;; Search the left subtree
      ((< num splitval)
