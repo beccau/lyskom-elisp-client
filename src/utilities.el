@@ -92,6 +92,15 @@ If BEFORE is not in the list, then insert EL at the end of the list."
                    (cons el (memq before list)))
            list)))
 
+(defun lyskom-move-in-list (el list pos)
+  "Destructively move EL within LIST so it appears at position POS."
+  (when (memq el list)
+    (setq list (delq el list))
+    (cond ((eq 0 pos) (setq list (cons el list)))
+          (t (setcdr (nthcdr (1- pos) list)
+                     (cons el (nthcdr pos list))))))
+  list)
+
 ;;;
 ;;; +++ FIXME: If cl.el can be guaranteed, this is pointless.
 ;;;

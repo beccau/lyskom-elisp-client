@@ -278,10 +278,7 @@ this function shall be with current-buffer the BUFFER."
     (lyskom-format-insert-before-prompt 'no-longer-member-n conf-no))
   (lyskom-remove-membership conf-no lyskom-membership)
   (when (eq conf-no lyskom-current-conf)
-    (set-read-list-empty lyskom-reading-list)
-    (lyskom-run-hook-with-args 'lyskom-change-conf-hook
-                               lyskom-current-conf 0)
-    (setq lyskom-current-conf 0))
+    (lyskom-leave-current-conf))
   (read-list-delete-read-info conf-no lyskom-to-do-list)
   (lyskom-update-prompt))
 
@@ -303,10 +300,7 @@ this function shall be with current-buffer the BUFFER."
     (cond ((membership-type->passive (membership->type membership))
            (lyskom-replace-membership membership lyskom-membership)
            (when (eq conf-no lyskom-current-conf)
-             (set-read-list-empty lyskom-reading-list)
-             (lyskom-run-hook-with-args 'lyskom-change-conf-hook
-                                        lyskom-current-conf 0)
-             (setq lyskom-current-conf 0))
+             (lyskom-leave-current-conf))
            (read-list-delete-read-info conf-no lyskom-to-do-list)
            (lyskom-update-prompt))
 

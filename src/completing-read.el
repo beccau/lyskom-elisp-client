@@ -953,9 +953,8 @@ the LysKOM rules of string matching."
 					 lyskom-session-no)
 				     "*" " "))
 			 (session-info->pers-no info)
-			 (if (uconf-stat->name confconfstat)
-			     confconfstat
-			   (lyskom-get-string 'not-present-anywhere)))
+			 (or confconfstat
+                             (lyskom-get-string 'not-present-anywhere)))
 			(lyskom-format-insert
 			 format-string-p
 			 ""

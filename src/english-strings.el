@@ -760,6 +760,7 @@ Help: \\[describe-mode] ---")
     (no-get-text . "You were not allowed to retrieve the text.")
     (unknown-header . "Unknown header")
     (transform-error . "Skicka in oformatterat (%#1s)? ")
+    (cant-find-info-node . "Can't find the info buffer")
 
     ; From view-text.el:
     (line . " /1 line/ ")

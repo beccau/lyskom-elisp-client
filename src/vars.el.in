@@ -1176,6 +1176,8 @@ Users are encouraged to use their best sense of humor."
     kom-add-private-answer
     kom-add-no-comments
     kom-add-request-confirm
+
+    kom-review-mail-headers
     ))
 
 ;;; ================================================================

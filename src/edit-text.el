@@ -1033,6 +1033,31 @@ text is a member of some recipient of this text."
     (sit-for 0)))
 
 
+;;; ============================================================
+;;; Info node stuff
+
+(defun kom-yank-info-nodename ()
+  "Put the current Info-node on the kill-ring."
+  (interactive)
+  (kill-new (format "*Note %s: (%s)%s,"
+		    Info-current-node
+		    (file-name-nondirectory Info-current-file)
+		    Info-current-node)))
+
+(defun kom-insert-last-info-nodename ()
+  "Insert a reference to the most recently visited info node."
+  (interactive)
+  (condition-case nil
+      (let ((link nil))
+        (save-excursion
+          (set-buffer (get-buffer "*info*"))
+          (setq link (format "*Note %s: (%s)%s,"
+                             Info-current-node
+                             (file-name-nondirectory Info-current-file)
+                             Info-current-node)))
+        (insert link))
+    (error (lyskom-message (lyskom-get-string 'cant-find-info-node)))))
+
 ;;; ================================================================
 ;;;	  Add recipient, copy-recipient - Addera mottagare 
 ;;;
