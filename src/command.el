@@ -288,7 +288,7 @@ chosen according to this"
       (progn
 	(if (pos-visible-in-window-p (1- (point-max)))
 	    (goto-char (point-max)))
-        (sit-for 0))) 
+	(sit-for 0)))
                                         ;  (lyskom-scroll)
   (run-hooks 'lyskom-before-command-hook)
   (if kom-page-before-command           ;Nice with dumb terminals.

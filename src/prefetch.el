@@ -143,6 +143,7 @@ This is used to prevent the prefetch code to reenter itself.")
 ;;; +++ THIS DOES NOT WORK CURRENTLY
 (defun lyskom-reset-prefetch ()
   "Reset the prefetch system."
+  ;; (lyskom-wait-queue 'prefetch)
   (lyskom-setup-prefetch))
 
 

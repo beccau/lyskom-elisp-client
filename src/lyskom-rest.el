@@ -94,17 +94,17 @@
 (put 'lyskom-protocol-error 'error-conditions
      '(error lyskom-error lyskom-protocol-error))
 (put 'lyskom-protocol-error 'error-message
-     "LysKOM protocol error:")
+     "LysKOM protocol error")
 
 (put 'lyskom-internal-error 'error-conditions
      '(error lyskom-error lyskom-internal-error))
 (put 'lyskom-internal-error 'error-message
-     "Internal LysKOM error.")
+     "Internal LysKOM error")
 
 (put 'lyskom-format-error 'error-conditions
      '(error lyskom-error lyskom-format-error))
 (put 'lyskom-internal-error 'error-message
-     "Internal LysKOM format error.")
+     "Internal LysKOM format error")
 
 
 ;;; ================================================================
