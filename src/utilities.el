@@ -1889,6 +1889,11 @@ has the bug in that algorithm fixed)."
 ;;;                              '(face test-default))))))
 ;;;
 
+(defun lyskom-safe-color-name (c)
+  "Return a color name as a string or nil." 
+  (cond ((stringp c) c)
+	((lyskom-color-specifier-p c) (lyskom-color-name c))))
+
 
 (defun lyskom-is-url (text)
   "Return non-nil if TEXT can be interpreted as an URL.

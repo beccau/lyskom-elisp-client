@@ -170,7 +170,8 @@ This function does not tell the server about the change."
                                     (delq extent (lp--entry->extents entry)))))
 
       (let* ((extent (cdr (assq 'color (lp--entry->extents entry))))
-             (facename (intern (format "lyskom-%s-background" color)))
+             (facename (intern (format "lyskom-%s-background" 
+				       (lyskom-safe-color-name color))))
              (face (or (lyskom-find-face facename) (lyskom-make-face facename t))))
         (unless extent
           (lyskom-xemacs-or-gnu
@@ -203,7 +204,8 @@ This function does not tell the server about the change."
                                     (delq extent (lp--entry->extents entry)))))
 
       (let* ((extent (cdr (assq 'fcolor (lp--entry->extents entry))))
-             (facename (intern (format "lyskom-%s-foreground" color)))
+             (facename (intern (format "lyskom-%s-foreground" 
+				       (lyskom-safe-color-name color))))
              (face (or (lyskom-find-face facename) (lyskom-make-face facename t))))
         (unless extent
           (lyskom-xemacs-or-gnu
