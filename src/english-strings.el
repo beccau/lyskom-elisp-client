@@ -47,7 +47,10 @@
 ;;; ================================================================
 ;;; The language definition
 
-(lyskom-define-language 'en "English" "Engelska")
+(lyskom-define-language 'en
+                        'iso-8859-1
+                        "English"
+                        "Engelska")
 
 
 ;;; ================================================================

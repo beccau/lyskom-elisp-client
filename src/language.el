@@ -227,7 +227,7 @@ if 'lyskom-menu is not found."
 	  (get category 'lyskom-language-symbols)))
 
 
-(defun lyskom-define-language (language &rest names)
+(defun lyskom-define-language (language coding &rest names)
   (let ((match (assq language lyskom-languages)))
     (if match
 	(setcdr match names)
@@ -235,7 +235,12 @@ if 'lyskom-menu is not found."
   (unless (and lyskom-language
                kom-default-language)
     (setq lyskom-language language)
-    (setq kom-default-language language)))
+    (setq kom-default-language language))
+  (put language 'lyskom-language-coding coding))
+
+(defun lyskom-language-coding (language)
+  (or (get language 'lyskom-language-coding)
+      'raw-text))
 
 (defun lyskom-language-name (language)
   "Return the name of language code LANGUAGE in the current language."

@@ -47,6 +47,7 @@
 
 (lyskom-define-language
  'sv
+ 'iso-8859-1
  "Svenska")
 
 

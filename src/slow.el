@@ -104,7 +104,7 @@ If the completion was not exact it returns nil."
 	  (delete-region (point) (point-max))
 	  (insert (car completes)))
 	 ((stringp longest)
-	  (if (string= (upcase longest) (upcase text))
+	  (if (lyskom-string= (upcase longest) (upcase text))
 	      (lyskom-format-insert-before-prompt
 	       'command-completions
 	       (mapconcat 'identity completes "\n ")))

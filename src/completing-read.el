@@ -500,7 +500,7 @@ function work as a name-to-conf-stat translator."
   (let ((string (lyskom-unicase (lyskom-completing-strip-name string)))
         (result nil))
     (while (and list (not result))
-      (if (string= string (lyskom-unicase 
+      (if (lyskom-string= string (lyskom-unicase 
                            (lyskom-completing-strip-name (car list))))
           (setq result list)
         (setq list (cdr list))))

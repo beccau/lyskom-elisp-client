@@ -364,9 +364,9 @@ If successful then set the buffer not-modified. Else print a warning."
 	  (while (> (length lyskom-options-text) 2)
 	    (setq word (lyskom-read-options-eval-get-holerith))
 	    (cond
-	     ((string= word "common")
+	     ((lyskom-string= word "common")
 	      (setq common-no r))
-	     ((string= word "elisp")
+	     ((lyskom-string= word "elisp")
 	      (setq elisp-no r))
 	     (t
 	      ;; Build up lyskom-other-clients-user-areas so that it
