@@ -1308,7 +1308,12 @@ RECPT-TYPE is the type of recipient to add."
                            (lyskom-create-aux-item-flags
                             nil nil nil nil nil nil nil nil)
                            0 "")))
-  
+
+(defun kom-edit-add-link ()
+  (interactive)
+  (let ((item (lyskom-read-link)))
+    (when item
+      (insert item))))
     
 
 
