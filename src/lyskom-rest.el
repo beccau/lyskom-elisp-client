@@ -3512,13 +3512,15 @@ One parameter - the prompt string."
      (setq global-mode-string
            (append '("" lyskom-unread-mode-line) global-mode-string))))
 
-  (setq frame-title-format (list ""
-                                 frame-title-format
-                                 'lyskom-unread-title-format))
+  (if (boundp 'frame-title-format)
+      (setq frame-title-format (list ""
+                                     frame-title-format
+                                     'lyskom-unread-title-format)))
 
-  (setq frame-icon-title-format (list ""
-                                      frame-icon-title-format
-                                      'lyskom-unread-title-format))
+  (if (boundp 'frame-icon-title-format)
+      (setq frame-icon-title-format (list ""
+                                          frame-icon-title-format
+                                          'lyskom-unread-title-format)))
 
   (setq lyskom-unread-mode-line
         (list (list 'lyskom-sessions-with-unread 
