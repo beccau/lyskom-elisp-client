@@ -770,12 +770,13 @@ found in lyskom-membership, a blocking call to the server is made."
 ;;;; ================================================================
 ;;;;                   Scrolling and text insertion.
 
+
 (defvar lyskom-trim-buffer-delete-to)
 
 (defun lyskom-trim-buffer ()
   "Trim the size of a lyskom buffer to lyskom-max-buffer-size"
   (when (and kom-max-buffer-size
-	     (> (buffer-size) kom-max-buffer-size))
+	     (> (- (buffer-size) kom-trim-buffer-minimum) kom-max-buffer-size))
     (lyskom-save-excursion
       (let ((lyskom-trim-buffer-delete-to (- (buffer-size)
 					     kom-max-buffer-size))

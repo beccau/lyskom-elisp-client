@@ -240,6 +240,7 @@
     "\n"
     [kom-login-hook]
     [kom-do-when-done]
+    [kom-trim-buffer-minimum]
     ))
 
 ;;; ======================================================================
@@ -663,6 +664,7 @@ customize buffer but do not save them to the server."
     (kom-follow-attachments (toggle (yes no)))
     (kom-show-unread-in-frame-title (toggle (yes no)))
     (kom-confirm-add-recipients (toggle (yes no)))
+    (kom-trim-buffer-minimum (number))
 ))
 
 (defvar lyskom-widget-functions 

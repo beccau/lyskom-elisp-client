@@ -1036,6 +1036,10 @@ at random and used. This element may be a string, function or list."
   "Keymap for the customize buffer"
   local)
 
+(def-kom-var kom-trim-buffer-minimum 4096
+  "*This number of bytes rounded to a whole line is the ammount of text trimmed
+each time." server)
+
 
 ;;; =================================================================
 ;;;
