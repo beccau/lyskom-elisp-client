@@ -260,7 +260,7 @@ NUMBER is the number of the person. Used if the conf-stat is nil."
        
 
         (lyskom-edit-insert-commented-author 
-         (if mx-from
+         (if (or mx-from mx-author)
              (lyskom-format-mx-author mx-from mx-author)
            (blocking-do 'get-conf-stat (text-stat->author text-stat)))
          string stream number))
