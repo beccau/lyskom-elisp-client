@@ -198,7 +198,7 @@ debian-package: release-files debian-build release-cleanup
 debian-build: release-files
 	cp -R debian lyskom-$(CLIENTVERSION)
 	$(RM) -rf lyskom-$(CLIENTVERSION)/debian/CVS
-	sed '1s/(.*)/($(DEBIANCLIENTVERSION))/' <debian/changelog >lyskom-$(CLIENTVERSION)/debian/changelog
+	sed '1s/(.*)/($(DEBIANCLIENTVERSION)-1)/' <debian/changelog >lyskom-$(CLIENTVERSION)/debian/changelog
 	sed 's/@@CLIENTVERSION@@/$(CLIENTVERSION)/g' <debian/rules >lyskom-$(CLIENTVERSION)/debian/rules
 	mv lyskom-$(CLIENTVERSION) lyskom-elisp-client-$(DEBIANCLIENTVERSION)
 	cp lyskom-$(CLIENTVERSION).tar.gz lyskom-elisp-client_$(DEBIANCLIENTVERSION).orig.tar.gz
