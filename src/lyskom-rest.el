@@ -1816,7 +1816,7 @@ A symbol other than t means call it as a function."
         ((eq t arg) (ding t))
         ((numberp arg) (while (> arg 0)
                          (ding t)
-                         (sit-for 0.1)
+                         (sit-for kom-ding-pause-amount)
                          (setq arg (1- arg))))
         ((stringp arg)
          (start-process "audio"
@@ -1904,7 +1904,8 @@ The name of the file is read using the minibuffer and the default is kom-text."
                                 lyskom-saved-file-name))))
           (append-to-file (point-min) (point-max) (expand-file-name name))
           (setq lyskom-saved-file-name name))
-      (kill-buffer buf))))
+;      (kill-buffer buf)
+)))
 
 
 

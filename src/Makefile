@@ -144,7 +144,7 @@ TAGS: $(HEADER) $(SOURCES)
 install: lyskom.elc lyskom.el
 	cp lyskom.el lyskom.elc $(LISPDIR)
 
-release: $(HEADER) $(SOURCES) $(DISTSRC) $(MISC)
+release: $(HEADER) $(SOURCES) $(DISTSRC) $(MISC) lyskom.el
 	mkdir lyskom-$(CLIENTVERSION)
 	cp $(HEADER) $(SOURCES) $(MISC) lyskom-$(CLIENTVERSION)
 	for i in $(DISTFILES) ; do \
@@ -159,6 +159,7 @@ release: $(HEADER) $(SOURCES) $(DISTSRC) $(MISC)
 	cp lyskom-$(CLIENTVERSION).tar.gz $(FTPDIR)
 	rm -rf lyskom-$(CLIENTVERSION)
 	rm -rf lyskom-$(CLIENTVERSION).tar.gz
+	mv lyskom.el $(FTPDIR)/lyskom-$(CLIENTVERSION).el
 
 clean:
 	$(RM) *.el.gz *.elc.gz lyskom.el english-lyskom.el

@@ -428,6 +428,9 @@ nonexistent) buffer in which the message is inserted."
 kom-show-personal-messages-in-buffer decides which buffer to pop."
   server)
 
+(def-kom-var kom-ding-pause-amount 0.1
+  "*Amount of time to wait between successive beeps.")
+
 (def-kom-var kom-ding-on-new-letter nil
   "*Non-nil means ding if a message arrives in the letter box. See 
 kom-ding-on-priority-break for valid values."
