@@ -598,6 +598,14 @@ Otherwise treat \\ in NEWTEXT string as special:
   "Dummy function that raises an error."
   (error "w32-shell-execute undefined"))
 
+;; This code looks the way it does in order to avoid warnings in
+;; Emacs 21.
+
+(eval-and-compile
+  (condition-case nil
+      (symbol-value ':default-help-echo)
+    (error (set ':default-help-echo ':default-help-echo))))
+
 
 ;;; Local Variables:
 ;;; eval: (put 'lyskom-provide-macro 'lisp-indent-hook 2)

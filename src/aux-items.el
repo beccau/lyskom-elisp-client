@@ -634,6 +634,15 @@ return non-nil if the item is to be included in the list."
      (lyskom-format 'creating-software-aux (aux-item->data item))
      (lyskom-aux-item-terminating-button item obj))))
 
+(defun lyskom-print-send-comments-to (item &optional obj)
+  (when (string-match "^\\([0-9]+\\)" (aux-item->data item))
+    (let ((conf-no (string-to-int (match-string 1 (aux-item->data item)))))
+      (lyskom-format-insert 'status-send-comments-to
+                            conf-no 
+                            (lyskom-aux-item-terminating-button item obj)))))
+
+
+
 (defun lyskom-parse-world-readable ()
   (and (looking-at (regexp-quote 
                     (lyskom-get-string 'world-readable-text-edit-aux)))

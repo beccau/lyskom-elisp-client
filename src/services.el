@@ -476,9 +476,9 @@ Args: KOM-QUEUE HANDLER TEXT-NO CONF-NO TYPE &rest DATA."
     (lyskom-send-packet 
      kom-queue
      (lyskom-format-objects 30 text-no conf-no
-                            (cond ((eq type 'recpt) 0)
-                                  ((eq type 'cc-recpt) 1)
-                                  ((eq type 'bcc-recpt) 
+                            (cond ((eq type 'RECPT) 0)
+                                  ((eq type 'CC-RECPT) 1)
+                                  ((eq type 'BCC-RECPT) 
                                    (if (lyskom-have-feature bcc-misc)
                                        15 1)))))))
 

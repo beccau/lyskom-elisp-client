@@ -673,7 +673,7 @@ Both vectors should be of the same length."
 ;;;                              aux-item
 
 (def-komtype aux-item-flags deleted inherit secret anonymous
-  reserved1 reserved2 reserved3 reserved4)
+  dont-garb reserved2 reserved3 reserved4)
 
 (def-komtype aux-item aux-no 
                        tag

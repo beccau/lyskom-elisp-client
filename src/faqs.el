@@ -307,8 +307,8 @@ The text to add is passed in TEXT-NO"
                     (if (and text-stat text-mass)
                         (append (lyskom-get-recipients-from-misc-list
                                  (text-stat->misc-info-list text-stat))
-                                (list 'comm-to (text-stat->text-no text-stat)))
-                      (list 'recpt (conf-stat->conf-no conf-stat))))
+                                (list 'COMM-TO (text-stat->text-no text-stat)))
+                      (list 'RECPT (conf-stat->conf-no conf-stat))))
              subject
              body
              'lyskom-change-faq-2

@@ -161,7 +161,8 @@ If there is no active area, then do something else."
   ;; Use the command as the event for simplicity.  Note that the menu
   ;; function alters the menu, so we copy the entries to prevent it
   ;; from fiddling with lyskom-button-actions.
-  (let ((title (lyskom-maybe-recode-string title 'iso-8859-1 t)))
+  (let* ((lyskom-language lyskom-global-language)
+         (title (lyskom-maybe-recode-string title 'iso-8859-1 t)))
     (when (> (length title) 44) (setq title (concat (substring title 0 40)
                                                     " ...")))
     (cond ((string-match "XEmacs" (emacs-version))

@@ -555,7 +555,7 @@ shown to other users."
       (if login-successful
 	  (progn (clear-all-caches)
                  (unless (eq lyskom-language kom-default-language)   
-                   (when (lyskom-set-language kom-default-language)
+                   (when (lyskom-set-language kom-default-language 'local)
                      (lyskom-format-insert-before-prompt 
                       'language-set-to
                       (lyskom-language-name kom-default-language)))))
