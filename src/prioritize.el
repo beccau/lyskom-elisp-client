@@ -278,6 +278,18 @@
   (interactive)
   (lyskom-message "%s" (lyskom-get-string 'prioritize-help)))
 
+(defun kom-prioritize-deselect-all ()
+  "Deselect all selected entries"
+  (interactive)
+  (let ((entry nil))
+    (while lyskom-prioritize-selection
+      (setq entry (car lyskom-prioritize-selection))
+      (lyskom-prioritize-select entry nil)
+      (lyskom-prioritize-redraw-entry entry))))
+
+
+
+
 (defun kom-prioritize-select (&optional arg)
   "Select the record on the line containing point.
 If ARG is null, toggle selection. Positive arg means always select and

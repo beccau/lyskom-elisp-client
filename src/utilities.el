@@ -126,6 +126,14 @@ The value is actually the element of LIST whose cdr is KEY."
     (nreverse result)))
 
 
+(defun lyskom-maxint ()
+  (let ((n 1) (l nil))
+    (while (> n 0)
+      (setq l (cons n l))
+      (setq n (* 2 n)))
+    (apply '+ l)))
+
+
 ;;;
 ;;; LysKOM utility functions
 ;;;
