@@ -560,7 +560,7 @@ the current text"
         (lyskom-add-filter
          (make-filter (list 
                        (cons 'subject-re 
-                             (concat "\\([rR][eE]: *\\)*"
+                             (concat "\\([rR][eE]: *\\|[Ff][Ww][Dd]: *\\)*"
                                      (replace-in-string
                                       (regexp-quote lyskom-current-subject)
                                       "[ \t]+" "[ \t]+")))
