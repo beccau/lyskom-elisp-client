@@ -216,4 +216,5 @@
           (while (re-search-forward "^\\s-+" nil t)
             (replace-match "" nil nil))
           (lyskom-fill-region (point-min) (point-max))))
-      (lyskom-insert "\n\n")))
+      (lyskom-insert "\n\n")
+      (set-marker start nil)))

@@ -3373,7 +3373,8 @@ all conferences from that date forward."
          (lyskom-cancel-calls calls)
          (signal 'quit nil)))
       (when (marker-position (cdr count))
-        (goto-char (cdr count)))
+        (goto-char (cdr count))
+	(set-marker (cdr count) nil))
 
       (cond ((eq 0 (car count))
              (lyskom-format-insert 'no-new-conferences 
