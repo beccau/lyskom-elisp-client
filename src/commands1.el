@@ -3240,9 +3240,10 @@ prefix argument \(C-u -), list all sessions."
 (defun lyskom-combine-username (username identname hostname)
   "Return a description of from where a user is logged in."
   ;; Ignore ident info for now
+  (setq hostname (downcase hostname))
   (if (string-match "\\(.*\\)%\\(.*\\)" username)
       (let ((user (substring username (match-beginning 1) (match-end 1)))
-	    (uhost (substring username (match-beginning 2) (match-end 2))))
+	    (uhost (downcase (substring username (match-beginning 2) (match-end 2)))))
 	(if (lyskom-string= uhost hostname)
 	    (concat user "@" hostname)
 	  (concat username "@" hostname)))
