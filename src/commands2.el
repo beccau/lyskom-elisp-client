@@ -79,7 +79,7 @@ See `kom-list-membership-in-window'."
       (let ((inhibit-read-only t))
         (save-excursion (set-buffer buf)
                         (erase-buffer))
-        (lyskom-traverse x lyskom-membership
+        (lyskom-traverse-membership x
           (initiate-get-conf-stat 'membership 'lyskom-memb-received-1
                                   (membership->conf-no x)
                                   x buf))))))
@@ -924,14 +924,14 @@ See `kom-allow-incompleteness'."
     (when num-arg
       (cond
        ((= num-arg 0)
+        (lyskom-traverse-membership el
+          (when (not (membership-type->passive (membership->type el)))
+            (setq lyskom-iter-list-news-mship-confs
+                  (cons (membership->conf-no el)
+                        lyskom-iter-list-news-mship-confs))))
         (setq at-least nil
-              lyskom-iter-list-news-mship-confs 
-              (delq nil
-                    (mapcar (lambda (el)
-                              (when (not (membership-type->passive
-                                          (membership->type el)))
-                                (membership->conf-no el)))
-                            lyskom-membership))))
+              lyskom-iter-list-news-mship-confs (nreverse lyskom-iter-list-news-mship-confs)))
+
        ((> num-arg 0)
         (lyskom-format-insert 'list-unread-with-n-unread
                               (setq at-least num-arg)))

@@ -960,7 +960,7 @@ the client. That is done by lyskom-is-read."
   (let ((misc-info-list (text-stat->misc-info-list text-stat)))
     (lyskom-traverse
      misc-info misc-info-list
-     (if (and (memq (misc-info->type misc-info) '(RECPT BCC-RECPT CC-RECPT))
+     (if (and (memq (misc-info->type misc-info) lyskom-recpt-types-list)
 	      ;; The whole membership list might not be fetched
 	      ;; yet. So we better mark it as read in all conferences.
 	      ;; (lyskom-member-p (misc-info->recipient-no misc-info))

@@ -654,10 +654,13 @@ converted, before insertion."
   (if (and kom-mark-read-texts-as-read-in-new-recipient
            (lyskom-text-read-at-least-once-p text-stat t)
            (not (eq conf-no lyskom-pers-no)))
-      (initiate-mark-as-read 'follow
-                             nil
-                             conf-no 
-                             (list text-no))
+      (lyskom-traverse misc-info (text-stat->misc-info-list text-stat)
+        (when (and (memq (misc-info->type misc-info) lyskom-recpt-types-list)
+                   (eq conf-no (misc-info->recipient-no misc-info)))
+          (initiate-mark-as-read 'follow
+                                 nil
+                                 conf-no 
+                                 (list (misc-info->local-no misc-info)))))
 
     ;; Text is previously unread or in the mailbox
     (let ((local-no nil))
