@@ -1304,9 +1304,10 @@ FOOTN-TO or FOOTN-IN."
 ;;; Special stuff
 
 (defun lyskom-member-list-find-member (person members)
-  (lyskom-traverse member (member-list->members members)
-    (when (eq person (member->pers-no member))
-      (lyskom-traverse-break member))))
+  (when members
+    (lyskom-traverse member (member-list->members members)
+      (when (eq person (member->pers-no member))
+        (lyskom-traverse-break member)))))
 
 
 

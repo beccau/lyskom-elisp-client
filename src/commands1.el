@@ -306,7 +306,7 @@ as TYPE. If no such misc-info, return NIL"
                                        'recpt tono
                                        'recpt lyskom-pers-no))
                                   "" "")))))
-    (quit (signal 'quit "Quitting in letter"))))
+    (quit (signal 'quit nil))))
 
 
 ;;; ================================================================
@@ -934,7 +934,7 @@ BCCREP is a list of all recipient that are going to be bcc-recipients."
 			    recver
 			    subject "")))
 
-    (quit (signal 'quit "quit in lyskom-comment-recipients"))))
+    (quit (signal 'quit nil))))
 
 
 ;;; ================================================================
