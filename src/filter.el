@@ -259,8 +259,8 @@ Returns nil if no such attribute is present."
 
 (defun lyskom-create-compile-filter-function (pattern)
   (if (null pattern)
-      (byte-compile '(lambda (x y) nil)))
-  (byte-compile (lyskom-create-filter-function pattern)))
+      (byte-compile '(lambda (x y) nil))
+    (byte-compile (lyskom-create-filter-function pattern))))
 
 
 (defun lyskom-create-filter-function (pattern)

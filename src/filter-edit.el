@@ -786,6 +786,10 @@ If NOERROR is non-nil, return nil instead of signaling an error."
         (xpermanent-list nil)
         (xtemporary-list nil))
     (while e
+      (set-filter->function 
+       (filter-entry->filter (car e))
+       (lyskom-create-compile-filter-function
+	(filter->pattern (filter-entry->filter (car e)))))
       (set (if (filter->attribute (filter-entry->filter (car e))
                                   'expire)
                'xtemporary-list
