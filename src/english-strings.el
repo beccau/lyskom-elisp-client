@@ -525,7 +525,7 @@ Read all about it at http://www.lysator.liu.se/history/")
     (no-unread-lyskom . "There is no active LysKOM session with unread texts.")
 
     (who-is-on-in-what-conference . "Who in which conference: ")
-    (who-is-active-in-what-conference . "Who present in which conference: ")
+    (who-is-present-in-what-conference . "Who present in which conference: ")
     (who-is-active-and-member . "Only members in %#1M are shown.\n")
     (who-is-active-and-present . "Only members present in %#1M are shown.\n")
 
