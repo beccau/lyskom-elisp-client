@@ -690,7 +690,6 @@ customize buffer but do not save them to the server."
                                                       :tag name) :indent 4))
     (kom-print-relative-dates (toggle (yes no)))
     (kom-print-seconds-in-time-strings (toggle (yes no)))
-    ()
 ))
 
 (defvar lyskom-widget-functions 

@@ -150,6 +150,7 @@
 
 (lyskom-language-ending-mismatch lyskom-message carbon-copy-prefix en sv)
 (lyskom-language-ending-mismatch lyskom-message blank-carbon-copy-prefix en sv)
+(lyskom-language-ending-mismatch lyskom-message newyeareve en sv)
 
 ;;; Formely known as lyskom-strings
 (lyskom-language-strings lyskom-message en 
@@ -471,7 +472,7 @@ Leave the conference again to unsubscribe completely.\n")
     (xmasday . "Christmas day.\nDid you get any nice gifts this year?")
     (newyearday . "\nMay %#1d be a prosperous and good year for you!")
     (newyeareve . "Happy New Year!")
-    (newyearevelate . "Less than an hour to go...")
+    (newyearevelate . "Less than an hour left of %#1d...")
     (lysbday . "
 On this day, in 1973, the Lysator Academic Computer Society was
 formed, and it was a great day in the history of computing in Sweden.
@@ -1622,9 +1623,9 @@ You must become an active member of the conference to enter it.\n")
     ))
 
 
-(lyskom-language-var lyskom-month-names sv
-  '(("jan" . 1)  ("januari" . 1)
-    ("feb" . 2)  ("februari" . 2)
+(lyskom-language-var lyskom-month-names en
+  '(("jan" . 1)  ("january" . 1)
+    ("feb" . 2)  ("february" . 2)
     ("mar" . 3)  ("march" . 3)
     ("apr" . 4)  ("april" . 4)
     ("may" . 5)  ("may" . 5)
