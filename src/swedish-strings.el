@@ -2174,7 +2174,7 @@ Nuvarande rättigheter för %#1P (%#1p):
     (kom-who-am-i             . "Var (är) jag")
     (kom-list-clients	      . "Lista klienter")
     (kom-busy-wait	      . "Vänta på ett inlägg")
-    (kom-write-comment	      . "Kommentera inlägget")
+    (kom-write-comment	      . "Kommentera inlägg")
     (kom-comment-previous     . "Kommentera föregående inlägg")
     (kom-write-footnote       . "Fotnot till inlägg")
     (kom-private-answer       . "Personligt svar")
