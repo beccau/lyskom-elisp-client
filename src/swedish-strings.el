@@ -880,7 +880,7 @@ Annat se \\[describe-mode] ---")
     (which-conf-to-link . "Lägg in länk till möte: ")
 
     ;; From view-text.el:
-    (view-text-first-line . "%#7$%#2@%#1n %#3s /%#4n rad%#4?d%[%]%[er%]/ %#5P%#6?b%[%#6s%]%[%]\n")
+    (view-text-first-line . "%#7$%#2@%#1n %#3s /%#4d rad%#4?d%[%]%[er%]/ %#5P%#6?b%[%#6s%]%[%]\n")
 
     (marked-by-you . "Markerad av dig (typ: %#1s).\n")
     (marked-by-you-and-others . "Markerad av dig (typ: %#2s) och %#1?d%[någon annan%]%[%#1d andra%].\n")

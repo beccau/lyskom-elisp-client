@@ -879,7 +879,7 @@ Help: \\[describe-mode] ---")
     (which-conf-to-link . "Add link to conference: ")
 
     ; From view-text.el:
-    (view-text-first-line . "%#7$%#2@%#1n %#3s /%#4n line%#4?d%[%]%[s%]/ %#5P%#6?b%[%#6s%]%[%]\n")
+    (view-text-first-line . "%#7$%#2@%#1n %#3s /%#4d line%#4?d%[%]%[s%]/ %#5P%#6?b%[%#6s%]%[%]\n")
 
     (marked-by-you . "Marked by you (type: %#1s).\n")
     (marked-by-you-and-others . "Marked by you (type: %#2s) and %#1?d%[someone else%]%[%#1d others%].\n")
