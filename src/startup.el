@@ -60,8 +60,11 @@ See lyskom-mode for details."
   (setq password
 	(or password (getenv "KOMPASSWORD")))
   (if (zerop (length host))
-      (setq host (or (getenv "KOMSERVER")
-		     lyskom-default-server)))
+      (let* ((env-kom (getenv "KOMSERVER"))
+	     (canon (rassoc env-kom kom-server-aliases)))
+	(setq host (or (car canon)
+		       env-kom
+		       lyskom-default-server))))
   (let ((port 4894)
 	(init-done nil))
     (cond				;Allow "nanny:4892" to use port 4892.

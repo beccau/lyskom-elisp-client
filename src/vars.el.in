@@ -653,9 +653,7 @@ priority) is copied from this list to lyskom-reading-list.
 
 The first element is a dummy.")
 
-(defvar lyskom-quit-flag nil
-  "A flag indicating if the filter was interrupted by C-g.
- It is set to the same value as quit-flag on filter exit.")
+;; lyskom-quit-flag is declared in macros.el
 
 (defvar lyskom-inhibit-minibuffer-messages nil
   "A flag indicating whether asynchronous minibuffer messages are allowed.
