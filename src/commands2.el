@@ -651,7 +651,11 @@ send. If DONTSHOW is non-nil, don't display the sent message."
 (def-kom-command kom-list-news (&optional num)
   "Print the number of unread articles to the user."
   (interactive "P")
+
+  ;; This is not really necessary
+  (sit-for 0)
   (lyskom-prefetch-all-confs)
+
   (let ((num-arg (cond
                   ((numberp num) num)
                   ((and (listp num)

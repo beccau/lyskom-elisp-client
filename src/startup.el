@@ -636,7 +636,6 @@ to see, set of call."
     (make-local-variable 'lyskom-dont-change-prompt)
     (make-local-variable 'lyskom-errno)
     (make-local-variable 'lyskom-executing-command)
-    (make-local-variable 'lyskom-fetched-texts)
     (make-local-variable 'lyskom-filter-list)
     (make-local-variable 'lyskom-idle-time-flag)
     (make-local-variable 'lyskom-is-administrator)

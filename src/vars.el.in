@@ -1204,9 +1204,6 @@ at a time.")
 (defvar lyskom-dont-change-prompt nil
   "Non-nil during the entry of a text.")
 
-(defvar lyskom-fetched-texts nil
-  "List of texts that are prefetched.")
-
 (defvar lyskom-command-to-do 'unknown
   "Atom describing what command to do. See the function lyskom-what-to-do.")
 
