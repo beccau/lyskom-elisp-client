@@ -1236,7 +1236,7 @@ text is shown and a REVIEW list is built to shown the other ones."
            (cache-del-text-stat text-no))
          (lyskom-review-comments
           (blocking-do 'get-text-stat text-no)))
-        (t lyskom-insert-string 'read-text-first)))
+        (t (lyskom-insert-string 'read-text-first))))
 
 
 (defun lyskom-review-comments (text-stat)

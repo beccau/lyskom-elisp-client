@@ -35,6 +35,8 @@
       (concat lyskom-clientversion-long
 	      "$Id$\n"))
 
+(defvar lyskom-dummy-variable-to-fool-the-byte-compiler)
+
 (defvar lyskom-mule-compiled
   (eval-when-compile (and (fboundp 'multibyte-string-p)
                           (multibyte-string-p "едж")))

@@ -76,8 +76,8 @@ Like read-event in Gnu Emacs or next-command-event in XEmacs."
           (setq b-lc (cons (downcase (substring word 1 2)) b-lc)
                 b-uc (cons (upcase (substring word 1 2)) b-uc)))
         (when (> (length word) 2)
-          c-lc (cons (downcase (substring word 2 3)) c-lc)
-          c-uc (cons (upcase (substring word 2 3)) c-uc))
+          (setq c-lc (cons (downcase (substring word 2 3)) c-lc)
+                c-uc (cons (upcase (substring word 2 3)) c-uc)))
         ))
     (mapcar (lambda (s)
               (lyskom-xemacs-or-gnu

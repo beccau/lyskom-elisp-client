@@ -429,7 +429,8 @@ argument MENU-TITLE defines the title for the popup menu. See
 lyskom-default-button for more information. Optional argument SUBTLE
 means don't set the lyskom-button property if non-nil. that means
 kom-next- and -previous-link won't notice the button"
-  (car menu-title)		; produce error if menu-title not cons
+  (setq lyskom-dummy-variable-to-fool-the-byte-compiler
+        (car menu-title))		; produce error if menu-title not cons
   (let* ((persno (cond ((boundp 'lyskom-pers-no) lyskom-pers-no)
                        ((and (boundp 'lyskom-buffer) lyskom-buffer)
                         (save-excursion

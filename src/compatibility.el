@@ -629,10 +629,12 @@ Otherwise treat \\ in NEWTEXT string as special:
 
 (eval-and-compile
   (condition-case nil
-      (symbol-value ':default-help-echo)
+      (setq lyskom-dummy-variable-to-fool-the-byte-compiler
+            (symbol-value ':default-help-echo))
     (error (set ':default-help-echo ':default-help-echo)))
   (condition-case nil
-      (symbol-value ':group)
+      (setq lyskom-dummy-variable-to-fool-the-byte-compiler
+            (symbol-value ':group))
     (error (set ':group ':group))))
 
 
