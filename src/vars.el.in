@@ -1957,6 +1957,19 @@ host:0\"' is not. Instead, the latter should be `\(\"netscape\" \"-d\"
 \"host:0\"\)'"
   server)
 
+(def-kom-var kom-netscape-variant nil
+  "**Netscape-specific options.
+
+When set to `nil', open URLs in whatever window Netscape or Mozilla
+chooses. Usually an old window is recycled. When set to `new-window',
+open URLs in a new window. When set to `new-tab', open URLs in a new
+tab. These options may not work with all versions of Netscape or
+Mozilla, or on all operating systems.
+
+Values other than those listed above are reserved for future use."
+  server)
+
+
 (def-kom-var kom-galeon-command "galeon"
   "**Command used to run to start Galeon.
 

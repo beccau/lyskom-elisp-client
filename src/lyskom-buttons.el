@@ -1114,7 +1114,13 @@ that, starts a new one."
   (let* ((url-string (if (memq window-system '(win32 mswindows w32))
                          (list url)
                        (list "-remote"
-                             (format "openUrl(%s)" url))))
+                             (format
+                              (cond ((eq kom-netscape-variant 'new-window)
+                                     "openUrl(%s, new-window)")
+                                    ((eq kom-netscape-variant 'new-tab)
+                                     "openUrl(%s, new-tab)")
+                                    (t "openUrl(%s)"))
+                              url))))
          
          (proc (apply 'start-process "netscape"
                       nil

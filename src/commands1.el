@@ -1351,8 +1351,8 @@ This command accepts text number prefix arguments (see
                (lyskom-edit-text lyskom-proc
                                  (if (= (text-stat->author text-stat) lyskom-pers-no)
                                      (lyskom-create-misc-list
-                                      'RECPT
-                                      (text-stat->author text-stat))
+                                      'COMM-TO (text-stat->text-no text-stat)
+                                      'RECPT (text-stat->author text-stat))
                                    (lyskom-create-misc-list
                                     'COMM-TO (text-stat->text-no text-stat)
                                     'RECPT (text-stat->author text-stat)

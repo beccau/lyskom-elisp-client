@@ -263,6 +263,7 @@
     [kom-windows-browser-command]
     [kom-mosaic-command]
     [kom-netscape-command]
+    [kom-netscape-variant]
     [kom-galeon-command]
     [kom-lynx-terminal]
     [kom-lynx-xterm-command]
@@ -846,6 +847,9 @@ customize buffer but do not save them to the server."
     (kom-async-text-body-face (face t))
     (kom-async-dashed-lines-face (face t))
     (kom-show-sync-messages (toggle (yes no)))
+    (kom-netscape-variant (choice ((const (default-netscape nil))
+                                   (const (new-window-netscape new-window))
+                                   (const (new-tab-netscape new-tab)))))
 ))
 
 (defvar lyskom-widget-functions 
