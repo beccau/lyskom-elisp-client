@@ -373,14 +373,14 @@ the resulting string may be narrower than END-COLUMN."
    (if (< emacs-major-version 20)
        (fset 'lyskom-string= (symbol-function 'string=))
      (defun lyskom-string= (s1 s2)
-       (string= (if (multibyte-string-p s1)
+       (string= (and s1 (if (multibyte-string-p s1)
 		    s1
 		  (decode-coding-string s1 (lyskom-language-coding
-					    lyskom-language)))
-		(if (multibyte-string-p s2)
+					    lyskom-language))))
+		(and s2 (if (multibyte-string-p s2)
 		    s2
 		  (decode-coding-string s2 (lyskom-language-coding
-					    lyskom-language))))))))
+					    lyskom-language)))))))))
 
 (defun lyskom-string-assoc (key list)
   "Return non-nil if KEY is the same string as the car of an element of LIST.
