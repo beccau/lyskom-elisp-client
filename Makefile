@@ -47,3 +47,6 @@ clean:
 
 distclean: clean
 	( cd src; ${MAKE} distclean )
+
+debian-package:
+	( cd src; $(MAKE) debian-package )
