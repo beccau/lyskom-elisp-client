@@ -1751,10 +1751,9 @@ Ignorerar följande variabeler i dina inställningar:
 
     %#1s
 
-Variablerna är inte registrerade LysKOM-variabeler och kan därför
-inte läsas från servern. Om någon av variablerna motsvarar en
-inställning som har tagits bort så kan du åtgärda genom att ge
-kommandot \"Spara variabler\".\n\n")
+Variablerna är inte registrerade LysKOM-variabeler och kan därför inte
+läsas från servern. Du kan ta bort variablerna från servern genom att
+ge kommandot \"Spara variabler\".\n\n")
 
     (unknown-aux-item . "Okänd tilläggsinformation")
     (text-header-aux-item . "%#1s: <%#2d> \"%#3s\" %#4s")
@@ -2292,6 +2291,7 @@ Använder standardteckensnittet för dessa inställningar.
   (define-key lyskom-sv-mode-map (kbd "n ?") 'lyskom-help)
   (define-key lyskom-sv-mode-map (kbd "l ?") 'lyskom-help)
   (define-key lyskom-sv-mode-map (kbd "s ?") 'lyskom-help)
+  (define-key lyskom-sv-mode-map (kbd "v ?") 'lyskom-help)
   
 
   (define-key lyskom-sv-mode-map (kbd "e")   'kom-set-unread)
