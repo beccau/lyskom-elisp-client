@@ -2159,7 +2159,7 @@ Return-value: 'no-session if there is no suitable session to switch to
       (lyskom-format-insert 'conf-has-no-faq conf-stat))
      (t (setq text-no
               (if (eq 1 (length faq-list))
-                  (car faq-list)
+                  (car (car faq-list))
                 (lyskom-completing-read (lyskom-get-string 'text-to-del-as-faq)
                                         (lyskom-maybe-frob-completion-table 
                                          faq-list)
