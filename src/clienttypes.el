@@ -233,9 +233,6 @@ will be inserted before it."
 	(type (read-info->type read-info)))
     (while continue
       (cond
-       ;; This case was added by davidk 960925. It is not used from
-       ;; everywhere, but at least lyskom-enter-map-in-to-do-list
-       ;; should become more efficient.
        ((and (eq type 'CONF)
 	     (eq (read-info->type (car (cdr rlist))) 'CONF)
 	     (eq (conf-stat->conf-no conf-stat)

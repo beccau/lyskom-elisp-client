@@ -695,9 +695,10 @@ If optional NEW-MSHIP is non-nil, then get the membership again."
                     (membership->priority mship))
                 (/= (lp--entry-position entry)
                     (membership->position mship)))
-            (let ((new-pos (lp--entry-position
-                            (lp--find-new-position 
-                             entry (membership->priority mship)))))
+            (let ((new-pos (or (membership->position mship)
+                               (lp--entry-position
+                                (lp--find-new-position 
+                                 entry (membership->priority mship))))))
               (lp--set-entry-pri-and-pos
                entry (membership->priority mship) new-pos)
               (set-lp--entry->membership entry mship)))

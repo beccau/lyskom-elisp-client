@@ -699,19 +699,8 @@ be called from a callback."
           ;; the membership lsit sorted.
 
           (when (eq lyskom-pers-no (conf-stat->conf-no who))
-            (setq position
-                  (let ((index 0))
-                    (lyskom-traverse-membership mship
-                      (cond ((> (membership->priority mship) priority))
-                            ((< (membership->priority mship) priority)
-                             (lyskom-traverse-break index))
-                            ((and (= (membership->priority mship) priority)
-                                  (= index position))
-                             (lyskom-traverse-break position))
-                            ((and (= (membership->priority mship) priority)
-                                  (> index position))
-                             (lyskom-traverse-break index)))
-                      (setq index (1+ index))))))
+            (setq position (lyskom-query-membership-position
+                            priority position)))
 
 
           ;; Print the prompt
