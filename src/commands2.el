@@ -2500,6 +2500,9 @@ configurable variable `kom-review-marks-texts-as-read' in the current buffer."
   (let ((buf (generate-new-buffer (format "%d" text-no))))
     (set-buffer buf)
     (insert (text->decoded-text-mass text text-stat))
+    ;; Add a terminating newline.  Ediff works better that way, and it
+    ;; should not harm any other applications of this function.
+    (insert "\n")
     (set-buffer-modified-p nil)
     buf))
 
