@@ -257,6 +257,11 @@ the current buffer, and its value is copied from the LysKOM buffer."
                   (lyskom-default-value (quote (, keymap))))
             (use-local-map (, keymap)))))
 
+(defmacro lyskom-try-define-key (map seq fn)
+  `(condition-case nil
+       (define-key ,map ,seq ,fn)
+     (error nil)))
+
 
 ;;; ============================================================
 ;;; Widget gunk

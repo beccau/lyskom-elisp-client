@@ -197,7 +197,9 @@ The cdrs on the list may be either of:
   )
 
 (def-kom-var kom-url-transformation-rules 
-  '(("http://[^/]*aftonbladet\\.se/.*" . "\\&."))
+  '(
+    ("^http://[^/]*aftonbladet\\.se/.*/story/.*html?$" . "\\&.")
+    )
   "*An alist specifying transformations to be applied to URLs.
 
 Elements in this list are of the form `(REGEXP . NEWTEXT)'. Before an

@@ -2852,7 +2852,7 @@ Set lyskom-current-prompt accordingly. Tell server what I am doing."
                (add-text-properties 0 (length prompt-text)
                                     '(read-only t rear-nonsticky t)
                                     prompt-text))
-              (insert-string prompt-text)
+              (insert prompt-text)
               ;; Delete the old prompt
               (when lyskom-current-prompt
                 (if (and lyskom-slow-mode 
