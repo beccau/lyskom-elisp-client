@@ -138,6 +138,14 @@ This variable is stored in the LysKOM server.")
 
 This variable is stored in the LysKOM server.")
 
+(defvar kom-follow-comments-outside-membership nil
+  "*Show comments in conferences you are not a member of.
+
+If this variable is nil, texts with no recipient you are a member of
+will not be shown.
+
+This variable is stored in the LysKOM server.")
+
 (defvar kom-who-buffer-size-when-displaying 10
   "*Size of window to display the who-buffer.
 This is used when executing the kom-display-who-buffer command.
@@ -611,6 +619,7 @@ This variable is not saved in the LysKOM server.")
     kom-ansaphone-record-messages
     kom-ansaphone-show-messages
     kom-show-footnotes-immediately
+    kom-follow-comments-outside-membership
     kom-friends
     lyskom-fetch-map-nos
     lyskom-new-text-hook

@@ -268,7 +268,7 @@ lyskom-reading-list."
 recipients to it that the user is a member in."
   (let* ((misc-info-list (text-stat->misc-info-list text-stat))
 	 (i (length misc-info-list))
-	 (res t))
+	 (res 'not-member))
     (while (and res (not (zerop i)))
       (setq i (1- i))
       (let* ((misc-info (elt misc-info-list i))
@@ -278,12 +278,19 @@ recipients to it that the user is a member in."
 	  (let ((membership (lyskom-member-p
 			     (misc-info->recipient-no misc-info)))
 		(loc-no (misc-info->local-no misc-info)))
+
+	    ;; Make a note that this text really is in a group we are
+	    ;; a member of.
+	    (if (and res membership) (setq res t))
+	    
 	    (if (and membership
 		     (> loc-no (membership->last-text-read membership))
 		     (not (lyskom-vmemq loc-no
 				       (membership->read-texts membership))))
 		(setq res nil)))))))
-    res))
+    (if (eq res 'not-member)
+	(not kom-follow-comments-outside-membership)
+      res)))
 
 
 (defun lyskom-subtract-one-day (x)
