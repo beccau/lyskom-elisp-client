@@ -395,8 +395,6 @@ Returns t if it was possible, otherwise nil."
     (if (= (conf-stat->conf-no pers-conf-stat)
 	   lyskom-pers-no)
 	(progn				; Adding myself
-	  ;;(setq lyskom-last-conf-received
-	  ;;      (1+ lyskom-last-conf-received))
 	  (lyskom-add-membership
 	   (blocking-do 'query-read-texts
 			lyskom-pers-no 
@@ -513,11 +511,6 @@ of the person."
 		 (progn 
 		   (set-read-list-empty lyskom-reading-list)
 		   (setq lyskom-current-conf 0)))
-	     (if self
-		 (progn
-		   (-- lyskom-last-conf-fetched)
-		   (-- lyskom-last-conf-received)
-		   (-- lyskom-last-conf-done)))
 	     (read-list-delete-read-info (conf-stat->conf-no conf)
 					 lyskom-to-do-list))))))
 	   
