@@ -128,6 +128,7 @@
     [kom-ding-on-common-messages]
     [kom-ding-on-group-messages]
     [kom-ding-on-personal-messages]
+    "\n"
     [kom-silent-ansaphone]
     "\n\n"
     section
