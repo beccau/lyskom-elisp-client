@@ -1220,7 +1220,24 @@ Don't ask for confirmation."
     (lyskom-insert-string (lyskom-get-string-sol 'session-ended))
     (lyskom-scroll)
     (setq mode-line-process (lyskom-get-string 'mode-line-down))
-    (run-hooks 'kom-quit-hook))
+    (run-hooks 'kom-quit-hook)
+
+    (when (boundp 'lyskom-ssh-proxy)
+      (let* ((numleft (1- (get lyskom-ssh-proxy 'num-connected)))
+             (procname (symbol-name lyskom-ssh-proxy))
+             (bufname (concat " *" procname "*"))
+             (proc (get-process procname)))
+        (put lyskom-ssh-proxy 'num-connected numleft)
+        (when (and (<= numleft 0) proc)
+          (string-match "^ssh<\\([^:]*\\)" procname)
+          (message "Closing ssh connection to %s"
+                   (or (match-string 1 procname) "unknown host"))
+          (delete-process proc)
+          (when (get-buffer bufname)
+            (save-excursion
+              (set-buffer bufname)
+              (goto-char (point-max))
+              (insert "\n--- closed connection ---\n")))))))
   
 
 ;;; ================================================================

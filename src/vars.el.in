@@ -1111,6 +1111,18 @@ time in some places. If nil, only include minutes and hours."
 This variable will eventually be replaced with something else."
   server)
 
+(def-kom-var kom-ssh-relay-host nil
+  "*Host to which the session is to be tunneled through ssh through.
+For this to work, ssh to the host must succeed without asking for a
+password or passphrase.
+
+Note: Storing this variable in the LysKOM server makes no sense.")
+
+(def-kom-var lyskom-ssh-proxy nil
+  "When non-nil, the ssh proxy used for this buffer."
+  local
+  protected)
+
 (def-kom-var kom-www-proxy nil
   "*Non-nil indicates a WWW proxy to use for the connection.
 This is useful behind a firewall if the proxy supports the CONNECT

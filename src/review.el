@@ -74,6 +74,25 @@
 
 
 ;;; ================================================================
+;;; Temoporary change of mark-as-read
+
+(defun kom-toggle-mark-as-read-prefix ()
+  "Read one key sequence and run one command with state of
+kom-review-marks-texts-as-read toggled."
+  (interactive)
+  (let* ((kom-review-marks-texts-as-read (not kom-review-marks-texts-as-read))
+         (sequence (read-key-sequence
+                    (format "%s: " 
+                            (lyskom-get-string
+                             (if kom-review-marks-texts-as-read 
+                                 'review-marking-as-read
+                               'review-not-marking-as-read)))))
+         (command (lookup-key (current-local-map) sequence)))
+    (when (commandp command)
+      (call-interactively command))))
+
+
+;;; ================================================================
 ;;;              ]terse av, till - Review by X to Conference Y.
 
 ;;; Author: David Byers
