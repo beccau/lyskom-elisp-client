@@ -1185,10 +1185,10 @@ You should set it to a better value.\n")
     (yes-or-no-nag . "Answer yes or no.")
     (yes-or-no . "(yes or no) ")
 
-    (y-or-n-instring . "yYnN")
+    (y-or-n-instring . "yYnN ")
     (j-or-n-nag . "Answer y or n. ")
     (j-or-n . "(y or n) ")
-    (y-instring . "yY")
+    (y-instring . "yY ")
 
     (person-does-not-exist . "User %#1d (does not exist).")
     (conference-does-not-exist . "Conference %#1d (does not exist).")
