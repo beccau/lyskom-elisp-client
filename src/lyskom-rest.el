@@ -3787,7 +3787,7 @@ One parameter - the prompt string."
   (let ((languages (list kom-default-language
                          (lyskom-language-from-environment "KOMLANGUAGE")
                          (lyskom-language-from-environment "LANG")
-                         (car (last lyskom-languages)))))
+                         (car (car (last lyskom-languages))))))
     (lyskom-traverse lang languages
       (when (assq lang lyskom-languages)
         (setq kom-default-language lang
