@@ -262,6 +262,7 @@ See lyskom-mode for details."
 
               (when (lyskom-have-call 85)
                 (setq lyskom-collate-table (blocking-do 'get-collate-table))
+                (setq lyskom-char-classes nil)
                 (lyskom-update-command-completion))
 	      (if (not (zerop (server-info->motd-of-lyskom
 			       lyskom-server-info)))
@@ -835,6 +836,7 @@ to see, set of call."
     (setq lyskom-do-when-done (cons kom-do-when-done kom-do-when-done))
     (setq lyskom-output-queues (make-vector 10 nil))
     (setq lyskom-collate-table lyskom-default-collate-table)
+    (setq lyskom-char-classes nil)
     (let ((i 0))
       (while (< i 10)
         (aset lyskom-output-queues i (lyskom-queue-create))

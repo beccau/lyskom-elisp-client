@@ -2086,7 +2086,12 @@ an unknown person.")
   "Microseconds timeout for accept-process-output.")
 
 (def-kom-var lyskom-collate-table nil
-  "Table mapping characters to equivalent characters."
+  "Table mapping characters to an equivalence class."
+  inherited)
+
+(def-kom-var lyskom-char-classes nil
+  "An assoc list from character to a list of equivalent strings.
+See lyskom-compute-char-classes."
   inherited)
 
 (def-kom-var lyskom-dont-read-user-area nil

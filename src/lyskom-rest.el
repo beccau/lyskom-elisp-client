@@ -3555,6 +3555,11 @@ One parameter - the prompt string."
     nil
 
   (setq-default lyskom-collate-table lyskom-default-collate-table)
+  ;; We should set lyskom-char-classes to
+  ;;     (lyskom-compute-char-classes lyskom-collate-table))
+  ;; but that currently fails under Emacs 20.7, because
+  ;; lyskom-default-collate-table isn't set properly.
+  (setq-default lyskom-char-classes nil)
   (lyskom-set-language lyskom-language)
   (unless (or (memq 'lyskom-unread-mode-line global-mode-string)
               (rassq 'lyskom-unread-mode-line global-mode-string))
