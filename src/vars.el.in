@@ -2019,6 +2019,18 @@ frames will not be uniconified.
 Values other than `t' and `nil' are reserved for future use."
   server)
 
+(def-kom-var kom-lost-session-notification 'all-buffers
+  "**How (and if) notification of lost sessions will be handled.
+
+Lost (abnormally terminated) sessions are always notified in the
+session buffer. If this parameter is set to `beep', the client will
+also beep.  If it is set to `all-buffers', the client will beep and
+insert a notification message in any active LysKOM buffer.
+
+Values other than `all-buffers', `beep' and `nil' are reserved for
+future use."
+  server)
+
 (def-kom-var kom-ding-pause-amount 0.1
   "**Number of seconds to wait between successive beeps.
 

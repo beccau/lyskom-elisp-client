@@ -3943,7 +3943,19 @@ If MEMBERSHIPs prioriy is 0, it always returns nil."
                         (lyskom-format-time
                          'timeformat-day-yyyy-mm-dd-hh-mm-ss))
   (setq mode-line-process (lyskom-get-string 'mode-line-down))
-  (beep)
+  ; Notify?
+  (when kom-lost-session-notification    
+    (if (eq 'all-buffers kom-lost-session-notification)
+	(let ((session-nick (lyskom-session-nickname)))	
+	  (save-excursion
+	    (lyskom-traverse buf lyskom-buffer-list
+	      (when (lyskom-buffer-p buf)
+		(set-buffer buf)
+		(lyskom-insert-before-prompt
+		 (lyskom-format 'closed-connection-other-buf
+				      session-nick)))))))
+    (beep)
+    )
   (lyskom-scroll))
 
 

@@ -97,6 +97,7 @@
     [kom-trim-buffer-minimum]
     [kom-bury-buffers]
     [kom-keep-alive-interval]
+    [kom-lost-session-notification]
     [kom-show-sync-messages]
     "\n"
     [kom-agree-text]
@@ -867,6 +868,9 @@ All key bindings:
     (kom-ansaphone-replies (ansaphone))
     (kom-complete-numbers-before-names (toggle (on off)))
     (kom-keep-alive-interval (number))
+    (kom-lost-session-notification (choice ((const (off nil))
+					    (const (session-lost-all-buffers all-buffers))
+					    (const (session-lost-beep beep)))))
     (kom-text-no-prompts (repeat (cons ((command nil :tag command :format "%[%t%]: %v")
                                         (toggle (yes no)  :tag prompt-for-text-no :format "%[%t%]: %v")
                                         ))))
