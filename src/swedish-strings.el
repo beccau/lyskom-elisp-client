@@ -1834,6 +1834,7 @@ Du måste bli aktiv medlem för att gå till mötet.\n")
     (kom-set-presentation     . "Addera presentation")
     (kom-remove-presentation  . "Ta bort presentation")
     (kom-set-motd-text        . "Addera lapp på dörren")
+    (kom-create-aux-item      . "Skapa tilläggsinformation")
     ))
 
 (lyskom-language-strings lyskom-help-strings sv
