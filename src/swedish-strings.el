@@ -540,6 +540,7 @@ i svensk datorhistoria. Läs mer på http://www.lysator.liu.se/history/")
 
     (who-is-on-in-what-conference . "Vilka i vilket möte: ")
     (who-is-present-in-what-conference . "Vilka närvarande i vilket möte: ")
+    (who-is-friend . "Visar endast vänner.\n")
     (who-is-active-and-member . "Visar endast medlemmar i %#1M.\n")
     (who-is-active-and-present . "Visar endast medlemmar närvarande i %#1M.\n")
 

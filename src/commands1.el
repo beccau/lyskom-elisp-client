@@ -2839,7 +2839,9 @@ Uses Protocol A version 8 calls"
 	 (lyskom-default-conf-string 'not-present-anywhere)
          (lyskom-default-pers-string 'unknown-person))
 
-    (cond (show-present-only
+    (cond (show-friends-only
+           (lyskom-format-insert 'who-is-friend))
+          (show-present-only
 	   (lyskom-format-insert 'who-is-active-and-present conf-stat))
 	  (conf-stat
 	   (lyskom-format-insert 'who-is-active-and-member conf-stat)))
@@ -2936,7 +2938,9 @@ Uses Protocol A version 9 calls"
     (if wants-invisibles
 	(lyskom-insert (lyskom-get-string 'showing-invisibles)))
 
-    (cond (show-present-only
+    (cond (show-friends-only
+           (lyskom-format-insert 'who-is-friend))
+          (show-present-only
 	   (lyskom-format-insert 'who-is-active-and-present conf-stat))
 	  (conf-stat
 	   (lyskom-format-insert 'who-is-active-and-member conf-stat)))

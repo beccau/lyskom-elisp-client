@@ -549,6 +549,7 @@ Read all about it at http://www.lysator.liu.se/history/")
 
     (who-is-on-in-what-conference . "Who in which conference: ")
     (who-is-present-in-what-conference . "Who present in which conference: ")
+    (who-is-friend . "Only friends are shown.\n")
     (who-is-active-and-member . "Only members in %#1M are shown.\n")
     (who-is-active-and-present . "Only members present in %#1M are shown.\n")
 
