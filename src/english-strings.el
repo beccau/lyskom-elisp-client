@@ -300,6 +300,7 @@ Email-address:\n\nOther:\t")
     (text-to-remove-q . "Remove which article as a comment: ")
     (add-comment-to . "Adding article %#1d as a comment to text %#2d...")
     (sub-comment-to . "Removing article %#1d as a comment to article %#2d...")
+    (comment-keep-recpt-p ."Shall %#1s remain a recipient? ")
 
     ; From commands2.el:
 

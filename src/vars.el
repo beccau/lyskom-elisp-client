@@ -166,6 +166,11 @@ kom-show-personal-messages-in-buffer decides which buffer to pop.")
   "*Non-nil means ding as personal messages arrive.
 Non-nil and non-t means only ding when they really are personal.")
 
+(defvar kom-confirm-multiple-recipients t
+  "*Non-nil means ask the user for confirmation about recipients.
+When the user writes a comment to a text with more than one recipient
+he gets a y-or-n-p question for all recipients.")
+
 (defconst lyskom-elisp-variables '(
   kom-do-when-done
   kom-do-when-starting

@@ -307,6 +307,7 @@ Lyskom-sessionen är avslutad.
     (text-to-remove-q . "Vilket inlägg vill du subtrahera som kommentar? ")
     (add-comment-to . "Adderar text %#1d som kommentar till text %#2d...")
     (sub-comment-to . "Subtraherar text %#1d som kommentar till text %#2d...")
+    (comment-keep-recpt-p ."Ska %#1s vara mottagare? ")
 
     ; From commands2.el:
 
