@@ -70,6 +70,7 @@
     [kom-show-since-and-when]
     "\n"
     [kom-friends]
+    [kom-morons]
     "\n"
     [kom-presence-messages]
     [kom-presence-messages-in-buffer]
@@ -572,6 +573,7 @@ customize buffer but do not save them to the server."
               (const (last-recipient-recpt last-recipient)))))
     (lyskom-filter-outgoing-messages (noggle (yes no)))
     (kom-friends (repeat (person nil :tag name) :indent 4))
+    (kom-morons (repeat (person nil :tag name) :indent 4))
     (kom-url-viewer-preferences (repeat (url-viewer nil :tag viewer-program)
                                         :indent 4))
     (kom-mosaic-command (file))

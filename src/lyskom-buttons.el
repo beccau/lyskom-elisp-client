@@ -420,6 +420,7 @@ information."
                        (or face
                            (cond ((eq persno numarg) 'kom-me-face)
                                  ((memq numarg kom-friends) 'kom-friends-face)
+                                 ((memq numarg kom-morons) 'kom-morons-face)
                                  (t 'kom-active-face)))
                        'mouse-face 'kom-highlight-face
                        'lyskom-button-text text

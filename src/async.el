@@ -321,6 +321,9 @@ this function shall be with current-buffer the BUFFER."
 according to the value of FLAG."
   (cond ((null flag) nil)
         ((eq flag 'friends) (memq num kom-friends))
+        ((eq flag 'morons) (memq num kom-morons))
+        ((eq flag 'friends-and-morons) (or (memq num kom-friends)
+                                           (memq num kom-morons)))
         ((listp flag) (memq num flag))
         (t t)))
 

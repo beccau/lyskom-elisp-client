@@ -661,6 +661,12 @@ in lyskom-face-schemes."
   "Initalize the faces in the LysKOM client.
 This sets the face scheme according to `kom-default-face-scheme', and
 also reads the proper X resources."
+  (unless (find-face 'strikethrough)
+    (make-face 'strikethrough)
+    (condition-case nil
+        (set-face-strikethru-p 'strikethrough t)
+      (error (set-face-underline-p 'strikethrough t))))
+
   (unless kom-default-face-scheme
     (setq kom-default-face-scheme
 	  (condition-case nil
