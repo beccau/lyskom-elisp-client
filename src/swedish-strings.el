@@ -3030,6 +3030,8 @@ teckenkodning.
     (highlight-face . "Utseende:")
     (highlight-conflist . "Möteslista")
 
+    (yes-dont-pop . "Ja, men avikonifiera inte fönstret")
+
     ;;
     ;; Misc doc strings
     ;;

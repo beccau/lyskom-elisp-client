@@ -2914,6 +2914,8 @@ Select whether to execute command or keyboard macro.")
     (highlight-face . "Face:")
     (highlight-conflist . "Conference list")
 
+    (yes-dont-pop . "Yes, but don't uniconify frames")
+
     ;;
     ;; Misc doc strings
     ;;

@@ -584,7 +584,8 @@ converted, before insertion."
            (lyskom-insert string )
            (if pop
                (save-selected-window
-                 (select-window (lyskom-display-buffer (current-buffer)))
+                 (select-window (lyskom-display-buffer (current-buffer)
+                                                       (not (eq pop t))))
                  (goto-char (point-max))
                  (recenter -1))))))))))
   
