@@ -348,7 +348,7 @@ as TYPE. If no such misc-info, return NIL"
       (when (equal type (misc-info->type (car list)))
         (setq result (cons (car list) result)))
       (setq list (cdr list)))
-    result))
+    (nreverse result)))
 
 
 ;;; ================================================================
