@@ -37,4 +37,4 @@ elisp-client.txt: elisp-client
 
 clean:
 	$(RM) $(GENERIC-CLEAN) elisp-client elisp-client.txt
-
+	$(RM) *.aux *.dvi *.fn *.ky *.log *.pg *.tp *.vr
