@@ -236,28 +236,29 @@ All the forms in BIND-LIST are evaluated before any symbols are bound."
 
 
 (defmacro lyskom-end-of-compilation ()
-  (` 
-   (eval-when-compile
-     (progn
-       (if (and (boundp 'byte-compile-unresolved-functions)
-                (consp (car-safe byte-compile-unresolved-functions))
-                (symbolp (car-safe (car-safe 
-                                    byte-compile-unresolved-functions))))
-           (progn
-             (mapcar (function (lambda (x)
-                                 (setq byte-compile-unresolved-functions
-                                       (delq
-                                        (assq x
-                                              byte-compile-unresolved-functions)
-                                        byte-compile-unresolved-functions))))
-                     lyskom-expected-unresolved-functions)
-             ))
-       (if lyskom-compatibility-definitions
-           (message "Compatibility definitions: %s"
-                    (mapconcat '(lambda (sym)
-                                  (symbol-name sym))
-                               lyskom-compatibility-definitions
-                               ", ")))))))
+  `(progn 
+     (eval-when-compile
+       (progn
+         (if (and (boundp 'byte-compile-unresolved-functions)
+                  (consp (car-safe byte-compile-unresolved-functions))
+                  (symbolp (car-safe (car-safe 
+                                      byte-compile-unresolved-functions))))
+             (progn
+               (mapcar (function (lambda (x)
+                                   (setq byte-compile-unresolved-functions
+                                         (delq
+                                          (assq x
+                                                byte-compile-unresolved-functions)
+                                          byte-compile-unresolved-functions))))
+                       lyskom-expected-unresolved-functions)
+               ))
+
+         (if lyskom-compatibility-definitions
+             (message "Compatibility definitions: %s"
+                      (mapconcat '(lambda (sym)
+                                    (symbol-name sym))
+                                 lyskom-compatibility-definitions
+                                 ", ")))))))
 
 ;;; ============================================================
 ;;; Keymap handling

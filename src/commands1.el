@@ -2264,7 +2264,7 @@ exist."
           (setq mark ""))
         (cond
          ;; Default completion.
-         ((and nildefault (null mark))
+         ((and nildefault (string-equal "" mark))
           (setq mark-type 'default))
 
          ((null mark))

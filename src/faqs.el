@@ -457,8 +457,7 @@ create a new FAQ."
     (when kom-auto-list-faqs
       (lyskom-format-insert 'unread-faqs-header (length faq-list) 
                             (and conf-stat (conf-stat->conf-no conf-stat)))
-      (lyskom-do-list-summary faq-list))
-
+      (lyskom-list-text-summary faq-list nil))
     (when kom-auto-review-faqs
       (lyskom-do-review-faq faq-list t))))
 
@@ -490,5 +489,5 @@ create a new FAQ."
          (lyskom-format-insert 'all-faqs-header 
                                (and conf-stat
                                     (conf-stat->conf-no conf-stat)))
-         (lyskom-do-list-summary faq-list))
+         (lyskom-list-text-summary faq-list nil))
         (t (lyskom-format-insert 'conf-has-no-faq conf-stat))))

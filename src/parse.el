@@ -134,7 +134,7 @@ Signal lyskom-protocol-error if the next token is not a number."
 Signal lyskom-parse-incomplete if the number is not followed by whitespace.
 Signal lyskom-protocol-error if the next token is not a number."
   (goto-char lyskom-parse-pos)
-  (cond ((looking-at "[ \n]*[-+]?[0-9]*\\(\\.[0-9]*\\)?\\([eE][-+]?[0-9]+\\)?")
+  (cond ((looking-at "[ \n]*[-+]?[0-9]*\\(\\.\\([0-9]*\\([eE]\\([-+]?[0-9]*\\)?\\)?\\)?\\)?")
          (if (char-after (match-end 0))
              (progn (setq lyskom-parse-pos (goto-char (match-end 0)))
                     (string-to-number (match-string 0)))
