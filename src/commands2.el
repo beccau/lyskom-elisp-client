@@ -306,7 +306,7 @@ is the one we are interested in."
 
     (lyskom-format-insert 'created-confs
 			  (pers-stat->created-confs pers-stat))
-    (lyskom-format-insert 'created-confs
+    (lyskom-format-insert 'created-persons
 			  (pers-stat->created-persons pers-stat))
     (lyskom-format-insert 'created-texts
 			  (1- (+ (pers-stat->no-of-created-texts pers-stat)
