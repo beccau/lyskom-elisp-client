@@ -85,7 +85,7 @@ This command accepts text number prefix arguments \(see
 `lyskom-read-text-no-prefix-arg')."
   (interactive (list (lyskom-read-conf-no 'conf-to-add-faq
                                           '(conf pers) nil nil t)
-                     (lyskom-read-text-no-prefix-arg 'text-to-add-as-faq nil 'last-seen-written)))
+                     (lyskom-read-text-no-prefix-arg 'text-to-add-as-faq)))
   (lyskom-add-faq conf-no text-no))
 
 
@@ -97,7 +97,7 @@ a conference that doesn't have one, or change an existing FAQ, use
 
 This command accepts text number prefix arguments \(see
 `lyskom-read-text-no-prefix-arg')."
-  (interactive (list (lyskom-read-text-no-prefix-arg 'text-to-add-as-faq nil 'last-seen-written)))
+  (interactive (list (lyskom-read-text-no-prefix-arg 'text-to-add-as-faq)))
   (lyskom-add-faq nil text-no))
 
 

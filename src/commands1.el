@@ -2289,10 +2289,10 @@ exist."
           (setq mark ""))
         (cond
          ;; Default completion.
-         ((and nildefault
-               (stringp mark)
-               (string= mark ""))
+         ((and nildefault (null mark))
           (setq mark-type 'default))
+
+         ((null mark))
 
          ;; Correct completion.
          (mark-assoc
@@ -2326,8 +2326,7 @@ exist."
               (setq mark-type new-mark-type))))
 
          ;; Incorrect completion.
-         (t
-          (lyskom-insert 'erroneous-mark)))))
+         (t (lyskom-insert 'erroneous-mark)))))
 
     (if (eq mark-type 'default)
         nil

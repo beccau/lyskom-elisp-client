@@ -313,6 +313,6 @@ CACHE is the name of the variable that points to the cache."
        ((equal string lyskom-what-i-am-doing))
        (t
         (setq lyskom-what-i-am-doing string)
-        (initiate-change-what-i-am-doing 'background nil string))))))
+        (initiate-change-what-i-am-doing 'background nil (or string "")))))))
 
 (provide 'lyskom-cache)

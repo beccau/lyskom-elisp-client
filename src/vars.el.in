@@ -514,6 +514,14 @@ The format of this variable may change in the future.
                         (nil . lyskom-maybe-get-commented-text)))
     (kom-sub-footnote . ((t . lyskom-maybe-get-footnoted-text)
                          (nil . lyskom-maybe-get-footnoted-text)))
+    (kom-write-footnote . ((t . lyskom-get-last-written-or-read-by-me)
+                           (nil . lyskom-get-last-written-or-read-by-me)))
+    (kom-add-no-comments . ((t . lyskom-get-last-written-or-read-by-me)
+                            (nil . lyskom-get-last-written-or-read-by-me)))
+    (kom-add-private-answer . ((t . lyskom-get-last-written-or-read-by-me)
+                               (nil . lyskom-get-last-written-or-read-by-me)))
+    (kom-add-request-confirm . ((t . lyskom-get-last-written-or-read-by-me)
+                                (nil . lyskom-get-last-written-or-read-by-me)))
     (t . ((t   . lyskom-get-text-at-point) ; default for prompts
           (nil . lyskom-get-text-at-point) ; no prefix arg
           (0   . lyskom-prompt-for-text-no)
