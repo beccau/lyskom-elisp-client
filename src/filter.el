@@ -645,6 +645,7 @@ the current text"
             (progn
               (lyskom-insert (lyskom-get-string 'view-filters-header))
               (while filters
+                (goto-char (point-max))
                 (lyskom-format-filter-pattern (car filters))
                 (setq filters (cdr filters)))
               (lyskom-insert (lyskom-get-string 'view-filters-footer)))))

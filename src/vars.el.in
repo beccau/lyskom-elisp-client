@@ -188,11 +188,11 @@ various LysKOM elements.")
 
 (defvar kom-text-buttons
   '(;; Ugly text number buttons. Has to come first.
-    ("\\([0-9][0-9][0-9][0-9][0-9]*\\)" 
-     text
-     nil
-     nil
-     nil)
+    ("\\([0-9][0-9][0-9][0-9][0-9]*\\)" ; Match
+     text				; Button type
+     nil				; Mouse 2 action
+     nil				; Mouse 2 arg
+     nil)				; Text props
 
     ;; URL
     ("\\(file\\|ftp\\|gopher\\|http\\|https\\|news\\|wais\\|www\\|mailto\\|telnet\\):\\(//\\)?[^\t \012\"<>|\\]*[^\t \012\"<>|.,!(){}?'`]" 
@@ -420,6 +420,9 @@ different packets.")
 
 (defvar lyskom-conf-cache nil
   "Cache of conference statuses.")
+
+(defvar lyskom-uconf-cache nil
+  "Cache of small conference statuses.")
 
 (defvar lyskom-pers-cache nil
   "Cache of person statuses.")

@@ -254,7 +254,7 @@ this function shall be with current-buffer the BUFFER."
 	       (/= 0 (length doing)))
 	  (lyskom-format-insert-before-prompt
 	   "%#1M %#2s\n"
-	   persconfstat
+	   personconfstat
 	   (concat (char-to-string (downcase (string-to-char doing)))
 		   (substring doing 1))))))))
 
@@ -272,11 +272,14 @@ Args: SENDER: conf-stat for the person issuing the broadcast message or a
                  of the recipient.
       MESSAGE: A string containing the message."
   (lyskom-insert-personal-message sender recipient message)
-  (setq lyskom-last-personal-message-sender (if (stringp sender) sender
-					      (conf-stat->name sender)))
-  (setq lyskom-last-group-message-recipient (if recipient
-						(conf-stat->name recipient)
-					      nil))
+  (setq lyskom-last-personal-message-sender 
+        (if (stringp sender) sender (conf-stat->name sender)))
+  (setq lyskom-last-group-message-recipient 
+        (if (and recipient
+                 (not (eq (conf-stat->conf-no recipient)
+                          lyskom-pers-no)))
+            (conf-stat->name recipient)
+          nil))
   (run-hooks 'lyskom-personal-message-hook))
 
 

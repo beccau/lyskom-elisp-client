@@ -318,6 +318,8 @@ If successful then set the buffer not-modified. Else print a warning."
 		  (setcdr (car pos) working)))))
 	  (++ r))
 
+	(setq lyskom-filter-list (append kom-permanent-filter-list
+					 kom-session-filter-list))
 	(setq lyskom-do-when-done (cons kom-do-when-done kom-do-when-done))
 	;; Remove not found user-areas
 	(let ((pos lyskom-other-clients-user-areas))

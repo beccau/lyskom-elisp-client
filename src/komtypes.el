@@ -89,6 +89,49 @@ CONF-NO is a conf-no and CONF-NO-LIST is a conf-no-list."
 	  (setq r (1+ r))))
       yes)))
 
+;;; ================================================================
+;;;                            uconf-stat
+
+;;; Constructor:
+
+(defsubst lyskom-create-uconf-stat (conf-no 
+				    name
+				    conf-type 
+				    highest-local-no
+				    nice)
+  "Create an uconf-stat from all parameters."
+  (cons 'UCONF-STAT
+	(vector conf-no name conf-type highest-local-no nice)))
+
+
+;;; Selectors:
+
+
+(defsubst uconf-stat->conf-no (conf)
+  "Get the conf-no from an uconf-stat"
+  (elt (cdr conf) 0))
+
+(defsubst uconf-stat->name (conf)
+  "Get the name of a conference."
+  (elt (cdr conf) 1))
+
+(defsubst uconf-stat->conf-type (conf)
+  "Get the type of a conference."
+  (elt (cdr conf) 2))
+
+(defsubst uconf-stat->highest-local-no (conf)
+  "Get the highest local number in a conference"
+  (elt (cdr conf) 3))
+
+(defsubst uconf-stat->garb-nice (conf)
+  "Get garb-nice from a conference."
+  (elt (cd conf) 4))
+
+
+;;; Modifiers
+
+;;; You shouldn't need modifiers
+
 
 ;;; ================================================================
 ;;;                            conf-stat

@@ -594,6 +594,21 @@ Retuns the conf-stat. Args: CONF-NO."
     conf-stat))
 
 
+
+(defun lyskom-parse-uconf-stat (conf-no)
+  "Parse a uconf-stat, and add it to the cache.
+Returns the conf-stat. Args CONF-NO."
+  (let ((conf-stat (lyskom-create-uconf-stat conf-no
+					     (lyskom-parse-string)
+					     (lyskom-parse-conf-type)
+					     (lyskom-parse-num)
+					     (lyskom-parse-num))))
+    (lyskom-save-excursion
+     (set-buffer lyskom-buffer)
+     (cache-add-uconf-stat conf-stat))
+    conf-stat))
+
+
 (defun lyskom-parse-pers-stat (pers-no)
   "Parse a pers-stat, add add it in the cache.
 Retuns the pers-stat. Args: PERS-NO."

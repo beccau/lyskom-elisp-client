@@ -211,7 +211,7 @@ See lyskom-mode for details."
 	  (cache-set-marked-texts (blocking-do 'get-marks))
 	  ;; What is this variable? It is never used. It is ust to
 	  ;; fill the cache?
-	  (setq lyskom-who-am-i (blocking-do 'who-am-i)))
+	  (let ((lyskom-who-am-i (blocking-do 'who-am-i)))))
 
       ;; If something failed, make sure we are someone
       (if (null lyskom-pers-no) (setq lyskom-pers-no old-me))

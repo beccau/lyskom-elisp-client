@@ -465,19 +465,18 @@ otherwise: the conference is read with lyskom-completing-read."
 	    (lyskom-get-string 'everybody))
     'all t
     ;; Initial string:
-    (cond ((null kom-send-message-to-last-sender)
-	   nil)
-	  ((and (not (eq kom-send-message-to-last-sender 'always))
-		lyskom-last-group-message-recipient)
-	   (if (string-match "^19" emacs-version)
-	       (cons lyskom-last-group-message-recipient 0)
-	     lyskom-last-group-message-recipient))
-	  (lyskom-last-personal-message-sender
-	   (if (string-match "^19" emacs-version)
-	       (cons lyskom-last-personal-message-sender 0)
-	     lyskom-last-personal-message-sender))
-	  (t
-	   "")))))
+    (cond
+     ((null kom-send-message-to-last-sender) nil)
+     ((and (not (eq kom-send-message-to-last-sender 'always))
+           lyskom-last-group-message-recipient)
+      (if (string-match "^19" emacs-version)
+          (cons lyskom-last-group-message-recipient 0)
+        lyskom-last-group-message-recipient))
+     (lyskom-last-personal-message-sender
+      (if (string-match "^19" emacs-version)
+          (cons lyskom-last-personal-message-sender 0)
+        lyskom-last-personal-message-sender))
+     (t "")))))
   
 
 (def-kom-command kom-send-alarm ()
