@@ -426,7 +426,7 @@ If the optional argument REFETCH is non-nil, all caches are cleared and
 				    priority
 				    is-review-tree
 				    (not is-review)
-				    (memq type '(REVIEW REVIEW-MARK REVIEW-FAQ))))
+				    (memq type '(REVIEW REVIEW-MARK))))
 	    (if mark-as-read
 		(lyskom-is-read text-no)
 	      (read-list-delete-text nil lyskom-reading-list)
