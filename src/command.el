@@ -237,8 +237,8 @@
        (setq name (lyskom-read-from-minibuffer prompt
 					       nil
 					       lyskom-command-completion-map
-					       'lyskom-command-history
 					       nil
+					       'lyskom-command-history
 					       t)))
      (lyskom-lookup-command-by-name name (lambda (alt)
                                            (lyskom-ok-command 
