@@ -3998,8 +3998,11 @@ hard to understand.
 This command accepts text number prefix arguments (see
 `lyskom-read-text-no-prefix-arg')."
   (interactive (list (lyskom-read-text-no-prefix-arg 'text-to-delete-comment-from)))
-  (lyskom-add-sub-comment text-no-arg
-			  nil))
+  (if (lyskom-misc-infos-from-list 
+       'COMM-IN (text-stat->misc-info-list
+                 (blocking-do 'get-text-stat text-no-arg)))
+      (lyskom-add-sub-comment text-no-arg nil)
+    (lyskom-format-insert 'text-has-no-comments text-no-arg)))
 
 (defun lyskom-add-sub-comment (text-no do-add)
   "Get the number of the text that is going to have a comment added to it or
@@ -4062,8 +4065,12 @@ hard to understand.
 This command accepts text number prefix arguments (see
 `lyskom-read-text-no-prefix-arg')."
   (interactive (list (lyskom-read-text-no-prefix-arg 'text-to-delete-footnote-from)))
-  (lyskom-add-sub-footnote text-no-arg
-			  nil))
+  (if (lyskom-misc-infos-from-list 
+       'FOOTN-IN (text-stat->misc-info-list
+                 (blocking-do 'get-text-stat text-no-arg)))
+      (lyskom-add-sub-footnote text-no-arg nil)
+    (lyskom-format-insert 'text-has-no-footnotes text-no-arg)))
+
 
 (defun lyskom-add-sub-footnote (text-no do-add)
   "Get the number of the text that is going to have a footnote added to it or

@@ -952,7 +952,7 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
 Skicka in=\\[kom-edit-send], \
 Avbryt=\\[kom-edit-quit], \
 Annat se \\[describe-mode] ---")
-    (text-mass . "%#4s%#1s\n%[%#5@%#2s%]\n%#3s")
+    (text-mass . "%#4s%#1s\n%[%#5@%#2s%]%[%#6@\n%]%#3s")
     (comment-to-by . "%#1s till text %#2n%#3s.\n")
     (already-sent . "Du har redan skickat denna text en gång. Sänd ändå? ")
     (subject . "Ärende: ")
@@ -1963,6 +1963,9 @@ teckenkodning.
     (set-message-flag-for-conf . "Ändra meddelandeflagga för vilket möte? ")
     (set-message-flag-to-what . "Vill du ta emot gruppmeddelanden till %#1M? ")
     (setting-message-flag . "%#1?b%[Slår på%]%[Stänger av%] mottagning av gruppmeddelanden till %#2M...")
+
+    (text-has-no-comments . "Inlägg %#1n har inga kommentarer\n")
+    (text-has-no-footnotes . "Inlägg %#1n har inga fotnoter\n")
     ))
 
 (lyskom-language-var local lyskom-month-names sv

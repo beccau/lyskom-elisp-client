@@ -211,6 +211,10 @@ the priority among links that match the same text is undefined."
                                          (nil . lyskom-get-previous-text)))
     (kom-private-answer-previous . ((t   . lyskom-get-previous-text)
                                     (nil . lyskom-get-previous-text)))
+    (kom-sub-comment . ((t . lyskom-maybe-get-commented-text)
+                        (nil . lyskom-maybe-get-commented-text)))
+    (kom-sub-footnote . ((t . lyskom-maybe-get-footnoted-text)
+                         (nil . lyskom-maybe-get-footnoted-text)))
     (t . ((t   . lyskom-get-text-at-point) ; default for prompts
           (nil . lyskom-get-text-at-point) ; no prefix arg
           (0   . lyskom-prompt-for-text-no)
