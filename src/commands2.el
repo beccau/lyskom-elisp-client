@@ -2926,3 +2926,11 @@ Tryck på enter för att fortsätta.
     (ding))
   (read-from-minibuffer 
    (lyskom-format "%#1@Tryck return eller enter för att gå vidare: " '(face kom-warning-face))))
+
+
+(defun kom-obsolete-who-is-on-in-conference ()
+  "Temporary function for when we moved kom-who-is-on-in-conference from l v to 
+v m"
+  (interactive)
+  (lyskom-insert-before-prompt "Kommandot \"Vilka (är inloggade i) möte\" är flyttat till v m\n"))
+

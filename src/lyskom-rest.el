@@ -132,9 +132,9 @@
     (if custom-error
         (lyskom-get-string custom-error)
       (or
-       (lyskom-get-string-internal (intern (concat "error-"
-                                                   (number-to-string errno)))
-                                   'lyskom-error-texts)
+       (lyskom-try-get-string (intern (concat "error-"
+                                              (number-to-string errno)))
+                              'lyskom-error-texts)
        (lyskom-format 'error-not-found errno)))))
 
 (defun lyskom-report-command-answer (answer &optional errno error-descriptions)

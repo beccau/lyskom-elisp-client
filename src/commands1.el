@@ -3813,7 +3813,7 @@ recipient to remove and target the recipient to add to text-stat."
                   ;; Use memoing to ensure that we don't loop.
 
                   (unless (memq text-to-move done)
-                    (setq done (cons (car to-do) done))
+                    (setq done (cons text-to-move done))
 
                     ;; Check that the text has the source as a
                     ;; recipient. If not, skip to the next in the

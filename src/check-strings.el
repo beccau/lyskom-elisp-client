@@ -273,11 +273,11 @@ Check that all server-stored variables are customizeable."
               (if (memq var cust-vars-in-buffer)
                   (lcs-message nil "(%s:%s) Variable declared as missing in custom buffer."
                                'lyskom-custom-variables var))
-              (if (lyskom-get-string-internal (intern (format "%s-tag" var))
+              (if (lyskom-try-get-string (intern (format "%s-tag" var))
                                               'Lyskom-custom-strings)
                   (lcs-message nil "(%s:%s) Tag string for variable declared as missing."
                                'lyskom-custom-strings var))
-              (if (lyskom-get-string-internal (intern (format "%s-doc" var))
+              (if (lyskom-try-get-string (intern (format "%s-doc" var))
                                               'lyskom-custom-strings)
                   (lcs-message nil "(%s:%s) Doc string for variable declared as missing."
                                'lyskom-custom-strings var)))
@@ -287,12 +287,12 @@ Check that all server-stored variables are customizeable."
              ((not (memq var cust-vars-in-buffer))
               (lcs-message nil "(%s:%s) Variable not in customize buffer."
                            'lyskom-customize-buffer-format var))
-             (t (unless (lyskom-get-string-internal 
+             (t (unless (lyskom-try-get-string 
                          (intern (format "%s-tag" var))
                          'lyskom-custom-strings)
                   (lcs-message nil "(%s:%s) No tag string"
                                'lyskom-custom-strings var))
-                (unless (lyskom-get-string-internal 
+                (unless (lyskom-try-get-string 
                          (intern (format "%s-doc" var))
                          'lyskom-custom-strings)
                   (lcs-message nil "(%s:%s) No doc string"

@@ -520,7 +520,7 @@ Args: KOM-QUEUE HANDLER COMMENT-TEXT-NO TEXT-NO &rest DATA."
 				   no-of-texts &rest data-list)
   "Get mapping from local to global text-nos for CONF-NO from server.
 Args: KOM-QUEUE HANDLER CONF-NO FIRST-LOCAL NO-OF-TEXTS DATA-LIST.
-Use initiate-get-map instead. This function has severe performance losses
+Use z-initiate-get-map instead. This function has severe performance losses
 with big maps."
   (lyskom-server-call
     (lyskom-call kom-queue lyskom-ref-no handler data-list 'lyskom-parse-map)
