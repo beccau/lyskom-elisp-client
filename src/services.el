@@ -868,8 +868,8 @@ Args: KOM-QUEUE HANDLER SESSION-NO &rest DATA"
 
 (defun blocking-do (command &rest data)
   "Does the COMMAND agains the lyskom-server and returns the result.
-COMMAND is one lyskom-command \(like the initiate-* but the initiate- is 
-stripped.
+COMMAND is one lyskom-command \(like the initiate-* but the initiate- is
+stripped. DATA is the args to command.
 The cache is consulted when command is get-conf-stat, get-pers-stat
 or get-text-stat."
   ;; Here we could check if lyskom-blocking-return is non-nil, in
@@ -891,7 +891,7 @@ or get-text-stat."
 		  (memq (process-status lyskom-proc) '(open run))
 		  ;; The following test should probably be removed
 		  (not lyskom-quit-flag))
-        (lyskom-accept-process-output))
+        (accept-process-output lyskom-proc 1))
       (if (or lyskom-quit-flag quit-flag)
           (signal 'quit nil))
       (setq lyskom-quit-flag nil)

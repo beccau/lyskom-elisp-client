@@ -141,7 +141,8 @@ Value returned is always nil."
       (while (and (eq lyskom-multiple-blocking-return 'not-yet-gotten)
 		  (memq (process-status lyskom-proc) '(open run))
 		  (not lyskom-quit-flag))
-	(accept-process-output nil lyskom-apo-timeout-s lyskom-apo-timeout-ms))
+	(accept-process-output lyskom-proc
+			       lyskom-apo-timeout-s lyskom-apo-timeout-ms))
       (if lyskom-quit-flag
 	  (progn
 	    (setq lyskom-quit-flag nil)
