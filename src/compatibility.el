@@ -597,17 +597,20 @@ Otherwise treat \\ in NEWTEXT string as special:
 ;;; ================================================================
 ;;; Color stuff
 
-(defun lyskom-color-values (color &optional frame)
+(defun lyskom-color-values (color)
   nil)
 
 (eval-and-compile
   (cond ((fboundp 'color-values) (fset 'lyskom-color-values 'color-values))
-        ((fboundp 'x-color-values) (fset 'lyskom-color-values 'x-color-values))
-        ((fboundp 'make-specifier)
-         (defun lyskom-color-values (color &optional frame)
-           (let ((spec (make-specifier 'color)))
-             (set-specifier spec color)
-             (color-rgb-components spec))))))
+        ((and (fboundp 'color-rgb-components)
+              (fboundp 'make-specifier))
+         (defun lyskom-color-values (color)
+           (when (stringp color)
+             (let ((spec nil))
+               (set-specifier (setq spec (make-specifier 'color)) color)
+               (setq color spec)))
+           (color-rgb-components color)))
+        ((fboundp 'x-color-values) (fset 'lyskom-color-values 'x-color-values))))
 
 
 ;;; ======================================================================
