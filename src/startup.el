@@ -364,6 +364,8 @@ This is called at login and after prioritize and set-unread."
   ;; (setq lyskom-membership-is-read t)
   ;; (setq lyskom-unread-confs (blocking-do 'get-unread-confs lyskom-pers-no))
 
+  (setq lyskom-membership nil)
+
   (lyskom-reset-prefetch)
   (lyskom-start-prefetch)
   (lyskom-prefetch-membership lyskom-pers-no)

@@ -972,6 +972,7 @@ On since %#8s%#9s")
     (unknown-doing-what . "Exists")
     (doing-where-conn . "in")
     (doing-nowhere-conn . "but is")
+    (waiting-for-membership . "Waiting for the membership list to be fetched...%d")
 
     ;; From slow.el
     (no-such-command . "There is no such command.\n")

@@ -304,7 +304,9 @@ recipients to it that the user is a member in."
 	     (type (misc-info->type misc-info)))
 	(cond
 	 ((or (eq type 'RECPT) (eq type 'CC-RECPT))
-	  (let ((membership (lyskom-member-p
+	  ;; Is this function ever called asynchronously? If not, we
+	  ;; can use lyskom-get-membership istead.
+	  (let ((membership (lyskom-try-get-membership
 			     (misc-info->recipient-no misc-info)))
 		(loc-no (misc-info->local-no misc-info)))
 

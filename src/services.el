@@ -893,7 +893,7 @@ or get-text-stat."
 		  (not lyskom-quit-flag))
 ;;        (if (input-pending-p)
 ;;            (execute-kbd-macro (read-key-sequence "")))
-        (accept-process-output nil lyskom-apo-timeout-s lyskom-apo-timeout-ms))
+        (lyskom-accept-process-output))
       lyskom-blocking-return)))
 
 

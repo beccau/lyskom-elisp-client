@@ -43,6 +43,7 @@ EMACS-BATCH = $(EMACS) -batch
 
 # NOTE: lyskom-rest.el must be the last file in PARTS-EL and SRC-ELC.
 PARTS-EL = komtypes.el clienttypes.el  deferred-insert.el utilities.el \
+	prefetch.el \
 	startup.el \
 	reading.el \
 	internal.el parse.el services.el cache.el\
@@ -51,7 +52,6 @@ PARTS-EL = komtypes.el clienttypes.el  deferred-insert.el utilities.el \
 	view-text.el async.el completing-read.el \
 	prioritize.el flags.el messages.el ansaphone.el remote-control.el \
 	menus.el slow.el \
-	prefetch.el \
 	elib-string.el  \
 	lyskom-rest.el
 HEADER-EL = vars.el macros.el language.el
@@ -61,6 +61,7 @@ SWEDISH-ELC = swedish-strings.elc
 ENGLISH-EL = english-strings.el
 ENGLISH-ELC = english-strings.elc
 SRC-ELC = komtypes.elc clienttypes.elc deferred-insert.elc utilities.elc \
+	prefetch.elc \
 	startup.elc \
 	reading.elc \
 	internal.elc parse.elc services.elc cache.elc\
@@ -68,7 +69,7 @@ SRC-ELC = komtypes.elc clienttypes.elc deferred-insert.elc utilities.elc \
 	filter.elc filter-edit.elc lyskom-buttons.elc \
 	view-text.elc async.elc completing-read.elc \
 	prioritize.elc flags.elc messages.elc ansaphone.elc \
-	remote-control.elc menus.elc slow.elc prefetch.elc elib-string.elc \
+	remote-control.elc menus.elc slow.elc elib-string.elc \
 	lyskom-rest.elc 
 PARTS-ELC = $(SRC-ELC)
 
