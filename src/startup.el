@@ -411,7 +411,7 @@ Commands:
 \\[kom-who-is-on]	gives you a list of all the users of lyskom right now.
 
 \\[kom-extended-command]	reads a command using the minibuffer and executes it.
-This is another way to give commands.
+	This is another way to give commands.
 
 \\[kom-write-text]	asks for subject and start editing of a new text.
 \\[kom-write-comment]	starts editing of a comment to the last read article.
