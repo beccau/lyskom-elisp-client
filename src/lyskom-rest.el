@@ -1374,7 +1374,9 @@ Note that it is not allowed to use deferred insertions in the text."
                              (extent-end-position e)))
                    (set-extent-endpoints e (extent-start-position e)
                                          (1+ (extent-end-position e))))
-               (set-extent-property e 'duplicable t)
+               (progn
+                 (set-extent-property e 'duplicable t)
+                 (set-extent-property e 'replicable t))
                nil))
             (setq tmp (buffer-string))
             (add-text-properties 0 (length tmp) '(end-closed nil) tmp)
