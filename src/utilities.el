@@ -1100,6 +1100,12 @@ TIME defaults to the current client time."
          ((and binding
                (null base-binding)) (define-key keymap keys binding)))))
 
+(defun lyskom-traverse-keymap (fn keymap)
+  "Like lyskom-map-keymap, but traverses parent links too."
+  (let ((parent (keymap-parent keymap)))
+    (lyskom-map-keymap fn keymap)
+    (when (keymapp parent) (lyskom-traverse-keymap fn parent))))
+
 
 ;;;
 ;;; Stuff

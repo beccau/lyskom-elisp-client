@@ -2174,6 +2174,16 @@ the exception of the letterbox flag (which cannot be modified)."
 ;;; Ändra språk
 ;;;
 
+(defun kom-change-global-language ()
+  "Use kom-change-language instead."
+  (interactive)
+  (kom-change-language t))
+
+(defun kom-change-local-language ()
+  "Use kom-change-language instead"
+  (interactive)
+  (kom-change-language))
+
 (def-kom-command kom-change-language (&optional global)
   "Change the current language in the current LysKOM session.
 With a prefix argument, also make changes that would affect all 

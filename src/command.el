@@ -176,10 +176,10 @@
 ;;;;                User-level commands and functions.
 
 
-(defsubst lyskom-command-name (command)
+(defsubst lyskom-command-name (command &optional language)
   "Get the command name for the command COMMAND"
   (condition-case nil
-      (lyskom-get-string command 'lyskom-command)
+      (lyskom-get-string command 'lyskom-command language)
     (error nil)))
 
 (defun lyskom-ok-command (alternative administrator)

@@ -150,15 +150,21 @@ KEYS should be a string in the format used for saving keyboard macros
 
 (lyskom-function-alias map-keymap (fn keymap &optional sort-first)
   (let ((r 0))
-    (cond ((vectorp keymap)
-           (while (< r (length keymap))
-             (if (aref keymap r)
-                 (funcall fn r (aref keymap r)))
-             (setq r (1+ r))))
-          (t (mapcar (function 
-                      (lambda (x)
-                        (funcall fn (car x) (cdr x))))
-                     (cdr keymap))))))
+    (when (keymapp keymap)
+      (when (symbolp keymap) (setq keymap (symbol-value keymap)))
+      (let ((keymap (cdr keymap))
+            (el nil))
+        (while (and keymap (not (keymapp keymap)))
+          (setq el (car keymap)
+                keymap (cdr keymap))
+          (cond ((vectorp keymap)
+                 (while (< r (length el))
+                   (if (aref el r)
+                       (funcall fn r (aref el r)))
+                   (setq r (1+ r))))
+                ((char-table-p el)
+                 (map-char-table fn el))
+                (t (funcall fn (car el) (cdr el)))))))))
 
 
 ;; set-keymap-parent also comes from XEmacs

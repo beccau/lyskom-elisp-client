@@ -3080,9 +3080,9 @@ Set lyskom-current-prompt accordingly. Tell server what I am doing."
           (setq prompt
                 (let ((command (lyskom-what-to-do-when-done t)))
                   (cond			    
-                   ((lyskom-command-name command))
+                   ((lyskom-command-name command lyskom-language))
                    ((and (stringp command)
-                         (lyskom-command-name (key-binding command))))
+                         (lyskom-command-name (key-binding command) lyskom-language)))
                    (t (lyskom-format 'the-command command))))))
      
          ((eq to-do 'unknown)		;Pending replies from server.
