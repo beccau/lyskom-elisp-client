@@ -212,7 +212,7 @@ nil             -> Ingenting."
     (lyskom-princ (lyskom-format "%[%#1@%#2s%]\n"
                                  (lyskom-default-button 'add-recipient
                                                         edit-buffer)
-                                 (lyskom-get-string 'add-recipient))
+                                 (lyskom-get-string 'add-recpt-button-text))
                   where-put-misc)
     (mapcar (function
              (lambda (item)
