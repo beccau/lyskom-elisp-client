@@ -2445,6 +2445,7 @@ See lyskom-compute-char-classes."
     ("text/enriched"      . lyskom-format-enriched)
     ("text/plain"         . nil)
     ("text/x-kom-basic"   . nil)
+    ("x-kom/text"         . nil)  ;Archaic alias for text/x-kom-basic.
     ("x-kom/basic"        . nil)  ;Archaic alias for text/x-kom-basic.
     ("x-kom/ö\\."         . lyskom-format-ö))
   "AList of (FORMAT . FUNCTION) specifying functions that format texts

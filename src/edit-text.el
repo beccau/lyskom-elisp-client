@@ -590,7 +590,7 @@ anonymously and take actions to avoid revealing the sender."
                                (cons (lyskom-create-aux-item 0 1 nil nil
                                                              (lyskom-create-aux-item-flags nil nil nil nil nil nil nil nil)
                                                              0
-                                                             (format "x-kom/text;charset=%S" mime-charset))
+                                                             (format "text/x-kom-basic;charset=%S" mime-charset))
                                      aux-list)))
                         ((null charset)
                          (set-aux-item->data (car content-type)
