@@ -536,7 +536,7 @@ i svensk datorhistoria. Läs mer på http://www.lysator.liu.se/history/")
     (who-is-active-and-member . "Visar endast medlemmar i %#1M.\n")
     (who-is-active-and-present . "Visar endast medlemmar närvarande i %#1M.\n")
 
-    (personal-comment-to-anonymous . "Det går inte att skriva ett personligt svar till ett anonymt inlägg.\n")
+    (personal-comment-to-anonymous . "Det går inte att skriva ett personligt svar på ett anonymt inlägg.\n")
 
     ;; From commands2.el:
 
