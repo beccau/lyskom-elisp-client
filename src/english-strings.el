@@ -611,6 +611,7 @@ The message you were sending to %#1M was:
     (you-have-read-everything . "No news (is bad news).\n")
     (total-unreads . "\nYou have %#1d unread text%#1?d%[%]%[s%] texts in %#2M.\n")
     (list-unread-with-n-unread . "Listing conferences with at least %#1d unread.\n")
+    (list-unread-with-at-most-n-unread . "Listing conferences with at most %#1d unread.\n")
     (waiting-for-anything .
      "You are waiting for a text in any conference.\n")
     (waiting-higher-than . 
