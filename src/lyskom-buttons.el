@@ -323,6 +323,7 @@ If there is no active area, then do something else."
 	(if entry
 	    (progn
 	      (setq going nil)
+	      (message nil)
 	      (funcall (cdr (car entry)) buf arg text))))
 
        ;; Help
