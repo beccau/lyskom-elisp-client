@@ -2824,7 +2824,7 @@ i servern. Annars sparas det i din .emacs.")
   Namnen på personerna i denna lista kommer att visas med ett speciellt 
   utseende i LysKOM-bufferten.")
 
-    (kom-friends-doc . "\
+    (kom-morons-doc . "\
   Namnen på personerna i denna lista kommer att visas med ett varnande 
   utseende i LysKOM-bufferten.")
 
@@ -3151,7 +3151,7 @@ i servern. Annars sparas det i din .emacs.")
 
     (lyskom-filter-outgoing-messages-tag . "Visa automatiska meddelanden:")
     (kom-friends-tag . "Vänner och bekanta:")
-    (kom-friends-tag . "Idioter och knäppskallar:")
+    (kom-morons-tag . "Idioter och knäppskallar:")
     (kom-url-viewer-preferences-tag . "Öppna URLer med följande program:")
     (kom-mosaic-command-tag . "Kommando för att starta NCSA Mosaic:")
     (kom-netscape-command-tag . "Kommando för att starta Netscape Navigator:")
