@@ -548,11 +548,13 @@ up."
 		(setq face 'kom-text-face
 		      subtle t)
 		(cond ((null arg) (setq xarg (current-time)
-					 text (format-time-string "%Y-%m-%d %H:%M")))
+					;text (format-time-string "%Y-%m-%d %H:%M")
+					))
 		      (t (setq xarg arg
-			       text (format-time-string "%Y-%m-%d %H:%M" arg)))))
-
-	       (t (setq xarg arg text "")))
+			       ;text (format-time-string "%Y-%m-%d %H:%M" arg)
+			       ))))
+	       (t (setq xarg arg
+			text "")))
 	 (lyskom-generate-button type xarg text face menu-title subtle))))
                   
 
