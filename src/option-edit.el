@@ -217,6 +217,7 @@
     [kom-show-imported-importer]
     [kom-show-imported-external-recipients]
     [kom-show-imported-envelope-sender]
+    [kom-show-imported-message-id]
     [kom-text-properties]
     [kom-fontify-text]
     [kom-smileys]
@@ -809,6 +810,7 @@ All key bindings:
     (kom-show-imported-importer (toggle (on off)))
     (kom-show-imported-envelope-sender (toggle (on off)))
     (kom-show-imported-external-recipients (toggle (on off)))
+    (kom-show-imported-message-id (toggle (on off)))
     (kom-agree-text (choice ((string nil :tag a-string)
                              (repeat (string nil
                                              :tag a-string
