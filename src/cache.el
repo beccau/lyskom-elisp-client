@@ -198,6 +198,8 @@ otherwise return nil"
   "Sets the cache of who-info items."
   (setq lyskom-who-info-cache (list 'WHO-INFO-LIST))
   (lyskom-save-excursion
+   (setq lyskom-who-info-buffer 
+	 (get-buffer-create (concat (buffer-name) "-who")))
    (set-buffer lyskom-who-info-buffer)
    (erase-buffer))
   (mapcar 'cache-add-who-info
