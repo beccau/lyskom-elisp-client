@@ -1855,7 +1855,7 @@ the value of  kom-tell-phrases  for fun.")
   '(kom-active-face kom-url-face kom-me-face kom-highlight-face
 		    kom-text-face kom-subject-face kom-text-no-face
 		    kom-friends-face kom-presence-face
-		    kom-first-line-face)
+		    kom-first-line-face kom-mark-face)
   "This is a list of the faces that LysKOM uses.")
 
 (def-kom-var lyskom-face-schemes
@@ -1869,6 +1869,7 @@ the value of  kom-tell-phrases  for fun.")
      (kom-text-no-face kom-active-face nil nil)
      (kom-friends-face default "blue3" "lavender")
      (kom-presence-face italic "dim gray" nil)
+     (kom-mark-face bold "blue3" "lavender")
      (kom-first-line-face default nil nil))
     (inverse
      (kom-active-face default "lightblue" nil)
@@ -1880,6 +1881,7 @@ the value of  kom-tell-phrases  for fun.")
      (kom-text-no-face kom-active-face nil nil)
      (kom-friends-face default "red" nil)
      (kom-presence-face italic "grey" nil)
+     (kom-mark-face default bold "gold" "black")
      (kom-first-line-face default nil nil))
     (monochrome
      (kom-active-face default nil nil)
@@ -1891,6 +1893,7 @@ the value of  kom-tell-phrases  for fun.")
      (kom-text-no-face kom-active-face nil nil)
      (kom-friends-face underline nil nil)
      (kom-presence-face italic nil nil)
+     (kom-mark-face default bold nil "black")
      (kom-first-line-face default nil nil))
     (minimal
      (kom-active-face default nil nil)
@@ -1902,6 +1905,7 @@ the value of  kom-tell-phrases  for fun.")
      (kom-text-no-face default nil nil)
      (kom-friends-face default nil "alice blue")
      (kom-presence-face italic "dim gray" nil)
+     (kom-mark-face default default nil "black")
      (kom-first-line-face default nil nil))
     (highlight
      (kom-active-face    default   nil          "aliceblue")
@@ -1913,6 +1917,7 @@ the value of  kom-tell-phrases  for fun.")
      (kom-friends-face   default   "darkblue"   "thistle")
      (kom-subject-face   default   nil          nil)
      (kom-presence-face  italic    "dim gray"   nil)
+     (kom-mark-face      bold      "darkblue"   "thistle")
      (kom-first-line-face default  nil          "lavender")))
   "Face schemes for LysKOM.
 

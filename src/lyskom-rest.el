@@ -206,7 +206,18 @@ If the optional argument REFETCH is non-nil, `lyskom-refetch' is called."
       (lyskom-next-command)
     (move-to-window-line -1)
     (lyskom-set-last-viewed)
-    (lyskom-scroll)))
+    (lyskom-scroll)
+    (if (< (window-start) lyskom-last-viewed)
+        (let ((overlay (make-overlay 
+                        lyskom-last-viewed
+                        (save-excursion (goto-char lyskom-last-viewed)
+                                        (end-of-line)
+                                        (forward-char 1)
+                                        (point)))))
+          (overlay-put overlay 'face 'kom-mark-face)
+          (run-at-time 2 nil
+                       'delete-overlay
+                       overlay)))))
 
   
 (defun kom-line-next-command ()
