@@ -337,7 +337,7 @@ If reading forward then starts reading backward and the other way round."
       (setcdr list (nreverse (cdr list)))
       (set-read-info->forward info (not forward))
       (lyskom-insert
-       (lyskom-format 'you-review (lyskom-get-string (if forward
+       (lyskom-format 'you-review (lyskom-get-string (if (not forward)
 							 'forward
 						       'backward))))))
    (t
