@@ -2078,7 +2078,8 @@ If quit is typed it executes lyskom-end-of-command."
 			     prompt
 			   (lyskom-get-string 'give-a-number))
 			 (if numdefault 
-			     (format " (%d) " numdefault))))
+			     (format " (%d) " numdefault)
+			   " ")))
 	      (setq quit nil)))
       (cond ((and (string= numstr "") 
 		  numdefault)

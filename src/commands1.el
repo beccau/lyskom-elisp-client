@@ -102,7 +102,7 @@
 		       ((integerp text-no-arg) text-no-arg)
 		       ((listp text-no-arg) (car text-no-arg))
 		       (t 0))))
-    (if (equal text-no 0)
+    (if (zerop text-no)
 	(setq text-no 
 	      (lyskom-read-number (lyskom-get-string 'what-text-to-delete)
 				  lyskom-current-text)))
