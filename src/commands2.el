@@ -1544,7 +1544,10 @@ membership info."
 
 
 (defun lyskom-buffer-p (buf &optional may-be-dead)
-  ;; Returns non-nil if BUF is an active LysKOM buffer
+  "Returns non-nil if BUF is an active LysKOM buffer
+If optional second argument MAY-BE-DEAD is non-nil, this function returns t
+whether the session is alive or not. Otherwise it checks that the session
+is alive."
   (when (buffer-live-p buf)
     (save-excursion
       (set-buffer buf)
