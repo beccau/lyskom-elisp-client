@@ -139,14 +139,16 @@ The defaults for this command is the conference that you are in."
 
 	(let* ((found-by (or (zerop by)
 			     (lyskom-remove-zeroes
-			      (map->text-nos
-			       (blocking-do 'get-created-texts by
-					    0 lyskom-max-int)))))
+			      (append
+			       (map->text-nos
+				(blocking-do 'get-created-texts by
+					     0 lyskom-max-int)) nil))))
 	       (found-to (or (zerop to)
 			     (lyskom-remove-zeroes
-			      (map->text-nos
-			       (blocking-do 'get-map to
-					    0 lyskom-max-int)))))
+			      (append
+			       (map->text-nos
+				(blocking-do 'get-map to
+					     0 lyskom-max-int)) nil))))
 	       (list (cond
 		      ((zerop by) found-to)
 		      ((zerop to) found-by)
