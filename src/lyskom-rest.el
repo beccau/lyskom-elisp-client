@@ -1328,6 +1328,9 @@ Note that it is not allowed to use deferred insertions in the text."
 
 (defvar lyskom-format-experimental nil)
 
+(lyskom-external-function w3-fetch)
+(lyskom-external-function w3-preview-this-buffer)
+
 (defun lyskom-format-text-body (text)
   "Format a text for insertion. Does parsing of special markers in the text."
   ;; This function is probably not written as it should
@@ -2610,6 +2613,8 @@ from the value of kom-tell-phrases-internal."
 ;;; be loaded now, so it's time to run the lyskom-after-load-hook.
 
 (run-hooks 'lyskom-after-load-hook)
+
+(lyskom-end-of-compilation)
 
 ;;; Local Variables: 
 ;;; eval: (put 'lyskom-traverse 'lisp-indent-hook 2)

@@ -90,6 +90,10 @@ lyskom.el: $(HEADER-EL) $(SWEDISH-EL) $(PARTS-EL)
 lyskom.elc: lyskom.el
 	$(EMACS-BATCH) -f batch-byte-compile lyskom.el
 
+.PHONY: check
+check: 
+	$(EMACS-BATCH) -l check-strings.el -f lyskom-check-strings
+
 # Do "make verbose" to see where things go wrong
 .PHONY: verbose
 verbose: verbose-el lyskom.elc

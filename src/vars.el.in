@@ -257,6 +257,13 @@ If it isn't a list and isn't nil the screen is cleared before all commands.
 
 This variable is stored in the LysKOM server.")
 
+(defvar kom-permissive-completion nil
+  "*If t, completion on logged-in persons will usually also include
+persons who are not logged in. Values other than t or nil are reserved
+for future use.
+
+This variable is stored in the LysKOM server.")
+
 (defvar kom-membership-default-priority 100
   "*Default priority when joining a new conference.
 If a valid priority then new conferences are read with this priority. 
@@ -634,7 +641,8 @@ This variable is not saved in the LysKOM server.")
 
 
 (defconst lyskom-elisp-variables
-  '(kom-bury-buffers
+  '(kom-permissive-completion
+    kom-bury-buffers
     kom-ding-on-personal-messages
     kom-ding-on-group-messages
     kom-ding-on-common-messages

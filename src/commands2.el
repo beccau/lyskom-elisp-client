@@ -422,8 +422,11 @@ otherwise: the conference is read with lyskom-completing-read."
 		    (lyskom-read-conf-no
 		     (format (lyskom-get-string 'who-to-send-message-to)
 			     (lyskom-get-string 'everybody))
-		     '(all) t
+                     (if kom-permissive-completion
+                         '(all)
+                       '(login conf))
 		     ;; Initial string:
+                     t
 		     (cond
 		      ((eq kom-default-message-recipient 'everybody) nil)
 
@@ -440,7 +443,7 @@ otherwise: the conference is read with lyskom-completing-read."
 		      (t 
 		       (if lyskom-last-personal-message-sender
 			   (cons lyskom-last-personal-message-sender 0)
-			 ""))) t))))
+			 "")))))))
     (if (zerop target)
 	(lyskom-insert (lyskom-get-string 'message-all-info))
       (lyskom-format-insert 'message-recipient-info target))

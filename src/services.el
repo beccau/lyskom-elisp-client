@@ -891,7 +891,7 @@ or get-text-stat."
 		  (memq (process-status lyskom-proc) '(open run))
 		  (not lyskom-quit-flag))
 ;;        (if (input-pending-p)
-;;            (execute-kbd-macro (read-key-sequence ""))
+;;            (execute-kbd-macro (read-key-sequence "")))
         (accept-process-output nil lyskom-apo-timeout-s lyskom-apo-timeout-ms))
       (if (or lyskom-quit-flag quit-flag)
 	  (progn
