@@ -34,7 +34,6 @@
 ;;;; Authors: Linus Tolke and Inge Wallin
 ;;;;
 
-
 (setq lyskom-clientversion-long 
       (concat lyskom-clientversion-long
 	      "$Id$\n"))

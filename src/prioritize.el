@@ -90,8 +90,6 @@ to move conferences and \\[kom-prioritize-set-priority] to alter the priority."
       (make-local-variable 'lyskom-prioritize-buffer)
       (make-local-variable 'lyskom-prioritize-stack)
       (make-local-variable 'lyskom-pers-no)
-      (make-local-variable 'kom-buffer)
-      (setq kom-buffer buffer)
       (setq lyskom-prioritize-buffer buffer)
       (setq lyskom-prioritize-stack nil)
       (setq lyskom-pers-no pers-no)

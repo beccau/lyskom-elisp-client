@@ -41,6 +41,14 @@
 ;;; 
 
 
+;;; NOTE NOTE NOTE NOTE NOTE
+;;;
+;;; This package has been slightly modified in the following section:
+
+
+(defvar newtext)
+(defvar string)
+
 ;;; Code:
 
 (provide 'string)
