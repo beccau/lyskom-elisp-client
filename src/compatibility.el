@@ -300,8 +300,26 @@ KEYS should be a string in the format used for saving keyboard macros
 
 (lyskom-function-alias frame-property (frame property &optional default)
   (or (cdr (assq property (frame-parameters frame))) default))
-(lyskom-function-alias face-background (face) nil)
-(lyskom-function-alias face-foreground (face) nil)
+
+
+(defun lyskom-face-background (face)
+  "Call face-background and return a string with the name or nil."
+  (let ((f (face-background face nil)))
+    (cond ((stringp f) f)
+	  ((and (fboundp 'color-specifier-p) 
+		(color-specifier-p f))
+		(color-name f)))))
+
+(defun lyskom-face-foreground (face)
+  "Call face-foreground and return a string with the name or nil."
+  (let ((f (face-foreground face nil)))
+    (cond ((stringp f) f)
+	  ((and (fboundp 'color-specifier-p) 
+		(color-specifier-p f))
+		(color-name f)))))
+
+
+
 (lyskom-function-alias find-face (face) (and (facep face) face))
 
 (defun lyskom-make-face (name temporary)
