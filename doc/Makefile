@@ -24,8 +24,8 @@
 #
 # If you edit this, make sure it works afterwards also. /Linus
 
-include Topdir.make
-include $(TOPDIR)/scripts/import.make
+RM = rm
+GENERIC-CLEAN = core
 
 elisp-client: elisp-client.latexinfo
 	emacs -batch -l /usr/local/lib/elisp/latexinfo-mode \
