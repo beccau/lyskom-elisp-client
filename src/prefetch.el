@@ -499,7 +499,7 @@ Put the requests on QUEUE."
     (lyskom-add-membership-to-membership membership)
     (while list
       (lyskom-prefetch-map (membership->conf-no (car list))
-			   (membership->last-text-read (car list))
+			   (1+ (membership->last-text-read (car list)))
 			   queue)
       (setq list (cdr list)))
     (if (and (numberp lyskom-membership-is-read)
