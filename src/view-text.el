@@ -106,7 +106,7 @@ lyskom-reading-list to read the comments to this."
            (setq end (point-max))
 
            (if (and (null filter)
-                    (not (face-equal 'kom-first-line-face 'default)))
+                    (not (lyskom-face-default-p 'kom-first-line-face)))
                (add-text-properties start end '(face kom-first-line-face)))
 
 		   ;; All recipients and other header lines.
