@@ -544,7 +544,6 @@ to see, set of call."
   (run-hooks 'lyskom-mode-hook)
   (lyskom-tell-phrases-validate))
 
-
 (defun lyskom-clear-vars ()
   "Set up buffer-local vars."
   (let ((proc lyskom-proc)

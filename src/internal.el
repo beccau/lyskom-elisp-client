@@ -529,35 +529,32 @@ RUN ->      call function. Delete. Not allowed inside COLLECT/USE."
 PENDING is an entry of the list as described in documentation for the variable
 lyskom-call-data. The car on the list must be a PARSED:
 	('PARSED RESULT HANDLER HANDLER-DATA)"
-  (setq inhibit-quit nil)
-  (condition-case error
-      (if (car (cdr (cdr pending)))
-	  (apply (car (cdr (cdr pending))) ;Handler
-		 (car (cdr pending))	;Result
-		 (car (cdr (cdr (cdr pending)))))) ;Handler-data
-    (quit (beep)))
-  (setq inhibit-quit t))
+  (let ((inhibit-quit nil))
+    (condition-case error
+        (if (car (cdr (cdr pending)))
+            (apply (car (cdr (cdr pending))) ;Handler
+                   (car (cdr pending))	;Result
+                   (car (cdr (cdr (cdr pending)))))) ;Handler-data
+      (quit (beep)))))
 
 (defun lyskom-apply-multi-handler (pending result-list)
   "Apply a handler for a lyskom-collect - lyskom-use construct."
-  (setq inhibit-quit nil)
-  (condition-case error
-      (apply (car (cdr pending))	;Multi-handler
-	     (nconc result-list
-		    (car (cdr (cdr pending))))) ;Multi-handler-data
-    (quit (beep)))
-  (setq inhibit-quit t))
+  (let ((inhibit-quit nil))
+    (condition-case error
+        (apply (car (cdr pending))	;Multi-handler
+               (nconc result-list
+                      (car (cdr (cdr pending))))) ;Multi-handler-data
+      (quit (beep)))))
 
 
 (defun lyskom-apply-multi-list-handler (pending result-list)
   "Apply a handler for a lyskom-collect - lyskom-list-use construct."
-  (setq inhibit-quit nil)
-  (condition-case error
-      (apply (car (cdr pending))	;Multi-handler
-	     (cons result-list
-		   (car (cdr (cdr pending))))) ;Multi-handler-data
-    (quit (beep)))
-  (setq inhibit-quit t))
+  (let ((inhibit-quit nil))
+    (condition-case error
+        (apply (car (cdr pending))	;Multi-handler
+               (cons result-list
+                     (car (cdr (cdr pending))))) ;Multi-handler-data
+      (quit (beep)))))
     
 (defun lyskom-apply-function (pending)
   (setcar pending 'HALTED)

@@ -774,7 +774,7 @@ or get-text-stat."
 ;;        (if (input-pending-p)
 ;;            (execute-kbd-macro (read-key-sequence ""))
         (accept-process-output nil lyskom-apo-timeout-s lyskom-apo-timeout-ms))
-      (if lyskom-quit-flag
+      (if (or lyskom-quit-flag quit-flag)
 	  (progn
 	    (setq lyskom-quit-flag nil)
 	    (lyskom-insert-before-prompt (lyskom-get-string 'interrupted))
@@ -793,7 +793,7 @@ or get-text-stat."
       (while (and (eq lyskom-blocking-return 'not-yet-gotten)
 		  (not lyskom-quit-flag))
 	(accept-process-output nil lyskom-apo-timeout-s lyskom-apo-timeout-ms))
-      (if lyskom-quit-flag
+      (if (or lyskom-quit-flag quit-flag)
 	  (progn
 	    (lyskom-insert-before-prompt (lyskom-get-string 'interrupted))
 	    (signal 'quit nil)))

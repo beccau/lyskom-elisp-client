@@ -533,9 +533,11 @@ text is a member of some recipient of this text."
                        (lyskom-list-use 'sending
                                         (function
                                          (lambda (x)
-                                           (setq author-is-member
-                                                 (memq nil
-                                                       (mapcar 'not x))))))
+                                           (if (boundp author-is-member)
+                                               (setq author-is-member
+                                                     (memq 
+                                                      nil
+                                                      (mapcar 'not x)))))))
                        (lyskom-wait-queue 'sending)
                        (if (and (null author-is-member)
                                 (lyskom-j-or-n-p
