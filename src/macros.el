@@ -245,17 +245,6 @@ All the forms in BIND-LIST are evaluated before and symbols are bound."
                                lyskom-compatibility-definitions
                                ", ")))))))
 
-;;; ================================================================
-;;;         Faces
-
-(defmacro lyskom-make-face (name &rest body)
-  (` (if (memq (, name) (face-list))
-	 nil
-       (,@ body))))
-
-(put 'lyskom-make-face 'lisp-indent-function 1)
-
-
 ;;; ============================================================
 ;;; Keymap handling
 ;;;

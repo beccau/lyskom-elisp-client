@@ -356,6 +356,17 @@ property and a property with the value nil."
 (lyskom-provide-function reset-face (face &optional locale tag-set exact-p)
   )
 
+(lyskom-provide-function face-background-name (face)
+  (face-background face))
+
+(lyskom-provide-function find-face (face)
+  (and (facep face) face))
+
+(defun lyskom-make-face (name temporary)
+  "Like make-face in XEmacs"
+  (lyskom-xemacs-or-gnu (make-face name nil temporary)
+                        (make-face name)))
+
 
 ;;; ======================================================================
 ;;; Event stuff

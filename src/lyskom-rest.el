@@ -214,6 +214,7 @@ If the optional argument REFETCH is non-nil, all caches are cleared and
                                          (end-of-line)
                                          (forward-char 1)
                                          (point)))))
+           (set-extent-priority overlay 1000)
            (set-extent-face overlay 'kom-mark-face)
            (add-timeout 2 
                         'delete-extent
@@ -225,6 +226,7 @@ If the optional argument REFETCH is non-nil, all caches are cleared and
                                          (forward-char 1)
                                          (point)))))
            (overlay-put overlay 'face 'kom-mark-face)
+           (overlay-put overlay 'priority 1000)
            (run-at-time 2 nil
                         'delete-overlay
                         overlay))))))
