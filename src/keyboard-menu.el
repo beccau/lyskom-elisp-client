@@ -152,9 +152,9 @@ same element's cdr."
                               start end)))
              (goto-char pos)
              (lyskom-xemacs-or-gnu
-              (set-extent-face lyskom-keyboard-menu-overlay 'kom-mark-face)
+              (set-extent-face lyskom-keyboard-menu-overlay kom-mark-face)
               (overlay-put lyskom-keyboard-menu-overlay
-                           'face 'kom-mark-face))))
+                           'face kom-mark-face))))
     (save-excursion
       (unless (pos-visible-in-window-p pos)
         (recenter)))))

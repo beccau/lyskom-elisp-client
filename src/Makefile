@@ -70,6 +70,7 @@ LANGUAGE-EL := $(LANGUAGES:=-strings.el) $(LANGUAGES:=-help.el)
 # Finally, other source files.
 SOURCES	 = 	komtypes.el \
 		clienttypes.el \
+		faces.el \
 		deferred-insert.el \
 		utilities.el \
 		completing-read.el \

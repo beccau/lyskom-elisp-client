@@ -1817,13 +1817,6 @@ giving the command \"Save options\".\n\n")
     (keyboard-cancel . "Cancel")
     (keyboard-menu-help . "(choose: C-n, C-p; confirm: RET)")
     (customize-help . "See the beginning of the buffer for more information")
-    (missing-faces . "\
-Your text face scheme \"%#1s\" is missing the following faces:
-
-    %#2s
-
-Using the default face in place of these faces.
-")
 
     (no-mule-warning . "\
 

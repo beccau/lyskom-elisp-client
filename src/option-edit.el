@@ -426,7 +426,7 @@ customize buffer but do not save them to the server."
                (erase-buffer))
              (use-local-map lyskom-customize-map)
              (condition-case nil
-                 (lyskom-copy-face 'kom-active-face 'widget-button-face)
+                 (lyskom-copy-face kom-active-face 'widget-button-face)
                (error nil))
              (mapcar 'lyskom-custom-insert lyskom-customize-buffer-format)
              (widget-setup)

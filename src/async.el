@@ -376,12 +376,12 @@ according to the value of FLAG."
       (if conf-stat
           (lyskom-format-insert-before-prompt 'has-entered-r conf-stat
                                               (and kom-text-properties
-                                                   '(face kom-presence-face))
+                                                   `(face ,kom-presence-face))
                                               server)
         (lyskom-format-insert-before-prompt 'has-entered-r
                                             (lyskom-get-string 'unknown-person)
                                             (and kom-text-properties
-                                                 '(face kom-presence-face))
+                                                 `(face ,kom-presence-face))
                                             server))))))
 
 
@@ -407,12 +407,12 @@ according to the value of FLAG."
     (if conf-stat
 	(lyskom-format-insert-before-prompt 'has-left-r conf-stat
 					    (and kom-text-properties
-						 '(face kom-presence-face))
+						 `(face ,kom-presence-face))
                                             server)
       (lyskom-format-insert-before-prompt 'has-left-r
 					  (lyskom-get-string 'unknown-person)
 					  (and kom-text-properties
-					       '(face kom-presence-face))
+					       `(face ,kom-presence-face))
                                           server))))))
 
 
@@ -533,9 +533,9 @@ Non-nil NOBEEP means don't beep."
                           message
                           when
                           (when kom-async-highlight-dashed-lines
-                            '(face kom-async-dashed-lines-face))
+                            `(face ,kom-async-dashed-lines-face))
                           (when kom-async-highlight-text-body
-                            '(face kom-async-text-body-face))))
+                            `(face ,kom-async-text-body-face))))
           ((= (conf-stat->conf-no recipient) lyskom-pers-no) ; Private
            (if (not nobeep) (lyskom-beep kom-ding-on-personal-messages sender))
            (lyskom-format (lyskom-get-string-sol 'message-from)
@@ -546,9 +546,9 @@ Non-nil NOBEEP means don't beep."
                           message
                           when
                           (when kom-async-highlight-dashed-lines
-                            '(face kom-async-dashed-lines-face))
+                            `(face ,kom-async-dashed-lines-face))
                           (when kom-async-highlight-text-body
-                            '(face kom-async-text-body-face))))
+                            `(face ,kom-async-text-body-face))))
           (t                            ; Group message
            (if (not nobeep) (lyskom-beep kom-ding-on-group-messages recipient))
            (lyskom-format (lyskom-get-string-sol 'message-from-to)
@@ -563,9 +563,9 @@ Non-nil NOBEEP means don't beep."
                            (t (lyskom-get-string 'unknown)))
                           when
                           (when kom-async-highlight-dashed-lines
-                            '(face kom-async-dashed-lines-face))
+                            `(face ,kom-async-dashed-lines-face))
                           (when kom-async-highlight-text-body
-                            '(face kom-async-text-body-face)))))))
+                            `(face ,kom-async-text-body-face)))))))
 
 
   

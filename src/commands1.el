@@ -135,7 +135,7 @@
                                                               num-marks))))))
                      (or (eq 0 num-comments)
                          (progn (lyskom-format-insert "%#1@%#2t\n" 
-                                                      '(face kom-warning-face)
+                                                      `(face ,kom-warning-face)
                                                       (lyskom-get-string 'delete-commented-text-help))
                                 (lyskom-beep t)
                                 (and (lyskom-j-or-n-p

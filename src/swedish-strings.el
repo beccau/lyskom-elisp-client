@@ -1836,14 +1836,6 @@ ge kommandot \"Spara variabler\".\n\n")
     (keyboard-menu-help . "(välj: C-n, C-p; bekräfta: RET)")
     (customize-help . "Se början av bufferten för mer information")
 
-    (missing-faces . "\
-Ditt teckensnittsschema \"%#1s\" saknar följande inställningar:
-
-    %#2s
-
-Använder standardteckensnittet för dessa inställningar.
-")
-
     (no-mule-warning . "\
 
 %#1@Du har stödet för multibytetecken (MULE) avslaget i emacs. Detta beror
