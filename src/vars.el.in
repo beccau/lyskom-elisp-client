@@ -588,6 +588,10 @@ to call."
   "*List of recipients you do not want group messages to."
   server)
 
+(def-kom-var kom-show-personal-message-date t
+  "*Show date on personal messages is non-nil."
+  server)
+
 (def-kom-var kom-default-message-recipient 'group
   "*Determines default recipient of personal messages.
 

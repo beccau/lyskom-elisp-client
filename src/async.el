@@ -475,8 +475,9 @@ Non-nil NOBEEP means don't beep."
   (let ((lyskom-last-text-format-flags nil))
     (if (null when)
         (setq when (current-time-string)))
-    (if (not (string= (substring when 0 10)
-                      (substring (current-time-string) 0 10)))
+    (if (or kom-show-personal-message-date
+            (not (string= (substring when 0 10)
+                          (substring (current-time-string) 0 10))))
         (setq when (substring when 4 19))
       (setq when (substring when 11 19)))
 

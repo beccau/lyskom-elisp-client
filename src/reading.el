@@ -69,7 +69,7 @@ also means modifying the lyskom-reading-list. The zero text-nos are skipped."
       (set-membership->position (car mship) num)
       (setq num (1+ num) mship (cdr mship)))
   ;; FIXME: If something changed, tell the server.
-  (lyskom-sort-to-do-list)))
+    (lyskom-sort-to-do-list)))
 
 (defun lyskom-add-memberships-to-membership (memberships)
   "Adds a newly fetched MEMBERSHIP-PART to the list in lyskom-membership.
