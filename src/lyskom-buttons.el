@@ -318,10 +318,11 @@ FACE is the default text face for the button."
 		       'lyskom-button-arg arg
 		       'lyskom-buffer lyskom-buffer)))))
 
-    (if the-hint
-        (cons 'lyskom-button-hint
-              (cons the-hint props))
-      props)))
+    (append (list 'rear-nonsticky t)
+	    (if the-hint
+		(cons 'lyskom-button-hint
+		      (cons the-hint props))
+	      props))))
       
         
            
