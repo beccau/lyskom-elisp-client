@@ -708,8 +708,8 @@ The strings buffered are printed before the prompt by lyskom-print-prompt."
 Args: FORMAT-STRING &rest ARGS"
   (let ((str (apply 'format format-string args)))
     (if kom-emacs-knows-iso-8859-1
-	(message str)
-      (message (iso-8859-1-to-swascii str)))))
+	(message "%s" str)
+      (message "%s" (iso-8859-1-to-swascii str)))))
 
 
 (defun lyskom-error (format-string &rest args)
