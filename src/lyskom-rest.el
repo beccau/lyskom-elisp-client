@@ -2203,7 +2203,8 @@ Deferred insertions are not supported."
          (setq start (1- (match-end 0)))))))
 
 (defun lyskom-format-plaintext-fonts (text)
-  (lyskom-format-plaintext-fonts-body))
+  (when kom-fontify-text
+    (lyskom-format-plaintext-fonts-body)))
 
 
 (defun lyskom-signal-reformatted-text (how)

@@ -4311,6 +4311,14 @@ ta fram menyer.")
   Om den här inställningen är påslagen så kommer kommandona \"Lista
   nya möten\" och \"Lista nya personer\" automatiskt markera nya
   möten och personer som kända.")
+    (kom-text-properties-doc . "\
+  Om den här inställningen är på så kommer klienten att använda olika
+  typsnitt och färger till olika saker. Till exempel kommer textnummer
+  och annat man kan klicka på att visas med en avvikande färg.")
+    (kom-fontify-text-doc . "\
+  Om den här inställningen är på så kommer fet och kursiv stil att
+  användas i inläggstext. Till exempel så kommer ord och fraser
+  omgivna av understrykningstecken att visas med kursiv text.")
 
     ;;
     ;; Tags for variables
@@ -4519,6 +4527,8 @@ ta fram menyer.")
     (kom-highlight-conferences-tag . "Färgläggning av namn:")
     (kom-netscape-variant-tag . "Var ska Netscape/Mozilla öppna URLer:")
     (kom-auto-confirm-new-conferences-tag . "Markera alltid nya möten och personer som kända:")
+    (kom-text-properties-tag . "Använd typsnitt och färger:")
+    (kom-fontify-text-tag . "Visa fetstil och kursiv text i inlägg:")
     )
 )
 

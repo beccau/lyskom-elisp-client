@@ -215,6 +215,8 @@
     [kom-show-imported-importer]
     [kom-show-imported-external-recipients]
     [kom-show-imported-envelope-sender]
+    [kom-text-properties]
+    [kom-fontify-text]
     [kom-smileys]
     [kom-w3-simplify-body]
     [kom-format-html-authors]
@@ -902,6 +904,8 @@ All key bindings:
                                    (const (new-window-netscape new-window))
                                    (const (new-tab-netscape new-tab)))))
     (kom-auto-confirm-new-conferences (toggle (yes no)))
+    (kom-text-properties (toggle (yes no)))
+    (kom-fontify-text (toggle (yes no)))
 ))
 
 (defvar lyskom-widget-functions 
