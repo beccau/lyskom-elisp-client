@@ -1068,6 +1068,15 @@ Also see the function \"lyskom-add-button-action\"."
   "*If non-nil, show the external recipients to an imported text."
   server)
 
+(def-kom-var kom-complete-numbers-before-names t
+  "*If non-nil, reading conference and user names accepts the special 
+forms ``m 4711'' or ``p 42'' as numeric references to conference 4711
+and person 42 instead of trying to look for an object with a matching
+name. If nil, any name matching the input will be preferred to a
+numeric reference."
+  server)
+
+
 (def-kom-var kom-mercial nil
   "*When the user has seen all texts and has reached the view-time prompt,
 this string is used as the argument to lyskom-tell-server.

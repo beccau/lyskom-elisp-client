@@ -354,7 +354,13 @@ function work as a name-to-conf-stat translator."
                                                           login-list
                                                           candidate-list)))
 
-          (cond ((= (length result-list) 1)
+          (cond ((and kom-complete-numbers-before-names
+                      specials)
+                 (lyskom-read-conf-lookup-specials string
+                                                   predicate
+                                                   login-list
+                                                   candidate-list))
+                ((= (length result-list) 1)
                  (car result-list))
                 ((and (> (length result-list) 1)
                       (lyskom-completing-member string names))
