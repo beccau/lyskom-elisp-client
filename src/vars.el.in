@@ -278,6 +278,11 @@ nil                 nil                         \"(%n) %f\"
 
 
 
+(def-kom-var kom-show-creating-software nil
+  "*If non-nil then show the creating software of each text, if specitfied."
+  server
+  inherited)
+
 (def-kom-var kom-show-author-at-end t
   "*If non-nil then the author will be shown at the end of each text."
   server
