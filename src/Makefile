@@ -313,7 +313,7 @@ DEBIANCLIENTVERSIONSUFFIX = 1
 # and when you're the only one who'll use the package and you're not
 # really the maintainer you might want to set this to something like
 # '-us -uc' and perhaps -rfakeroot aswell.
-DPKG_BUILDPACKAGE_OPTIONS = ''
+DPKG_BUILDPACKAGE_OPTIONS =
 
 DEBIANCLIENTVERSION := $(subst -,.,$(CLIENTVERSION))
 
