@@ -85,6 +85,7 @@ on how to do this.")
     (presentation-subject . "%#1s")
     (presentation-form . "Name:\t\nAddress:\t\n\t\nTelephone:
 Email-address:\n\nOther:\t")
+    (presentation-help . "You are writing your presentation.\n")
     (not-present-anywhere . "Not in any conference.")
 
 
@@ -176,7 +177,7 @@ Email-address:\n\nOther:\t")
 
     (who-to-remove-motd-for . "Remove note from the door of who/what: ")
 
-    (conf-all-read . "You have seen all the articles in this conference.\n")
+    (conf-all-read . "%#1s - no unread articles.\n")
     (no-in-conf . "You are not present in any conference.\n")
 
     (search-for-pers . "Enter search key (RETURN for all users) ")
