@@ -171,8 +171,9 @@ If there is no active area, then do something else."
   
 (defun kom-mouse-null (event)
   "Do nothing."
+  (interactive "@e")
   ;; This is here to pervent unwanted events when clicking mouse-3
-  (interactive "e"))
+  )
 
 (defun lyskom-make-button-menu (title entries buf arg text)
   "Create a menu keymap from a list of button actions."

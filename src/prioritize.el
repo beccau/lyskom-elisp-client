@@ -74,8 +74,8 @@
 ;;; Data types
 ;;;
 
-(defun make-prioritize-entry (prio conf-stat)
-  (vector prio conf-stat nil nil))
+(defun make-prioritize-entry (prio conf-stat membership)
+  (vector prio conf-stat nil nil membership))
 
 (defun prioritize-entry->priority (el)
   (aref el 0))
@@ -89,6 +89,9 @@
 (defun prioritize-entry->selected (el)
   (aref el 2))
 
+(defun prioritize-entry->membership (el)
+  (aref el 3))
+
 (defun set-prioritize-entry->priority (el prio)
   (aset el 0 prio))
 
@@ -97,6 +100,9 @@
 
 (defun set-prioritize-entry->selected (el marks)
   (aset el 2 marks))
+
+(defun set-prioritize-entry->membership (el mship)
+  (aset el 3 mship))
 
 
 
@@ -241,7 +247,8 @@
                        (make-prioritize-entry
                         (membership->priority membership)
                         (blocking-do 'get-conf-stat
-                                     (membership->conf-no membership)))
+                                     (membership->conf-no membership))
+                        membership)
                        lyskom-prioritize-entry-list))
                 (goto-line (+ no lyskom-prioritize-header-lines))
                 (let ((buffer-read-only nil))
@@ -746,12 +753,13 @@ of conferences you are a member of."
 
 
 (defun lyskom-prioritize-handle-get-conf-stat (conf-stat collector)
-  (let ((tmp (make-prioritize-entry
-              (membership->priority 
-               (lyskom-get-membership 
-                (conf-stat->conf-no 
-                 conf-stat)))
-              conf-stat)))
+  (let* ((membership (lyskom-get-membership
+                      (conf-stat->conf-no conf-stat)))
+         (tmp (make-prioritize-entry
+               (membership->priority 
+                membership)
+               conf-stat
+               membership)))
     (collector-push tmp collector)))
 
 
@@ -851,7 +859,9 @@ only tell server about that entry."
                                     conf-no
                                     lyskom-pers-no
                                     (prioritize-entry->priority entry)
-                                    entry-number))))))
+                                    entry-number
+                                    (membership->type
+                                     (prioritize-entry->membership entry))))))))
                  
       
 
