@@ -379,8 +379,10 @@ and you have finished reading. Please come back later.
     (search-for-pers . "Enter search key (RETURN for all users): ")
     (search-for-conf . "Enter search key (RETURN for all conferences): ")
     (search-re . "Enter search regexp: ")
-    (include-persons . "Search among persons? ")
-    (include-conferences . "Search among conferences? ")
+    (search-re-for-what . "What do you want to search for? ")
+    (search-re-persons . "ppersons")
+    (search-re-confs . "cconferences")
+    (search-re-all . "bboth")
 
     (no-matching-confs . "No conferences match \"%#1s\".\n")
     (no-matching-perss . "No persons match \"%#1s\".\n")
@@ -1193,6 +1195,8 @@ You should set it to a better value.\n")
     (j-or-n-nag . "Answer y or n. ")
     (j-or-n . "(y or n) ")
     (y-instring . "yY ")
+
+    (a-or-b-or-c-nag . "Pleas press a valid key. ")
 
     (person-does-not-exist . "User %#1d (does not exist).")
     (conference-does-not-exist . "Conference %#1d (does not exist).")
