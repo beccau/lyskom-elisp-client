@@ -1072,12 +1072,13 @@ CALL-INFO is destructively changed to
     (set-buffer buffer)
     (let* ((kom-queue (cdr (assq ref-no lyskom-pending-calls)))
 	   (call-info (lyskom-locate-ref-no kom-queue ref-no))
-	   errno)
+	   errno err-stat)
       (set-buffer lyskom-unparsed-buffer)
       (setq errno (lyskom-parse-num))
-      (lyskom-parse-num)		;Skip ref_no.
+      (setq err-stat (lyskom-parse-num))		;Skip ref_no.
       (set-buffer buffer)
       (setq lyskom-errno errno)
+      (setq lyskom-err-stat err-stat)
       (setq lyskom-pending-calls
 	    (lyskom-assoc-dremove ref-no lyskom-pending-calls))
       (lyskom-decrease-pending-calls)

@@ -294,12 +294,19 @@ lyskom-reading-list."
 		       (not (lyskom-text-read-p text-stat))))
 	      (setq comments (cons no comments)))))
       (if comments
-	  (read-list-enter-read-info
-	   (lyskom-create-read-info (if review-tree 'REVIEW-TREE 'COMM-IN)
-				    conf-stat priority
-				    (lyskom-create-text-list comments)
-				    (text-stat->text-no text-stat))
-	   lyskom-reading-list t))
+          (if review-tree
+              (lyskom-review-enter-read-info
+               (lyskom-create-read-info 'REVIEW-TREE
+                                        conf-stat priority
+                                        (lyskom-create-text-list comments)
+                                        (text-stat->text-no text-stat)) t)
+            (read-list-enter-read-info
+             (lyskom-create-read-info 'COMM-IN
+                                      conf-stat priority
+                                      (lyskom-create-text-list comments)
+                                      (text-stat->text-no text-stat))
+             lyskom-reading-list t)))
+
       ;; Find the footnotes that we should read and enter them into
       ;; the read-list. A slight trick is to increase the priority so
       ;; that they will be read first.

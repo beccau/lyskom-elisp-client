@@ -1054,6 +1054,7 @@ Users are encouraged to use their best sense of humor."
     kom-status-person
     kom-status-conf
     kom-add-self
+    kom-change-priority
     kom-list-summary
     kom-sub-self
     kom-quit
@@ -1276,6 +1277,10 @@ This is not buffer-local.")
 
 (def-kom-var lyskom-errno nil
   "Errno of last lyskom error."
+  local)
+
+(def-kom-var lyskom-err-stat nil
+  "Err-stat of last lyskom error."
   local)
 
 (def-kom-var lyskom-parse-pos nil
