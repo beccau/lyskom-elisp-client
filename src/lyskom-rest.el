@@ -748,7 +748,9 @@ The strings buffered are printed before the prompt by lyskom-update-prompt."
       (if (and window
 	       (not (pos-visible-in-window-p (point) window)))
 	  ;; This mease that the prompt has been pushed off the bottom
-	  (recenter -1))))))
+	  (save-selected-window
+	    (select-window window)
+	    (recenter -1)))))))
       
 
 (defun lyskom-message (format-string &rest args)
