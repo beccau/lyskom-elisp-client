@@ -749,7 +749,9 @@ send. If DONTSHOW is non-nil, don't display the sent message."
 
 
 (def-kom-command kom-list-sessions ()
-  "List current LysKOM sessions and unread messages for each sessions."
+  "List current LysKOM sessions and unread messages for each session.
+
+See `kom-session-nickname' for a setting that affects display."
   (interactive)
   (let ((total-letters 0)
 	(total-texts 0)
