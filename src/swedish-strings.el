@@ -1088,6 +1088,10 @@ Uppkopplad sedan %#8s%#9s")
     (need-library . "Paketet \"%#1s\" behövs för att utföra detta kommando.\n")
     (calc-expression . "Uttryck: ")
 
+    (do-send-anonymous . "Skicka in texten anonymt? ")
+    (anonymous . "anonym")
+    (Anonymous . "Anonym")
+
     ;; From aux-items.el
 
     (content-type-aux . "Innehållstyp: %#1s")
@@ -2734,7 +2738,8 @@ i servern. Annars sparas det i din .emacs.")
    (kom-tell-review		. "Återser.")
    (kom-tell-change-name       . "Ändrar sitt namn till något annat.")
    (kom-tell-change-supervisor . "Ändrar organisatör för något.")
-   (kom-tell-next-lyskom       . "Hoppar till ett annat LysKOM.")))
+   (kom-tell-next-lyskom       . "Hoppar till ett annat LysKOM.")
+   (kom-tell-is-anonymous      . "Är hemlighetsfull")))
 
 (if (and (boundp 'kom-tell-phrases)
          kom-tell-phrases)

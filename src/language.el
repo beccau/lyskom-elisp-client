@@ -164,6 +164,11 @@ create. ALIST is a mapping from symbols to strings."
 
 (put 'lyskom-language-strings 'lisp-indent-function 2)
 
+(defsubst lyskom-tell-string (key)
+  "Retrieve the phrase indexed by the key from the kom-tell-phrases
+assoc list."
+  (lyskom-get-string key 'kom-tell-phrases))
+
 (defsubst lyskom-get-string-internal (symbol category)
     (cdr (assq lyskom-language (get symbol category))))
 

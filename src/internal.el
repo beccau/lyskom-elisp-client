@@ -438,7 +438,7 @@ is sent with each packet. If STRING is longer it is splitted."
      process
      (progn
        (if lyskom-debug-communications-to-buffer
-	   (lyskom-debug-insert process "-> " string))
+	   (lyskom-debug-insert process ">>>>>> " string))
        string)))
    (t
     (let ((i 0))
@@ -457,8 +457,7 @@ is sent with each packet. If STRING is longer it is splitted."
 		   (goto-char (point-max))
 		   (insert "\n"
 			   (format "%s" process)
-			   "-> "
-                           string))
+			   (concat ">>>>>> " string)))
 		 (set-buffer (process-buffer process))))
 	   string))
 	(setq i (+ i lyskom-max-packet-size)))))))
