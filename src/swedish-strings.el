@@ -361,6 +361,7 @@ du har l\344st klart allting. Kom tillbaks senare.
     (add-comment-to . "Adderar text %#1n som kommentar till text %#2n...")
     (sub-comment-to . "Subtraherar text %#1n som kommentar till text %#2n...")
     (comment-keep-recpt-p ."Ska %#1s vara mottagare? ")
+    (matching-regexp . "M\366ten/personer som matchar '%#1s'\n")
 
     ; From commands2.el:
 
@@ -928,6 +929,7 @@ Text:
     (kom-list-conferences 	"Lista m\366ten") 
     (kom-list-persons		"Lista personer")
     (kom-list-news              "Lista nyheter")
+    (kom-list-re                "Lista (med) regexpar")
     (kom-membership		"Lista medlemsskap")
     ;; (kom-list-marks		"Lista markeringar") 
     (kom-postpone		"Uppskjuta l\344sning")
@@ -1150,6 +1152,7 @@ Cf. paragraph-start.")
   (define-key lyskom-mode-map "lm" 'kom-list-conferences)
   (define-key lyskom-mode-map "ln" 'kom-list-news)
   (define-key lyskom-mode-map "lp" 'kom-list-persons)
+  (define-key lyskom-mode-map "lr" 'kom-list-re)
   (define-key lyskom-mode-map "ls" 'kom-membership)
   (define-key lyskom-mode-map "l{" 'kom-list-summary)
   (define-key lyskom-mode-map "l[" 'kom-list-summary)
