@@ -282,6 +282,26 @@ this function shall be with current-buffer the BUFFER."
                                     pers-no
                                     old-user-area
                                     new-user-area)))))
+
+     ((eq msg-no 20)                    ; async-new-presentation
+      (let* ((conf-no (lyskom-parse-num))
+             (old-pres (lyskom-parse-num))
+             (new-pres (lyskom-parse-num)))
+        (lyskom-ignore old-pres)
+        (when (cache-get-conf-stat conf-no)
+          (set-conf-stat->presentation (cache-get-conf-stat conf-no)
+                                       new-pres)
+         (lp--maybe-update-entry-for-conf conf-no))))
+
+     ((eq msg-no 21)                    ; async-new-motd
+      (let* ((conf-no (lyskom-parse-num))
+             (old-motd (lyskom-parse-num))
+             (new-motd (lyskom-parse-num)))
+        (lyskom-ignore old-motd)
+        (when (cache-get-conf-stat conf-no)
+          (set-conf-stat->msg-of-day (cache-get-conf-stat conf-no)
+                                     new-motd))))
+
      (t
       (lyskom-skip-tokens tokens)))))
 

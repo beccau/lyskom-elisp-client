@@ -2382,7 +2382,7 @@ written a presentation.%]
         (recipient-no . "Recipient (number)")
         (recipient-re . "Recipient (regexp)")
         (text . "Contents")
-        (text . "Contents (regexp)")))
+        (text-re . "Contents (regexp)")))
 
 (lyskom-language-var local lyskom-filter-actions en
       '((skip-text . "Skip")

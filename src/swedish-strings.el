@@ -2412,7 +2412,7 @@ att upprepas då och då tills du har skrivit en presentation.%]
         (recipient-no . "Mottagare (nummer)")
         (recipient-re . "Mottagare (regexp)")
         (text . "Innehåll")
-        (text . "Innehåll (regexp)")))
+        (text-re . "Innehåll (regexp)")))
 
 (lyskom-language-var local lyskom-filter-actions sv
       '((skip-text . "Hoppa över")
