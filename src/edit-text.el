@@ -1382,8 +1382,43 @@ RECPT-TYPE is the type of recipient to add."
   (let ((item (lyskom-read-link)))
     (when item
       (insert item))))
-    
 
+
+
+(defun lyskom-read-link ()
+  "Query user about link type and value, and return the corresponding
+link as a string."
+  (let* ((type (lyskom-a-or-b-or-c-p 'link-type
+                                     '(abc-conference
+                                       abc-person
+                                       abc-text)
+                                     nil))
+         (obj nil))
+    (cond
+     ((eq type 'abc-text)
+      (let ((prompt 'which-text-to-link))
+        (while (null obj)
+          (setq obj (blocking-do 'get-text-stat
+                                 (lyskom-read-number prompt)))
+          (setq prompt 'which-text-to-link-err )))
+      (let* ((text-no (text-stat->text-no obj))
+             (text (blocking-do 'get-text text-no))
+	     (txt (text->decoded-text-mass text obj))
+	     (eos (string-match (regexp-quote "\n") txt))
+	     (subject (substring txt 0 eos)))
+	(format "<text %d: %s>" text-no subject)))
+     
+     ((eq type 'abc-conference)
+      (while (null obj)
+        (setq obj (lyskom-read-conf-stat 'which-conf-to-link '(conf) nil nil t)))
+      (format "<möte %d: %s>" (conf-stat->conf-no obj)
+			   (conf-stat->name obj)))
+
+     ((eq type 'abc-person)
+      (while (null obj)
+        (setq obj (lyskom-read-conf-stat 'which-pers-to-link '(pers) nil nil t)))
+      (format "<person %d: %s>" (conf-stat->conf-no obj)
+			   (conf-stat->name obj))))))
 
 
 (defun lyskom-edit-insert-aux-item (item)
