@@ -24,7 +24,10 @@
 #
 # $Id$
 # $Log$
-# Revision 35.3  1991/09/15 10:07:04  linus
+# Revision 35.4  1991/09/16 16:40:27  linus
+# alfa talar om att det är alfa i versionsnumret.
+#
+# Revision 35.3  1991/09/15  10:07:04  linus
 # Added copyright note
 #
 # Revision 35.2  1991/09/13  21:42:53  linus
@@ -63,7 +66,7 @@ PARTS-ELC = $(SRC-ELC)
 all: lyskom.elc
 
 alfa: lyskom.elc
-	install lyskom.elc /usr/local/src/2kom/lyskom.elc
+	sed 's/^\(.*defconst.*clientversion[^"]*\)"\([^"]*\)"/\1"\2.alfa"/' < lyskom.elc > /usr/local/src/2kom/lyskom.elc
 
 lyskom.elc: $(HEADER-ELC) $(PARTS-ELC)
 	cat $(HEADER-ELC) $(PARTS-ELC) > lyskom.elc
