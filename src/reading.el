@@ -53,12 +53,14 @@ also means modifying the lyskom-reading-list. The zero text-nos are skipped."
 		       (membership->priority 
 			(lyskom-member-p (conf-stat->conf-no conf-stat)))
 		       (lyskom-create-text-list
-			(apply 'append
-			       (mapcar
-				(function
-				 (lambda (k)
-				   (if (zerop k) nil (list k))))
-				list))))))
+			(delq 0 list)
+;;			(apply 'nconc
+;;			       (mapcar
+;;				(function
+;;				 (lambda (k)
+;;				   (if (zerop k) nil (list k))))
+;;				list))
+			))))
 	    (read-list-enter-read-info info lyskom-to-do-list)
 	    (setq list nil)))))))
 
