@@ -2147,7 +2147,8 @@ suitable for use as initial input in a magic minibuffer."
   (lyskom-ignore def)
   (lyskom-with-lyskom-minibuffer
    (lyskom-with-magic-minibuffer
-    (or (completing-read prompt table predicate require-match init hist) def))))
+    (let ((res (completing-read prompt table predicate require-match init hist)))
+      (if (or (null res) (equal res "")) def res)))))
 
 (defun lyskom-read-from-minibuffer (prompt 
                                     &optional initial-contents

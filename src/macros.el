@@ -333,6 +333,12 @@ the current buffer, and its value is copied from the LysKOM buffer."
                     (lyskom-assert-error "Assertion failed"))))
     (defsubst lyskom-assert (check &rest args) nil)))
 
+(eval-and-compile
+  (if lyskom-debug-compile
+      (defmacro lyskom-debug-forms (&rest forms)
+        `(progn ,@forms))
+    (defmacro lyskom-debug-forms (&rest forms))))
+
 ;;; ============================================================
 ;;; Local variables
 ;;;

@@ -122,4 +122,4 @@ run with your version of read-kbd-macro.
 
 
 (eval-and-compile 
-  (defvar lyskom-debug-compile (getenv "LYSKOM_DEBUG_COMPILE")))
+  (defvar lyskom-debug-compile (eval-when-compile (getenv "LYSKOM_DEBUG_COMPILE"))))

@@ -468,7 +468,7 @@ according to the value of FLAG."
       (not (zerop (minibuffer-depth)))))
 
 
-(defun lyskom-show-personal-message (sender recipient message 
+ (defun lyskom-show-personal-message (sender recipient message 
                                             &optional when nobeep)
   "Insert a personal message into the lyskom buffer.
 Args: SENDER: conf-stat for the person sending the message.
@@ -479,13 +479,12 @@ Args: SENDER: conf-stat for the person sending the message.
       NOBEEP: True means don't beep. No matter what."
   (lyskom-insert-personal-message sender recipient message when nobeep)
   (setq lyskom-last-personal-message-sender 
-        (if (stringp sender) sender (conf-stat->name sender)))
+        (if (stringp sender) sender (conf-stat->conf-no sender)))
   (setq lyskom-last-group-message-recipient 
         (if (and recipient
                  (not (eq 0 recipient))
-                 (not (eq (conf-stat->conf-no recipient)
-                          lyskom-pers-no)))
-            (conf-stat->name recipient)
+                 (not (eq (conf-stat->conf-no recipient) lyskom-pers-no)))
+            (conf-stat->conf-no recipient)
           nil))
   (run-hooks 'lyskom-personal-message-hook)
   (run-hooks 'kom-personal-message-hook))
