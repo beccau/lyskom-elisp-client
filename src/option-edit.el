@@ -67,6 +67,7 @@
     [kom-print-relative-dates]
     [kom-print-seconds-in-time-strings]
     "\n"
+    [kom-extended-status-information]
     [kom-auto-list-faqs]
     [kom-auto-review-faqs]
     "\n"
@@ -695,6 +696,7 @@ customize buffer but do not save them to the server."
                                                       :tag name) :indent 4))
     (kom-print-relative-dates (toggle (yes no)))
     (kom-print-seconds-in-time-strings (toggle (yes no)))
+    (kom-extended-status-information (toggle (yes no)))
 ))
 
 (defvar lyskom-widget-functions 

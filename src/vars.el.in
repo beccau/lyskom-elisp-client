@@ -101,6 +101,13 @@ are in the list.")
 
 ;;; User flags
 
+(def-kom-var kom-extended-status-information t
+  "*If t, list extended status information for all objects in LysKOM.
+Extended status information include such information as read FAQs.
+Values other than t or nil are reserved for future extensions."
+  server
+)
+
 (def-kom-var kom-auto-list-faqs t
   "*If non-nil, list unread FAQs when entering a conference or logging
 on to the server."
