@@ -240,7 +240,9 @@ chosen according to this"
       (setq lyskom-pending-commands (cdr lyskom-pending-commands))
       (if (symbolp command)
 	  (call-interactively command)
-	(eval command)))))
+	(eval command))))
+  (when lyskom-slow-mode
+    (buffer-enable-undo)))
 
 (provide 'lyskom-command)
 

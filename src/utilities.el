@@ -375,9 +375,8 @@ under XEmacs."
   "Set the LysKOM color and face scheme to SCHEME. Valid schemes are listed
 in lyskom-face-schemes."
   (let ((tmp (assoc scheme lyskom-face-schemes)))
-    ;; This test is NOT good
-    (if (and tmp (or (eq (console-type) 'x)
-		     (eq (console-type) 'win32)
+    ;; This test is NOT good, but now it's better...
+    (if (and tmp (or (not (eq (console-type) 'tty))
 		     (not (eq (device-class) 'mono))))
         (progn
           (mapcar 
