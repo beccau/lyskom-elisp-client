@@ -79,6 +79,7 @@
   (define-key lyskom-edit-mode-map "\C-ca" 'lyskom-edit-add-prefix)
   (define-key lyskom-edit-mode-map "\C-cam" 'kom-edit-add-recipient)
   (define-key lyskom-edit-mode-map "\C-cak" 'kom-edit-add-copy)
+  (define-key lyskom-edit-mode-map "\C-cae" 'kom-edit-add-copy)
   (define-key lyskom-edit-mode-map "\C-ca?" 'lyskom-help))
 
 
