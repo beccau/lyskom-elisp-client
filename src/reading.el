@@ -57,9 +57,8 @@ also means modifying the lyskom-reading-list. The zero text-nos are skipped."
 			       (mapcar
 				(function
 				 (lambda (k)
-				   (if (zerop k) nil k)))
-				list) 
-			       nil)))))
+				   (if (zerop k) nil (list k))))
+				list))))))
 	    (read-list-enter-read-info info lyskom-to-do-list)
 	    (setq list nil)))))))
 
