@@ -2454,12 +2454,11 @@ on one line."
 
  ;;; Author: Johan Sundström
 
-(def-kom-command kom-is-person-member-of-conference
-  (&optional pers-no &optional conf-no)
+(def-kom-command kom-is-person-member-of-conference (&optional pers-no conf-no)
   "Find out whether PERS-NO is a member of conference CONF-NO."
   (interactive)
   (let* ((pers-no
-          (or conf-no
+          (or pers-no
               (lyskom-read-conf-no (lyskom-get-string 'pers-to-check-mship-for)
                                    '(all) nil nil t)))
          (conf-no
