@@ -25,7 +25,7 @@
 ;;;; ================================================================
 ;;;; ================================================================
 ;;;;
-;;;; File: swedish-strings.el
+;;;; File: english-strings.el
 ;;;;
 ;;;; This file contains all strings in the LysKOM elisp client.
 ;;;; Language:     English.
