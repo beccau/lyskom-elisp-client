@@ -308,7 +308,7 @@ current buffer."
   (funcall insert-function
    "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n")
   (if kom-pop-personal-messages
-      (pop-to-buffer (current-buffer)))
+      (display-buffer (current-buffer)))
   (if kom-ding-on-personal-messages
       (beep)))
 
