@@ -3540,6 +3540,7 @@ One parameter - the prompt string."
   (define-key lyskom-modeline-keymap (kbd (lyskom-keys 'button3)) 'kom-modeline-select-unread-kom))
 
 
+(defvar frame-icon-title-format)
 (if lyskom-is-loaded
     nil
 

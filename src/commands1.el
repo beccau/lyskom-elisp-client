@@ -1483,7 +1483,8 @@ Those that you are not a member in will be marked with an asterisk."
                                   (goto-char (point-max))
                                 (and kom-continuous-scrolling (lyskom-scroll)))))))
                   (quit (aset counter 0 t)
-                        (lyskom-cancel-call 'main calls))))
+                        (lyskom-cancel-call 'main calls)
+                        (signal 'quit nil))))
             (lyskom-insert (lyskom-get-string (if arg 'no-pers-confs-exist 'no-confs-exist))))
         (lyskom-format-insert (lyskom-current-error))))))
 

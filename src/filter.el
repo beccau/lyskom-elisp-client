@@ -428,13 +428,14 @@ invalid-value until a filter action has been selected.")
   (let ((completion-ignore-case t))
     (car
      (rassoc
-      (completing-read (lyskom-get-string 'filter-action)
-                       (lyskom-reverse-pairs 
-                        lyskom-filter-actions)
-                       nil
-                       nil
-                       (cdr (car lyskom-filter-actions))
-                       t)
+      (lyskom-completing-read (lyskom-get-string 'filter-action)
+                              (lyskom-maybe-frob-completion-table
+                               (lyskom-reverse-pairs 
+                                lyskom-filter-actions))
+                              nil
+                              nil
+                              (cdr (car lyskom-filter-actions))
+                              t)
       lyskom-filter-actions))))
 
 

@@ -533,7 +533,7 @@ function work as a name-to-conf-stat translator."
 (defun lyskom-completing-match-string (string name)
   "Return non-nil if STRING matches NAME using LysKOM completion rules."
   (string-match (concat "^"
-                        (replace-in-string (lyskom-unicase (lyskom-completing-strip-name string))
+                        (replace-in-string (regexp-quote (lyskom-unicase (lyskom-completing-strip-name string)))
                                   "\\s-+" "\\\\S-*\\\\s-+")
                         "\\s-*")
                 (lyskom-completing-strip-name (lyskom-unicase name))))
@@ -1014,9 +1014,10 @@ the LysKOM rules of string matching."
       (lyskom-scroll)
       (while (string= ""
                       (lyskom-with-lyskom-minibuffer
-                       (setq result (completing-read
+                       (setq result (lyskom-completing-read
 				    (lyskom-get-string 'resolve-session)
-				    who-info
+				    (lyskom-maybe-frob-completion-table 
+				     who-info)
 				    nil
 				    t
 				    (car (car who-info))

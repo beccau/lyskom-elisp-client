@@ -154,7 +154,7 @@ If there is no active area, then do something else."
   "Do nothing."
   (interactive "@e")
   ;; This is here to pervent unwanted events when clicking mouse-3
-  )
+  (identity 1))
 
 (defun lyskom-make-button-menu (title entries buf arg text)
   "Create a menu keymap from a list of button actions."
@@ -246,12 +246,13 @@ If there is no active area, then do something else."
                                   (- (window-width (minibuffer-window))
                                      maxlen 3))) ": "))
 
-    (let ((choice (completing-read prompt
-                                   entries
-                                   nil
-                                   t 
-                                   (cons (car (car entries))
-                                         0) nil)))
+    (let ((choice (lyskom-completing-read prompt
+                                          (lyskom-maybe-frob-completion-table
+                                           entries t)
+                                          nil
+                                          t 
+                                          (cons (car (car entries))
+                                                0) nil)))
       (when choice
         (funcall (cdr (lyskom-string-assoc choice entries))
                  buf arg text)))))

@@ -136,7 +136,7 @@ a child of some buffer, reparent it."
       (setq current (car queue))
       (setq queue (cdr queue))
       (unless (or (memq current done)
-                  (not (buffer-live-p buffer)))
+                  (not (buffer-live-p current)))
         (setq done (cons current done))
         (setq queue (append queue (lyskom-get-buffer-children current)))
         (funcall function current)))))

@@ -1285,8 +1285,10 @@ RECPT-TYPE is the type of recipient to add."
                             (cons (lyskom-get-string 'text) 'text)))
          (completion-ignore-case t)
          (type (cdr (lyskom-string-assoc
-                     (completing-read (lyskom-get-string 'xref-type)
-                                      completions nil t)
+                     (lyskom-completing-read (lyskom-get-string 'xref-type)
+                                             (lyskom-maybe-frob-completion-table 
+                                              completions)
+                                             nil t)
                      completions)))
          (obj nil)
          (prompt nil)

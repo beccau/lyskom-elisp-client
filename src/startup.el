@@ -693,7 +693,10 @@ alias name is entered, the corresponding address is returned."
 			 kom-server-aliases)))
 	(completion-ignore-case t)
 	server)
-    (setq server (completing-read prompt known-servers nil nil))
+    (setq server (lyskom-completing-read prompt
+                                         (lyskom-maybe-frob-completion-table
+                                          known-servers)
+                                         nil nil))
     (or (cdr (lyskom-string-assoc server known-servers))
 	server)))
       

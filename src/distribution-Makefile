@@ -86,7 +86,8 @@ SOURCES	 = 	$(LANGUAGE-EL) \
 		talkback.el \
 		lyskom-rest.el
 
-HEADER = 	defvar.el \
+HEADER = 	header.el \
+		defvar.el \
 		feature.el \
 		vars.el \
 		macros.el \

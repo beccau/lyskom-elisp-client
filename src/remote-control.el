@@ -71,10 +71,13 @@ turn auto-reply on, off turn it off and nil toggle its state."
                              nil nil t))))
   (setq state (or state
                   (cdr-safe (assoc
-                             (completing-read
+                             (lyskom-completing-read
                               (lyskom-get-string 'remote-control-autoreply)
-                              lyskom-onoff-table nil t nil nil)
-                             lyskom-onoff-table))))
+                              (lyskom-maybe-frob-completion-table
+			       lyskom-onoff-table t)
+			      nil t nil nil)
+                             (lyskom-maybe-frob-completion-table
+			      lyskom-onoff-table t)))))
   (let ((info (blocking-do 'get-session-info session-no)))
     (lyskom-send-message (session-info->pers-no info)
                          (format "Remote-command: %d %d\nautoreply\n%s"

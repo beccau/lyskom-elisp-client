@@ -726,7 +726,7 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
 
     ;; From review.el:
     (no-review-done . "Du måste återse innan du kan återse mer.\n")
-    (not-reviewing . "Du måste håller inte på att återse något nu.\n")
+    (not-reviewing . "Du håller inte på att återse något nu.\n")
     (review-how-many . "Återse hur många?")
     (review-how-many-more . "Återse ytterligare hur många?")
     (latest-n . "senaste %#1d")
