@@ -493,7 +493,7 @@ otherwise: the conference is read with lyskom-completing-read."
          (t 
 	  (if lyskom-last-personal-message-sender
 	      (if (string-match "^19" emacs-version)
-		  (cons lyskom-last-personal-messsage-sender 0)
+		  (cons lyskom-last-personal-message-sender 0)
 		lyskom-last-personal-message-sender)
 	    "")))))
    message))

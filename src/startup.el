@@ -348,7 +348,7 @@ WANT-PERSONS is t for persons, nil for confs."
 
 (defun lyskom-read-server-name (prompt)
   "Read the name of a LysKOM server.
-Copmpletion is done on the servers i lyskom-server-aliases. If an
+Copmpletion is done on the servers i kom-server-aliases. If an
 alias name is entered, the corresponding address is returned."
   ;; Create a completion table like
   ;; (("kom.lysator.liu.se" . "kom.lysator.liu.se")
@@ -356,10 +356,10 @@ alias name is entered, the corresponding address is returned."
   (let ((known-servers
 	 (append (mapcar (function (lambda (pair)
 				     (cons (car pair) (car pair))))
-			 lyskom-server-aliases)
+			 kom-server-aliases)
 		 (mapcar (function (lambda (pair)
 				     (cons (cdr pair) (car pair))))
-			 lyskom-server-aliases)))
+			 kom-server-aliases)))
 	(completion-ignore-case t)
 	server)
     (setq server (completing-read prompt known-servers nil nil))

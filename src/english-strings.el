@@ -593,9 +593,9 @@ use. Please leave and return later if you are just waiting
 for an article.
 ===========================================================\n")
     (has-entered . "%#1:P has entered LysKOM.")
-    (has-entered-r . "%#1P has entered LysKOM.\n")
+    (has-entered-r . "%#2@%#1P has entered LysKOM.\n")
     (has-left . "%#1:P has left LysKOM.")
-    (has-left-r . "%#1P has left LysKOM.\n")
+    (has-left-r . "%#2@%#1P has left LysKOM.\n")
     (unknown . "unknown")
 
     (message-broadcast .

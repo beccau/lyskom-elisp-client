@@ -804,7 +804,7 @@ lyskom-parse-success, lyskom-parse-error and lyskom-parse-async calls
 functions and variables that are connected with the lyskom-buffer."
   (let ((lyskom-buffer (current-buffer))
 	(match-data (match-data)))
-;;    I wonder what happens if I remove this? /davidk
+;;    The old code /davidk
 ;;    (if (and mode-line-process
 ;;	     (not (equal mode-line-process '(": %s"))))
 ;;	(progn
@@ -814,6 +814,17 @@ functions and variables that are connected with the lyskom-buffer."
 ;;	      (message ""))
 ;;	  (set-buffer-modified-p (buffer-modified-p))
 ;;	  (sit-for 0)))
+    ;; Was the server saving?
+    (if lyskom-is-saving
+	(progn
+	 (setq mode-line-process (lyskom-get-string
+				  (if lyskom-executing-command
+				      'mode-line-working
+				    'mode-line-waiting))
+	       lyskom-is-saving nil)
+	 (if (and (not (lyskom-is-in-minibuffer))
+		  kom-presence-messages)
+	     (message ""))))
     (lyskom-save-excursion
       (set-buffer lyskom-unparsed-buffer)
       (if (and (> lyskom-string-bytes-missing 0)

@@ -135,7 +135,7 @@ Value returned is always nil."
   "Decrement the variable VAR and return the value."
   (list 'setq var (list '1- var)))
 
-(defmacro when (expr body)
+(defmacro when (expr &rest body)
   "Execute BODY if EXPR evaluates to non-nil"
   (list 'if expr (cons 'progn body)))
 
@@ -203,6 +203,7 @@ All the forms in BIND-LIST are evaluated before and symbols are bound."
 (put 'blocking-do-multiple 'edebug-form-spec
      '(sexp body))
 
+(put 'blocking-do-multiple 'lisp-indent-function 1)
 
 ;;; Local Variables: 
 ;;; eval: (put 'lyskom-traverse 'lisp-indent-hook 2)

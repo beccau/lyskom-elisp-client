@@ -80,8 +80,8 @@ lyskom-reading-list to read the comments to this."
 		   (lyskom-format-insert "%#1n " 
 					 text-stat)
 		   (lyskom-print-date-and-time (text-stat->creation-time
-                                        text-stat)
-                                       'time-y-m-d-h-m)
+						text-stat)
+					       'time-y-m-d-h-m)
 		   (lyskom-insert 
 		    (if (= 1 (text-stat->no-of-lines text-stat))
 			(lyskom-get-string 'line)
