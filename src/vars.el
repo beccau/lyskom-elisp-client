@@ -180,7 +180,6 @@ Non-nil and non-t means only ding when they really are personal.")
   kom-write-texts-in-window
   kom-quit-hook
   lyskom-fetch-map-nos
-  lyskom-header-separator
   lyskom-new-text-hook
   lyskom-prefetch-conf-tresh 
   lyskom-prefetch-confs
