@@ -1166,7 +1166,6 @@ Users are encouraged to use their best sense of humor."
     kom-unset-conf-motd
     kom-save-text
     kom-save-text-body
-    kom-edit-options
     kom-save-options
     kom-shutdown-server
     kom-sync-database
