@@ -31,10 +31,6 @@ lisp:
 doc:
 	( cd doc; $(MAKE) )
 
-install:
-	( cd src; $(MAKE) install )
-	( cd doc; $(MAKE) install )
-
 release:
 	( cd src; $(MAKE) release )
 	( cd doc; $(MAKE) release )
@@ -44,9 +40,6 @@ clean:
 	( cd src; ${MAKE} clean )
 	( cd doc; ${MAKE} clean )
 	( cd misc; ${MAKE} clean )
-
-distclean: clean
-	( cd src; ${MAKE} distclean )
 
 debian-package:
 	( cd src; $(MAKE) debian-package )
