@@ -486,9 +486,13 @@ Args: MEMBERSHIP-LIST CONF-STAT."
   "Send a message to one of the users in KOM right now."
   (interactive)
   (lyskom-start-of-command 'kom-send-message)
-  (lyskom-send-message 
-   (lyskom-read-conf-no (lyskom-get-string 'who-to-send-message-to)
-			'logins t)))
+  (condition-case error
+      (lyskom-send-message 
+       (lyskom-read-conf-no (lyskom-get-string 'who-to-send-message-to)
+			    'logins t))
+    (quit (lyskom-end-of-command)
+	  (signal 'quit "Quitting in kom-send-message"))))
+  
 
 (defun kom-send-alarm ()
   "Send a message to all of the users in KOM right now."
