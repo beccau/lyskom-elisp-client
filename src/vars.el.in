@@ -101,6 +101,12 @@ are in the list.")
 
 ;;; User flags
 
+(def-kom-var kom-auto-review-faqs t
+  "*If non-nil, automatically review all server FAQs not marked as
+read when logging on."
+  server
+)
+
 (def-kom-var kom-allow-incompleteness nil
   "*If nil, commands like kom-list-news will wait for the prefetch.
 If this flag is set to t, some commands may give incomplete answers,
