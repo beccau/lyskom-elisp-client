@@ -628,7 +628,8 @@ easy to use the result in a call to `lyskom-create-misc-list'."
 	    (nconc result (list 'footn-to n)))
 	   ((lyskom-looking-at-header (if kom-emacs-knows-iso-8859-1
 					  lyskom-header-subject
-					lyskom-swascii-header-subject)
+					(regexp-quote
+					 lyskom-swascii-header-subject))
 				      nil)
 	    (setcar result (lyskom-edit-extract-subject)))
 	   (t

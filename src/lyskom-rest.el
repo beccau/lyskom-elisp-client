@@ -1655,6 +1655,8 @@ Set lyskom-no-prompt otwherwise. Tell server what I am doing."
             (lyskom-get-string 'review-next-comment-prompt))
            ((eq 'REVIEW-MARK (read-info->type read-info))
             (lyskom-get-string 'review-next-marked-prompt))
+	   ;; The following is not really correct. The text to be read
+	   ;; might be in another conference.
            ((= lyskom-current-conf lyskom-pers-no)
             (lyskom-get-string 'read-next-letter-prompt))
            ((eq 'FOOTN-IN (read-info->type read-info))
