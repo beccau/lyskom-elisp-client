@@ -3371,7 +3371,7 @@ be saved in the server. Otherwise it will be saved in your .emacs.")
 ;;;; Other language-dependent variables
 ;;;;
 
-(lyskom-language-var kom-ispell-dictionary sv
+(lyskom-language-var kom-ispell-dictionary en
   "english")
 
 
@@ -3415,7 +3415,7 @@ be saved in the server. Otherwise it will be saved in your .emacs.")
 
 (if (and (boundp 'kom-tell-phrases)
          kom-tell-phrases)
-    (lyskom-language-strings kom-tell-phrases sv
+    (lyskom-language-strings kom-tell-phrases en
       (mapcar (function 
                (lambda (x)
                  (cond ((and (consp x)
