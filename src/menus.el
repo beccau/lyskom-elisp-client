@@ -109,7 +109,7 @@
   '((menu lyskom
 	  ((item kom-ispell-message)
            (item kom-edit-send)
-	   (hline reciever-separator)
+	   (hline receiver-separator)
 	   (item kom-edit-add-recipient)
 	   (item kom-edit-add-copy)
            (item kom-edit-add-bcc)

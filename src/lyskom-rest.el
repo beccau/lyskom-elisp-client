@@ -1247,7 +1247,7 @@ Note that it is not allowed to use deferred insertions in the text."
       (setq result (format "%S" arg)))
 
      ;;
-     ;;  Format a text property array indicator by retreiving the
+     ;;  Format a text property array indicator by retrieving the
      ;;  properties from the argument list and adding a start of 
      ;;  new properties to the format state
      ;;
@@ -1318,7 +1318,7 @@ Note that it is not allowed to use deferred insertions in the text."
               " ")))
 
      ;;
-     ;;  Format a conference or person name by retreiving information
+     ;;  Format a conference or person name by retrieving information
      ;;  about the conference or person and inserting it as a button
      ;;  (unless the colon flag is set)
      ;;

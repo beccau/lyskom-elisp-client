@@ -499,7 +499,7 @@ Cannot be called from a callback."
 ;;;         r_i \larrow r_i * (by_n \cap to_i) ; 0<i<n
 ;;; At this point, the concatenation of all r_n, \prod r_n, is the
 ;;; result of the intersection between the segments of the by-list and
-;;; to-list we have retreived so far.
+;;; to-list we have retrieved so far.
 ;;;
 ;;; If the total size of the result equals or exceeds the size we
 ;;; requested, finish the loop and return the results.

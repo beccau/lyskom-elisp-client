@@ -976,7 +976,7 @@ the client. That is done by lyskom-is-read."
       (lyskom-format-insert 'sent-by (misc-info->sender misc)))
   (if (misc-info->rec-time misc)
       (lyskom-format-insert
-       'recieved-at
+       'received-at
        (lyskom-format-time 'date-and-time (misc-info->rec-time misc)))))
 
 
