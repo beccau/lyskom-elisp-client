@@ -430,7 +430,7 @@ The start and end markers of the entry are adjusted"
      (goto-char (lp--entry->start-marker entry))
      (insert (if (lp--entry->selected entry) ?* ?\ ))
      (if (lp--entry->selected entry)
-         (lp--entry-set-background entry (face-background kom-mark-face))
+         (lp--entry-set-background entry (lyskom-face-background kom-mark-face))
        (lp--entry-set-background entry nil))
      (delete-char 1)
      (lp--entry-update-extents entry))))
