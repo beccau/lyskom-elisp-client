@@ -305,7 +305,7 @@ function work as a name-to-conf-stat translator."
 
   (cond 
    ((and (null all)
-         (string= string "")) "")
+         (string-match "^\\s-*$" string)) "")
    ((and (eq all 'lyskom-lookup)
          (string-match "^\\s-*$" string)) nil)
    ((and (eq all 'lambda)
