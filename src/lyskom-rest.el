@@ -1449,7 +1449,9 @@ lyskom-is-waiting nil.
            ;; (= (point) (point-max))
 	   )				;Tell user something is
       (progn
-        ;; (beginning-of-line 0)           ;about to happen.
+	;; The following line is necessary for people who use
+	;; kom-page-before-command.
+        (beginning-of-line 0)           ;about to happen.
         (sit-for 0)))
                                         ;  (lyskom-scroll)
   (if kom-page-before-command           ;Nice with dumb terminals.

@@ -577,8 +577,8 @@ Entry to this mode runs lyskom-edit-mode-hook."
 
 (defun lyskom-looking-at-header (header match-number)
   "Check if point is at the beginning of a header of type HEADER.
-Return the corresponding number (conf no etc.). If ANGLED is non-nil,
-only match a number inside <>."
+Return the corresponding number (conf no etc.) if MATCH-NUMBER is
+non-nil. If MATCH-NUMBER is 'angled, only match a number inside <>."
   (if (looking-at
        (concat (lyskom-get-string header)
 	       (cond ((eq match-number 'angled)

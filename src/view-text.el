@@ -229,7 +229,8 @@ lyskom-reading-list."
 	     (> (misc-info->footn-in misc) (text-stat->text-no text-stat))
 	     kom-show-footnotes-immediately)
 	;; Show the footnote
-	(lyskom-view-text (misc-info->footn-in misc) mark-as-read)
+	(lyskom-view-text (misc-info->footn-in misc)
+			  mark-as-read t conf-stat priority review-tree)
 	(lyskom-is-read (misc-info->footn-in misc)))
        ((eq (misc-info->type misc) 'FOOTN-IN)
 	(setq list (cons (misc-info->footn-in misc) list)))

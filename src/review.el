@@ -626,13 +626,8 @@ If the current text has comments in (footnotes in) some texts then the first
 text is shown and a REVIEW list is built to shown the other ones."
   (interactive)
   (lyskom-tell-internat 'kom-tell-review)
-  (lyskom-review-comments
-   (blocking-do 'get-text-stat lyskom-current-text)))
-
-
-(defun lyskom-review-comments (text-stat)
-  "Handles the return from the initiate-get-text-stat, displays and builds list."
-  (let* ((misc-info-list (and text-stat
+  (let* ((text-stat (blocking-do 'get-text-stat lyskom-current-text))
+	 (misc-info-list (and text-stat
 			      (text-stat->misc-info-list text-stat)))
 	 (misc-infos (and misc-info-list
 			  (append (lyskom-misc-infos-from-list 
