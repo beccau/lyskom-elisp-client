@@ -547,6 +547,18 @@ The value is actually the element of LIST whose car equals KEY."
       (setq list (cdr list)))
     result))
 
+(defun lyskom-string-member (key list)
+  "Return non-nil if KEY is the same string as the car of an element of LIST.
+The value is actually the element of LIST whose car equals KEY."
+  (let ((s (and key (downcase key)))
+        (result nil))
+    (while list
+      (when (lyskom-string= s (downcase (car list)))
+        (setq result (car list))
+        (setq list nil))
+      (setq list (cdr list)))
+    result))
+
 (defun lyskom-string-rassoc (key list)
   "Return non-nil if KEY is the same string as the cdr of an element of LIST.
 The value is actually the element of LIST whose car equals KEY."
