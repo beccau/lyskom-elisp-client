@@ -693,7 +693,7 @@ or get-text-stat."
 	     data)
       (while (and (eq lyskom-blocking-return 'not-yet-gotten)
 		  (not lyskom-quit-flag))
-	(accept-process-output))
+	(accept-process-output nil lyskom-apo-timeout-s lyskom-apo-timeout-ms))
       (if lyskom-quit-flag
 	  (progn
 	    (setq lyskom-quit-flag nil)
@@ -711,7 +711,7 @@ or get-text-stat."
       (lyskom-run queue 'blocking-return (list t))
       (while (and (eq lyskom-blocking-return 'not-yet-gotten)
 		  (not lyskom-quit-flag))
-	(accept-process-output))
+	(accept-process-output nil lyskom-apo-timeout-s lyskom-apo-timeout-ms))
       (if lyskom-quit-flag
 	  (progn
 	    (lyskom-insert-before-prompt (lyskom-get-string 'interrupted))

@@ -257,7 +257,8 @@ current buffer."
 (defun lyskom-format-filter-pattern (pat)
   "Format and insert the filter pattern PAT into the current buffer.
 Returns an filter-entry structure representing the entry."
-  (let (start end lines)
+  (let ((inhibit-read-only t)
+        start end lines)
    
     ;;
     ;; Insert text representation

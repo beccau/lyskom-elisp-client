@@ -176,7 +176,7 @@ Value returned is always nil."
     (lyskom-use 'blocking 'lyskom-blocking-do-multiple-1)
     (while (and (eq lyskom-multiple-blocking-return 'not-yet-gotten)
 		(not lyskom-quit-flag))
-      (accept-process-output))
+      (accept-process-output nil lyskom-apo-timeout-s lyskom-apo-timeout-ms))
     (if lyskom-quit-flag
 	(progn
 	  (setq lyskom-quit-flag nil)
