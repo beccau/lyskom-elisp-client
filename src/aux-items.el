@@ -96,6 +96,17 @@
 (defun lyskom-find-aux-item-definition (aux)
   (assq (aux-item->tag aux) lyskom-aux-item-definitions))
 
+(defun lyskom-match-aux-items (item-list predicate)
+  "Return a list of all aux-items in ITEM-LIST that match PREDICATE.
+PREDICATE should receives a single aux-item as its argument and should
+return non-nil if the item is to be included in the list."
+  (let ((result nil))
+    (while item-list
+      (when (funcall predicate (car item-list))
+        (setq result (cons (car item-list) result)))
+      (setq item-list (cdr item-list)))
+    (nreverse result)))
+
 (defun lyskom-aux-item-terminating-button (item obj)
   (if obj
        (lyskom-format " %#1@%[[*]%]" 

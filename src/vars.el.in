@@ -1172,6 +1172,10 @@ Users are encouraged to use their best sense of humor."
 
     kom-add-footnote
     kom-sub-footnote
+
+    kom-add-private-answer
+    kom-add-no-comments
+    kom-add-request-confirm
     ))
 
 ;;; ================================================================

@@ -2804,6 +2804,7 @@ lyskom-get-string to retrieve regexps for answer and string for repeated query."
   "Same as y-or-n-p but language-dependent.
 Uses lyskom-message, lyskom-read-string to do interaction and
 lyskom-get-string to retrieve regexps for answer and string for repeated query."
+  (when (symbolp prompt) (setq prompt (lyskom-get-string prompt)))
   (let ((input-char 0)
 	(cursor-in-echo-area t)
 	(nagging nil))

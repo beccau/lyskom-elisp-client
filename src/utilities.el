@@ -302,10 +302,15 @@ The value is actually the element of LIST whose car equals KEY."
 ;;; ============================================================
 ;;; Prefix arguments
 
-(defun lyskom-read-text-no-prefix-arg (prompt &optional command)
-  "Call in interactive list to read text-no"
+(defun lyskom-read-text-no-prefix-arg (prompt &optional always-read)
+  "Call in interactive list to read text-no.
+If optional argument ALWAYS-READ is non-nil the user is prompted if
+an explicit prefix argument was not given."
   (cond
-   ((null current-prefix-arg) lyskom-current-text)
+   ((null current-prefix-arg) 
+    (if always-read 
+        (lyskom-read-number prompt lyskom-current-text)
+      lyskom-current-text))
    ((integerp current-prefix-arg) current-prefix-arg)
    ((listp current-prefix-arg) 
     (lyskom-read-number prompt (lyskom-text-at-point)))
