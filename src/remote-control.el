@@ -291,9 +291,9 @@ Handler to implement remote control of the ansaphone."
     (setq tmp (cdr tmp)))
   (lyskom-ansaphone-send-message sender message)
   (lyskom-insert-before-prompt
-   (lyskom-format (lyskom-get-string 'remote-list-messages
-                                     (current-time-string)
-                                     sender)))))
+   (lyskom-format (lyskom-get-string 'remote-list-messages)
+		  (current-time-string)
+		  sender))))
 
 
 

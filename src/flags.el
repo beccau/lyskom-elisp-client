@@ -133,7 +133,9 @@
 				   (mapcar (function cdr) 
 					   lyskom-other-clients-user-areas))
 ;			    (concat common-block "----------\n" elisp-block)
-			    (lyskom-create-misc-list) optbuf)))))
+			    (lyskom-create-misc-list) optbuf)))
+   (t
+    (lyskom-edit-options-done t (current-buffer)))))
 
 
 (defun lyskom-edit-options-send (text-no optbuf)

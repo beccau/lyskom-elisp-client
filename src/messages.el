@@ -107,7 +107,7 @@ on the value of PLACE. If PLACE is nil, 'after is assumed."
                        lyskom-personal-message-handlers)))
           (t (setcdr (nthcdr (1- (length lyskom-personal-message-handlers))
                              lyskom-personal-message-handlers)
-                     (cons handlers nil)))))
+                     (cons handler nil)))))
   lyskom-personal-message-handlers)))
         
 

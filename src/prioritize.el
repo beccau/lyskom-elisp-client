@@ -292,7 +292,8 @@ on the lines. Leaves point at the beginning of the moved line."
     (switch-to-buffer buffer)
     (lyskom-start-of-command "" t)
     (lyskom-insert-string 'wait)
-    (lyskom-refetch)))			;The internal structures SHOULD be
+    (lyskom-refetch)
+    (lyskom-end-of-command)))			;The internal structures SHOULD be
 					;updated when one move around the
 					;conferences in the prioritize-buffer,
 					;but it is simpler to do it this way...
