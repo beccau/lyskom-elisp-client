@@ -92,7 +92,7 @@ is used instead of `load-path'."
         (have-wid-browse (lyskom-locate-library "wid-browse"))
         (have-cus-edit (lyskom-locate-library "cus-edit"))
         (have-cus-face (lyskom-locate-library "cus-face"))
-        (have-w3 (lyskom-locate-library "have-w3"))
+        (have-w3 (lyskom-locate-library "w3"))
         (fatal nil))
 
     ;;

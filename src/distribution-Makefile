@@ -17,7 +17,7 @@ EMACS=emacs
 # INFODIR is where documentation goes (if there is any)
 # ======================================================================
 
-LISPDIR=/usr/gnu/share/emacs/site-list
+LISPDIR=/usr/gnu/share/emacs/site-lisp
 INFODIR=/usr/gnu/info
 
 
@@ -100,7 +100,7 @@ lyskom.el: $(HEADER) $(SOURCES)
 	cat $(HEADER) $(SOURCES) > lyskom.el
 
 install: all
-	cp lykom.el lyskom.elc $(LISPDIR)
+	cp lyskom.el lyskom.elc $(LISPDIR)
 
 clean:
 	$(RM) lyskom.el

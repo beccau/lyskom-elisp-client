@@ -224,6 +224,7 @@ the current buffer, and its value is copied from the LysKOM buffer."
            (require 'cus-face)          ; lww
            (apply (quote (, fn)) args)))))
 
+(lyskom-widget-wrapper define-widget)
 (lyskom-widget-wrapper widget-at)
 (lyskom-widget-wrapper widget-value)
 (lyskom-widget-wrapper widget-button-click)

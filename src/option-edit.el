@@ -252,7 +252,12 @@ customize buffer but do not save them to the server."
       (mapcar
        (function 
         (lambda (x)
-          (princ (format "(setq %S %S)\n" (car x) (cdr x)))))
+          (princ (format "(setq %S %s%S)\n" 
+                         (car x)
+                         (cond ((symbolp (cdr x)) "'")
+                               ((listp (cdr x)) "'")
+                               (t ""))
+                         (cdr x)))))
        var-list)
       (princ ";;; ============================\n")
       (princ ";;; End of LysKOM Settings\n"))
