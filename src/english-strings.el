@@ -731,6 +731,7 @@ The message you were sending to %#1M was:
     (Lines . "Lines")
     (Author . "Author")
     (Subject . "Subject")
+    (Comments . "Co")
     (mark-type . "Type")
 
     (could-not-read . "You couldn't read the text (%#1n).\n")

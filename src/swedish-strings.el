@@ -744,6 +744,7 @@ Meddelandet du försökte sända till %#1M var:
     (Lines . "Rader")
     (Author . "Författare")
     (Subject . "Ärende")
+    (Comments . "Ko")
     (mark-type . "Typ")
     (could-not-read . "Du fick inte läsa denna text (%#1n).\n")
     (multiple-choice . "Flera alternativ finns.")
