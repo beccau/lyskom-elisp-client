@@ -722,7 +722,7 @@ Read all about it at http://www.lysator.liu.se/history/")
      "Unable to send the message. Perhaps the recipient isn't logged on.
 The message you were sending to %#1M was:
 %#2t\n")
-    (only-last . "Last (0 - %#1d) texts in %#2s: ")
+    (only-last . "Last texts in %#1s: ")
     (only-error . "Something went wrong. Sorry.\n")
     
     (you-have-unreads . "You have %#1d unread text%#1?d%[%]%[s%] in %#2M\n")

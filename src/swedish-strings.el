@@ -718,7 +718,7 @@ Ditt alarmmeddelande löd:
      . "Du kunde inte skicka meddelandet. Mottagaren var kanske inte inloggad.
 Meddelandet du försökte sända till %#1M var:
 %#2t\n")
-    (only-last . "Endast läsa senaste (0 - %#1d) i %#2s: ")
+    (only-last . "Endast läsa senaste i %#1s: ")
     (only-error . "Något gick galet. Ledsen.\n")
 
     (you-have-unreads . "Du har %#1d oläst%#1?d%[%]%[a%] inlägg i %#2M\n")

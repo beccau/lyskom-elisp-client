@@ -424,9 +424,16 @@ string to search in."
 				   read
 				   hist)))))
 
+(if (fboundp 'minibuffer-contents)
+    (defalias 'lyskom-minibuffer-contents 'minibuffer-contents)
+  (defalias 'lyskom-minibuffer-contents 'buffer-string))
+
 (lyskom-external-function temp-minibuffer-message)
 (lyskom-provide-function minibuffer-message (message)
   (temp-minibuffer-message message))
+
+
+
 
 
 (lyskom-provide-function last (x &optional n)

@@ -3340,7 +3340,7 @@ VECTOR has to be sorted with regard to <."
 (defvar lyskom-verified-read-predicate nil)
 (defun lyskom-verified-read-enter ()
   (interactive)
-  (let* ((val (minibuffer-contents))
+  (let* ((val (lyskom-minibuffer-contents))
          (err (funcall lyskom-verified-read-predicate val)))
     (if err
         (minibuffer-message (format " [%s]" err))

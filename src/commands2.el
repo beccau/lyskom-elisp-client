@@ -745,7 +745,6 @@ send. If DONTSHOW is non-nil, don't display the sent message."
                       narg
                     (lyskom-read-num-range-or-date 0 (conf-stat->no-of-texts conf-stat)
                                                    (lyskom-format 'only-last
-                                                                  (conf-stat->no-of-texts conf-stat)
                                                                   (conf-stat->name conf-stat)))))
                (membership nil))
           (cond ((listp n)
