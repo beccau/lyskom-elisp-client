@@ -547,6 +547,8 @@ Read all about it at http://www.lysator.liu.se/history/")
     (who-is-active-and-member . "Only members in %#1M are shown.\n")
     (who-is-active-and-present . "Only members present in %#1M are shown.\n")
 
+    (personal-comment-to-anonymous . "It is not possible to write a personal comment to an anonymous text.\n")
+
     ;; Used for kom-is-person-member-of-conference:
     (pers-to-check-mship-for . "Whose membership do you want to check? ") ;-)
     (conf-to-check-mship-of . "...for what conference? ")

@@ -535,7 +535,9 @@ i svensk datorhistoria. Läs mer på http://www.lysator.liu.se/history/")
     (who-is-present-in-what-conference . "Vilka närvarande i vilket möte: ")
     (who-is-active-and-member . "Visar endast medlemmar i %#1M.\n")
     (who-is-active-and-present . "Visar endast medlemmar närvarande i %#1M.\n")
-    
+
+    (personal-comment-to-anonymous . "Det går inte att skriva ett personligt svar till ett anonymt inlägg.\n")
+
     ;; From commands2.el:
 
     (your-memberships . "Ditt medlemskap i olika KOM-möten:\n")
