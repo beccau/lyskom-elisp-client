@@ -665,7 +665,11 @@ non-negative integer and 0 means the given text-no."
      ((eq txts 1)
       (car cnos))
      (t
-      (lyskom-read-number (lyskom-get-string 'what-ancestor) (car cnos))))))
+      (lyskom-read-number (lyskom-get-string 'what-ancestor) 
+                          (car cnos)
+                          nil
+                          nil
+                          cnos)))))
 
 (defun lyskom-prompt-for-text-no (arg prompt default &optional constraint)
   (lyskom-read-number prompt default))

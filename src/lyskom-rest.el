@@ -3381,7 +3381,7 @@ to return nil."
                                             (mapcar (lambda (x) (list (number-to-string x) x))
                                                     completions)
                                             nil
-                                            nil
+                                            t
                                             nil
                                             history
                                             (when default (number-to-string default)))
