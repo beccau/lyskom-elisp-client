@@ -264,7 +264,7 @@ du har l\344st klart allting. Kom tillbaks senare.
     (want-become-member . "Vill du bli medlem? ")
     (no-ok . "Nehej.\n")
 
-    (who-to-remove-motd-for . "Vilket m\366te/person vill du ta bort lapp p\345 d\366rr f\366r (dig sj{lv): ")
+    (who-to-remove-motd-for . "Vilket m\366te/person vill du ta bort lapp p\345 d\366rr f\366r (dig sj\344lv): ")
 
     (conf-all-read . "%#1M - inga ol\344sta.\n")
     (no-in-conf . "Du \344r inte n\344rvarande i n\345got m\366te.\n")
