@@ -218,20 +218,22 @@ All the forms in BIND-LIST are evaluated before any symbols are bound."
 (defmacro lyskom-with-external-functions (fns &rest body)
   "Ignore warnings about unresolved functions FNS when compiling BODY."
   `(progn (eval-when-compile
-            (setq lyskom-expected-unresolved-functions-temp
-                  (cons (delq nil
-                              (mapcar (lambda (fn)
-                                        (if (assq fn byte-compile-unresolved-functions)
-                                            nil
-                                          fn))
-                                      ',fns))
-                        lyskom-expected-unresolved-functions-temp)))
+            (and (boundp 'byte-compile-unresolved-functions)
+                 (setq lyskom-expected-unresolved-functions-temp
+                       (cons (delq nil
+                                   (mapcar (lambda (fn)
+                                             (if (assq fn byte-compile-unresolved-functions)
+                                                 nil
+                                               fn))
+                                           ',fns))
+                             lyskom-expected-unresolved-functions-temp))))
           ,@body
           (eval-when-compile
-            (mapcar (lambda (fn) (and fn (setq byte-compile-unresolved-functions
-                                               (delq (assq fn byte-compile-unresolved-functions)
-                                                     byte-compile-unresolved-functions))))
-                    (car lyskom-expected-unresolved-functions-temp))
+            (and (boundp 'byte-compile-unresolved-functions)
+                 (mapcar (lambda (fn) (and fn (setq byte-compile-unresolved-functions
+                                                    (delq (assq fn byte-compile-unresolved-functions)
+                                                          byte-compile-unresolved-functions))))
+                         (car lyskom-expected-unresolved-functions-temp)))
             (setq lyskom-expected-unresolved-functions-temp
                   (cdr lyskom-expected-unresolved-functions-temp)))))
 
