@@ -3597,9 +3597,10 @@ was given."
                                      conf
                                      (lyskom-list-conf-membership-char
                                       (uconf-stat->conf-no conf)))))
-           (when (lyskom-j-or-n-p (lyskom-format 'mark-confs-as-known
-                                                 (lyskom-get-string obj)
-                                                 count))
+           (when (or kom-auto-confirm-new-conferences
+                     (lyskom-j-or-n-p (lyskom-format 'mark-confs-as-known
+                                                     (lyskom-get-string obj)
+                                                     count)))
              (set varsym (cons conf-no (lyskom-current-client-time)))
              (lyskom-save-options lyskom-buffer
                                   nil

@@ -465,7 +465,7 @@ create a new FAQ."
                         14)))
 
 (def-kom-command kom-list-server-faqs ()
-  "List all FAQs for a conference."
+  "List all FAQs for the server."
   (interactive)
   (lyskom-do-list-faqs
    nil
