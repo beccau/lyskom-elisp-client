@@ -227,13 +227,15 @@ otherwise return nil"
 ARG: session-info"
   (if (null session-info)
       nil				;+++ Annan felhantering
-    (lyskom-collect 'who-buffer)
+    (lyskom-halt 'who-buffer)
+    (lyskom-collect 'who-buffer-2)
     (initiate-get-conf-stat
-     'who-buffer nil (session-info->pers-no session-info))
+     'who-buffer-2 nil (session-info->pers-no session-info))
     (initiate-get-conf-stat 
-     'who-buffer nil (session-info->working-conf session-info))
-    (lyskom-use 'who-buffer 'lyskom-set-session-info
-		session-info)))
+     'who-buffer-2 nil (session-info->working-conf session-info))
+    (lyskom-use 'who-buffer-2 'lyskom-set-session-info
+		session-info)
+    (lyskom-run 'who-buffer-2 'lyskom-resume 'who-buffer)))
 
 
 (defun cache-del-who-info (session-no)

@@ -186,7 +186,7 @@ this function shall be with current-buffer the BUFFER."
 				      pers-no
 				      session-no))
 	  (if (not (zerop lyskom-pers-no))
-	      (cache-del-who-info session-no)))))
+	      (lyskom-run 'who-buffer 'cache-del-who-info session-no)))))
 
      (t
       (lyskom-skip-tokens tokens)))))
