@@ -259,9 +259,7 @@ this function shall be with current-buffer the BUFFER."
 			  (concat (char-to-string (downcase
 						   (string-to-char doing)))
 				  (substring doing 1))))
-		     (if kom-emacs-knows-iso-8859-1
-			 string
-		       (iso-8859-1-to-swascii string))))))
+		     string))))
 	(cond
 	 ((and (eq kom-presence-messages-in-buffer t)
 	       (or (= 0 conf-num)
@@ -394,9 +392,7 @@ converted, before insertion."
       (t
        (set-buffer (get-buffer-create kom-show-personal-messages-in-buffer))
        (goto-char (point-max))
-       (lyskom-insert (if kom-emacs-knows-iso-8859-1
-                          string
-                        (iso-8859-1-to-swascii string)))))
+       (lyskom-insert string )))
      (if kom-pop-personal-messages
          (display-buffer (current-buffer))))))
   
