@@ -842,7 +842,7 @@ name of the day of week."
     (lyskom-create-time (elt now 0)     ;sec
                         (elt now 1)     ;min
                         (elt now 2)     ;hour
-                        (1- (elt now 3))     ;mday
+                        (elt now 3)	;mday
                         (elt now 4)     ;mon
                         (- (elt now 5) 1900) ;year
                         (elt now 6)     ;wday

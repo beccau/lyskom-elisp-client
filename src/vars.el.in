@@ -1375,6 +1375,7 @@ Users are encouraged to use their best sense of humor."
     kom-stop-keep-alive
 
     kom-is-person-member-of-conference
+    kom-change-conf-faq
     ))
 
 ;;; ================================================================

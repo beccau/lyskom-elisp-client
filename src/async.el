@@ -500,7 +500,7 @@ Non-nil NOBEEP means don't beep."
         (setq when (lyskom-format 'time-yyyy-mm-dd-hh-mm
                                   (+ (time->year when) 1900)
                                   (time->mon when)
-                                  (1+ (time->mday when))
+                                  (time->mday when)
                                   (time->hour when)
                                   (time->min when)))
       (setq when (lyskom-format 'time-hh-mm

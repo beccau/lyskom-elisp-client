@@ -96,6 +96,7 @@ Client version: %s (%s)
 LysKOM server:  %s:%S
 Server version: %s %s %S
 Current person: %S (%s)
+Command line:   %S
 
 Please describe the precise symptoms of the bug and exactly what
 actions triggered the bug. Be as detailed as possible. Do not try to
@@ -116,6 +117,7 @@ make any conclusions of your own.
                (condition-case nil
                    (uconf-stat->name (cache-get-uconf-stat lyskom-pers-no))
                  (error ""))
+               command-line-args
                ))))
   (let ((saved-place (point)))
     (insert "\n\n")
