@@ -131,14 +131,14 @@
 			       'lyskom-error-texts)
    (lyskom-format 'error-not-found errno)))
 
-(defun lyskom-report-command-answer (answer)
+(defun lyskom-report-command-answer (answer &optional errno)
   "Handles a void return from call to the server."
   (if answer 
       (lyskom-insert-string 'done)
     (lyskom-insert-string 'nope)
     (lyskom-format-insert 'error-code
-			  (lyskom-get-error-text lyskom-errno)
-			  lyskom-errno))
+			  (lyskom-get-error-text (or errno lyskom-errno))
+			  (or errno lyskom-errno)))
   answer)
 
 (defun lyskom-current-error ()

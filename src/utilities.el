@@ -1040,3 +1040,20 @@ Cannot be called from a callback."
                                    collector)
         (lyskom-wait-queue (or queue 'background))
         (car (collector->value collector)))))
+
+(defun lyskom-text-recipients (text-stat &optional want-types)
+  "Return the list of recipients for TEXT-STAT.
+If WANT-TYPES is non-nil then the result is an assoc list where the 
+car of each element is the recipient number and the cdr is the type."
+  (let ((result nil))
+    (lyskom-traverse misc (text-stat->misc-info-list text-stat)
+      (when (or (eq (misc-info->type misc) 'RECPT)
+                (eq (misc-info->type misc) 'CC-RECPT)
+                (eq (misc-info->type misc) 'BCC-RECPT))
+        (if want-types
+            (setq result (cons (cons (misc-info->recipient-no misc)
+                                     (misc-info->type misc))
+                               result))
+          (setq result (cons (misc-info->recipient-no misc)
+                             result)))))
+    (nreverse result)))
