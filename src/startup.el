@@ -308,14 +308,14 @@ clients of the event. See lyskom-mode for details on lyskom."
                              (make-string kom-text-header-dash-length ?-)
                            "")
                          (when kom-highlight-dashed-lines
-                           `(face ,kom-dashed-lines-face)))
+                           `(face ,(or kom-dashed-lines-face
+                                       lyskom-default-dashed-lines-face))))
 
                         (lyskom-format-insert "%#2$%#1t\n"
                                               str
                                               (when kom-highlight-text-body
-                                                `(face ,kom-text-body-face))
-                                              (when kom-highlight-text-body
-                                                `(face ,kom-text-body-face)))
+                                                `(face ,(or kom-text-body-face
+                                                            lyskom-default-text-body-face))))
 
                         (lyskom-format-insert
                          "%#2$%#1s\n"
@@ -330,7 +330,8 @@ clients of the event. See lyskom-mode for details on lyskom."
                           kom-text-footer-format
                           lyskom-last-text-format-flags)
                          (when kom-highlight-dashed-lines
-                           `(face ,kom-dashed-lines-face)))
+                           `(face ,(or kom-dashed-lines-face
+                                       lyskom-default-dashed-lines-face))))
                         ))))
 
 	      ;; Can't use lyskom-end-of-command here.

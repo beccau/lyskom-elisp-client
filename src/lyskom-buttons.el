@@ -606,7 +606,7 @@ up."
                       (t (setq xarg nil text ""))))
 
 	       ((eq type 'timestamp)
-		(setq face kom-text-face
+		(setq face 'default
 		      subtle t)
 		(cond ((null arg) (setq xarg (current-time)
 					;text (format-time-string "%Y-%m-%d %H:%M")
