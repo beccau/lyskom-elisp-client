@@ -451,7 +451,9 @@ MESSAGE is a string. MISC-LIST should be created by lyskom-create-misc-list."
                                                   misc-list
                                                   (cons 'LIST aux-items)))
      (lyskom-send-packet kom-queue
-                         (lyskom-format-objects 28 message misc-list)))))
+                         (lyskom-format-objects 28 
+						(cons 'STRING message) 
+						misc-list)))))
 
 				     
 (defun initiate-delete-text (kom-queue handler text-no &rest data)
