@@ -682,7 +682,8 @@ Both vectors should be of the same length."
 				sender
 				sent-at)
   "Create a misc-info from all parameters.
-TYPE is one of RECPT, CC-RECPT COMM-TO COMM-IN FOOTN-TO or FOOTN-IN."
+TYPE is one of RECPT, CC-RECPT, BCC-RECPT, COMM-TO, COMM-IN, 
+FOOTN-TO or FOOTN-IN."
   (cons
    'MISC-INFO
    (vector type recipient-no local-no rec-time comm-to comm-in 

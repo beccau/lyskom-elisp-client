@@ -389,6 +389,7 @@ lyskom-mark-as-read."
   (lyskom-traverse
       misc (text-stat->misc-info-list text-stat)
     (if (or (eq 'RECPT (misc-info->type misc))
+            (eq 'BCC-RECPT (misc-info->type misc))
 	    (eq 'CC-RECPT (misc-info->type misc)))
 	(let ((membership (lyskom-try-get-membership
 			   (misc-info->recipient-no misc))))
@@ -2767,7 +2768,9 @@ Other objects are converted correctly."
 	   ((eq (car misc-item) 'recpt) 0)
 	   ((eq (car misc-item) 'cc-recpt) 1)
 	   ((eq (car misc-item) 'comm-to) 2)
-	   ((eq (car misc-item) 'footn-to) 4))
+	   ((eq (car misc-item) 'footn-to) 4)
+           ((eq (car misc-item) 'bcc-recpt) 
+            (if lyskom-bcc-flag 15 1)))
 	  (cdr misc-item)))
 
 

@@ -446,7 +446,8 @@ converted, before insertion."
     (let ((type (misc-info->type misc-info)))
       (cond
        ((or (eq type 'RECPT)
-	    (eq type 'CC-RECPT))
+	    (eq type 'CC-RECPT)
+            (eq type 'BCC-RECPT))
 	;; add on lyskom-reading-list and lyskom-to-do-list if
 	;; this recipient is a recipient that has been checked.
 	(if (and (eq  (misc-info->recipient-no misc-info)

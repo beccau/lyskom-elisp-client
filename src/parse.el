@@ -338,6 +338,8 @@ result is assigned to the element."
 	(setq res (lyskom-parse-misc-footn-to last n)))
        ((eq next-key 5)			;footn-in
 	(setq res (lyskom-parse-misc-footn-in last n)))
+       ((eq next-key 15)                ;bcc-recpt
+        (setq res (lyskom-parse-misc-recipient 'BCC-RECPT last n)))
        (t				;error!
 	(signal 'lyskom-protocol-error
 		(list 'lyskom-parse-misc-info-list-sub
@@ -350,7 +352,7 @@ result is assigned to the element."
 	      
 (defun lyskom-parse-misc-recipient (type last n)
   "Parse a recipient. Args: TYPE LAST N.
-TYPE is either RECPT or CC-RECPT.
+TYPE is either RECPT, CC-RECPT or BCC-RECPT.
 LAST is a pointer to the last element on a misc-info-list.
 N is number of misc-items left to parse.
 Returns (cons n next-key)."

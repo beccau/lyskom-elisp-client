@@ -561,6 +561,7 @@ Put the requests on QUEUE."
    (let ((type (misc-info->type misc)))
      (cond
       ((or (eq type 'RECPT)
+           (eq type 'BCC-RECPT)
 	   (eq type 'CC-RECPT))
        (lyskom-prefetch-conf (misc-info->recipient-no misc) queue))
       ((eq type 'COMM-IN)
@@ -592,6 +593,7 @@ Put the requests on QUEUE."
      (let ((type (misc-info->type misc)))
        (cond
 	((or (eq type 'RECPT)
+             (eq type 'BCC-RECPT)
 	     (eq type 'CC-RECPT))
 	 (lyskom-prefetch-conf (misc-info->recipient-no misc) queue))
 	((eq type 'COMM-IN)
@@ -698,6 +700,7 @@ Put the requests on QUEUE."
     (let ((type (misc-info->type misc)))
       (cond
        ((or (eq type 'RECPT)
+            (eq type 'BCC-RECPT)
 	    (eq type 'CC-RECPT))
 	(lyskom-prefetch-conf (misc-info->recipient-no misc) queue))
        ((eq type 'COMM-IN)
