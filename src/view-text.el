@@ -100,6 +100,7 @@ Note that this function must not be called asynchronously."
                          (mx-cc (lyskom-get-aux-item (text-stat->aux-items text-stat) 20))
                          (mx-filename (lyskom-get-aux-item (text-stat->aux-items text-stat) 10104))
                          (mx-sender (lyskom-get-aux-item (text-stat->aux-items text-stat) 10103))
+			 (mx-headers (lyskom-get-aux-item (text-stat->aux-items text-stat) 24))
                          (mx-reply-to (lyskom-get-aux-item (text-stat->aux-items text-stat) 18)))
                          
 
@@ -164,7 +165,7 @@ Note that this function must not be called asynchronously."
 
                    ;; Insert imported at
 
-                   (cond ((and mx-from 
+                   (cond ((and (or mx-from mx-author mx-sender mx-headers)
                                (text-stat->author text-stat)
                                kom-show-imported-importer)
                           (lyskom-format-insert 'text-imported-at-by

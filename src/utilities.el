@@ -61,9 +61,12 @@
 
 (defun nfirst (n list)
   "Return a list of the N first elements of LIST."
-  (if (or (<= n 0) (not list))
-      nil
-    (cons (car list) (nfirst (1- n) (cdr list)))))
+  (let ((result nil))
+    (while (and (> n 0) list)
+      (setq result (cons (car list) result)
+            list (cdr list)
+            n (1- n)))
+    (nreverse result)))
 
 (defun lyskom-rotate-list (list el)
   "Destructively rotate LIST so EL becomes the first element.

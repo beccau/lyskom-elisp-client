@@ -2260,8 +2260,9 @@ Return-value: 'no-session if there is no suitable session to switch to
           ((null headers) (lyskom-format-insert 'no-mail-headers text-no))
           (t (lyskom-format-insert 'mail-headers-for text-no)
              (mapcar (lambda (el) 
-                       (lyskom-format-insert "%#1t" (aux-item->data el))
-                       (lyskom-insert "\n"))
+                       (let ((kom-autowrap nil))
+                         (lyskom-format-insert "%#1t" (aux-item->data el))
+                         (lyskom-insert "\n")))
                      headers)))))
 
 
