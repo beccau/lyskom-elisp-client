@@ -1424,6 +1424,7 @@ Uppkopplad sedan %#8s%#9s")
     (calc-expression . "Uttryck: ")
 
     (do-send-anonymous . "Skicka in texten anonymt? ")
+    (remove-self-sending-anonymous . "Vill du ta bort dig själv som mottagare från inlägget? ")
     (anonymous . "anonym")
     (Anonymous . "Anonym")
 

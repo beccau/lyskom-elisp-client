@@ -443,7 +443,7 @@ so it's not as clean as it ought to be."
 (defun kom-edit-send-anonymous ()
   "Send the text anonymously to the server."
   (interactive)
-  (lyskom-edit-send 'initiate-create-anonymous-text nil))
+  (lyskom-edit-send 'initiate-create-anonymous-text t))
 
 (defun kom-edit-send ()
   "Send the text to the server."
@@ -500,6 +500,17 @@ anonymously and take actions to avoid revealing the sender."
                     (setq misc-list (apply 'lyskom-create-misc-list
                                            (nconc (elt headers 1)
 						  extra-headers)))))
+
+              ;;
+              ;; Check that we don't add ourselves to an anon text
+              ;;
+
+              (when (and is-anonymous
+                         (rassq lyskom-pers-no (cdr misc-list))
+                         (lyskom-j-or-n-p 
+                          (lyskom-get-string 'remove-self-sending-anonymous)))
+                (rplacd misc-list (delq (rassq lyskom-pers-no (cdr misc-list))
+                                        (cdr misc-list))))
 
               ;;
               ;; Run user hooks

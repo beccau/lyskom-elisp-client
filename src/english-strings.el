@@ -1411,6 +1411,7 @@ On since %#8s%#9s")
     (calc-expression . "Expression: ")
 
     (do-send-anonymous . "Send the text anonymously? ")
+    (remove-self-sending-anonymous . "Remove yourself as a recipient of the text? ")
     (anonymous . "anonymous")
     (Anonymous . "Anonymous")
 
