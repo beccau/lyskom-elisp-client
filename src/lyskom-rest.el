@@ -146,6 +146,9 @@ assoc list."
 
 (defun lyskom-tell-internat (key)
   "Same as lyskom-tell-server, but use a key to a list of phrases."
+  ;; The server at Lysator produces a lot of network traffic. The
+  ;; solution should to be less verbose. This is very interesting
+  ;; anymore, anyway.
   (lyskom-tell-server (lyskom-tell-string key)))
 
 

@@ -670,7 +670,7 @@ Point must be located on the line where the subject is."
   
 (defun lyskom-create-text-handler (text-no edit-buffer)
   "Handle an attempt to write a text."
-  (lyskom-tell-server "")
+  (lyskom-tell-internat 'kom-tell-silence)
   (message "")
   (cond
    ((null text-no)
