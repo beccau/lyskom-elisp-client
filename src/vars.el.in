@@ -288,7 +288,15 @@ This variable is not saved in the LysKOM server.")
 
 This variable is stored in the LysKOM server.")
 
-(defvar kom-default-face-scheme 'default
+(defvar kom-default-face-scheme
+  (condition-case err
+      (cond ((null window-system) 'default)
+            ((not (x-display-color-p)) 'monochrome)
+            ((eq (cdr (assoc 'background-mode (frame-parameters))) 'dark)
+             'inverse)
+            (t 'default))
+    (error 'default))
+
   "*Face scheme to use per default for new logins.
 
 This variable is not saved in the LysKOM server.")
@@ -656,6 +664,9 @@ This variable is not saved in the LysKOM server.")
 
 (defvar lyskom-server-name ""
   "The name of the server")
+
+(defvar lyskom-who-info-cache nil
+  "Cache of who info.")
 
 (defvar lyskom-conf-cache nil
   "Cache of conference statuses.")

@@ -1295,6 +1295,18 @@ A symbol other than t means call it as a function."
                   (beep))))
         (t (beep))))
 
+
+(if (not (fboundp 'facep))
+    (progn
+      (defsubst internal-facep (x)
+        (and (vectorp x) (= (length x) 8) (eq (aref x 0) 'face)))
+
+      (defun facep (x)
+        "Return t if X is a face name or an internal face vector."
+        (and (or (internal-facep x)
+                 (and (symbolp x) (assq x global-face-data)))
+             t))))
+
 (defun lyskom-face-default-p (f1)
   "Return t if f1 is undefined or the default face."
   (or (not (facep f1))

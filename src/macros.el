@@ -61,6 +61,18 @@ Value returned is always nil."
      '(sexp form body))
 
 
+;;; Compatibility definition of save-selected-window (19.28) +++
+
+(if (not (fboundp 'save-selected-window))
+    (defmacro save-selected-window (&rest body)
+      "Execute BODY, then select the window that was selected before BODY."
+      (list 'let
+            '((save-selected-window-window (selected-window)))
+            (list 'unwind-protect
+                  (cons 'progn body)
+                  (list 'select-window 'save-selected-window-window)))))
+
+
 ;;;; lyskom-save-excursion Does not save point and mark.
 
 (defmacro lyskom-save-excursion (&rest forms)
