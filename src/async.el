@@ -169,22 +169,10 @@ this function shall be with current-buffer the BUFFER."
 	    (message (lyskom-parse-string)))
 	(lyskom-save-excursion
 	 (set-buffer buffer)
-	 (cond
-	  ((string= message "info")
-	   (initiate-send-message 'follow nil sender 
-				  (format "emacs-version %s\n%s%s"
-					  emacs-version
-					  (save-excursion
-					    (goto-char (point-min))
-					    (forward-line 3)
-					    (buffer-substring (point-min)
-							      (point)))
-					  "")))
-	  (t
-	   (initiate-get-conf-stat 'follow
-				   'lyskom-show-personal-message sender
-				   recipient
-				   message))))))
+	 (initiate-get-conf-stat 'follow
+				 'lyskom-show-personal-message sender
+				 recipient
+				 message))))
 
      ((eq msg-no 13)			; New logout
       (let ((pers-no (lyskom-parse-num))
