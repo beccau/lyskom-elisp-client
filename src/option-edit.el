@@ -184,6 +184,7 @@
     [kom-w3-simplify-body]
     [kom-format-html-authors]
     "\n"
+    [kom-max-overlays]
     [kom-highlight-first-line]
     [kom-highlight-dashed-lines]
     [kom-highlight-text-body]
@@ -490,6 +491,10 @@ customize buffer but do not save them to the server."
 
 (defvar lyskom-custom-variables
   '(
+    (kom-max-overlays (choice ((number nil
+                                       :tag limited-number
+                                       :format "%[%t%] (%v)")
+                               (const (unlimited-number nil)))))
     (kom-highlight-first-line (toggle (on off)))
     (kom-highlight-dashed-lines (toggle (on off)))
     (kom-highlight-text-body (toggle (on off)))
