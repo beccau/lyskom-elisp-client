@@ -207,6 +207,7 @@
     [kom-postpone-default]
     "\n"
     [kom-autowrap]
+    [kom-autowrap-timeout]
     [kom-show-author-at-end]
     [kom-show-creating-software]
     [kom-show-imported-importer]
@@ -613,6 +614,8 @@ All key bindings:
     (kom-autowrap (choice ((const (on t))
                            (const (off nil))
                            (number nil :tag max-text-length))))
+    (kom-autowrap-timeout (choice ((const (no-timeout nil))
+                                   (number nil :tag autowrap-timeout))))
     (kom-auto-list-faqs (toggle (on off)))
     (kom-auto-review-faqs (toggle (on off)))
     (kom-dashed-lines (toggle (on off)))
