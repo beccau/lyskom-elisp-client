@@ -130,8 +130,14 @@ Value returned is always nil."
   (list 'defun cmd args doc interactive-decl
 	(list 'lyskom-start-of-command (list 'quote cmd))
 	(list 'unwind-protect
-	      (cons 'progn
-		    forms)
+	      (list 'condition-case 'error
+		    (cons 'progn
+			  forms)
+		    (list 'quit
+			  (list 'ding)
+			  (list 'lyskom-insert-before-prompt
+				(list 'lyskom-get-string
+				      (list 'quote 'interrupted)))))
 	      (list 'lyskom-end-of-command))))
 
 

@@ -889,15 +889,11 @@ or get-text-stat."
 	     data)
       (while (and (eq lyskom-blocking-return 'not-yet-gotten)
 		  (memq (process-status lyskom-proc) '(open run))
+		  ;; The following test should probably be removed
 		  (not lyskom-quit-flag))
 ;;        (if (input-pending-p)
 ;;            (execute-kbd-macro (read-key-sequence "")))
         (accept-process-output nil lyskom-apo-timeout-s lyskom-apo-timeout-ms))
-      (if (or lyskom-quit-flag quit-flag)
-	  (progn
-	    (setq lyskom-quit-flag nil)
-	    (lyskom-insert-before-prompt (lyskom-get-string 'interrupted))
-	    (signal 'quit nil)))
       lyskom-blocking-return)))
 
 
