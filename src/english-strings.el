@@ -1845,6 +1845,10 @@ environment to one that uses \"%#2s\" to encode text.
 
 ")
 
+
+    (has-nameday-1 . "Today's name is %#1s.")
+    (has-nameday-2 . "Today's names are %#1s and %#2s.")
+
     ))
 
 

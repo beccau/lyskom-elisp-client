@@ -86,6 +86,7 @@ SOURCES	 = 	komtypes.el \
 		parse.el \
 		cache.el \
 		view-mode.el \
+		names.el \
 		commands1.el \
 		commands2.el \
 		review.el \

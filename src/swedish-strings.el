@@ -1859,6 +1859,9 @@ teckenkodning.
 
 ")
 
+    (has-nameday-1 . "%#1s har namnsdag i dag.")
+    (has-nameday-2 . "%#1s och %#2s har namnsdag i dag.")
+
 
     ))
 
