@@ -707,6 +707,7 @@ than 0. Args: ITEMS-TO-PARSE PRE-FETCHED. Returns -1 if ITEMS-TO-PARSE is
          (lyskom-parse-vector (lyskom-parse-num)
                               'lyskom-parse-num)))
 
+
 (defun lyskom-parse-conf-list ()
   "Parse result from functions that return a conf-list."
   (let* ((list-len (lyskom-parse-num)))

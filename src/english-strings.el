@@ -1700,7 +1700,7 @@ Contents:     \"%#9s\"
 ;;;)
 
 (defvar lyskom-en-prioritize-mode-map nil)
-(lyskom-language-keymap lyskom-filter-edit-map en lyskom-en-filter-edit-map)
+(lyskom-language-keymap lyskom-prioritize-mode-map en lyskom-en-prioritize-mode-map)
 
 (if lyskom-en-prioritize-mode-map 
     nil

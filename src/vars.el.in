@@ -204,6 +204,11 @@ enabled mode."
   server
   inherited)
 
+(def-kom-var kom-postpone-default 17
+  "*The number of articles to postpone by default."
+  server)
+
+
 (def-kom-var kom-dashed-lines t
   "*If Non-nil then all texts will be surrounded by lines of dashes."
   server
