@@ -289,6 +289,7 @@ string to search in."
 (lyskom-provide-function string-width (str) (length str))
 (lyskom-provide-function char-width (c) 1)
 (lyskom-provide-function find-charset-string (str) '(ascii))
+(lyskom-provide-function string-as-unibyte (str) str)
 
 (lyskom-provide-function last (x &optional n)
   "Returns the last link in the list LIST.
