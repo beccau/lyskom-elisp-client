@@ -44,7 +44,7 @@ CLIENTVERSION = 0.47.1
 EMACS = xemacs
 
 # The available languages.
-LANGUAGES = english swedish
+LANGUAGES = swedish english
 
 # These files are included in all distribution archives.
 DOCFILES = ../doc/NEWS-0.47 ../doc/NEWS-0.47.1

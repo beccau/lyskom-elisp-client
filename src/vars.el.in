@@ -4034,11 +4034,11 @@ an unknown person.")
   local
   minibuffer)
 
-(def-kom-var lyskom-last-personal-message-sender ""
+(def-kom-var lyskom-last-personal-message-sender nil
   "Name of sender of last personal message received."
   local)
 
-(def-kom-var lyskom-last-group-message-recipient ""
+(def-kom-var lyskom-last-group-message-recipient nil
   "Name of target for last group message received."
   local)
 

@@ -593,25 +593,25 @@ This command accepts text number prefix arguments \(see
 
 
 (defun lyskom-default-conference-for-send-message (&rest args)
-  (list
-   (cond
-    ((eq kom-default-message-recipient 'everybody) nil)
-    ((and (eq kom-default-message-recipient 'group)
-          lyskom-last-group-message-recipient)
-     lyskom-last-group-message-recipient)
-    ((or (and (eq kom-default-message-recipient 'group)
-              (null lyskom-last-group-message-recipient))
-         (and (eq kom-default-message-recipient 'sender)
-              lyskom-last-personal-message-sender))
-     lyskom-last-personal-message-sender)
-    ((and (eq kom-default-message-recipient 'last-recipient)
-          lyskom-last-message-recipient
-          (not (eq 0 lyskom-last-message-recipient))
-          lyskom-last-message-recipient))
-    (t
-     (if lyskom-last-personal-message-sender
-         lyskom-last-personal-message-sender
-       nil)))))
+  (let ((tmp (cond
+              ((eq kom-default-message-recipient 'everybody) nil)
+              ((and (eq kom-default-message-recipient 'group)
+                    lyskom-last-group-message-recipient)
+               lyskom-last-group-message-recipient)
+              ((or (and (eq kom-default-message-recipient 'group)
+                        (null lyskom-last-group-message-recipient))
+                   (and (eq kom-default-message-recipient 'sender)
+                        lyskom-last-personal-message-sender))
+               lyskom-last-personal-message-sender)
+              ((and (eq kom-default-message-recipient 'last-recipient)
+                    lyskom-last-message-recipient
+                    (not (eq 0 lyskom-last-message-recipient))
+                    lyskom-last-message-recipient))
+              (t
+               (if lyskom-last-personal-message-sender
+                   lyskom-last-personal-message-sender
+                 nil)))))
+    (and tmp (list tmp))))
 
 (def-kom-command kom-send-message (&optional who message)
   "Send a message to another user or all members of a conference.
