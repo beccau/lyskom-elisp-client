@@ -552,7 +552,7 @@ This is a LysKOM button action."
                (progn
                  (pop-to-buffer buf)
                  (lyskom-start-of-command 'kom-mark-text)
-                 (lyskom-mark-text arg nil 1))
+                 (lyskom-mark-text arg nil))
              (lyskom-end-of-command)))))
 
 (defun lyskom-button-unmark-text (buf arg text)
@@ -563,7 +563,7 @@ This is a LysKOM button action."
                (progn
                  (pop-to-buffer buf)
                  (lyskom-start-of-command 'kom-unmark-text)
-                 (lyskom-mark-text arg nil 0))
+                 (lyskom-unmark-text arg nil))
              (lyskom-end-of-command)))))
   
 

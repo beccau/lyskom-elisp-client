@@ -405,7 +405,7 @@ customize buffer but do not save them to the server."
     (kom-user-prompt-format-executing (string))
     (kom-cite-string (string))
     (kom-created-texts-are-read (toggle (yes no)))
-    (kom-default-mark (choice ((number (1 255) 
+    (kom-default-mark (choice ((number (0 255) 
                                        :tag selected-mark
                                        :format "%[%t%] (%v)"
                                        :size 0)

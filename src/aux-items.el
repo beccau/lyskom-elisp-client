@@ -62,7 +62,7 @@
   (let ((items (text-stat->aux-items text-stat)))
     (while items
       (when (and (car items) 
-                 (not (aux-item-flag->deleted (aux-item->flags items))))
+                 (not (aux-item-flags->deleted (aux-item->flags items))))
         (funcall fn (car items)))
       (setq items (cdr items)))))
 
