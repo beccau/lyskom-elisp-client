@@ -889,7 +889,7 @@ text is shown and a REVIEW list is built to shown the other ones."
     (lyskom-read-number (lyskom-get-string 'read-normally-read) 1)))
   (lyskom-start-of-command 'kom-review-last-normally-read)
   (lyskom-tell-internat 'kom-tell-review)
-  (let* ((text-nos (reverse (nfirst no lyskom-normally-read-texts))))
+  (let* ((text-nos (nreverse (nfirst no lyskom-normally-read-texts))))
     (if text-nos
 	(progn
 	  (lyskom-format-insert 'review-text-no (car text-nos))
