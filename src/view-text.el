@@ -805,7 +805,9 @@ blocking-do."
 Print an error message if TEXT-STAT or TEXT is nil.
 Mark the text as read if (and only if) MARK-AS-READ is non-nil.
 Args: TEXT-STAT TEXT MARK-AS-READ TEXT-NO FLAT-REVIEW."
-  (let ((lyskom-current-function 'lyskom-print-text))
+  (let* ((lyskom-current-function 'lyskom-print-text)
+         (cti (lyskom-get-aux-item (text-stat->aux-items text-stat) 1))
+         (content-type (and cti (aux-item->data (car cti)))))
     (cond
      ((or (null text)
           (null text-stat))
@@ -821,7 +823,8 @@ Args: TEXT-STAT TEXT MARK-AS-READ TEXT-NO FLAT-REVIEW."
 	     body)
 
         (cond
-         ((string-match "\n" str)
+         ((and (string-match "\n" str)
+               (not (equal "x-kom/user-area" content-type)))
           (setq lyskom-current-subject (substring str 0 (match-beginning 0)))
           (setq body (substring str (match-end 0)))
           (lyskom-insert-string 'head-Subject)
