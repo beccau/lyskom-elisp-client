@@ -1794,7 +1794,7 @@ conference and person buttons are not expected.")
 (def-kom-var lyskom-text-buttons
   '(
     ;; Text numbers
-    ("\\(\\<[0-9][0-9][0-9][0-9]\\([0-9]\\)?\\([0-9]\\)?\\([0-9]\\)?\\>\\)" 
+    ("\\(\\<[0-9][0-9][0-9][0-9]\\([0-9]\\)?\\([0-9]\\)?\\([0-9]\\)?\\([0-9]\\)?\\([0-9]\\)?\\>\\)" 
                                         ; Match
      text                               ; Button type
      0                                  ; Portion that's a button
