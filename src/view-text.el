@@ -144,6 +144,15 @@ Note that this function must not be called asynchronously."
                      (lyskom-insert (lyskom-get-string 'filtered)))
                    (lyskom-insert "\n")
 
+		   (setq end (point-max))
+
+		   (if (and kom-text-properties
+			    (null filter)
+			    (not (lyskom-face-default-p 'kom-first-line-face)))
+		       (add-text-properties
+			start end '(face kom-first-line-face)))
+		   (set-marker start nil)
+
                    ;; Insert sender
 
                    (when (and mx-sender kom-show-imported-envelope-sender)
@@ -190,17 +199,7 @@ Note that this function must not be called asynchronously."
                              mx-reply-to)
                      )
 
-		   
-		   (setq end (point-max))
-
-		   (if (and kom-text-properties
-			    (null filter)
-			    (not (lyskom-face-default-p 'kom-first-line-face)))
-		       (add-text-properties
-			start end '(face kom-first-line-face)))
-		   (set-marker start nil)
-
-		   ;; All recipients and other header lines.
+                   ;; All recipients and other header lines.
 
 		   (if (eq filter 'dontshow)
 		       (lyskom-mark-as-read
