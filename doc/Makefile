@@ -23,9 +23,13 @@
 # Please mail bug reports to bug-lyskom@lysator.liu.se.
 #
 # $Log$
+# Revision 44.5  1997/10/11 18:19:43  byers
+# OK, det blev ytterligare nÃ¥gra Ã¤ndringar.
+# Snart dags fÃ¶r 0.45.1
+#
 # Revision 44.4  1997/09/27 11:43:02  byers
-# NÃ¤stan alla variabler Ã¤r dokumenterade.
-# Uppdaterade NEWS-filen fÃ¶r 0.45.1
+# Nästan alla variabler är dokumenterade.
+# Uppdaterade NEWS-filen för 0.45.1
 #
 # Revision 44.3  1997/09/16 15:07:36  byers
 # Småfixar
@@ -87,7 +91,7 @@
 #
 # If you edit this, make sure it works afterwards also. /Linus
 
-CLIENTVERSION = 0.45.1-beta
+CLIENTVERSION = 0.45.1
 
 SHELL = /bin/sh
 RM = rm -vf
