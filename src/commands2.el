@@ -644,8 +644,10 @@ send. If DONTSHOW is non-nil, don't display the sent message."
                       (lyskom-get-string-sol 'message-sent-to-all))
                     lyskom-message-string 
                     lyskom-message-recipient
-                    '(face kom-dashed-lines-face)
-                    '(face kom-text-body-face))
+                    (when kom-async-highlight-dashed-lines
+                      '(face kom-async-dashed-lines-face))
+                    (when kom-async-highlight-text-body
+                      '(face kom-async-text-body-face)))
                    lyskom-pers-no
                    kom-filter-outgoing-messages))
             (lyskom-format-insert-before-prompt

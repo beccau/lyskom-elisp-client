@@ -58,7 +58,7 @@ envcheck:
 	$(EMACS-BATCH) -l envcheck.el -f lyskom-check-environment
 
 lyskom-@@CLIENTVERSION@@.elc: lyskom-@@CLIENTVERSION@@.el
-	$(EMACS-BATCH) -l lpath.el -f batch-byte-compile lyskom-@@CLIENTVERSION@@.el
+	$(EMACS-BATCH) -l lpath.el -l help-compile.el -f batch-byte-compile lyskom-@@CLIENTVERSION@@.el
 
 lyskom-@@CLIENTVERSION@@.el: $(HEADER) $(LANGUAGE-EL) $(SOURCES)
 	cat $(HEADER) $(LANGUAGE-EL) $(SOURCES) >lyskom-@@CLIENTVERSION@@.el

@@ -930,7 +930,9 @@ in lyskom-face-schemes."
         (unless (equal (lyskom-color-values (cdr (assq 'expected-background properties)))
                        (lyskom-color-values background))
           (copy-face 'lyskom-strong-highlight-face 'kom-dashed-lines-face)
-          (copy-face 'lyskom-weak-highlight-face 'kom-text-body-face))))))
+          (copy-face 'lyskom-weak-highlight-face 'kom-text-body-face)
+          (copy-face 'lyskom-strong-highlight-face 'kom-async-dashed-lines-face)
+          (copy-face 'lyskom-weak-highlight-face 'kom-async-text-body-face))))))
 
 
 (defun lyskom-face-resource (face-name attr type)

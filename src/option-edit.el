@@ -185,6 +185,8 @@
     [kom-highlight-first-line]
     [kom-highlight-dashed-lines]
     [kom-highlight-text-body]
+    [kom-async-highlight-dashed-lines]
+    [kom-async-highlight-text-body]
     "\n"
     [kom-dashed-lines]
     [kom-long-lines]
@@ -489,6 +491,8 @@ customize buffer but do not save them to the server."
     (kom-highlight-first-line (toggle (on off)))
     (kom-highlight-dashed-lines (toggle (on off)))
     (kom-highlight-text-body (toggle (on off)))
+    (kom-async-highlight-dashed-lines (toggle (on off)))
+    (kom-async-highlight-text-body (toggle (on off)))
     (kom-personal-messages-in-window (open-window))
     (kom-write-texts-in-window (open-window))
     (kom-list-membership-in-window (open-window))
