@@ -273,7 +273,9 @@ overridden. It is a list containing elements (COMMAND . HINT) where COMMAND is
 as interactive LysKOM command and HINT is a function to call. When a button
 is generated while the command COMMAND is being executed, HINT is used as a 
 hint for a new default action. The user has the option to ignore or used the 
-hint.")
+hint.
+
+Also see the function \"kom-add-button-action\".")
 
 
 (defvar lyskom-text-buttons
