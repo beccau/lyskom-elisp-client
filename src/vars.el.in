@@ -936,8 +936,7 @@ the value of  kom-tell-phrases  for fun.")
 	(lyskom-make-face 'kom-presence-face
 	  (make-face 'kom-presence-face)
 	  (make-face-italic 'kom-presence-face nil t)
-	  (set-face-foreground 'kom-presence-face
-			       "DimGray")))
+	  (set-face-foreground 'kom-presence-face "grey")))
     (progn
       (lyskom-make-face 'kom-active-face
 	(copy-face 'underline 'kom-active-face))
