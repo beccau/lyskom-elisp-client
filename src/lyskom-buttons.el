@@ -90,10 +90,25 @@ on such functions see the documentation for lyskom-add-button-action."
   (lyskom-next-area num 'lyskom-button))
 
 
+(defun kom-button-press-or-self-insert-command ()
+  "Simulate a mouse button press at point, if there is a button."
+  (interactive)
+  (if (get-text-property (point) 'lyskom-button)
+      (call-interactively 'kom-button-press)
+    (call-interactively 'self-insert-command)))
+
 (defun kom-button-press ()
   "Simulate a mouse button press at point."
   (interactive)
   (lyskom-button-press (point)))
+
+(defun kom-menu-button-press-or-self-insert-command ()
+  "Simulate a menu mouse button press at point, if there is a button."
+  (interactive)
+  (if (get-text-property (point) 'lyskom-button)
+      (call-interactively 'kom-menu-button-press)
+    (call-interactively 'self-insert-command)))
+
 
 (defun kom-menu-button-press ()
   "Simulate a menu mouse button press at point."

@@ -204,6 +204,7 @@
     (writing bold centered)
     section
     "\n"
+    [kom-edit-hide-add-button]
     [kom-cite-string]
     [kom-ispell-dictionary]
     "\n"
@@ -705,6 +706,7 @@ customize buffer but do not save them to the server."
     (kom-print-relative-dates (toggle (yes no)))
     (kom-print-seconds-in-time-strings (toggle (yes no)))
     (kom-extended-status-information (toggle (yes no)))
+    (kom-edit-hide-add-button (noggle (yes no)))
 ))
 
 (defvar lyskom-widget-functions 

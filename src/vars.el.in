@@ -101,6 +101,12 @@ are in the list.")
 
 ;;; User flags
 
+(def-kom-var kom-edit-hide-add-button nil
+  "*If non-nil, hide the add button shown after the headers when editing
+a text."
+  server
+)
+
 (def-kom-var kom-highlight-text-body t
   "*If t, use an alternate background color for texts in LysKOM.
 If nil, do not use an alternate background. Other values are reserved
