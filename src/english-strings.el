@@ -927,6 +927,12 @@ Text:
     (session-status . "Session %#1d is %#2P <%#2p>
 %#5s %#7s %#4M
 Using %#6D from %#3s\n")
+    (session-status-9 . "Session %#1d is %#2P <%#2p>
+%#5s %#7s %#4M
+Using %#6D from %#3s
+On since %#8s%#9s")
+    (session-status-inactive . "\nHas been inactive for %#1d minutes\n")
+    (session-is-invisible . "This session is invisible.\n")
     (status-for-session . "Session status for whom? ")
     (unknown-doing-what . "Exists")
     (doing-where-conn . "in")

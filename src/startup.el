@@ -164,7 +164,14 @@ See lyskom-mode for details."
                     (>= (elt version 2) revision))
                (and (= (elt version 0) major)
                     (> (elt version 1) minor))
-               (and (> (elt version 0) major)))))))               
+               (and (> (elt version 0) major))))
+          ((eq relation '<)
+           (or (and (= (elt version 0) major)
+                    (= (elt version 1) minor)
+                    (< (elt version 2) revision))
+               (and (= (elt version 0) major)
+                    (< (elt version 1) minor))
+               (and (< (elt version 0) major)))))))
 
 
 (defun lyskom-setup-client-for-server-version ()

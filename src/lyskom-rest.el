@@ -1575,7 +1575,7 @@ chosen according to this"
       (lyskom-set-last-viewed))
   (lyskom-prefetch-and-print-prompt)
   (run-hooks 'lyskom-after-command-hook)
-  (if (>= (car (cdr (assq 'protocol-version lyskom-server-supports))) 9)
+  (if lyskom-idle-time-flag
       (initiate-user-active 'background nil))
   (if kom-inhibit-typeahead
       (discard-input)))

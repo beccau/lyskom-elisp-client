@@ -261,6 +261,22 @@ Arguments: KOM-QUEUE REF-NO HANDLER HANDLER-DATA
   (lyskom-call-add kom-queue 'CALL ref-no 
 		   parser parser-data handler handler-data))
 
+(defun lyskom-fake-call (kom-queue ref-no handler handler-data)
+  "Add information about a call that will not return from the server,
+but will be filled in by some other function."
+  (lyskom-call-add kom-queue 'CALL ref-no
+                   nil nil handler handler-data))
+
+(defun lyskom-complete-call (kom-queue ref-no result)
+  "Force a call placed on KOM-QUEUE with reference number REF-NO to return 
+RESULT. This should only be used to complete calls placed on the queue using
+lyskom-fake-call, or the parser might get confused."
+  (let ((call-info (lyskom-locate-ref-no kom-queue ref-no)))
+    (if call-info
+        (progn
+          (lyskom-tr-call-to-parsed call-info result)
+          (lyskom-check-call kom-queue)))))
+
 
 ;;; This is used by z-initiate-get-map, which is not used.
 ;;; This was a temporary solution.
