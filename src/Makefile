@@ -24,7 +24,10 @@
 #
 # $Id$
 # $Log$
-# Revision 35.11  1991/10/08 17:11:18  linus
+# Revision 35.12  1991/12/18 04:13:37  linus
+# $(MAKE)
+#
+# Revision 35.11  1991/10/08  17:11:18  linus
 # Splitting the makefile install entries to make it easier to install without doc.
 #
 # Revision 35.10  1991/10/05  18:15:27  linus
@@ -134,7 +137,7 @@ tags:
 	etags $(HEADER-EL) $(PARTS-EL) $(SWEDISH-EL) $(ENGLISH-EL)
 
 doc:
-	(cd ../doc ; make elisp-client elisp-client.txt ; )
+	(cd ../doc ; $(MAKE) elisp-client elisp-client.txt ; )
 
 install: installnodoc installdoc
 
