@@ -1227,13 +1227,13 @@ Args: FORMAT-STRING &rest ARGS"
 	    (kill-buffer tmpbuf))))
        ((and (fboundp 'format-decode-buffer)
 	     (string-match "\\`enriched:" text))
-	(let ((tmpbuf (generate-new-buffer "lyskom-html")))
+	(let ((tmpbuf (generate-new-buffer "lyskom-enriched")))
 	  (unwind-protect
 	      (save-excursion
 		(set-buffer tmpbuf)
 		(insert (substring text 9))
 		(format-decode-buffer 'text/enriched)
-		(buffer-string))
+		(substring (buffer-string) 0 -1)) ; Remove the \n
 	    (kill-buffer tmpbuf))))
        (t
 	(lyskom-button-transform-text text)))

@@ -276,7 +276,7 @@ Args: SENDER: conf-stat for the person issuing the broadcast message or a
 	(if (stringp sender) sender (conf-stat->name sender)))
   (setq lyskom-last-group-message-recipient
 	(if (and recipient
-		 (/= recipient
+		 (/= (conf-stat->conf-no recipient)
 		     lyskom-pers-no))
 	    (conf-stat->name recipient)
 	  nil))
