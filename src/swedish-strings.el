@@ -2082,6 +2082,7 @@ Du måste bli aktiv medlem för att gå till mötet.\n")
 
   (define-key lyskom-sv-mode-map (kbd "C-?") 'scroll-down)
   (define-key lyskom-sv-mode-map (kbd "<DEL>") 'scroll-down)
+  (define-key lyskom-sv-mode-map (kbd "<delete>") 'scroll-down)
   (define-key lyskom-sv-mode-map (kbd "<BS>") 'scroll-down)
 )
 

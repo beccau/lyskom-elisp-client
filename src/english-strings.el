@@ -2038,6 +2038,7 @@ You must become an active member of the conference to enter it.\n")
 
   (define-key lyskom-en-mode-map (kbd "C-?") 'scroll-down)
   (define-key lyskom-en-mode-map (kbd "<DEL>") 'scroll-down)
+  (define-key lyskom-en-mode-map (kbd "<delete>") 'scroll-down)
   (define-key lyskom-en-mode-map (kbd "<BS>") 'scroll-down)
   )
 
