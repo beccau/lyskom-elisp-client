@@ -728,7 +728,8 @@ part is optional. If it is not specified, port 80 is assumed.")
     ("rydkom.rydnet.lysator.liu.se" . "RydKOM")
     ("kom.csd.uu.se" . "CSD-KOM")
     ("striterax.medio.mh.se" . "MedioKOM")
-    ("kom.mds.mdh.se" . "MdS-KOM"))
+    ("kom.mds.mdh.se" . "MdS-KOM")
+    ("kom.stacken.kth.se" . "TokKOM"))
   "*An alist mapping server names to shorter identification strings")
 
 (def-kom-var kom-ansaphone-on nil
