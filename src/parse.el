@@ -795,14 +795,15 @@ than 0. Args: ITEMS-TO-PARSE PRE-FETCHED. Returns -1 if ITEMS-TO-PARSE is
 
 (defun lyskom-parse-aux-item ()
   "Parse an aux-item"
-  (lyskom-create-aux-item (lyskom-parse-num)    ; aux-no
-                          (lyskom-parse-num)    ; creator
-                          (lyskom-parse-num)    ; creator
-                          (lyskom-parse-time)   ; sent-at
-                          (lyskom-parse-aux-item-flags)
-                          (lyskom-parse-num)    ; inherit-limit
-                          (lyskom-parse-raw-string) ; data
-                          ))
+  (lyskom-aux-item-after-parse
+   (lyskom-create-aux-item (lyskom-parse-num)    ; aux-no
+                           (lyskom-parse-num)    ; tag
+                           (lyskom-parse-num)    ; creator
+                           (lyskom-parse-time)   ; sent-at
+                           (lyskom-parse-aux-item-flags)
+                           (lyskom-parse-num)    ; inherit-limit
+                           (lyskom-parse-raw-string) ; data
+                           )))
 
 (defun lyskom-parse-aux-item-flags ()
   "Parse aux-item flags"

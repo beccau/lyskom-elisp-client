@@ -262,9 +262,13 @@ chosen according to this"
             (delete-region (point) (point-max)))))
     (lyskom-insert (lyskom-modify-prompt 
                     (cond ((stringp lyskom-current-prompt) 
-                           lyskom-current-prompt)
+                           (apply 'lyskom-format 
+                                  lyskom-current-prompt
+                                  lyskom-current-prompt-args))
                           ((symbolp lyskom-current-prompt)
-                           (lyskom-get-string lyskom-current-prompt))
+                           (apply 'lyskom-format 
+                                  (lyskom-get-string lyskom-current-prompt)
+                                  lyskom-current-prompt-args))
                           (t (format "%S" lyskom-current-prompt)))
                     t)))
   (setq mode-line-process (lyskom-get-string 'mode-line-working))

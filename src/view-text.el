@@ -256,7 +256,7 @@ Note that this function must not be called asynchronously."
                                (not kom-reading-puts-comments-in-pointers-last)
                                ))
                              (setq text 
-                                   (lyskom-aux-item-definition-call 
+                                   (lyskom-aux-item-call 
                                     aux
                                     'text-print
                                     aux
@@ -294,7 +294,7 @@ Note that this function must not be called asynchronously."
                                    kom-reading-puts-comments-in-pointers-last
                                ))
                              (setq text 
-                                   (lyskom-aux-item-definition-call 
+                                   (lyskom-aux-item-call 
                                     aux
                                     'text-print
                                     aux
@@ -322,9 +322,9 @@ Note that this function must not be called asynchronously."
 	       (lyskom-format-insert 'no-such-text-no text-no))
              (let ((aux-items (text-stat->aux-items text-stat)))
                (while aux-items
-                 (lyskom-aux-item-definition-call (car aux-items)
-                                                  'read-action
-                                                  text-stat)
+                 (lyskom-aux-item-call (car aux-items)
+                                       'read-action
+                                       text-stat)
                  (setq aux-items (cdr aux-items))))
              )))
     todo))

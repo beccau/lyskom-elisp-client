@@ -58,6 +58,7 @@
 ;;;   FOOTN-IN    - Type containing the list of footnotes to a text
 ;;;   CONF        - Basic type of unread in a conf.
 ;;;   RE-EDIT-TEXT - Re-edit a failed submission. Buffer is in misc.
+;;;   PRI-SESSION - Go to prioritized session.
 ;;;
 ;;;   The types REVIEW-TREE, COMM-IN and FOOTN-IN are created for new for
 ;;;   every text read (recursively) when appropriate.

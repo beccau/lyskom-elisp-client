@@ -1012,7 +1012,7 @@ depending on the value of `kom-lynx-terminal'."
         (progn
           (lyskom-start-of-command nil)
           (unwind-protect
-              (let ((data (lyskom-aux-item-definition-call 
+              (let ((data (lyskom-aux-item-call 
                            aux
                            'info 
                            aux
