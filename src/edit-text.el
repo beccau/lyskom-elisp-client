@@ -1698,7 +1698,7 @@ Point must be located on the line where the subject is."
   (condition-case arg
       (let ((start 1) (end 0))
         (save-excursion
-          (set-buffer (lyskom-get-buffer-create 'fcc "*kom*-fcc"))
+          (set-buffer (lyskom-get-buffer-create 'fcc "*kom*-fcc" t))
           (erase-buffer)
           (insert text)
           (goto-char (point-min))
