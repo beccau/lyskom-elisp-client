@@ -902,7 +902,13 @@ If ALL is set, return a list of all root texts."
                                           (misc-info->footn-to (car misclist)))
                              tmp)))) 
                (setq misclist (cdr misclist)))
-             
+
+	     ;;
+	     ;; Remove unreadable texts
+	     ;;
+
+	     (setq tmp (delq nil tmp))
+
              ;;
              ;; If no parents were found, this is is a top-level text
              ;;
