@@ -764,7 +764,8 @@ send. If DONTSHOW is non-nil, don't display the sent message."
 	       (texts 0)
 	       (confs 0))
 	   (lyskom-traverse entry (lyskom-list-news)
-	     (unless (zerop (car entry)) ; Ignore confs with 0 unread
+	     (unless (or (not entry) ; Happens sometimes
+			 (zerop (car entry))) ; Ignore confs with 0 unread
 	       (setq texts (+ (car entry)
 			      texts))
 	       (setq confs (1+ confs))
@@ -778,7 +779,7 @@ send. If DONTSHOW is non-nil, don't display the sent message."
 	   (setq total-letters (+ letters
 				total-letters))
 	   (setq total-confs (+ confs
-				 total-confs))
+				total-confs))
 
 	   (setq session-list (append (list (list (lyskom-session-nickname) 
 						  (lyskom-format "%#1P" lyskom-pers-no)
@@ -788,9 +789,15 @@ send. If DONTSHOW is non-nil, don't display the sent message."
 						  kom-server-priority))
 				      session-list))))))
 
-    (sort session-list (lambda (s1 s2)
-			 (< (nth 5 s1)
-			    (nth 5 s2))))
+    (setq session-list
+	  (sort session-list (lambda (s1 s2)
+			       (if (= (nth 5 s1) ; Same priority?
+				      (nth 5 s2))
+				   (string< (nth 0 s1) 
+					    (nth 0 s2)) ; Sort on name
+				 (< (nth 5 s1) ; Different priority - sort on that
+				    (nth 5 s2))))))
+
     (lyskom-traverse session session-list
       (lyskom-format-insert 'session-list-unreads-in-confs
 			    (nth 0 session)
