@@ -45,6 +45,7 @@
     ((ascii greek-iso8859-7)				. iso-8859-7)
     ((ascii hebrew-iso8859-8)				. iso-8859-8)
     ((ascii latin-iso8859-9)				. iso-8859-9)
+    ((ascii latin-iso8859-15)				. iso-8859-15)
     ((ascii latin-jisx0201
 	    japanese-jisx0208-1978 japanese-jisx0208)	. iso-2022-jp)
     ((ascii latin-jisx0201

@@ -79,7 +79,7 @@
     [kom-morons]
     "\n"
     [kom-show-unread-in-frame-title]
-    [kom-presence-messages]
+    [kom-presence-messages-in-echo-area]
     [kom-presence-messages-in-buffer]
     "\n"
     [kom-text-no-prompts]
@@ -542,12 +542,13 @@ customize buffer but do not save them to the server."
     (kom-truncate-show-lines (number nil))
 
     (kom-print-number-of-unread-on-entrance (toggle (yes no)))
-    (kom-presence-messages (choice ((const (on t))
-                                    (const (friends friends))
-                                    (repeat (person nil :tag name)
-                                            :indent 4
-                                            :tag some-persons
-                                            :menu-tag some-persons))))
+    (kom-presence-messages-in-echo-area
+     (choice ((const (on t))
+              (const (friends friends))
+              (repeat (person nil :tag name)
+                      :indent 4
+                      :tag some-persons
+                      :menu-tag some-persons))))
     (kom-presence-messages-in-buffer
      (choice ((const (on t))
               (const (friends friends))
