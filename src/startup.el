@@ -633,7 +633,6 @@ Entry to this mode runs lyskom-mode-hook."
     (make-local-variable 'lyskom-membership)
     (make-local-variable 'lyskom-prefetch-texts)
     (make-local-variable 'lyskom-prefetch-conf-tresh)
-    (make-local-variable 'lyskom-no-prompt)
     (make-local-variable 'lyskom-reading-list)
     (make-local-variable 'lyskom-to-do-list)
     (make-local-variable 'lyskom-fetched-texts)

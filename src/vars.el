@@ -223,7 +223,7 @@ Dont change these. These are defined by the protocol.")
 ;;;                  Internal variables and constants
 
 
-(defconst lyskom-clientversion "0.34.7"
+(defconst lyskom-clientversion "0.35"
   "Version of the LysKOM elisp client.")
 
 (defconst lyskom-max-int 8388607
@@ -395,9 +395,6 @@ article in one of the first lyskom-fetch-membership-length conferences.")
 
 (defvar lyskom-unread-confs nil
   "List containing all unread confs.")
-
-(defvar lyskom-no-prompt t
-  "Non-nil if no prompt is displayed yet.")
 
 (defvar lyskom-dont-change-prompt nil
   "Non-nil during the entry of a text.")
