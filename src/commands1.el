@@ -2371,13 +2371,14 @@ increasing number of marks per mark type (and, when equal, by mark type)."
 	(cnt-alist nil)) ; the number of texts marked by each mark type
     ;; Count the number of texts marked per mark type:
     (while (not (null mark-list))
-      (let* ((mark (car mark-list))
-	     (type (mark->mark-type mark))
-	     (tcnt (assq type cnt-alist)))
-	(when tcnt (setq tcnt (cdr tcnt)))
-	(setq cnt-alist
-	      (lyskom-set-alist
-	       cnt-alist type (if (null tcnt) 1 (1+ tcnt)))))
+      (let ((mark (car mark-list)))
+        (when mark
+          (let* ((type (mark->mark-type mark))
+                 (tcnt (assq type cnt-alist)))
+            (when tcnt (setq tcnt (cdr tcnt)))
+            (setq cnt-alist
+                  (lyskom-set-alist
+                   cnt-alist type (if (null tcnt) 1 (1+ tcnt)))))))
       (setq mark-list (cdr mark-list)))
 
     ;; Sort the list, least-used, lowest number of mark type first:
