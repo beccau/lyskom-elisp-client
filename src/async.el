@@ -378,7 +378,9 @@ The text is converted, before insertion."
 		     type))))))
 
   ;; Give a message if the user is waiting. Update the prompt.
-  (lyskom-run 'async 'lyskom-default-new-text-hook text-stat))
+  (lyskom-run 'async 'lyskom-default-new-text-hook text-stat)
+
+  (lyskom-run 'async 'lyskom-prefetch-and-print-prompt))
 
 
 (defun lyskom-conf-fetched-p (conf-no)
