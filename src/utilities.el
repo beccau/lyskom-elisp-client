@@ -1605,7 +1605,7 @@ Returns a list (YEAR MONTH DAY) corresponding to the date in ARG."
                               30        ; Apr
                               31        ; May
                               30        ; Jun
-                              30        ; Jul
+                              31        ; Jul
                               31        ; Aug
                               30        ; Sep
                               31        ; Oct
