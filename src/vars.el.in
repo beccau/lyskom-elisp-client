@@ -2975,6 +2975,7 @@ Users are encouraged to use their best sense of humor."
     kom-join-all-conferences
     kom-leave-all-conferences
     kom-will-person-read-text
+    kom-limit-import
     ))
 
 ;;; ================================================================
