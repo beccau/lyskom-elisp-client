@@ -487,7 +487,7 @@ The format of this variable may change in the future.
 
 
 (defconst kom-old-farts-text-prompt-strategy
-  '((kom-comment-previous (nil . lyskom-get-previous-text))
+  '((kom-comment-previous (nil lyskom-get-previous-text))
     (kom-view-previous-commented-text (nil lyskom-get-previous-text))
     (kom-private-answer-previous (nil lyskom-get-previous-text))
     (t  (t   lyskom-get-last-read-text)
