@@ -116,8 +116,7 @@ See lyskom-mode for details."
       (if (and (lyskom-buffer-p buffer nil)
 	       (not (prog1
 			(j-or-n-p (lyskom-get-string
-				   'start-new-session-same-server)
-                                  t)
+				   'start-new-session-same-server))
 		      (message ""))))
 	  (progn 
             (switch-to-buffer buffer)

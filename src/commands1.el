@@ -675,13 +675,13 @@ of the person."
   (let* ((conf-name (or name
 			(lyskom-read-string
 			 (lyskom-get-string 'name-of-conf))))
-	 (open (j-or-n-p (lyskom-get-string 'anyone-member) t))
+	 (open (j-or-n-p (lyskom-get-string 'anyone-member)))
 	 (secret (if (not open)
-		     (j-or-n-p (lyskom-get-string 'secret-conf) t)))
-	 (orig (j-or-n-p (lyskom-get-string 'comments-allowed) t))
-         (anarchy (j-or-n-p (lyskom-get-string 'anonymous-allowed) t))
+		     (j-or-n-p (lyskom-get-string 'secret-conf))))
+	 (orig (j-or-n-p (lyskom-get-string 'comments-allowed)))
+         (anarchy (j-or-n-p (lyskom-get-string 'anonymous-allowed)))
          (secmem (and (lyskom-have-feature long-conf-types)
-                      (not (lyskom-j-or-n-p (lyskom-get-string 'secret-members-allowed) t))))
+                      (not (lyskom-j-or-n-p (lyskom-get-string 'secret-members-allowed)))))
 	 (conf-no (blocking-do 'create-conf 
 			       conf-name
 			       (lyskom-create-conf-type (not open) 
