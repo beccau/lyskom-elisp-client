@@ -3846,13 +3846,8 @@ This is currently not used."
   "Number of text-nos lyskom will fetch when fetching maps."
   local)
 
-(def-kom-var lyskom-fetch-membership-length 6
-  "Number of entries in the membership-list that is fetched at a time.
-This should be optimized depending on how often you read LysKOM and
-the activity in the first groups in you membership list.
-
-Best performance is achieved if you, when logging in, always have an unread
-article in one of the first lyskom-fetch-membership-length conferences.")
+(def-kom-var lyskom-fetch-membership-length 100
+  "Number of entries in the membership-list that is fetched at a time.")
 
 (def-kom-var lyskom-prefetch-limit 10
   "Number of prefetch requests the client will try to keep going

@@ -2209,6 +2209,12 @@ suitable for use as initial input in a magic minibuffer."
 
 (defun lyskom-set-connection-time-format (val)
   "Change protocol time format to UTC if VAL is non-nil."
+  ;; Check for broken encode-time
+  (setq val (and val 
+                 (condition-case nil
+                     (not (equal (encode-time 0 0 0 1 1 1970 0)
+                                 (encode-time 0 0 0 1 1 1970 -4)))
+                   (error nil))))
   (when (or (blocking-do 'set-connection-time-format val)
             (null val))
     (lyskom-traverse-buffer-hierarchy

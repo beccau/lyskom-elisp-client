@@ -3387,7 +3387,8 @@ is probably not what you really want to do."
                        (not (lyskom-j-or-n-p (lyskom-format 'confirm-join 
                                                             (car conf-nos))))))
         (lyskom-add-member-by-no (car conf-nos) lyskom-pers-no 
-                                 no-of-unread mship-type))
+                                 no-of-unread mship-type)
+        (sit-for 0))
       (setq conf-nos (cdr conf-nos)))))
 
 
@@ -3493,6 +3494,7 @@ that this command could take a very long time to complete."
                              t)
 
           ))
+      (sit-for 0)
       (setq confs (cdr confs)))
     ))
 
