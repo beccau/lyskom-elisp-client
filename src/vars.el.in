@@ -1174,6 +1174,10 @@ each time ."
       (lyskom-button-unmark-text-action . lyskom-button-unmark-text)
       (lyskom-button-save-text-action . lyskom-button-save-text)
       (lyskom-button-save-text-body-action . lyskom-button-save-text-body)
+      (lyskom-button-review-comments-action . lyskom-button-review-comments)
+      (lyskom-button-review-tree-action . lyskom-button-review-tree)
+      (lyskom-button-write-footnote-action . lyskom-button-write-footnote)
+      (lyskom-button-fast-reply-action . lyskom-button-fast-reply)
       )
      nil
      ;; ((nil lyskom-print-text footer lyskom-button-comment-text))
