@@ -1094,7 +1094,7 @@ Format is 23:29 if the text is written today. Otherwise 04-01."
           (and (boundp symbol)
                (string-match "^\\(kom-\\|lyskom-\\)" (symbol-name symbol))
                (not (string-match "-cache$\\|^kom-dict$\\|^lyskom-strings$\
-\\|-map$\\|^lyskom-commands$\\|^lyskom-swascii"
+\\|-map$\\|^lyskom-commands$"
                                   (symbol-name symbol)))
                (progn
                  (terpri)
