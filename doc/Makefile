@@ -30,10 +30,10 @@ include $(TOPDIR)/scripts/import.make
 elisp-client: elisp-client.latexinfo
 	emacs -batch -l /usr/local/lib/elisp/latexinfo-mode \
 	-l /usr/local/lib/elisp/latexinfo \
-	-f batch-latexinfo-format $?
+	-f batch-latexinfo-format `pwd`/$?
 
 elisp-client.txt: elisp-client
-	emacs -batch -l `pwd`/info-nuke -f batch-info-nuke $?
+	emacs -batch -l `pwd`/info-nuke -f batch-info-nuke `pwd`/$?
 
 elisp-client.dvi: elisp-client.latexinfo
 	latex elisp-client.latexinfo
