@@ -87,6 +87,7 @@
   (define-key lyskom-sv-edit-prefix (kbd "*")       'kom-button-press)
   (define-key lyskom-sv-edit-prefix (kbd "=")       'kom-menu-button-press)
   (define-key lyskom-sv-edit-prefix (kbd "C-i")     'lyskom-sv-edit-insert-prefix)
+  (define-key lyskom-sv-edit-prefix (kbd "TAB")     'lyskom-sv-edit-insert-prefix)
   (define-key lyskom-sv-edit-prefix (kbd "C-c")     'kom-edit-send)
   (define-key lyskom-sv-edit-prefix (kbd "C-s")     'kom-ispell-message)
   (define-key lyskom-sv-edit-prefix (kbd "C-k")     'kom-edit-quit)

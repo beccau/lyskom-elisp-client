@@ -80,6 +80,7 @@
   (define-key lyskom-en-edit-prefix (kbd "?")	'lyskom-help)
   (define-key lyskom-en-edit-prefix (kbd "C-r") 'lyskom-en-edit-review-prefix)
   (define-key lyskom-en-edit-prefix (kbd "C-i") 'lyskom-en-edit-insert-prefix)
+  (define-key lyskom-en-edit-prefix (kbd "TAB") 'lyskom-en-edit-insert-prefix)
   (define-key lyskom-en-edit-prefix (kbd "*") 'kom-button-press)
   (define-key lyskom-en-edit-prefix (kbd "+") 'kom-menu-button-press)
   (define-key lyskom-en-edit-prefix (kbd "C-c")	'kom-edit-send)
