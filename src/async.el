@@ -169,10 +169,10 @@ this function shall be with current-buffer the BUFFER."
 	 (set-buffer buffer)
 	   (if (zerop recipient)
 	       (initiate-get-conf-stat 'async
-                                   'lyskom-handle-personal-message
-                                   sender
-                                   0
-                                   message)
+				       'lyskom-handle-personal-message
+				       sender
+				       0
+				       message)
 	     (lyskom-collect 'async)
 	     (initiate-get-conf-stat 'async nil sender)
 	     (initiate-get-conf-stat 'async nil recipient)

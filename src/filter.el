@@ -541,16 +541,16 @@ the current text"
                (lyskom-end-of-command))
 	  (let ((conf-stat (blocking-do 'get-conf-stat lyskom-current-conf)))
 	    (if conf-stat
-            (progn
-              (lyskom-add-filter
-               (make-filter
-                (list (cons 'subject lyskom-current-subject)
-                      (cons 'recipient-no (conf-stat->conf-no conf-stat)))
-                (list (cons 'action 'skip-tree)
-                      (cons 'expire t))))
-              (lyskom-format-insert 'super-jump
-                                    (copy-sequence lyskom-current-subject)
-                                    conf-stat)))))))
+		(progn
+		  (lyskom-add-filter
+		   (make-filter
+		    (list (cons 'subject lyskom-current-subject)
+			  (cons 'recipient-no (conf-stat->conf-no conf-stat)))
+		    (list (cons 'action 'skip-tree)
+			  (cons 'expire t))))
+		  (lyskom-format-insert 'super-jump
+					(copy-sequence lyskom-current-subject)
+					conf-stat)))))))
 
 
 

@@ -393,10 +393,6 @@ If the optional argument REFETCH is non-nil, `lyskom-refetch' is called."
 	    (if is-review
 		(delq text-no 
 		      (read-info->text-list tri))) ;First entry only
-	    (if mark-as-read
-		(lyskom-is-read text-no)
-	      (read-list-delete-text nil lyskom-reading-list)
-	      (read-list-delete-text nil lyskom-to-do-list))
 	    (setq action
 		  (lyskom-view-text text-no mark-as-read 
 				    (and kom-read-depth-first
@@ -406,7 +402,11 @@ If the optional argument REFETCH is non-nil, `lyskom-refetch' is called."
 				      lyskom-reading-list))
 				    priority
 				    is-review-tree
-				    (not is-review)))))))))
+				    (not is-review)))
+	    (if mark-as-read
+		(lyskom-is-read text-no)
+	      (read-list-delete-text nil lyskom-reading-list)
+	      (read-list-delete-text nil lyskom-to-do-list))))))))
   
 
 ;;; Modified to handle filters
