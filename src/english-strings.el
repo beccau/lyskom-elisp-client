@@ -2081,7 +2081,7 @@ Change privileges for %#1P (%#1p)...")
  Move up:            M-p      Move down:      M-n      Toggle flags:   I,H,P,M
  Quit:               C-c C-c                           More help:        C-h m
 ")
-    (lp-hide-read-efter . "Hide memberships read after: ")
+    (lp-hide-read-after . "Hide memberships read after: ")
     (lp-hide-read-since . "Hide memberships not read since: ")
     ))
 

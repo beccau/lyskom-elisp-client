@@ -380,10 +380,10 @@ this function shall be with current-buffer the BUFFER."
           ;; Already a member. Perhaps the priority changed.
           ;; Update the cache. The reading list is probably also
           ;; not quite correct since the priority might have changed
-          ;; FIXME: Maybe fix this.
 
           (cur-mship
-           (lyskom-replace-membership membership))
+           (lyskom-replace-membership membership)
+           (lyskom-sort-to-do-list))
 
           ;; Not a member. Completely new. Deal with it.
           (t (lyskom-add-membership membership conf-no))))))

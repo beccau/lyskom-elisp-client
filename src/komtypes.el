@@ -524,7 +524,7 @@ Automatically created with def-komtype" type)
 
 (def-komtype membership 
   (position 
-   (last-time-read      :read-only t)
+   (last-time-read)
    (conf-no             :read-only t)
    priority 
    (last-text-read      :read-only t)
