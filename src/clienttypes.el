@@ -172,7 +172,7 @@ Returns t if there was a conference to insert this text into."
 	       (conf-stat->conf-no (read-info->conf-stat read-info))))
        (read-info-enter-text-last read-info text-no)
        (setq inserted t))))
-    (when inserted (lp--maybe-update-unreads recipient))
+    (when inserted (lp--maybe-update-unreads (conf-stat->conf-no recipient)))
     inserted))
 
 

@@ -3090,8 +3090,9 @@ Set lyskom-current-prompt accordingly. Tell server what I am doing."
                     (delete-region (point) (match-end 0))
                   (delete-region (point) (point-max))
                   (if saved-suffix (insert saved-suffix)))))
-            (if was-at-max (goto-char (point-max)))
-	  
+            (when was-at-max
+              (goto-char (point-max)))
+
             (setq lyskom-current-prompt prompt)
             (setq lyskom-current-prompt-args prompt-args)
             (setq lyskom-current-prompt-text prompt-text))))
