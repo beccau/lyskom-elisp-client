@@ -237,6 +237,7 @@ Guran vill helst sätta en giftpil i dig.\n\n")
     (deleting-text . "Radering av text %#1:n...")
 
     (presentation-for-whom . "Vilket möte/person? ")
+    (text-to-see-author-of . "Se presentation för vilket inläggs författare? ")
     (somebody-deleted-that-conf . "Någon tog precis bort mötet.\n")
     (review-presentation-of . "Återse presentation av %#1M.\n")
     (has-no-presentation . "%#1:M har ingen presentation.\n")

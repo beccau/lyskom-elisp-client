@@ -152,13 +152,17 @@
 ;;; Author: Inge Wallin
 
 
-(def-kom-command kom-review-presentation (&optional who)
-  "Review the presentation for a person or a conference."
-  (interactive)
-  (let ((conf-stat 
-         (if who
-             (blocking-do 'get-conf-stat who)
-           (lyskom-read-conf-stat 
+(def-kom-command kom-review-presentation (&optional text-no)
+  "Review the presentation for a person or a conference. If a prefix argument
+is given, the presentation of the author of that text will be shown."
+  (interactive (and current-prefix-arg ; only peek at textno:s when prefixed!
+		    (list (lyskom-read-text-no-prefix-arg
+			   'text-to-see-author-of))))
+  (let ((conf-stat
+         (if text-no
+             (blocking-do 'get-conf-stat
+	      (text-stat->author (blocking-do 'get-text-stat text-no)))
+           (lyskom-read-conf-stat
             (lyskom-get-string 'presentation-for-whom)
             '(all)
             nil "" t))))

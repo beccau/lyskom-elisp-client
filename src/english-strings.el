@@ -265,6 +265,7 @@ Be ashamed of being You! You have a very good reason.\n\n")
     (deleting-text . "Removing text %#1:n...")
 
     (presentation-for-whom . "Which conference/user? ")
+    (text-to-see-author-of . "See presentation for the author of which text? ")
     (somebody-deleted-that-conf . "Somebody just deleted that conference.\n")
     (review-presentation-of . "Review presentation of %#1M.\n")
     (has-no-presentation . "%#1:M has no presentation.\n")
