@@ -2175,7 +2175,7 @@ in lyskom-messages."
 ;;; constant.
 ;;;
 
-(defconst lyskom-minimum-triagle-size 3
+(defconst lyskom-minimum-triangle-size 3
   "Minimum number of lines in a triangle or suchlike.")
 
 (defconst lyskom-minimum-brick-size 2
@@ -2281,7 +2281,7 @@ in lyskom-messages."
                                (and (eq 0 length-difference)
                                     (< paragraph-length lyskom-minimum-brick-size))
                                (and (not (eq 0 length-difference))
-                                    (< paragraph-length lyskom-minimum-triagle-size))))
+                                    (< paragraph-length lyskom-minimum-triangle-size))))
                   (lyskom-fill-region start (1- (match-beginning 0)) nil t)
                   (lyskom-signal-reformatted-text 'reformat-filled))
                 (setq start (match-end 0)
@@ -2314,7 +2314,7 @@ in lyskom-messages."
                            (or (and (eq 0 length-difference)
                                     (< paragraph-length lyskom-minimum-brick-size))
                                (and (not (eq 0 length-difference))
-                                    (< paragraph-length lyskom-minimum-triagle-size))
+                                    (< paragraph-length lyskom-minimum-triangle-size))
                                (null constant-length)))
                   (lyskom-fill-region start (match-beginning 0) nil t)
                   (lyskom-signal-reformatted-text 'reformat-filled))
@@ -2338,7 +2338,7 @@ in lyskom-messages."
                            (or (and (eq 0 length-difference)
                                     (< paragraph-length lyskom-minimum-brick-size))
                                (and (not (eq 0 length-difference))
-                                    (< paragraph-length lyskom-minimum-triagle-size))
+                                    (< paragraph-length lyskom-minimum-triangle-size))
                                (null constant-length)))
                   (lyskom-fill-region start (match-beginning 0) nil t)
                   (lyskom-signal-reformatted-text 'reformat-filled))
@@ -2476,7 +2476,7 @@ in lyskom-messages."
                    (or (and (eq 0 length-difference)
                             (< paragraph-length lyskom-minimum-brick-size))
                        (and (not (eq 0 length-difference))
-                            (< paragraph-length lyskom-minimum-triagle-size))
+                            (< paragraph-length lyskom-minimum-triangle-size))
                        (not (eq constant-length t))))
           (lyskom-fill-region start (point) nil t)
           (lyskom-signal-reformatted-text 'reformat-filled)))
