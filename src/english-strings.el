@@ -157,7 +157,7 @@
     ; From komtypes.el: nil
     ; From clienttypes.el: nil
     ; From startup.el:
-    (server-q . "LysKOM server? (%#1s) ")
+    (server-q . "LysKOM server? ")
     (try-connect . "LysKOM elisp client version %#1s.\nAttempting to connect to %#2s.\n")
     (too-old-server . "The server is too old for this version of the client.")
     (connection-done . "Connection established. Server version is %#1s.\n\n")
