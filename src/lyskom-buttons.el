@@ -710,7 +710,6 @@ This is a LysKOM button action."
     (setq url-manager (lyskom-get-url-manager protocol))
     (if (null url-manager)
         (lyskom-error "Can't find URL viewer"))
-    (goto-char (point-max))
     (funcall (elt url-manager 3) url url-manager)))
 
  
