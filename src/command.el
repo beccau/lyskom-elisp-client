@@ -138,7 +138,7 @@
              (setq forms (cons interactive-decl forms))
              (setq interactive-decl '(interactive))))
 
-  (let ((rsym (intern (concat (format "%S-running-as-kom-command" cmd))))
+  (let ((rsym (intern (format "%S-running-as-kom-command" cmd)))
         (bufsym (intern (format "%S-start-buffer" cmd))))
     `(defun ,cmd ,args
        ,doc
@@ -146,7 +146,7 @@
        (let ((,rsym nil))
          (condition-case nil
              (progn (lyskom-start-of-command ',cmd)
-                    (setq ,rsym) t)
+                    (setq ,rsym t))
            (error nil))
          (let ((,bufsym (current-buffer)))
            (unwind-protect
