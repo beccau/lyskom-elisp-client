@@ -479,6 +479,13 @@ Read all about it at http://www.lysator.liu.se/history/")
     (who-is-on-in-what-conference . "Who in which conference: ")
     (who-is-active-and-member . "Only members in %#1M are shown.\n")
 
+    ;; Used for kom-is-person-member-of-conference:
+    (pers-to-check-mship-for . "Whom whose membership do you want to check? ") ;-)
+    (conf-to-check-mship-of . "...for what conference? ")
+    (conf-is-empty . "The conference %#1M is empty.\n")
+    (pers-is-member-of-conf . "Yes, %#1P is a member of the conference %#2M.\n")
+    (pers-is-not-member-of-conf . "No, %#1P is not a member of the conference %#2M.\n")
+
     ; From commands2.el:
 
     (your-memberships . "Your LysKOM conference memberships:\n")
@@ -1552,6 +1559,8 @@ You must become an active member of the conference to enter it.\n")
 
     (kom-keep-alive           . "Keep connection alive")
     (kom-stop-keep-alive      . "Stop keeping connection alive")
+
+    (kom-is-person-member-of-conference . "Check (if Person is a) member (of Conference)")
     ))
 
 (lyskom-language-var lyskom-language-codes en
