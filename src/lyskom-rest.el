@@ -163,7 +163,8 @@ assoc list."
 
 (defun kom-recover (&optional refetch)
   "Try to recover from an error.
-If the optional argument REFETCH is non-nil, `lyskom-refetch' is called."
+If the optional argument REFETCH is non-nil, all caches are cleared and
+`lyskom-refetch' is called."
   (interactive "p")
   (lyskom-init-parse lyskom-buffer)
   (setq lyskom-call-data nil)
@@ -175,7 +176,9 @@ If the optional argument REFETCH is non-nil, `lyskom-refetch' is called."
       (++ i)))
   (setq lyskom-number-of-pending-calls 0)
   (setq lyskom-is-parsing nil)
-  (if refetch (lyskom-refetch))
+  (when refetch
+    (clear-all-caches)
+    (lyskom-refetch))
   (lyskom-tell-internat 'kom-tell-recover)
   (lyskom-end-of-command))
 
