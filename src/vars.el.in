@@ -3259,6 +3259,7 @@ Users are encouraged to use their best sense of humor."
     kom-list-server-faqs
     kom-list-new-conferences
     kom-list-new-persons
+    kom-set-keep-commented
     ))
 
 ;;; ================================================================
