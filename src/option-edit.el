@@ -84,6 +84,7 @@
     [kom-morons]
     "\n"
     [kom-show-unread-in-frame-title]
+    [kom-unread-mode-line-type]
     [kom-presence-messages-in-echo-area]
     [kom-presence-messages-in-buffer]
     "\n"
@@ -863,6 +864,10 @@ All key bindings:
     (kom-saved-file-name (file))
     (kom-follow-attachments (toggle (yes no)))
     (kom-show-unread-in-frame-title (toggle (yes no)))
+
+    (kom-unread-mode-line-type (choice ((const (simple-unread-mode-line nil))
+					(const (explicit-unread-mode-line t)))))
+
     (kom-confirm-add-recipients (toggle (yes no)))
     (kom-trim-buffer-minimum (number))
     (kom-dont-check-commented-authors (repeat (person nil 

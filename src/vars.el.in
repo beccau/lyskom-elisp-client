@@ -1367,6 +1367,20 @@ If you want the messages in the buffer, set the variable
 Values other than those listed are reserved for future use."
   server)
 
+(def-kom-var kom-unread-mode-line-type nil
+  "**Controls how information about unread sessions is given in the mode line.
+
+If this variable is `nil', there will be a single field of information 
+stating whatever you have unread texts or letters in any active session.
+
+If this variable is `t', the mode line will instead include all sessions with
+unread texts. Unread letters will be demonstrated by upper casing the session 
+name or (if the session name is in upper case already) surrounding it with
+asterisks.
+
+All other values are reserved for future use."
+  )
+
 
 
 (def-kom-var kom-presence-messages-in-buffer nil
