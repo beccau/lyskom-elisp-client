@@ -185,7 +185,7 @@
                                        ':active
                                        t))
                              ((eq (car item) 'hline)
-                              (vector "--:shadowEtchedIn" nil ':active nil) )
+                              "--:shadowEtchedIn")
                              ((eq (car item) 'menu)
                               (lyskom-define-menu-xemacs item))
                              (t
