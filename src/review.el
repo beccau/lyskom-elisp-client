@@ -68,17 +68,6 @@
 (defvar lyskom-have-review nil)
 
 
-(defun lyskom-intersection (a b)
-  "Returns as a list the intersection of list A and list B.
-The order of the list a is kept."
-  (if (or a b)
-      (let ((list nil))
-        (while a
-          (if (memq (car a) b)
-              (setq list (cons (car a) list)))
-          (setq a (cdr a)))
-        (nreverse list))))
-
 (defun lyskom-remove-zeroes (a)
   "Returns a copy of list where all zeroes are removed."
   (delq 0 (copy-sequence a)))

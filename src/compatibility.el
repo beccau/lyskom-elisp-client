@@ -282,6 +282,10 @@ string to search in."
 (lyskom-provide-function set-process-coding-system (proc &optional encoding decoding)
   )
 
+(lyskom-provide-function encode-coding-string (str coding-system) str)
+(lyskom-provide-function decode-coding-string (str coding-system) str)
+(lyskom-provide-function string-bytes (str) (length str))
+
 (lyskom-provide-function last (x &optional n)
   "Returns the last link in the list LIST.
 With optional argument N, returns the Nth-to-last link (default 1)."

@@ -132,7 +132,15 @@ Signal lyskom-protocol-error if the next token is not a number."
 
 
 (defun lyskom-parse-string ()
-  "Parse next token as a string.
+  "Parse the next token as a string in the server coding system.
+Signal lyskom-parse-incomplete if the string is not complete.
+Signal lyskom-protocol-error if the next token is not a string."
+  (decode-coding-string 
+   (lyskom-parse-raw-string)
+   lyskom-server-coding-system))
+
+(defun lyskom-parse-raw-string ()
+  "Parse next token as a raw string.
 Signal lyskom-parse-incomplete if the string is not complete.
 Signal lyskom-protocol-error if the next token is not a string."
   ;; Kludge to deal with leading spaces.
@@ -922,7 +930,7 @@ Args: TEXT-NO. Value: text-stat."
   Args: TEXT-NO. Result: text-stat."
   (let ((text (lyskom-create-text
 	       text-no
-	       (lyskom-parse-string))))		;The text.
+	       (lyskom-parse-raw-string))))		;The text.
     (lyskom-save-excursion
      (set-buffer lyskom-buffer)
      (cache-add-text text))

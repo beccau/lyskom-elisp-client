@@ -710,10 +710,11 @@ Args: TEXT-STAT TEXT MARK-AS-READ TEXT-NO FLAT-REVIEW."
       (setq lyskom-previous-text lyskom-current-text)
       (setq lyskom-current-text text-no))
      (t
-      (let* ((str (text->text-mass text))
+      (let* ((str (text->decoded-text-mass text text-stat))
 	     (truncated nil)
              ;; s1 s2 t1 t2
 	     body)
+
         (cond
          ((string-match "\n" str)
           (setq lyskom-current-subject (substring str 0 (match-beginning 0)))

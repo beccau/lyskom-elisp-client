@@ -62,6 +62,7 @@ SOURCES	 = 	$(LANGUAGE-EL) \
 		command.el \
 		buffers.el \
 		aux-items.el \
+		mime.el \
 		prefetch.el \
 		startup.el \
 		reading.el \

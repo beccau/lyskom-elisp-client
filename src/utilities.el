@@ -353,6 +353,29 @@ an explicit prefix argument was not given."
    (t (lyskom-error (lyskom-get-string 'bad-text-no-prefix)
                     current-prefix-arg))))
 
+;;; ============================================================
+;;; Set functions
+
+(defun lyskom-subset-p (a b)
+  "Return non-nil if A is a subset of B"
+  (let ((result t))
+    (while a
+      (if (memq (car a) b)
+          (setq a (cdr a))
+        (setq result nil a nil)))
+    result))
+
+(defun lyskom-intersection (a b)
+  "Returns as a list the intersection of list A and list B.
+The order of the list a is kept."
+  (if (or a b)
+      (let ((list nil))
+        (while a
+          (if (memq (car a) b)
+              (setq list (cons (car a) list)))
+          (setq a (cdr a)))
+        (nreverse list))))
+
 
 
 ;;; ======================================================================

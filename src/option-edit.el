@@ -915,14 +915,15 @@ customize buffer but do not save them to the server."
                     ':menu-tag (lyskom-custom-string 'specific-spec)
                     ':args
                     `((cons :format "%v" 
-                            :value (1 . 0)
+                            :value (1 0)
                             :args
                             ((menu-choice
                               :case-fold t
                               :format "%[%t%]: %v"
                               :tag ,(lyskom-custom-string 'conf-or-person)
                               :args
-                              ((lyskom-name :tag ,(lyskom-custom-string 'conf-or-person))
+                              ((lyskom-name :lyskom-predicate (pers conf)
+                                            :tag ,(lyskom-custom-string 'conf-or-person))
                                (item :tag ,(lyskom-custom-string 'other-persons)
                                      :value t
                                      :format "%t\n")))

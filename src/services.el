@@ -445,7 +445,7 @@ MESSAGE is a string. MISC-LIST should be created by lyskom-create-misc-list."
    (if (lyskom-have-call 86)
        (lyskom-send-packet kom-queue
                            (lyskom-format-objects 86
-                                                  message
+                                                  (cons 'STRING message)
                                                   misc-list
                                                   (cons 'LIST aux-items)))
      (lyskom-send-packet kom-queue

@@ -1249,6 +1249,10 @@ arguments to setq, symbols are interpreted as variable names set
 version, minor version and revision."
   local)
 
+(def-kom-var lyskom-server-coding-system 'iso-8859-1
+  "The default coding system used by the server for all strings."
+  inherited)
+
 (def-kom-var lyskom-max-packet-size lyskom-max-int
   "The largest possible packet size that can be transmitted to a
 TCP/IP connection. This should be unlimited, but in practise there

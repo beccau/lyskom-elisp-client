@@ -1254,6 +1254,8 @@ Uppkopplad sedan %#8s%#9s")
     (view-which-faq . "Återse FAQ för vilket möte? ")
     (review-faq-for-r . "Återse FAQ för %#1M.\n")
 
+    (too-many-languages . "För många teckenuppsättningar för att koda. Skicka in okodat? ")
+    (too-many-content-types . "Kan inte avgöra innehållstyp. Förenkla inlägget.")
 
     (cross-reference-text-status-aux . "Se även inlägg:                 %10#1n /%#2P/")
     (cross-reference-conf-status-aux . "Se även möte:                           <%#1m> %#1M /%#2P/")
