@@ -1265,7 +1265,8 @@ Users are encouraged to use their best sense of humor.")
        (,@ body))))
 
 
-(if (x-display-color-p)
+(if (and (eq window-system 'x)
+	 (x-display-color-p))
     (progn
       (lyskom-make-face 'kom-active-face
 			(copy-face 'default 'kom-active-face)
