@@ -303,7 +303,6 @@ function work as a name-to-conf-stat translator."
            (candidate-list 
             (and x-list
                  (listify-vector (conf-z-info-list->conf-z-infos x-list))))
-           (lyskom-read-conf-internal-result-list nil)
            (result-list nil))
 
       ;;
@@ -460,8 +459,7 @@ function work as a name-to-conf-stat translator."
               (specials (lyskom-read-conf-expand-specials string
                                                           predicate
                                                           login-list
-                                                          candidate-list))
-              (found nil))
+                                                          candidate-list)))
           (if specials (setq name-list (nconc specials name-list)))
 
           (cond ((lyskom-completing-member string name-list) 
