@@ -117,7 +117,7 @@ replace it with MEMBERSHIP into MEMBERSHIP-LIST."
                              membership
                              membership-list))
 
-p(defun lyskom-remove-membership (conf-no membership-list)
+(defun lyskom-remove-membership (conf-no membership-list)
   "Remove the membership for CONF-NO from MEMBERSHIP-LIST."
   (let ((list lyskom-membership))
     (while list
