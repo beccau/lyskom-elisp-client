@@ -113,6 +113,8 @@
 
            (let* ((menu (cons title (cons (cons "" actl) nil)))
                   (result (x-popup-menu event menu)))
+	     ;; The menu code seems to leave a mouse event behind
+	     (read-event)
              (if result
                  (funcall result buf arg text)))))))
          

@@ -696,9 +696,9 @@ or get-text-stat."
 	(accept-process-output))
       (if lyskom-quit-flag
 	  (progn
+	    (setq lyskom-quit-flag nil)
 	    (lyskom-insert-before-prompt (lyskom-get-string 'interrupted))
 	    (signal 'quit nil)))
-      (setq lyskom-quit-flag nil)
       lyskom-blocking-return)))
 
 

@@ -114,7 +114,7 @@ this function shall be with current-buffer the BUFFER."
 	(if (and (not (lyskom-is-in-minibuffer))
 		 kom-presence-messages)
 	    (lyskom-message "%s" (lyskom-get-string 'database-sync)))
-	(setq mode-line-process ": saving")
+	(setq mode-line-process (lyskom-get-string 'mode-line-saving))
 	(set-buffer-modified-p (buffer-modified-p))
 	(sit-for 0)
 	(if (not lyskom-pending-calls)

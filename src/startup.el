@@ -474,7 +474,7 @@ to see, set of call."
 
   (setq major-mode 'lyskom-mode)
   (setq mode-name "LysKOM")
-  (setq mode-line-process '(": %s"))
+  (setq mode-line-process (lyskom-get-string 'mode-line-working))
   (use-local-map lyskom-mode-map)
   (lyskom-count-down-edits)
   (run-hooks 'lyskom-mode-hook)

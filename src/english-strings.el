@@ -620,6 +620,11 @@ Group message to %#3M from %#2P (%#4s):
 ----------------------------------------------------------------
 ")    (text-is-created . "Article %#1d has been created!")
 
+    ; Used in mode-line-process
+    (mode-line-waiting . ": waiting")
+    (mode-line-working . ": working")
+    (mode-line-saving . ": saving")
+    (mode-line-down . ": down")
 
     ; From completing-read.el:
 

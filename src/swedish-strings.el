@@ -648,6 +648,11 @@ Gruppmeddelande till %#3M fr\345n %#2P (%#4s):
 ")
     (text-is-created . "Text %#1n \344r skapad!")
 
+    ; Used in mode-line-process
+    (mode-line-waiting . ": v\344ntar")
+    (mode-line-working . ": arbetar")
+    (mode-line-saving . ": sparar")
+    (mode-line-down . ": nerkopplad")
 
     ; From completing-read.el:
 
