@@ -1859,6 +1859,7 @@ Antal sessioner:     %21#1d (totalt)
     (kom-review-mail-headers  . "Återse brevhuvud")
     
     (kom-compare-texts        . "Jämför två texter")
+    (kom-diff-texts           . "Se diff")
 
     (kom-become-anonymous     . "Bli anonym")
     (kom-become-nonanonymous  . "Bli icke-anonym (träd fram ur skuggorna)")
@@ -2264,6 +2265,8 @@ Begär att alla som läser ett visst inlägg bekräftar läsningen.")
 
     (kom-compare-texts        . "\
 Jämför två texter med hjälp av ediff.")
+    (kom-diff-texts        . "\
+Jämför två texter med hjälp av diff.")
 
     (kom-become-anonymous     . "\
 Ändra klientens beteende så att du blir lite mer anonym. Det blir även

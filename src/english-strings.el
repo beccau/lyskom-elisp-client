@@ -1859,6 +1859,7 @@ Number of sessions:  %21#1d (total)
     (kom-review-mail-headers  . "Review mail headers")
 
     (kom-compare-texts        . "Compare two texts")
+    (kom-diff-texts           . "View diff")
 
     (kom-become-anonymous     . "Become anonymous")
     (kom-become-nonanonymous  . "Become non-anonymous (come forth into the light)")
