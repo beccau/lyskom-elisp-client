@@ -413,6 +413,7 @@ and you have finished reading. Please come back later.
     (no-such-conf-or-pers . "The conference or user doesn't exist.\n")
     (new-name . "New name: ")
     (new-paren . "New parenthesis: ")
+    (too-many-parens-in-name . "Multiple parentheses in name. Use \"Change name\" instead.\n")
     (no-paren-in-name . "The name doesn't contain a parenthesis.\n")
     (who-to-change-supervisor-for . "Change supervisor of whom/what? ")
     (new-supervisor . "New supervisor: ")

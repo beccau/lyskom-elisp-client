@@ -175,7 +175,11 @@ The text to add is passed in TEXT-NO"
 
 (def-kom-command kom-review-faq (&optional conf-no)
   "View the FAQs for a conference"
-  (interactive (list (lyskom-read-conf-no 'view-which-faq '(conf pers) t nil t)))
+  (interactive 
+   (list 
+    (let* ((conf-stat (blocking-do 'get-conf-stat lyskom-current-conf))
+           (initial (and conf-stat (cons (conf-stat->name conf-stat) 0))))
+      (lyskom-read-conf-no 'view-which-faq '(conf pers) t initial t))))
   (if (zerop conf-no)
       (lyskom-review-faq nil (server-info->aux-item-list
                               (blocking-do 'get-server-info)))

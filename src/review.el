@@ -43,11 +43,10 @@
 (eval-when-compile
   (require 'lyskom-command "command"))
 
-(put 'lyskom-cant-review-error
-     'error-conditions
-     '(error lyskom-error lyskom-review-error))
-(put 'lyskom-review-error 'error-message
-     "Review error")
+(put 'lyskom-cant-review-error 'error-conditions '(error lyskom-error lyskom-review-error))
+(put 'lyskom-cant-review-error 'error-message "Can't review")
+(put 'lyskom-review-error 'error-condiions '(error lyskom-error))
+(put 'lyskom-review-error 'error-message "Review error")
 
 
 ;;; ======================================================================
