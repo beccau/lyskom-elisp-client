@@ -1267,8 +1267,7 @@ Returns a cons of (LOCAL . GLOBAL)"
          (highest (+ lowest (conf-stat->no-of-texts conf-stat)))
          (result nil)
          (index (+ lowest (/ (- highest lowest) 2)))
-         (last-index (1- index))
-         (ix 0))
+         (last-index (1- index)))
     (while (/= last-index index)
       (let* ((map (blocking-do 'local-to-global 
                                (conf-stat->conf-no conf-stat)
