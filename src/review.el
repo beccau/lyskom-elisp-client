@@ -552,8 +552,8 @@ Args: persno confno num &optional again pstart cstart"
 
      ((and (eq lyskom-pers-no persno)
            confstat
-           (or (conf-type->letterbox (conf-stat->type confstat))
-               (and (conf-type->rd_prot (conf-stat->type confstat))
+           (or (conf-type->letterbox (conf-stat->conf-type confstat))
+               (and (conf-type->rd_prot (conf-stat->conf-type confstat))
                     (null (map->text-nos 
                            (blocking-do 'get-map
                                         (conf-stat->conf-no conf)
