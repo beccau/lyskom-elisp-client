@@ -650,7 +650,7 @@ up."
 	       ((eq type 'timestamp)
 		(setq face 'default
 		      subtle t)
-                (cond ((null arg) (setq xarg (current-time)
+                (cond ((null arg) (setq xarg (lyskom-current-client-time)
                                         ;text (format-time-string "%Y-%m-%d %H:%M")
                                         ))
 		      (t (setq xarg arg
@@ -936,7 +936,8 @@ This is a LysKOM button action."
 (defun lyskom-button-copy-timestamp (buf arg text)
   "In the LysKOM buffer BUF, ignore TEXT and copy ARG to the kill ring
 after formating it as time. This is a LysKOM button action."
-  (kill-new (format-time-string "%Y-%m-%d %H:%M" arg)))
+  (let ((kom-print-relative-dates nil))
+    (kill-new (lyskom-format-time 'date-and-time arg))))
 
 
 ;;;
