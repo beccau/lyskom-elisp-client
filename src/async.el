@@ -436,6 +436,7 @@ according to the value of FLAG."
 (defun lyskom-is-in-minibuffer ()
   "Returns non-nil if I am using the minibuffer for some reading."
   (or lyskom-inhibit-minibuffer-messages
+      cursor-in-echo-area
       (not (zerop (minibuffer-depth)))))
 
 
