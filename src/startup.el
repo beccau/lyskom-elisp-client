@@ -676,6 +676,7 @@ This is called at login and after prioritize and set-unread."
 
   (condition-case nil
       (progn (lyskom-update-read-faqs)
+             (lyskom-clean-read-faqs lyskom-pers-no)
              (lyskom-update-rejected-recommendations)
              (lyskom-startup-check-faqs)
              (lyskom-startup-check-recommended-memberships))
