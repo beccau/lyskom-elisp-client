@@ -1752,7 +1752,7 @@ Point must be located on the line where the subject is."
 
 (defun lyskom-edit-fcc-text (conf-stat text text-no is-anonymous)
   (condition-case arg
-      (let ((start 1) (end 0))
+      (let ((start 1) (end 0) (inhibit-read-only t))
         (save-excursion
           (set-buffer (lyskom-get-buffer-create 'fcc "*kom*-fcc" t))
           (erase-buffer)
