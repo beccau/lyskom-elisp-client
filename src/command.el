@@ -590,7 +590,11 @@ chosen according to this"
         ((and (not dead-ok)
               (or (not lyskom-proc)
                   (memq (process-status lyskom-proc) '(closed signal exited nil))))
-      (lyskom-error "%s" (lyskom-get-string 'dead-session))))
+	 (if (or (eq t kom-relogin-behaviour)
+		 (and (eq 'ask kom-relogin-behaviour) 
+		      (lyskom-j-or-n-p (lyskom-get-string 'resurrect-session))))
+	     (lyskom lyskom-server-name lyskom-pers-no)
+      (lyskom-error "%s" (lyskom-get-string 'dead-session)))))
 
   (if (and lyskom-is-waiting
            (listp lyskom-is-waiting))

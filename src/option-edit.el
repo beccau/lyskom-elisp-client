@@ -74,6 +74,7 @@
     [kom-auto-confirm-new-conferences]
     "\n"
     [kom-idle-hide]
+    [kom-relogin-behaviour]
     [kom-remember-password]
     [kom-show-where-and-what]
     [kom-show-since-and-when]
@@ -795,6 +796,11 @@ All key bindings:
                                 (nameday nil :tag specific-namedays))))
 
     (kom-show-week-number (toggle (on off)))
+
+    (kom-relogin-behaviour (choice ((const (off nil))
+				    (const (ask ask))
+				    (const (on t)))))
+
     (kom-membership-default-placement (choice ((const (last last))
                                                (const (first first))
                                                (number nil

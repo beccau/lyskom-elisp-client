@@ -541,9 +541,11 @@ shown to other users."
                        lyskom-default-user-name)
                   ;; This is nil if we can't find a unique match.
                   (setq new-me
-                        (conf-z-info->conf-no
+			(if (integerp lyskom-default-user-name)
+			    lyskom-default-user-name
+			(conf-z-info->conf-no
                          (lyskom-lookup-conf-by-name lyskom-default-user-name
-                                                     '(pers)))))
+                                                     '(pers))))))
               (if new-me
                   nil
                 (let ((name nil))
