@@ -125,11 +125,11 @@ The defaults for this command is the conference that you are in."
                                             (- count))))))
          (by (lyskom-read-conf-no 
               (lyskom-format 'review-info (lyskom-format 'info-by-whom info))
-              'pers 'empty nil t))
+              '(pers) t nil t))
          (to (lyskom-read-conf-no 
               (lyskom-format 'review-info
                              (lyskom-format 'info-to-conf info))
-              'all 
+              '(all) 
               t
               ;; If person is not given we must give
               ;; conf  -- Not anymore!

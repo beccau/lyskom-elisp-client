@@ -832,6 +832,7 @@ Felmeddelande: %#1s**************************************************")
 
     (starting-program . "Startar %#1s...")
     (super-jump . "Filtrerar \344rende \"%#1r\" i m\366te \"%#2M\"\n")
+    (no-recipient . "Inl\344gget har ingen mottagare.\n")
     (filtered . "[Filtrerad]")
     (filter-error-specification . "Fel i filterspecifikationen")
     (filter-error-bad-not . "Fel i filterspecifikation efter 'not'")

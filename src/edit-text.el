@@ -548,7 +548,7 @@ Entry to this mode runs lyskom-edit-mode-hook."
   (let ((marker (point-min-marker))
 	(edit-buffer (current-buffer))
 	(insert-at (point-min-marker))
-	(conf-stat (lyskom-read-conf-stat prompt 'all nil "")))
+	(conf-stat (lyskom-read-conf-stat prompt '(all) nil "")))
     (lyskom-save-excursion
      ;;(save-excursion
      (set-buffer (process-buffer lyskom-proc))

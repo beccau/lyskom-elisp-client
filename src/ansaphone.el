@@ -125,6 +125,11 @@ See kom-ansaphone-on"
           (lyskom-set-current-message-text (substring text
                                                       (match-beginning 1)
                                                       (match-end 1)))))
+
+    ;;
+    ;; See if we want to reply to this message
+    ;;
+
     (if (and kom-ansaphone-on
              sender
 	     recipient
@@ -144,11 +149,25 @@ See kom-ansaphone-on"
                         lyskom-ansaphone-when-set)
                        (elt reply 4)))
                 (lyskom-ansaphone-send-message sender reply)))))
-    (if (and kom-ansaphone-on sender)
+
+    ;;
+    ;; See if we want to record this message
+    ;;
+
+    (if (and kom-ansaphone-on 
+             kom-ansaphone-record-messages
+             sender)
         (lyskom-ansaphone-record-message sender
                                          recipient
                                          lyskom-message-current-text)))
-  nil)
+
+  ;;
+  ;; Perhaps we want to show the message, perhaps not
+  ;;
+  
+  (if kom-ansaphone-on
+      (not kom-ansaphone-show-messages)
+    nil))
 
 
 
