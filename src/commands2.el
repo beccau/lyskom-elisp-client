@@ -2456,9 +2456,13 @@ the text on one line."
          (conf-no
           (or conf-no
               (lyskom-read-conf-no (lyskom-get-string 'conf-to-check-mship-of)
-                                   '(all) nil nil t))))
-    (if (lyskom-is-member conf-no pers-no)
-        (lyskom-format-insert 'pers-is-member-of-conf pers-no conf-no)
+                                   '(all) nil nil t)))
+	 (mship (lyskom-is-member conf-no pers-no)))
+    (if mship
+	(if (membership-type->passive (membership->type mship))
+	    (lyskom-format-insert 'pers-is-passive-member-of-conf
+				  pers-no conf-no)
+	  (lyskom-format-insert 'pers-is-member-of-conf pers-no conf-no))
       (lyskom-format-insert 'pers-is-not-member-of-conf pers-no conf-no))))
 
 (def-kom-command kom-help ()
