@@ -1142,6 +1142,7 @@ back, and works even if from has the property."
 (defun lyskom-do-insert (string)
   (let ((start (point)))
     (insert string)
+    (lyskom-do-special-inserts start (point) 'lyskom-fill)
     (lyskom-do-special-inserts start (point) 'lyskom-overlay)
     (lyskom-do-special-inserts start (point) 'special-insert)
 ))
@@ -1707,12 +1708,14 @@ Deferred insertions are not supported."
          )))
 
      ((= format-letter ?F)
-      (setq result 
-            (if (lyskom-conf-stat-p arg)
-                (let ((face (conf-stat-find-aux arg 9))
-                      (string (copy-sequence "X")))
-                  (lyskom-maybe-add-face-to-string face string))
-              " ")))
+      (set-format-state->delayed-propl
+       format-state
+       (cons (vector (length (format-state->result format-state))
+                     `(lyskom-fill ((lambda (start end width)
+                                      (let ((fill-column (or width (- (window-width 8)))))
+                                        (fill-region start end))) . ,arg))
+                     (format-state->depth format-state))
+             (format-state->delayed-propl format-state))))
 
      ;;
      ;;  Format a conference or person name by retrieving information

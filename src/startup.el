@@ -666,10 +666,7 @@ shown to other users."
                 (progn
                   (lyskom-insert-string 'you-have-motd)
                   (lyskom-view-text (conf-stat->msg-of-day conf-stat))))
-            (if (and conf-stat
-                     (zerop (conf-stat->presentation conf-stat))
-                     (not (zerop (conf-stat->no-of-texts conf-stat))))
-                (lyskom-insert-string 'presentation-encouragement)))
+            (lyskom-nag-about-presentation t))
 
           (setq lyskom-is-new-user nil)
 
