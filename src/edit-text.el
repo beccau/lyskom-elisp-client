@@ -671,8 +671,6 @@ Point must be located on the line where the subject is."
       ;; Apply handler.
 
       (set-buffer (process-buffer lyskom-proc))
-      (setq lyskom-previous-text lyskom-current-text)
-      (setq lyskom-current-text text-no) 
       (if hnd
 	  (apply hnd text-no dta)))
     

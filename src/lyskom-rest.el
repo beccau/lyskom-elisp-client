@@ -1735,11 +1735,15 @@ One parameter - the prompt string."
 from the value of kom-tell-phrases-internal."
   (interactive)
   (let (invalid)
-    (cond ((setq invalid (lyskom-missing-fields kom-tell-phrases-internal
-						kom-tell-phrases))
+    (cond ((setq invalid
+		 (lyskom-missing-fields
+		  lyskom-tell-phrases-validation-keyword-list
+		  kom-tell-phrases))
 	   (error "%s must be in kom-tell-phrases" invalid))
-	  ((setq invalid (lyskom-missing-fields kom-tell-phrases
-						kom-tell-phrases-internal))
+	  ((setq invalid
+		 (lyskom-missing-fields 
+		  kom-tell-phrases
+		  lyskom-tell-phrases-validation-keyword-list))
 	   (error "%s should not be in kom-tell-phrases" invalid)))))
 
 
