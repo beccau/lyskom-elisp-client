@@ -192,9 +192,8 @@ producing errors stripped."
   "Use the previously collected results from calls to the server.
 Args: KOM-QUEUE MULTI-HANDLER &rest MULTI-HANDLER-DATA
 
-MULTI-HANDLER is a function that is called when all previous
-results have been handled. The first argument is a list of
-the results. MULTI-HANDLER-DATA is a list of additional
+MULTI-HANDLER is a function that is called when all previous results
+have been handled. MULTI-HANDLER-DATA is a list of additional
 arguments the multi-handler wants.
 
 See also lyskom-list-use."

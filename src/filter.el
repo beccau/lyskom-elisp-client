@@ -184,7 +184,7 @@ Returns nil if no such attribute is present."
 (defun lyskom-filter-text-p-3 (author text &rest data)
   (if (or (null text)
 	  (null author))
-      nil
+      (setq lyskom-filter-hack nil)
     (let (subject recipient-list text-stat)
       
       ;;
