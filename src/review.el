@@ -1231,6 +1231,7 @@ text is shown and a REVIEW list is built to shown the other ones."
       (if (blocking-do 'get-text-stat (car all-text-nos))
           (setq text-nos (cons (car all-text-nos) text-nos)))
       (setq all-text-nos (cdr all-text-nos)))
+    (setq text-nos (nreverse text-nos))
 
     (if text-nos
 	(progn
