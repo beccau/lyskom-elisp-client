@@ -432,7 +432,8 @@ Ditt allm\344nna meddelande l\366d:
     (buggreport-compilestart . "Skapar buggrapporten...")
     (buggreport-compileend . "Skapar buggrapporten...klart")
     (buggreport-description . "Detta gjorde jag:
-(Fyll i dina kommentarer)\n\n\n
+(Fyll i dina kommentarer nedan)\n================\n\n
+================
 Bland informationen nedan finns ocks\345 en lista p\345 de 100 sist tryckta
 tangenterna i din emacs. Om du nyligen loggat in kan den inneh\345lla ditt
 lyskoml\366senord. Titta igenom den och \344ndra det som \344r ditt l\366senord

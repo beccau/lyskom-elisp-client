@@ -1828,9 +1828,13 @@ from the value of kom-tell-phrases-internal."
 (run-hooks 'lyskom-init-hook)
 
 (or (assq 'lyskom-sessions-with-unread minor-mode-alist)
-    (setq minor-mode-alist (cons (list 'lyskom-sessions-with-unread 
-				       (lyskom-get-string 'mode-line-unread))
-				 minor-mode-alist)))
+    (setq minor-mode-alist 
+	  (cons (list 'lyskom-sessions-with-unread 
+		      (let ((str (lyskom-get-string 'mode-line-unread)))
+			(if kom-emacs-knows-iso-8859-1
+			    str
+			  (iso-8859-1-to-swascii str))))
+		minor-mode-alist)))
 
 (lyskom-tell-phrases-validate)
 

@@ -70,7 +70,7 @@ The defaults for this command is the conference that you are in."
 	       ((> count 0)
 		(lyskom-format 'latest-n count))
 	       ((< count 0)
-		(lyskom-format 'first-n count)))))
+		(lyskom-format 'first-n (- count))))))
     (lyskom-completing-read 'review 'lyskom-review-by-to-get-default-for-conf
 			    (lyskom-format 'info-by-whom info)
 			    'person 'empty "" count info)))
