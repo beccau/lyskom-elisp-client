@@ -76,6 +76,8 @@ Does lyskom-end-of-command."
       (switch-to-buffer-other-window buffer))
      (t
       (switch-to-buffer buffer)))
+    (if (boundp 'lyskom-filter-old-buffer)
+	(setq lyskom-filter-old-buffer (current-buffer)))
     (lyskom-edit-mode)
     (setq lyskom-proc proc)
     (make-local-variable 'lyskom-edit-handler)
