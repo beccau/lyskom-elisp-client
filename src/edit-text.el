@@ -1265,7 +1265,8 @@ RECPT-TYPE is the type of recipient to add."
                                                                    text-stat))))
                         (j-or-n-p (lyskom-get-string 'still-want-to-add))))
 
-         (when (and (eq recpt-type 'recpt)
+         (when (and kom-confirm-add-recipients
+                    (eq recpt-type 'recpt)
                     (not (lyskom-j-or-n-p (lyskom-format
                                            'really-add-as-recpt-q
                                            conf-stat) t)))

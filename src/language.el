@@ -160,7 +160,29 @@ create. ALIST is a mapping from symbols to strings."
   (list 'lyskom-language-strings-internal
 	(list 'quote category)
 	(list 'quote language)
-	alist)) 
+	alist))
+
+(defun lyskom-language-missing-string-internal (category string languages)
+  (let ((old-missing (assq 'lyskom-missing-languages (get string category))))
+    (if old-missing
+        (setcdr old-missing (append languages (cdr old-missing)))
+      (put string category (cons (cons 'lyskom-missing-languages languages)
+                                 (get string category))))))
+
+(defun lyskom-language-ending-mismatch-internal (category string l1 l2)
+  (let ((old-mismatch (assq 'lyskom-ending-mismatch (get string category))))
+    (if old-mismatch
+        (setcdr old-mismatch (append (list (cons l1 l2) (cons l2 l1))
+                                     (cdr old-mismatch)))
+      (put string category (cons (cons 'lyskom-ending-mismatch 
+                                       (list (cons l1 l2) (cons l2 l1)))
+                                 (get string category))))))
+
+(defmacro lyskom-language-missing-string (category string &rest languages)
+  `(lyskom-language-missing-string-internal ',category ',string ',languages))
+
+(defmacro lyskom-language-ending-mismatch (category string l1 l2)
+  `(lyskom-language-ending-mismatch-internal ',category ',string ',l1 ',l2))
 
 (put 'lyskom-language-strings 'lisp-indent-function 2)
 

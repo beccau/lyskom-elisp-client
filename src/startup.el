@@ -260,7 +260,6 @@ See lyskom-mode for details."
 	       'connection-done
 	       (version-info->software-version lyskom-server-version-info))
 
-	      ;; FIXME: Only do this if we have the required features!
               (when (lyskom-have-call 85)
                 (setq lyskom-collate-table (blocking-do 'get-collate-table)))
 	      (if (not (zerop (server-info->motd-of-lyskom
@@ -486,6 +485,17 @@ See lyskom-mode for details."
                                             nil nil nil nil nil nil nil nil)))
 			  (setq login-successful t))
 		      (lyskom-insert-string 'wrong-password)
+                      (when (lyskom-get-aux-item 
+                             (server-info->aux-item-list lyskom-server-info)
+                             13)        ; e-mail
+                        (lyskom-insert 'wrong-password-help)
+                        (mapcar (lambda (el)
+                                  (lyskom-format-insert 'wrong-password-email
+                                                        (aux-item->data el)))
+                                (lyskom-get-aux-item 
+                                 (server-info->aux-item-list lyskom-server-info)
+                                 13)    ; e-mail
+                                ))
 		      (setq new-me nil))
 		    (setq lyskom-is-new-user nil))))
 	    
