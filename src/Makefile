@@ -142,7 +142,6 @@ doc:
 install: installnodoc installdoc
 
 installatlysator: lyskom-$(CLIENTVERSION).elc lyskom.el
-	# Lysator
 	cp lyskom.el /usr/gnu/lib/emacs/site-lisp/lyskom.el
 	cp lyskom.el /usr/local/var/elisp/lyskom.el
 	cp lyskom-$(CLIENTVERSION).elc /usr/gnu/lib/emacs/site-lisp/lyskom.elc
