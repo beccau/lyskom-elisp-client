@@ -447,6 +447,7 @@ If ONLY-ONE is non-nil only one session number will be returned."
                  (sort sessions '<))))
     (lyskom-insert (concat (make-string (- (lyskom-window-width) 2) ?-) "\n"))
     (lyskom-insert (lyskom-format 'total-users (length who-info)))
+    (lyskom-scroll)
     (while (string= ""
                     (setq result (completing-read
                                   (lyskom-get-string 'resolve-session)

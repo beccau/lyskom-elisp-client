@@ -116,11 +116,13 @@ See lyskom-mode for details."
 			  100)
 		       (% (server-info->version lyskom-server-info) 100))))
 	    (if (not (zerop (server-info->motd-of-lyskom lyskom-server-info)))
-		(lyskom-insert 
-		 (text->text-mass 
-		  (blocking-do 'get-text 
-			       (server-info->motd-of-lyskom
-				lyskom-server-info)))))
+		(let ((text (blocking-do 'get-text 
+					 (server-info->motd-of-lyskom
+					  lyskom-server-info))))
+		  (lyskom-insert 
+		   (if text
+		       (text->text-mass text)
+		     (lyskom-get-string 'lyskom-motd-was-garbed)))))
 	    ;; Can't use lyskom-end-of-command here.
 	    (setq lyskom-executing-command nil) 
 	    ;; Log in

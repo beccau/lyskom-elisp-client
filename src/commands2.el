@@ -1182,7 +1182,8 @@ Use OLD-MOTD-TEXT as the default text if non-nil."
    'lyskom-set-motd-2))
 
 
-(defun lyskom-set-motd-2 (text-no)
+;; Should really fix lyskom-edit text instead of the ugly IGNORE
+(defun lyskom-set-motd-2 (text-no ignore)
   "Set motd of LysKOM to the newly created text TEXT-NO."
   (lyskom-insert-before-prompt
    (lyskom-format 'setting-motd text-no))
