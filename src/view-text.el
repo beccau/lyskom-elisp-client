@@ -53,16 +53,19 @@ lyskom-reading-list to read the comments to this."
   (let ((filter (and filter-active
 		    (lyskom-filter-text-p text-no))))
     (cond ((eq filter 'skip-text) (lyskom-filter-prompt text-no 'filter-text)
+	   (setq filter 'next-text)
 	   'next-text)
 	  ((eq filter 'skip-tree)
 	   (lyskom-filter-prompt text-no 'filter-tree)
 	   (initiate-get-text-stat 'main 'lyskom-jump text-no t)
+	   (setq filter 'next-text)
 	   'next-text)
 	  (t
 	   (if (not (or (null filter) 
 			(eq filter 'dontshow)))
 	       (lyskom-message "%s" (lyskom-get-string 'invalid-filter-list)))
-	  
+	   (if (eq filter 'dontshow)
+	       (setq filter 'next-text))
 	   (blocking-do-multiple ((text-stat (get-text-stat text-no))
 				  (text (get-text text-no)))
 	     (if (and text-stat
@@ -145,8 +148,8 @@ lyskom-reading-list to read the comments to this."
 		       (lyskom-follow-comments text-stat conf-stat mark-as-read
 					       priority build-review-tree))
 		   )
-	       (lyskom-format-insert 'no-such-text text-no))))))
-  nil)
+	       (lyskom-format-insert 'no-such-text text-no)))))
+    filter))
 	  
 	  
 (defun lyskom-insert-person-name (conf-no)
