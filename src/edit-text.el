@@ -533,60 +533,60 @@ Point must be located on the line where the subject is."
   "Get text as a string."
   (save-excursion
     (goto-char (point-min))
-    (if (not (or  (re-search-forward 
+    (if (not (or (re-search-forward 
 		  (regexp-quote 
 		   (if kom-emacs-knows-iso-8859-1
 		       lyskom-header-separator
 		     lyskom-swascii-header-separator)) 
 		  nil (point-max))
-		 	(not (or (equal (char-to-string 
-				 (elt 
-				  (if kom-emacs-knows-iso-8859-1
-				      lyskom-header-subject
-				    lyskom-swascii-header-subject)
-				  0))
-				(buffer-substring (point) (1+ (point))))
-			 (equal (char-to-string 
-				 (elt 
-				  (if kom-emacs-knows-iso-8859-1
-				      lyskom-swascii-header-subject
-				    lyskom-header-subject)
-				  0))
-				(buffer-substring (point) (1+ (point)))))))
-      (let ((char (string-to-char
-		   (upcase (buffer-substring (point) (1+ (point)))))))
-	(nconc 
-	 result
-	 (cons
-	  (cond
-	   ((eq char (elt (lyskom-get-string 'recipient) 0)) ;recpt
-	    (re-search-forward "<\\([0-9]+\\)>")
-	    (cons 'recpt (string-to-int (buffer-substring
-					 (match-beginning 1)
-					 (match-end 1)))))
-	   ((eq char (elt (lyskom-get-string 'carbon-copy) 0)) ;cc-recpt
-	    (re-search-forward "<\\([0-9]+\\)>")
-	    (cons 'cc-recpt (string-to-int (buffer-substring
-					    (match-beginning 1)
-					    (match-end 1)))))
-	   ((eq char (elt (lyskom-get-string 'comment) 0)) ;comm-to
-	    (re-search-forward "\\([0-9]+\\)")
-	    (cons 'comm-to (string-to-int (buffer-substring
+		 (not (or (equal (char-to-string 
+				  (elt 
+				   (if kom-emacs-knows-iso-8859-1
+				       lyskom-header-subject
+				     lyskom-swascii-header-subject)
+				   0))
+				 (buffer-substring (point) (1+ (point))))
+			  (equal (char-to-string 
+				  (elt 
+				   (if kom-emacs-knows-iso-8859-1
+				       lyskom-swascii-header-subject
+				     lyskom-header-subject)
+				   0))
+				 (buffer-substring (point) (1+ (point))))))))
+	(let ((char (string-to-char
+		     (upcase (buffer-substring (point) (1+ (point)))))))
+	  (nconc 
+	   result
+	   (cons
+	    (cond
+	     ((eq char (elt (lyskom-get-string 'recipient) 0)) ;recpt
+	      (re-search-forward "<\\([0-9]+\\)>")
+	      (cons 'recpt (string-to-int (buffer-substring
 					   (match-beginning 1)
 					   (match-end 1)))))
-	   ((eq char (elt (lyskom-get-string 'footnote) 0)) ;footn-to
-	    (re-search-forward "\\([0-9]+\\)")
-	    (cons 'footn-to (string-to-int (buffer-substring
-					    (match-beginning 1)
-					    (match-end 1)))))
-	   (t 
-	    (signal 'lyskom-internal-error 
-		    (list "Unknown header line: "
-			  (buffer-substring (point)
-					    (progn 
-					      (end-of-line)
-					      (point)))))))
-	  nil)))
+	     ((eq char (elt (lyskom-get-string 'carbon-copy) 0)) ;cc-recpt
+	      (re-search-forward "<\\([0-9]+\\)>")
+	      (cons 'cc-recpt (string-to-int (buffer-substring
+					      (match-beginning 1)
+					      (match-end 1)))))
+	     ((eq char (elt (lyskom-get-string 'comment) 0)) ;comm-to
+	      (re-search-forward "\\([0-9]+\\)")
+	      (cons 'comm-to (string-to-int (buffer-substring
+					     (match-beginning 1)
+					     (match-end 1)))))
+	     ((eq char (elt (lyskom-get-string 'footnote) 0)) ;footn-to
+	      (re-search-forward "\\([0-9]+\\)")
+	      (cons 'footn-to (string-to-int (buffer-substring
+					      (match-beginning 1)
+					      (match-end 1)))))
+	     (t 
+	      (signal 'lyskom-internal-error 
+		      (list "Unknown header line: "
+			    (buffer-substring (point)
+					      (progn 
+						(end-of-line)
+						(point)))))))
+	    nil)))
       (beginning-of-line 2))
     result))	   
 
