@@ -2432,7 +2432,7 @@ The variable kom-keep-alive-interval controls the frequency of the request."
 	  (or conf-no
 	      (lyskom-read-conf-no (lyskom-get-string 'conf-to-check-mship-of)
 				   '(all) nil nil t))))
-    (if (lyskom-is-member pers-no conf-no)
+    (if (lyskom-is-member conf-no pers-no)
 	(lyskom-format-insert 'pers-is-member-of-conf pers-no conf-no)
       (lyskom-format-insert 'pers-is-not-member-of-conf pers-no conf-no))))
 

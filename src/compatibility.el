@@ -443,6 +443,10 @@ then this returns nil.  Otherwise, it returns an index into the buffer
 visible in the event's window."
   (car (cdr (event-start e))))
 
+(lyskom-provide-function event-closest-point (e)
+  "Return the character position closest to the mouse event EVENT."
+  (car (cdr (event-start e))))
+
 (lyskom-provide-function event-glyph (e))
 
 

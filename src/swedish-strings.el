@@ -690,7 +690,7 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
     (not-logged-in . "Du är inte inloggad.  ")
 
     ;; Used for kom-is-person-member-of-conference:
-    (pers-to-check-mship-for . "Vem vars medlemskap vill du undersöka? ") ;-)
+    (pers-to-check-mship-for . "Vems medlemskap vill du undersöka? ") ;-)
     (conf-to-check-mship-of . "...i vilket möte? ")
     (conf-is-empty . "Mötet %#1M är tomt.\n")
     (pers-is-member-of-conf . "Ja, %#1P är medlem i mötet %#2M.\n")
