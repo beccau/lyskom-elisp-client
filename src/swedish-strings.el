@@ -1877,6 +1877,8 @@ teckenkodning.
     (session-to-copy-options-from . "Kopiera inställningar från session: ")
     (reading-settings-from . "Läser inställningar från %s...")
     (reading-settings-from-done . "Läser inställningar från %s...klart")
+
+    (super-jump-q . "Superhoppa vilket inlägg? ")
     ))
 
 (lyskom-language-var local lyskom-month-names sv

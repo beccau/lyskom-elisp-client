@@ -48,7 +48,11 @@
   local)
 
 (def-kom-command kom-save-options ()
-  "Save options that have been set somewhere."
+  "Save all LysKOM settings. This will save settings in the server but
+not save anything to your Emacs init file (usually .emacs).
+
+To edit settings, use `kom-customize'. This command can also save
+settings to your emacs init file."
   (interactive)
   (lyskom-save-options (or lyskom-buffer 
                            (current-buffer))
@@ -57,7 +61,13 @@
                        (lyskom-get-string 'could-not-save-options)))
 
 (def-kom-command kom-copy-options ()
-  "Copy options from one setting to another."
+  "Copy settings from one LysKOM session to another. This is useful if
+you have configured on session to your liking and want ths settings to
+be used on other servers as well.
+
+This command will save settings to the LysKOM server, but will not
+save anything to your Emacs init file. Use `kom-customize' to edit
+settings and save them to your emacs init file."
   (interactive)
   (let* ((completions
           (mapcar (lambda (x)

@@ -1842,6 +1842,8 @@ environment to one that uses \"%#2s\" to encode text.
     (session-to-copy-options-from . "Session to copy options from: ")
     (reading-settings-from . "Reeading options from %s...")
     (reading-settings-from-done . "Reading options from %s...done")
+
+    (super-jump-q . "Super jump which text? ")
     ))
 
 
