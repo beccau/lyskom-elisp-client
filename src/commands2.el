@@ -2744,14 +2744,16 @@ to the first text that NEW is a comment or footnote to."
                                                   nil)
                     0
                     (mapconcat 'lyskom-format-object
-                               (list (conf-stat->conf-no conf-stat)
-                                     priority
-                                     mship-type)
+                               (delq nil
+                                     (list (conf-stat->conf-no conf-stat)
+                                           priority
+                                           mship-type))
                                " "))))
     (lyskom-format-insert 'recommending-conf
                           conf-stat
                           priority
-                          (lyskom-return-membership-type mship-type))
+                          (and mship-type
+                               (lyskom-return-membership-type mship-type)))
     (lyskom-report-command-answer (blocking-do 'modify-server-info
                                                nil
                                                (list aux-item)))))

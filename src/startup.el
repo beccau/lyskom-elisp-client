@@ -577,10 +577,12 @@ shown to other users."
       (setq lyskom-is-new-user nil)
 
       ;; Do some FAQ handling
-      (unwind-protect
-          (lyskom-update-read-faqs)
-          (lyskom-startup-check-faqs)
-        nil)
+      (condition-case err
+          (progn (lyskom-update-read-faqs)
+                 (lyskom-update-rejected-invitations)
+                 (lyskom-startup-check-faqs)
+                 (lyskom-startup-check-recommended-memberships))
+        (error nil))
 
       (lyskom-end-of-command)))
 

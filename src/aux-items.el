@@ -307,6 +307,10 @@ return non-nil if the item is to be included in the list."
   (info . lyskom-aux-item-info)
   (status-print . lyskom-print-elisp-client-read-faq))
 
+(def-aux-item elisp-client-rejected-invitation 10001
+  (info . lyskom-aux-item-info)
+  (status-print . lyskom-print-elisp-client-rejected-invitation))
+
 
 ;;; ================================================================
 
@@ -653,16 +657,26 @@ return non-nil if the item is to be included in the list."
   (let ((conf-no (string-to-int (if (string-match " " (aux-item->data item))
                                     (substring (aux-item->data item) 0 (match-beginning 0))
                                   (aux-item->data item)))))
-    (lyskom-format-insert 'recommended-conf-aux conf-no)
-    (lyskom-aux-item-terminating-button item obj)))
+    (lyskom-format-insert 'recommended-conf-aux
+                          conf-no
+                          (lyskom-aux-item-terminating-button item obj))))
 
 (defun lyskom-print-elisp-client-read-faq (item &optional obj)
   (when (string-match "^\\([0-9]+\\) \\([0-9]+\\)" (aux-item->data item))
     (let ((conf-no (string-to-int (match-string 1 (aux-item->data item))))
           (text-no (string-to-int (match-string 2 (aux-item->data item)))))
-      (lyskom-format-insert 'status-read-aux-item 
+      (lyskom-format-insert 'status-rejected-invitation-aux-item 
                             conf-no 
                             text-no
+                            (lyskom-aux-item-terminating-button item obj)))))
+
+(defun lyskom-print-elisp-client-rejected-invitation (item &optional obj)
+  (when (string-match "^\\([0-9]+\\) \\([0-9]+\\)" (aux-item->data item))
+    (let ((conf-no (string-to-int (match-string 1 (aux-item->data item))))
+          (pers-no (string-to-int (match-string 2 (aux-item->data item)))))
+      (lyskom-format-insert 'status-read-faq-aux-item 
+                            pers-no
+                            conf-no 
                             (lyskom-aux-item-terminating-button item obj)))))
 
 (provide 'lyskom-aux-items)
