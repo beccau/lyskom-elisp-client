@@ -301,6 +301,7 @@ Args: TEXT-STAT TEXT MARK-AS-READ TEXT-NO."
 	    (cache-add-text 
 	     (lyskom-create-textpointers (text->text-no text)
 					 s1 s2 t1 t2)))
+	(sit-for 0)
 	(lyskom-insert (format
 			(if kom-dashed-lines
 			    "\n(%d) -----------------------------------\n"
