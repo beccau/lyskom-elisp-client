@@ -333,8 +333,7 @@ by design."
 	  (lyskom-start-of-command 'kom-view)
 	  (lyskom-tell-internat 'kom-tell-review))
 	(unless (and (null current-prefix-arg)
-		     (integerp text-no)
-		     (plusp text-no))
+		     (lyskom-plusp text-no))
 	  (let ((current-prefix-arg text-no))
 	    (setq text-no (lyskom-read-text-no-prefix-arg 'review-text-q))))
 
