@@ -2518,7 +2518,7 @@ Set lyskom-current-prompt accordingly. Tell server what I am doing."
               (goto-char (point-max))
               (beginning-of-line)
               (add-text-properties 0 (length prompt-text)
-                                   '(read-only t rear-nonsticky t)
+				   '(read-only t rear-nonsticky t)
                                    prompt-text)
               (insert-string prompt-text)
               ;; Delete the old prompt
@@ -2549,7 +2549,16 @@ Set lyskom-current-prompt accordingly. Tell server what I am doing."
                                                  kom-user-prompt-format-executing
                                                kom-user-prompt-format)))
                                     s)))
-    (add-text-properties 0 (length text) '(lyskom-prompt t) text)
+    (add-text-properties 0 (length text)
+			 (append
+			  (lyskom-default-button
+			   'timestamp lyskom-current-prompt-timestamp
+			   (list 'timestamp-popup-title
+				 (format-time-string "%Y-%m-%d %H:%M"
+						     lyskom-current-prompt-timestamp)))
+			  '(lyskom-prompt t))
+			 text)
+    (when executing (setq lyskom-current-prompt-timestamp (current-time)))
     text))
            
 
