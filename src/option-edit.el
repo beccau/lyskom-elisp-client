@@ -1360,7 +1360,7 @@ customize buffer but do not save them to the server."
 
 (defun lyskom-widget-string-action (widget &optional event)
   (let ((tmp (lyskom-read-from-minibuffer 
-              (format "%s: " (widget-get widget ':tag))
+              (format "%s " (widget-get widget ':tag))
               (widget-value widget))))
     (widget-value-set widget tmp)
     (widget-setup)))
@@ -1382,10 +1382,10 @@ customize buffer but do not save them to the server."
      widget
      (if (and min max)
          (lyskom-read-num-range min max
-                                (concat (widget-get widget ':tag) ": ")
+                                (widget-get widget ':tag)
                                 t
                                 (widget-value widget))
-       (lyskom-read-number (concat (widget-get widget ':tag) ": ")
+       (lyskom-read-number (widget-get widget ':tag)
                            (widget-value widget))))
     (widget-setup)))
 
