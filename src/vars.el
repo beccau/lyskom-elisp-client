@@ -86,9 +86,8 @@ used then no message is printed.")
   "*If t, lyskom prints information about what other people are doing in buffer.
 All printing is done just before the prompt.
 If nil no messages are printed.
-If presence then messages about people logging in, out and people changing name
-is printed.")
-
+If 'presence then messages about people logging in, out and people 
+changing name is printed.")
 
 (defvar kom-show-where-and-what t
   "*Non-nil means kom-who-is-on shows from which machine the user is running
