@@ -667,7 +667,8 @@ The strings buffered are printed before the prompt by lyskom-print-prompt."
   (cond
    ((and lyskom-executing-command
 	 (not lyskom-is-waiting))
-    (or lyskom-to-be-printed-before-prompt
+    ;; Don't insert the string until the current command is finished.
+    (if (null lyskom-to-be-printed-before-prompt)
 	(setq lyskom-to-be-printed-before-prompt (lyskom-queue-create)))
     (lyskom-queue-enter lyskom-to-be-printed-before-prompt string))
    (t
