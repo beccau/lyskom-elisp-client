@@ -3225,6 +3225,7 @@ If MEMBERSHIPs prioriy is 0, it always returns nil."
 	(save-excursion
 	  (save-selected-window
 	    (select-window win)
+            (set-buffer buf)
 	    (let ((move (eobp)))
 	      (save-excursion
 		(goto-char (point-max))

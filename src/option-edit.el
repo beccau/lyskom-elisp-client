@@ -78,6 +78,7 @@
     [kom-deferred-printing]
     [kom-max-buffer-size]
     [kom-bury-buffers]
+    [kom-keep-alive-interval]
     "\n"
     [kom-agree-text]
     [kom-mercial]
@@ -642,6 +643,7 @@ customize buffer but do not save them to the server."
     (kom-bury-buffers (toggle (on off)))
     (kom-ansaphone-replies (ansaphone))
     (kom-complete-numbers-before-names (toggle (on off)))
+    (kom-keep-alive-interval (number))
 ))
 
 (defvar lyskom-widget-functions 
@@ -731,7 +733,7 @@ customize buffer but do not save them to the server."
                                          "\n%s\n\n"
                                          (lyskom-custom-string doc-sym)
                                          (lyskom-custom-string 'hide-doc)
-                                         "!")
+                                         "-")
                                    (list 'short 
                                          "%s"
                                          ""

@@ -236,9 +236,14 @@ This function checks if lyskom-doing-default-command and
 lyskom-first-time-around are bound. The text entered in the buffer is
 chosen according to this"
 
-  (if (or (not lyskom-proc)
-          (memq (process-status lyskom-proc) '(closed signal exited nil)))
-      (lyskom-error "%s" (lyskom-get-string 'dead-session)))
+  (cond ((or (not (boundp 'lyskom-proc))
+             (not (boundp 'lyskom-buffer))
+             (and (null lyskom-proc) (null lyskom-buffer)))
+         (lyskom-error "%s" (lyskom-get-string 'not-lyskom-buffer)))
+
+        ((or (not lyskom-proc)
+             (memq (process-status lyskom-proc) '(closed signal exited nil)))
+      (lyskom-error "%s" (lyskom-get-string 'dead-session))))
 
   (if (and lyskom-is-waiting
            (listp lyskom-is-waiting))

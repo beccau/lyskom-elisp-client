@@ -662,6 +662,9 @@ various LysKOM elements.")
 A number means wrap articles shorter than the number (in bytes)."
   server)
 
+(def-kom-var kom-keep-alive-interval 180
+  "*The number of seconds between periodic requests used to keep the session alive"
+  server)
 
 ;;;
 ;;; lyskom-button-actions has been moved to swedish-strings.el on account
@@ -1253,6 +1256,9 @@ Users are encouraged to use their best sense of humor."
     kom-review-mail-headers
     kom-become-anonymous
     kom-become-nonanonymous
+
+    kom-keep-alive
+    kom-stop-keep-alive
     ))
 
 ;;; ================================================================
