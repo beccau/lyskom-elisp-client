@@ -547,6 +547,7 @@ Mark the envelope with \"LysKOM bug report\"\n\n")
     (still-want-to-add . "Do you still want to add the conference as a recipient? ")
     (could-not-create-text . "\nCouldn't create the article. Error: %#2s.\n")
     (no-get-text . "You were not allowed to retrieve the article.")
+    (unknown-header . "Unknown header")
 
 
     ; From view-text.el:

@@ -46,8 +46,8 @@ PARTS-EL = komtypes.el clienttypes.el startup.el \
 	prioritize.el flags.el messages.el ansaphone.el remote-control.el \
 	elib-string.el \
 	lyskom-rest.el
-HEADER-EL = macros.el vars.el
-HEADER-ELC = macros.elc vars.elc
+HEADER-EL = vars.el macros.el
+HEADER-ELC = vars.elc macros.elc
 SWEDISH-EL = swedish-strings.el
 SWEDISH-ELC = swedish-strings.elc
 ENGLISH-EL = english-strings.el

@@ -31,9 +31,9 @@
 ;;;;
 
 
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
+(defconst lyskom-clientversion-long 
+  "$Id$\n"
+  "Version for every file in the client.")
 
 
 
@@ -1077,6 +1077,13 @@ the value of  kom-tell-phrases  for fun.")
       (set-face-background face color)
     (error nil)))
 
+
+(defmacro when (expr &rest body)
+  "Execute BODY if EXPR evaluates to non-nil"
+  (list 'if expr (cons 'progn body)))
+
+(put 'when lisp-indent-function 1)
+(put 'when 'edebug-form-spec t)
 
 (put 'lyskom-make-face 'lisp-indent-function 1)
 

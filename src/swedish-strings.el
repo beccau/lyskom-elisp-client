@@ -571,7 +571,7 @@ M\344rk kuvertet \"LysKOM buggrapport f\366r elispklienten\".\n\n")
     (still-want-to-add . "Vill du fortfarande addera m\366tet? ")
     (could-not-create-text . "\nTexten kunde ej skapas. Felet: %#2s.\n")
     (no-get-text . "Du fick inte h\344mta texten.")
-
+    (unknown-header . "Okänd information på raden")
 
     ; From view-text.el:
     (line . " /1 rad/ ")

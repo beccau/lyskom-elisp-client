@@ -498,8 +498,9 @@ of the person."
 		   (set-read-list-empty lyskom-reading-list)
 		   (setq lyskom-current-conf 0)))
 	     (if self
-		 (setq lyskom-last-conf-received 
-		       (1- lyskom-last-conf-received)))
+		 (progn
+		   (-- lyskom-last-conf-received)
+		   (-- lyskom-last-conf-done)))
 	     (read-list-delete-read-info (conf-stat->conf-no conf)
 					 lyskom-to-do-list))))))
 	   
