@@ -2777,12 +2777,8 @@ A list of pairs means OPTARG will be used as a key to look up the real
 
 (defun lyskom-face-default-p (f1)
   "Return t if f1 is undefined or the default face."
-  (lyskom-xemacs-or-gnu (or (not (lyskom-find-face f1))
-                            (face-equal (lyskom-find-face f1)
-                                        (lyskom-find-face 'default)))
-                        (or (not (facep f1))
-                            (face-equal f1 'default))))
-
+  (not (and (lyskom-find-face f1)
+            (face-differs-from-default-p f1))))
 
 ;;;; ================================================================
 ;;;;                         Running in buffer 
