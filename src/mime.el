@@ -126,7 +126,7 @@
     (setq content-type (match-string 0 data))
     (setq start (match-end 0)))
 
-  (while (string-match ";\\([^=;]*\\)\\(=\\([^;]*\\)\\)" data start)
+  (while (string-match ";\\s *\\([^=;]*\\)\\(=\\([^;]*\\)\\)" data start)
     (let ((param-name (intern (match-string 1 data)))
           (param-value (match-string 3 data)))
       (when (and (memq param-name '(charset format))
