@@ -359,7 +359,13 @@ Entry to this mode runs lyskom-edit-mode-hook."
 
 (defun kom-edit-insert-text (no)
   "Insert the text number NO with '>' first on each line"
-  (interactive (format "N%s" (lyskom-get-string 'which-text-include)))
+  (interactive (list
+		(cond
+		 ((null current-prefix-arg)
+		  (string-to-int 
+		   (read-from-minibuffer 
+		    (format "%s" (lyskom-get-string 'which-text-include)))))
+		 ((prefix-numeric-value current-prefix-arg)))))
   (let ((buffer (current-buffer)))
     (set-buffer (process-buffer lyskom-proc))
     (initiate-get-text 'edit 'lyskom-edit-insert-commented no buffer)
