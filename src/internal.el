@@ -229,7 +229,7 @@ all previous calls to the server via KOM-QUEUE have been handled."
 (defun lyskom-halt (queue-name)
   "Prohibit execution of handlers on QUEUE-NAME.
 The execution will resume when (lyskom-resume KOM-QUEUE) is called."
-  (let ((queue-pair (assoc queue-name lyskom-call-data)))
+  (let ((queue-pair (assq queue-name lyskom-call-data)))
     (if (null queue-pair)
 	(setq queue-pair (lyskom-add-new-queue queue-name)))
     (kom-queue-halt (cdr queue-pair))))
@@ -238,7 +238,7 @@ The execution will resume when (lyskom-resume KOM-QUEUE) is called."
 (defun lyskom-resume (kom-queue)
   "Resume execution of waiting handlers on KOM-QUEUE.
 See documentation for lyskom-halt."
-  (let ((queue (assoc kom-queue lyskom-call-data)))
+  (let ((queue (assq kom-queue lyskom-call-data)))
     (cond
      ((null queue)			;A new kom-queue?
       (signal 'lyskom-internal-error
