@@ -61,7 +61,7 @@
   (goto-char (point-max))
   (save-restriction
     (when (> lyskom-last-viewed (point-max))
-      (setq lyskom-last-viewed (point-max)))
+      (setq lyskom-last-viewed (point-max-marker)))
     (narrow-to-region lyskom-last-viewed (point-max))
     (if (search-backward lyskom-current-prompt-text nil t)
         (forward-char (length lyskom-current-prompt-text))

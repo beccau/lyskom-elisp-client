@@ -798,9 +798,7 @@ returns t if it trimmed the buffer, nil otherwise."
 	  (forward-line 1))
 	(setq lyskom-trim-buffer-delete-to (point))
 	(run-hooks 'lyskom-trim-buffer-hook)
-	(delete-region (point-min) lyskom-trim-buffer-delete-to)
-	(setq lyskom-last-viewed
-	      (- lyskom-last-viewed -1 lyskom-trim-buffer-delete-to))))
+	(delete-region (point-min) lyskom-trim-buffer-delete-to)))
       t))
 
 (defun lyskom-garb-lyskom-buffer-to-file ()
@@ -963,7 +961,7 @@ Args: FORMAT-STRING &rest ARGS"
 (defun lyskom-set-last-viewed ()
   (save-excursion
     (vertical-motion 0)
-    (setq lyskom-last-viewed (point))))
+    (setq lyskom-last-viewed (point-marker))))
 
 
 ;;; ================================================================
