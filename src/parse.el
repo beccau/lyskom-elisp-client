@@ -1190,6 +1190,11 @@ functions and variables that are connected with the lyskom-buffer."
 				       'mode-line-working
 				     'mode-line-waiting))
 		lyskom-is-saving nil)
+	  ;; I guess the following two lines could be replaced by
+	  ;; force-mode-line-update in a modern emacs.
+	  (set-buffer-modified-p (buffer-modified-p))
+	  (sit-for 0)
+
 	  ;; Removed check for kom-presence-messages
 	  (if (and (not (lyskom-is-in-minibuffer)))
 	      (message ""))))
