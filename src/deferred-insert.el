@@ -114,7 +114,7 @@
 (defun lyskom-defer-insertion (defer-info)
   "Defer insertion of something.
 The insertion will be at (point)."
-  (goto-char (defer-info->pos defer-info))
+  ;; (goto-char (defer-info->pos defer-info))
   (funcall (intern-soft (concat "initiate-"
 				(symbol-name (defer-info->server-call
 					       defer-info)))) 
