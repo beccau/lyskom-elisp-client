@@ -309,10 +309,11 @@ prefetched the prefetch is not done."
 
 (defun lyskom-prefetch-text-list (text-list &optional queue)
   "Prefetches a list of texts."
-  (if (null (text-list->texts text-list))
+  (if (text-list->empty text-list)
       nil
     (if queue
-	(lyskom-queue-enter queue (list 'TEXT-LIST (text-list->texts text-list)))
+	(lyskom-queue-enter queue
+			    (list 'TEXT-LIST (text-list->texts text-list)))
       (lyskom-stack-push lyskom-prefetch-stack
 			 (list 'TEXT-LIST (text-list->texts text-list)))))
   (lyskom-continue-prefetch))
