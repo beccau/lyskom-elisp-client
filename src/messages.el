@@ -64,9 +64,9 @@ handlers."
 (defun lyskom-handle-personal-message (sender recipient text)
   "Handle a personal message.
 
-SENDER is the sender of the message (a conf-stat) RECIPIENT is the
-recipient of the message (a conf-stat or zero for common
-messages. TEXT is the text of the message."
+SENDER is the sender of the message (a conf-stat). RECIPIENT is the
+recipient of the message (a conf-stat or 0 for common messages).
+TEXT is the text of the message."
   (let ((message-type (cond ((eq recipient 0) 'common)
                             ((= (conf-stat->conf-no recipient)
                                 lyskom-pers-no) 'personal)
