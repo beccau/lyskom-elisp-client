@@ -993,7 +993,7 @@ Do not use this variable for proxy authentication.")
     ("com.helsinki.fi" . "HelKOM")
     ("kom.cd.chalmers.se" . "CD-KOM")
     ("community.roxen.com" . "Roxen Community KOM")
-    ("dskom.studkar.hj.se" . "DSKOM")
+    ("kom.ds.hj.se" . "DSKOM")
     ("sno.pp.se" . "SnoppKOM"))
   "*An alist mapping server names to shorter identification strings")
 
