@@ -635,16 +635,17 @@ Otherwise treat \\ in NEWTEXT string as special:
 ;; Emacs 21.
 
 (eval-and-compile
-  (condition-case nil
-      (setq lyskom-dummy-variable-to-fool-the-byte-compiler
-            (symbol-value ':default-help-echo))
-    (error (set ':default-help-echo ':default-help-echo)))
-  (condition-case nil
-      (setq lyskom-dummy-variable-to-fool-the-byte-compiler
-            (symbol-value ':group))
-    (error (set ':group ':group))))
+  (defmacro lyskom-make-self-evaluating (var)
+    `(condition-case nil
+         (setq lyskom-dummy-variable-to-fool-the-byte-compiler
+               (symbol-value ',var))
+       (error (set ',var ',var))))
 
-
+  (lyskom-make-self-evaluating :default)
+  (lyskom-make-self-evaluating :default-help-echo)
+  (lyskom-make-self-evaluating :group)
+  (lyskom-make-self-evaluating :automatic)
+  (lyskom-make-self-evaluating :read-only))
 
 
 ;;; Local Variables:

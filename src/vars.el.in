@@ -1887,6 +1887,7 @@ Users are encouraged to use their best sense of humor."
     kom-review-server-faq
     kom-recommend-conference
     kom-redirect-comments
+    kom-copy-options
     ))
 
 ;;; ================================================================

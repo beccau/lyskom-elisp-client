@@ -280,15 +280,24 @@ This is a LysKOM face variable."
 
 (defun lyskom-setup-faces-for-buffer ()
   "Set up faces for the current buffer."
-  (let ((faces (lyskom-generate-faces-for-background
-                (or (face-background 'default)
-                    (frame-property (selected-frame) 'background-color)
-                    "#ffffff"))))
-    (setq lyskom-default-text-body-face (cdr (assq 'text-body faces)))
-    (setq lyskom-default-dashed-lines-face (cdr (assq 'dashed-lines faces)))
-    (setq lyskom-default-async-text-body-face (cdr (assq 'async-text-body faces)))
-    (setq lyskom-default-async-dashed-lines-face (cdr (assq 'async-dashed-lines faces)))
-    ))
+    (setq lyskom-default-text-body-face 'default)
+    (setq lyskom-default-dashed-lines-face 'default)
+    (setq lyskom-default-async-text-body-face 'default)
+    (setq lyskom-default-async-dashed-lines-face 'default)
+    (condition-case nil
+	(let ((faces (lyskom-generate-faces-for-background
+		      (or (face-background 'default)
+			  (frame-property (selected-frame) 'background-color)
+			  "#ffffff"))))
+	  (setq lyskom-default-text-body-face
+		(cdr (assq 'text-body faces))
+		lyskom-default-dashed-lines-face
+		(cdr (assq 'dashed-lines faces))
+		lyskom-default-async-text-body-face
+		(cdr (assq 'async-text-body faces))
+		lyskom-default-async-dashed-lines-face
+		(cdr (assq 'async-dashed-lines faces))))
+      (error nil)))
 
 
 ;;; ================================================================

@@ -56,6 +56,32 @@
                        (lyskom-get-string 'saving-settings-done)
                        (lyskom-get-string 'could-not-save-options)))
 
+(def-kom-command kom-copy-options ()
+  "Copy options from one setting to another."
+  (interactive)
+  (let* ((completions
+          (mapcar (lambda (x)
+                    (cons (save-excursion
+                            (set-buffer x)
+                            (buffer-name))
+                          x))
+                  (delq (or lyskom-buffer (current-buffer))
+                        (copy-sequence lyskom-buffer-list))))
+         (from-session (completing-read 
+                        (lyskom-get-string 'session-to-copy-options-from)
+                        completions
+                        nil t)))
+    (lyskom-message (lyskom-get-string 'reading-settings-from) from-session)
+    (lyskom-read-options from-session)
+    (lyskom-message (lyskom-get-string 'reading-settings-from-done) from-session)
+
+    ;; Inline kom-save-options
+    (lyskom-save-options (or lyskom-buffer (current-buffer))
+                         (lyskom-get-string 'saving-settings)
+                         (lyskom-get-string 'saving-settings-done)
+                         (lyskom-get-string 'could-not-save-options))
+))
+
 
 ;;;============================================================
 ;;;  lyskom-save-options

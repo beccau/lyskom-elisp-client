@@ -1838,6 +1838,10 @@ environment to one that uses \"%#2s\" to encode text.
     (jump-from-text . "Skip comments to which text? ")
     (jumping-from-text . "Skipping comments to text %#1n.\n")
     (jumping-from-text-review . "Skipping reviewed comments.\n")
+
+    (session-to-copy-options-from . "Session to copy options from: ")
+    (reading-settings-from . "Reeading options from %s...")
+    (reading-settings-from-done . "Reading options from %s...done")
     ))
 
 
@@ -2041,6 +2045,7 @@ environment to one that uses \"%#2s\" to encode text.
     (kom-change-server-faq    . "Change server FAQ")
     (kom-recommend-conference . "Recommend conference")
     (kom-redirect-comments    . "Redirect comments")
+    (kom-copy-options         . "Copy options")
     ))
 
 (lyskom-language-var global lyskom-language-codes en
