@@ -406,6 +406,8 @@ so it's not as clean as it ought to be."
             (not lyskom-edit-mode)
           (> (prefix-numeric-value arg) 0)))
 
+  (lyskom-set-menus 'lyskom-edit-mode lyskom-edit-mode-map)
+
   (when lyskom-edit-mode
     (lyskom-edit-sending-mode 0)
     (lyskom-edit-sent-mode 0)

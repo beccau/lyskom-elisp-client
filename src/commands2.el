@@ -797,24 +797,6 @@ on one line."
 		(++ r))))
 	  (read-list->nth lyskom-reading-list r)))))))
 
-;; This function is commented out untile we might implement marks in a
-;; new way. But it works as it is.
-
-;;(def-kom-command kom-list-marks (&optional mark)
-;;  "List a summary of marked texts with mark MARK."
-;;  (interactive (list (or (and current-prefix-arg
-;;			      (prefix-numeric-value current-prefix-arg))
-;;			 (lyskom-read-num-range
-;;			  1 255
-;;			  (lyskom-get-string 'what-mark-to-list)))))
-;;  (let ((texts (delq nil
-;;		     (mapcar (function
-;;			      (lambda (x) (and (= (elt (cdr x) 1) mark)
-;;					       (elt (cdr x) 0))))
-;;			     (blocking-do 'get-marks)))))
-;;    (lyskom-list-summary texts)
-;;    (lyskom-format-insert 'you-have-marks (length texts) mark)))
-
 
 (defun lyskom-list-summary (texts)
   "List a summary of the texts in TEXTS.

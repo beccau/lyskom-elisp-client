@@ -421,14 +421,23 @@ converted, before insertion."
 	 (if pop (display-buffer (current-buffer))))
 	((null kom-show-personal-messages-in-buffer))
 	(t
-	 (set-buffer (get-buffer-create kom-show-personal-messages-in-buffer))
-	 (goto-char (point-max))
-	 (lyskom-insert string )
-	 (if pop
-	     (save-selected-window
-	       (select-window (display-buffer (current-buffer)))
-	       (goto-char (point-max))
-	       (recenter -1)))))))))
+         (let ((inhibit-read-only t))
+           (let ((message-buffer
+                  (car (lyskom-buffers-of-category 'personal-messages))))
+             (if message-buffer
+                 (set-buffer message-buffer)
+               (set-buffer (lyskom-get-buffer-create 
+                            'personal-messages 
+                            kom-show-personal-messages-in-buffer t))
+               (lyskom-view-mode)
+               (setq buffer-read-only t)))
+           (goto-char (point-max))
+           (lyskom-insert string )
+           (if pop
+               (save-selected-window
+                 (select-window (lyskom-display-buffer (current-buffer)))
+                 (goto-char (point-max))
+                 (recenter -1))))))))))
   
 
 ;;; ================================================================

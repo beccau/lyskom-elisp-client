@@ -152,7 +152,8 @@
         (lyskom-format-insert 'deleting-text text-no)
         (when (lyskom-report-command-answer 
                (blocking-do 'delete-text text-no))
-          (lyskom-unmark-text text-no nil))))))
+          (when is-marked-by-me
+            (lyskom-unmark-text text-no nil)))))))
 
 
 
@@ -2042,7 +2043,8 @@ If MARK-NO is nil, review all marked texts."
   (let* ((time (or now (blocking-do 'get-time)))
          (mlist (cdr (assq (1+ (time->mon time)) lyskom-nameday-alist)))
          (dlist (cdr (assq (time->mday time) mlist))))
-    (cond ((eq 1 (length dlist))
+    (cond ((null dlist) nil)
+          ((eq 1 (length dlist))
            (lyskom-format "%#1s har namnsdag i dag." (car dlist)))
           ((eq 2 (length dlist))
            (lyskom-format "%#1s och %#2s har namnsdag i dag."

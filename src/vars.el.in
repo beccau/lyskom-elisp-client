@@ -141,6 +141,11 @@ more information."
 more information."
   server)
 
+(def-kom-var kom-personal-messages-in-window 'other
+  "*Where to display personal messages. See kom-write-texts-in-window 
+for more information."
+  server)
+
 (def-kom-var kom-customize-format 'long
   "*Format of the customize buffer. Must be long or short."
   server)
@@ -565,8 +570,8 @@ A number means wrap articles shorter than the number (in bytes)."
 
     ;; Info node reference
 
-    ("\\*Note[ \n\t]+\\([^:]*\\):\\([^.,\t]*\\)[.,\t]" 
-     info-node 1 2 kom-url-face)
+    ("\\*Note[ \n\t]+\\([^:\n]*\\(\n[^:\n]*\\)?\\):\\([^.,\t\n]*\\(\n[^.,\t\n]*\\)?\\)[.,\t]" 
+     info-node 1 3 kom-url-face)
 
     )
   "List of buttons to install in the text mass of LysKOM objects. Each element is

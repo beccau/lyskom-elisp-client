@@ -639,7 +639,9 @@ This is a LysKOM button action."
 (defun lyskom-button-open-email (but arg text)
   "In the LysKOM buffer BUF, ignore ARG and open TEXT as an e-mail address.
 This is a LysKOM button action."
-  (mail nil text))
+  (if (fboundp 'compose-mail)
+      (compose-mail text)
+    (mail nil text)))
 
 (defun lyskom-button-copy-url (but arg text)
   "In the LysKOM buffer BUF, ignore ARG and copy TEXT to the kill ring.

@@ -87,6 +87,7 @@
     [kom-list-membership-in-window]
     [kom-write-texts-in-window]
     [kom-view-commented-in-window]
+    [kom-personal-messages-in-window]
     
     "\n\n"
     section
@@ -390,6 +391,7 @@ customize buffer but do not save them to the server."
 
 (defvar lyskom-custom-variables
   '((kom-emacs-knows-iso-8859-1 (toggle (yes no)))
+    (kom-personal-messages-in-window (open-window))
     (kom-write-texts-in-window (open-window))
     (kom-list-membership-in-window (open-window))
     (kom-edit-filters-in-window (open-window))
