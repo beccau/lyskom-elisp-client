@@ -72,7 +72,8 @@ If the completion was not exact it returns nil."
 	 (completion-ignore-case t)
 	 (alternatives (mapcar (function (lambda (pair)
 					   (cons (cdr pair) (car pair))))
-			       (lyskom-get-strings lyskom-commands 'command)))
+			       (lyskom-get-strings
+				lyskom-commands 'lyskom-command)))
 	 (completes (and text (all-completions text alternatives)))
 	 (command nil))
     (cond
