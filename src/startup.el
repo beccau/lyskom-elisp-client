@@ -123,6 +123,7 @@ See lyskom-mode for details."
 	      (lyskom-insert
 	       (lyskom-format 'try-connect lyskom-clientversion host))
 	      (set-process-filter proc 'lyskom-connect-filter)
+              (process-kill-without-query proc nil)
 	      (lyskom-process-send-string
 	       proc
 	       (concat "A"

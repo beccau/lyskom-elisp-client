@@ -410,13 +410,11 @@ the user is a member of. Uses blocking-do. Returns t if TEXT-STAT is nil."
                      (make-string (- 42 (length name)) ?-)
                    ""))
          (text (lyskom-format "/%[%#3@%#1P%]/%#2s"
-                              conf-stat
+                              (or conf-stat name)
                               dashes
                               (text-properties-at
                                (defer-info->pos defer-info)))))
-    (lyskom-replace-deferred
-     defer-info
-     text)))
+    (lyskom-replace-deferred defer-info text)))
 
 (defun lyskom-print-text (text-stat text mark-as-read text-no)
   "Print a text. The header must already be printed.
