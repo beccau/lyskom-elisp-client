@@ -1382,14 +1382,19 @@ membership info."
 	 (open (j-or-n-p (lyskom-get-string 'anyone-member)))
 	 (secret (if (not open)
 		     (j-or-n-p (lyskom-get-string 'secret-conf))))
-	 (orig (j-or-n-p (lyskom-get-string 'comments-allowed))))
+	 (orig (j-or-n-p (lyskom-get-string 'comments-allowed)))
+         (anarchy (j-or-n-p (lyskom-get-string 'anonymous-allowed))))
     (cache-del-conf-stat conf-no)
     (if (not (blocking-do 'set-conf-type
 	       conf-no
 	       (lyskom-create-conf-type (not open)
 					(not orig)
 					secret
-					nil)))
+					nil
+                                        anarchy
+                                        nil
+                                        nil
+                                        nil)))
 	(progn (lyskom-insert-string 'nope)
 	       (lyskom-format-insert 'error-code
 				     (lyskom-get-error-text lyskom-errno)

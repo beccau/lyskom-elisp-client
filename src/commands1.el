@@ -533,12 +533,17 @@ of the person."
 	 (secret (if (not open)
 		     (j-or-n-p (lyskom-get-string 'secret-conf))))
 	 (orig (j-or-n-p (lyskom-get-string 'comments-allowed)))
+         (anarchy (j-or-n-p (lyskom-get-string 'anonymous-allowed)))
 	 (conf-no (blocking-do 'create-conf 
 			       conf-name
 			       (lyskom-create-conf-type (not open) 
 							(not orig)
 							secret
-							nil))))
+							nil
+                                                        anarchy
+                                                        nil
+                                                        nil
+                                                        nil))))
     (if (null conf-no)
 	(lyskom-format-insert 'could-not-create-conf
 			      conf-name
