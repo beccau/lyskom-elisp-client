@@ -492,7 +492,8 @@ otherwise: the conference is read with lyskom-completing-read."
 		      (t 
 		       (if lyskom-last-personal-message-sender
 			   (cons lyskom-last-personal-message-sender 0)
-			 "")))))))
+			 "")))
+                     t))))
     (if (zerop target)
 	(lyskom-insert (lyskom-get-string 'message-all-info))
       (lyskom-format-insert 'message-recipient-info target))

@@ -1168,8 +1168,11 @@ completing.")
 (defvar lyskom-first-time-around nil
   "Non-nil if LysKOM is being entered for the first time.")
 
-(defvar lyskom-format-experimental nil
+(defvar lyskom-experimental-features nil
   "If non-nil, LysKOM is likely to blow up in your face.")
+
+(defvar lyskom-format-experimental nil
+  "If non-nil, LysKOM is likely to make a fool out of you.")
 
 (defvar lyskom-count-var 0
   "This variable is used for counting things in the client, such as
