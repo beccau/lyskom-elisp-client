@@ -188,10 +188,9 @@ this function shall be with current-buffer the BUFFER."
 		   (/= lyskom-pers-no pers-no)
 		   (or kom-presence-messages
 		       kom-presence-messages-in-buffer))
-	      (initiate-get-conf-stat 'follow 
+	      (initiate-get-conf-stat 'follow
 				      'lyskom-show-logged-out-person
-				      pers-no
-				      session-no))
+				      pers-no session-no))
 	  (if (and lyskom-pers-no (not (zerop lyskom-pers-no)))
 	      (lyskom-run 'who-buffer 'cache-del-who-info session-no)))))
 
@@ -204,8 +203,7 @@ this function shall be with current-buffer the BUFFER."
   (cond
    ((lyskom-is-in-minibuffer))
    (kom-presence-messages
-    (lyskom-message "%s" (lyskom-format 'has-entered
-					(conf-stat->name conf-stat)))))
+    (lyskom-message "%s" (lyskom-format 'has-entered conf-stat))))
   (cond
    (kom-presence-messages-in-buffer
     (lyskom-format-insert-before-prompt 'has-entered-r conf-stat
@@ -217,8 +215,7 @@ this function shall be with current-buffer the BUFFER."
   (cond
    ((lyskom-is-in-minibuffer))
    (kom-presence-messages
-    (lyskom-message "%s" (lyskom-format 'has-left
-					(conf-stat->name conf-stat)))))
+    (lyskom-message "%s" (lyskom-format 'has-left conf-stat))))
   (cond
    (kom-presence-messages-in-buffer
     (lyskom-format-insert-before-prompt 'has-left-r conf-stat
