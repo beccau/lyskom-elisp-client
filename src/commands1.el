@@ -475,7 +475,9 @@ of the person."
 				       (conf-stat->name
 					(blocking-do 'get-conf-stat
 						     lyskom-current-conf)))))
-				(or ccn ""))))
+				(if ccn
+				    (cons ccn 0)
+				  ""))))
     (lyskom-end-of-command)))
 
 (defun lyskom-sub-member (pers conf)

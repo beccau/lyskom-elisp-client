@@ -106,10 +106,10 @@ The defaults for this command is the conference that you are in."
 	; Since we fetch everything anyway we don't need to do this.
 	; If we later choose to fetch all in small chunks we will have
 	; to do this then.
-	; (if (not (zerop to))
-	;   (cache-del-conf-stat to))
-	; (if (not (zerop by)) 
-	;   (cache-del-pers-stat by))
+	(if (not (zerop to))
+	    (cache-del-conf-stat to))
+	(if (not (zerop by)) 
+	    (cache-del-pers-stat by))
 	(let* ((info-by (if (zerop by) 
 			    (lyskom-get-string 'anybody)
 			  (blocking-do 'get-conf-stat by)))

@@ -846,8 +846,8 @@ Args: FORMAT-STRING &rest ARGS"
         (signal 'lyskom-internal-error (list 'lyskom-format-insert
                                              ": bad format string"))
       (save-excursion
-        (if (boundp 'kom-buffer)
-            (set-buffer kom-buffer))
+        (if (boundp 'lyskom-buffer)
+            (set-buffer lyskom-buffer))
         (setq state (lyskom-format-aux (make-format-state
                                         fmt
                                         0

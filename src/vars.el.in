@@ -187,22 +187,33 @@ the last message received. Nil means default is everybody.")
 various LysKOM elements.")
 
 (defvar kom-text-buttons
-  '(("\\(file\\|ftp\\|gopher\\|http\\|https\\|news\\|wais\\|www\\|mailto\\|telnet\\):\\(//\\)?[^\t \012\"<>|\\]*[^\t \012\"<>|.,!(){}?'`]" 
+  '(;; Ugly text number buttons. Has to come first.
+    ("\\([0-9][0-9][0-9][0-9][0-9]*\\)" 
+     text
+     nil
+     nil
+     nil)
+
+    ;; URL
+    ("\\(file\\|ftp\\|gopher\\|http\\|https\\|news\\|wais\\|www\\|mailto\\|telnet\\):\\(//\\)?[^\t \012\"<>|\\]*[^\t \012\"<>|.,!(){}?'`]" 
      nil
      lyskom-button-follow-url
      nil
      (face kom-url-face mouse-face kom-highlight-face))
     
-    ("[0-9][0-9][0-9][0-9][0-9]*" 
-     text
-     nil
-     nil
-     nil))
+    ;; Let's be JySKom enhanced
+    ("<(m[|ö]te *\\([0-9]+\\)[^0-9]*)>"
+     conf nil nil nil)
+    ("<(text *\\([0-9]+\\)[^0-9]*)>"
+     text nil nil nil)
+    ("<(person *\\([0-9]+\\)[^0-9]*)>"
+     pers nil nil nil)
+    )
 
-  "*List of buttons to look for in texts.
-Each element is a list of (REGEXP TYPE FUNCTION PROPS) where REGEXP is the
-regular expression to look for, TYPE is the type of button or nil, FUNCTION
-is the function to call (or nil for typed buttons) and PROPS is a list of
+  "*List of buttons to look for in texts.  Each element is a list of
+(REGEXP TYPE FUNCTION ARGS PROPS) where REGEXP is the regular
+expression to look for, TYPE is the type of button or nil, FUNCTION is
+the function to call (or nil for typed buttons) and PROPS is a list of
 text properties to add (or nil for typed buttons).
 
 Button types may be conf, text or pers.")
