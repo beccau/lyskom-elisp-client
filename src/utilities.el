@@ -776,8 +776,8 @@ its first argument and remaining list items appended to the argument list."
            ((eq compare-value t) ;; provided a default value for the prompt
             (let ((new-default (lyskom-evaluate-text-no-strategy
                                 what-text prompt default constraint)))
-              (when (and (lyskom-plusp new-default))
-                (setq default (or default new-default)))))
+              (when (lyskom-plusp new-default)
+                (setq default  new-default))))
 
            ((or (eq compare-value current-prefix-arg) ;; a text-no strategy
                 (and (functionp strategy-pred)

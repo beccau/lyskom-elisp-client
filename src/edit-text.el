@@ -468,6 +468,15 @@ anonymously and take actions to avoid revealing the sender."
                   (message nil)
                   (aux-list nil))
 
+              ;;
+              ;; Run user hooks
+              ;; ####: ++++: FIXME: We should quit more graciously.
+
+              (if (and (not (run-hook-with-args-until-failure 'kom-send-text-hook))
+                       (not (run-hook-with-args-until-failure 'lyskom-send-text-hook)))
+                  (signal 'lyskom-edit-text-abort nil))
+
+
 	      (save-excursion
 		(setq headers (lyskom-edit-parse-headers)
 		      misc-list (apply 'lyskom-create-misc-list 
@@ -512,13 +521,6 @@ anonymously and take actions to avoid revealing the sender."
                 (rplacd misc-list (delq (rassq lyskom-pers-no (cdr misc-list))
                                         (cdr misc-list))))
 
-              ;;
-              ;; Run user hooks
-              ;; ####: ++++: FIXME: We should quit more graciously.
-
-              (if (and (not (run-hook-with-args-until-failure 'kom-send-text-hook))
-                       (not (run-hook-with-args-until-failure 'lyskom-send-text-hook)))
-                  (signal 'lyskom-edit-text-abort nil))
 
               ;;
               ;; Transform the message text

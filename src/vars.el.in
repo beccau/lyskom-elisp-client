@@ -744,7 +744,9 @@ be sent."
 
 (def-kom-var kom-send-text-hook nil
   "*Hook that is called before sending a text. Hook functions return t to
-signal success and nil to prevent the text from being sent."
+signal success and nil to prevent the text from being sent. Note that this
+hook is called before the text headers are parsed, so it is possible that
+sending will be canceled or recipients altered after calling this hook."
   local-hook)
 
 (def-kom-var lyskom-send-text-hook nil
