@@ -1940,7 +1940,7 @@ have been removed, you can fix the problem by giving the command
     (kom-next-kom             . "Next LysKOM")
     (kom-previous-kom         . "Previous LysKOM")
     (kom-next-unread-kom      . "Next unread LysKOM")
-    (kom-change-language      . "Change language (in all sessions)")
+    (kom-change-language      . "Change language")
     (kom-calculate            . "Calculate")
     (kom-list-marks           . "List marked texts")
     (kom-where-is             . "Where (is the) command")
