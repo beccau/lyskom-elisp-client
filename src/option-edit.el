@@ -212,6 +212,7 @@
     section
     "\n"
     [kom-url-viewer-preferences]
+    [kom-windows-browser-command]
     [kom-mosaic-command]
     [kom-netscape-command]
     [kom-galeon-command]
@@ -605,6 +606,7 @@ customize buffer but do not save them to the server."
     (kom-morons (repeat (person nil :tag name) :indent 4))
     (kom-url-viewer-preferences (repeat (url-viewer nil :tag viewer-program)
                                         :indent 4))
+    (kom-windows-browser-command (file))
     (kom-mosaic-command (file))
     (kom-netscape-command (file))
     (kom-galeon-command (file))

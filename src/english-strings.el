@@ -3071,6 +3071,11 @@ be saved in the server. Otherwise it will be saved in your .emacs.")
   found in LysKOM. If the first browser in the list cannot handle the type
   of URL being opened, then the next browser is tried, and so on.")
 
+    (kom-windows-browser-command-doc . "\
+  This setting specifies the command to use to start a web browser
+  under Windows. If empty, a couple of commands that are likely the
+  work on Windows will be tried.")
+
     (kom-mosaic-command-doc . "\
   This setting specifies the command to use to start NCSA Mosaic.")
 
@@ -3444,6 +3449,7 @@ be saved in the server. Otherwise it will be saved in your .emacs.")
     (kom-friends-tag . "Friends and other special people:")
     (kom-morons-tag . "Morons and other \"special\" people:")
     (kom-url-viewer-preferences-tag . "Open URLs using the following program:")
+    (kom-windows-browser-command-tag . "Command to start a web browser on Windows:")
     (kom-mosaic-command-tag . "Command to start NCSA Mosaic:")
     (kom-netscape-command-tag . "Command to start Netscape Navigator:")
     (kom-galeon-command-tag . "Command to start Galeon:")

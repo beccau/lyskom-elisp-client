@@ -565,6 +565,14 @@ Otherwise treat \\ in NEWTEXT string as special:
   (and (bufferp object)
        (buffer-name object)))
 
+;;; ======================================================================
+;;; Platform-specific stuff
+
+(lyskom-provide-function w32-shell-execute (&rest args)
+  "Dummy function that raises an error."
+  (error "w32-shell-execute undefined"))
+
+
 ;;; Local Variables:
 ;;; eval: (put 'lyskom-provide-macro 'lisp-indent-hook 2)
 ;;; eval: (put 'lyskom-provide-function 'lisp-indent-hook 2)
