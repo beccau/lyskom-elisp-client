@@ -645,7 +645,8 @@ The position lyskom-last-viewed will always remain visible."
   "Insert STRING last in current buffer.
 Never scrolls but leaves the point at the end of the buffer if possible without
 scrolling. Leaves the point at the end of the window if not possible.
-If buffer is not on screen then doesn't move point."
+If buffer is not on screen then doesn't move point.
+The text is converted according to the value of kom-emacs-knows-iso-8859-1."
   (goto-char (point-max))
   (let ((buffer-read-only nil))
     (insert (if kom-emacs-knows-iso-8859-1
