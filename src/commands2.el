@@ -955,6 +955,7 @@ Format is 23:29 if the text is written today. Otherwise 04-01."
 ;;; Author: David Byers
 
 (def-kom-command kom-list-marks (&optional which-mark)
+  "List texts marked with a particular mark number."
   (interactive "P")
   (when (not (numberp which-mark))
     (setq which-mark (lyskom-read-num-range 

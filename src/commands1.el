@@ -208,17 +208,17 @@ optional arg TEXT-NO is present review the text that text commented instead."
 
 
 (def-kom-command kom-view-previous-commented-text ()
- "View the text the previous text commented.
+  "View the text the previous text commented.
 If the previously viewed text is a comment to (footnote to) several
 texts then the first text is shown and a REVIEW list is built to show
 the other ones."
-	      (interactive)
-	      (if lyskom-previous-text
-		  (progn
-		    (lyskom-tell-internat 'kom-tell-read)
-		    (lyskom-view-commented-text
-		     (blocking-do 'get-text-stat lyskom-previous-text)))
-		(lyskom-insert-string 'confusion-what-to-view)))
+  (interactive)
+  (if lyskom-previous-text
+      (progn
+        (lyskom-tell-internat 'kom-tell-read)
+        (lyskom-view-commented-text
+         (blocking-do 'get-text-stat lyskom-previous-text)))
+    (lyskom-insert-string 'confusion-what-to-view)))
 
 (defun lyskom-view-commented-text (text-stat)
   "Handles the return from the initiate-get-text-stat, displays and builds list."
