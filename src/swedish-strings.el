@@ -1396,6 +1396,9 @@ Du måste bli aktiv medlem för att gå till mötet.\n")
 
     (start-keep-alive . "Sänder data %#1d sekunders mellanrum för att hålla förbindelsen aktiv.")
     (stop-keep-alive . "Data sänds inte längre för att hålla förbindelsen aktiv.")
+
+    (review-noconversion-q . "Återse vilket inlägg omodifierat?")
+    (review-commented-q . "Återse vad vilket inlägg kommenterade?")
 ))
 
 
