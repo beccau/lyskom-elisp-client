@@ -281,8 +281,8 @@ Args: BY TO NUM"
                (lyskom-traverse misc (text-stat->misc-info-list x)
                  (setq found 
                        (or found
-                           (and (member (misc-info->type misc)
-					'(RECPT CC-RECPT BCC-RECPT))
+                           (and (memq (misc-info->type misc)
+					lyskom-recpt-types-list)
                                 (eq (misc-info->recipient-no misc) to)))))
                found)))
           (list to)
@@ -947,7 +947,7 @@ If reading forward then starts reading backward and the other way round."
   (interactive)
   (cond
    ((and (not (read-list-isempty lyskom-reading-list))
-	 (member (read-info->type (read-list->first lyskom-reading-list))
+	 (memq (read-info->type (read-list->first lyskom-reading-list))
 		 '(REVIEW REVIEW-MARK)))
     (let* ((info (read-list->first lyskom-reading-list))
 	   (list (read-info->text-list info))
@@ -1171,13 +1171,13 @@ end."
   (interactive)
   (let ((found nil))
     (if (not (read-list-isempty lyskom-reading-list))
-        (while (member (read-info->type (read-list->first lyskom-reading-list))
-                       '(REVIEW REVIEW-TREE REVIEW-MARK))
+        (while (memq (read-info->type (read-list->first lyskom-reading-list))
+                       lyskom-review-types-list)
           (set-read-list-del-first lyskom-reading-list)
           (setq found t)))
     (if (not (read-list-isempty lyskom-to-do-list))
-        (while (member (read-info->type (read-list->first lyskom-to-do-list))
-                       '(REVIEW REVIEW-TREE REVIEW-MARK))
+        (while (memq (read-info->type (read-list->first lyskom-to-do-list))
+                       lyskom-review-types-list)
           (set-read-list-del-first lyskom-to-do-list)
           (setq found t)))
 

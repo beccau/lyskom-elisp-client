@@ -2024,7 +2024,7 @@ Args: CONF-STAT TAG PERSON"
   (let ((result nil))
     (lyskom-traverse misc
         (text-stat->misc-info-list text-stat)
-      (when (and (member (misc-info->type misc) '(RECPT CC-RECPT BCC-RECPT))
+      (when (and (memq (misc-info->type misc) lyskom-recpt-types-list)
                  (eq (misc-info->recipient-no misc) conf-no))
         (setq result t)))
     result))

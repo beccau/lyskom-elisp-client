@@ -499,7 +499,7 @@ Returns the window displaying BUFFER."
              ;; OTHER, OTHER-WINDOW -- Switch to in another window
              ;;
 
-             ((member open '(other other-window))
+             ((memq open '(other other-window))
               (switch-to-buffer-other-window buffer)
               (setq dedicated-window (selected-window))
               (setq window (selected-window)))

@@ -631,7 +631,7 @@ the LysKOM rules of string matching."
        ((eq (aref next-char-state 0) 'match)
         (if (eq (aref next-char-state 1) ?\ )
             (progn
-              (cond ((member (symbol-value current-state)
+              (cond ((memq (symbol-value current-state)
 			     '(start-of-word start-of-string))
                      nil)
                     ((eq last-event-worth-noting 'mismatch)
@@ -698,7 +698,7 @@ the LysKOM rules of string matching."
        ;;
 
        ((and (> paren-depth 0)
-             (member (aref next-char-state 0)
+             (memq (aref next-char-state 0)
 		     '(mismatch space-mismatch open-paren-mismatch)))
         (setq last-event-worth-noting 'mismatch)
         (setq tmp-accumulator nil)
@@ -714,7 +714,7 @@ the LysKOM rules of string matching."
        ;;
        
        ((and (eq (aref next-char-state 0) 'space-mismatch)
-             (member (symbol-value current-state)
+             (memq (symbol-value current-state)
 		     '(start-of-string start-of-word)))
         (setq last-event-worth-noting nil)
         (lyskom-complete-string-skip-whitespace data-list))
@@ -724,10 +724,10 @@ the LysKOM rules of string matching."
        ;; Advance to the end of the current word
        ;;
 
-       ((and (member (aref next-char-state 0) '(mismatch space-mismatch))
+       ((and (memq (aref next-char-state 0) '(mismatch space-mismatch))
              (zerop paren-depth))
         (setq last-event-worth-noting 'mismatch)
-        (if (member (symbol-value current-state)
+        (if (memq (symbol-value current-state)
 		    '(start-of-word start-of-string))
             (setq done t)
           (progn

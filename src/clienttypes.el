@@ -254,7 +254,7 @@ TEXT-NO may be nil, in which case only empty read-infos on RLIST are removed."
 	  (cond
 	   ((let ((type (read-info->type (car curr)))) 
 					; Don't change REVIEW et c.
-	      (member type '(REVIEW REVIEW-TREE REVIEW-MARK))))
+	      (memq type lyskom-review-types-list)))
 	   (t				; Do change all other entries.
 	    (let ((tl  (read-info->text-list (car curr))))
 	      (text-list->delq tl text-no)))))

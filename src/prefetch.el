@@ -640,7 +640,7 @@ Put the requests on QUEUE."
    (text-stat->misc-info-list text-stat)
    (let ((type (misc-info->type misc)))
      (cond
-      ((member type '(RECPT BCC-RECPT CC-RECPT))
+      ((memq type '(RECPT BCC-RECPT CC-RECPT))
        (lyskom-prefetch-conf (misc-info->recipient-no misc) queue))
       ((eq type 'COMM-IN)
        (lyskom-prefetch-textauth (misc-info->comm-in misc) queue))
@@ -670,7 +670,7 @@ Put the requests on QUEUE."
      (text-stat->misc-info-list text-stat)
      (let ((type (misc-info->type misc)))
        (cond
-	((member type '(RECPT BCC-RECPT CC-RECPT))
+	((memq type '(RECPT BCC-RECPT CC-RECPT))
 	 (lyskom-prefetch-conf (misc-info->recipient-no misc) queue))
 	((eq type 'COMM-IN)
 	 (lyskom-prefetch-texttree (misc-info->comm-in misc) queue t))
@@ -804,7 +804,7 @@ Put the requests on QUEUE."
       (text-stat->misc-info-list text-stat)
     (let ((type (misc-info->type misc)))
       (cond
-       ((member type '(RECPT BCC-RECPT CC-RECPT))
+       ((memq type '(RECPT BCC-RECPT CC-RECPT))
 	(lyskom-prefetch-conf (misc-info->recipient-no misc) queue))
        ((eq type 'COMM-IN)
 	(lyskom-prefetch-textauth (misc-info->comm-in misc) queue))

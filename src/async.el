@@ -667,7 +667,7 @@ converted, before insertion."
       misc-info (text-stat->misc-info-list text-stat)
     (let ((type (misc-info->type misc-info)))
       (cond
-       ((member type '(RECPT CC-RECPT BCC-RECPT))
+       ((memq type lyskom-recpt-types-list)
 	;; add on lyskom-reading-list and lyskom-to-do-list if
 	;; this recipient is a recipient that has been checked.
 	(if (and (eq  (misc-info->recipient-no misc-info)
@@ -703,7 +703,7 @@ converted, before insertion."
       (lyskom-traverse
           misc-info (text-stat->misc-info-list text-stat)
         (let ((type (misc-info->type misc-info)))
-          (cond ((member type '(RECPT CC-RECPT BCC-RECPT))
+          (cond ((memq type lyskom-recpt-types-list)
                  (initiate-get-conf-stat 'async 'lyskom-delete-old-text
                                          (misc-info->recipient-no misc-info)
                                          text-stat

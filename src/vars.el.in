@@ -2354,6 +2354,11 @@ to be bold with yellow text on a red background."
 (defvar lyskom-fast-reply-history nil)
 
 
+;;; ============================================================
+
+(defconst lyskom-comment-types-list '(COMM-IN FOOTN-IN))
+(defconst lyskom-recpt-types-list '(RECPT CC-RECPT BCC-RECPT))
+(defconst lyskom-review-types-list '(REVIEW REVIEW-TREE REVIEW-MARK))
 
 (eval-and-compile (provide 'lyskom-vars))
 

@@ -166,7 +166,7 @@ invalid-value until a filter action has been selected.")
           misc
           (text-stat->misc-info-list text-stat)
         (let ((type (misc-info->type misc)))
-          (if (member type '(RECPT CC-RECPT BCC-RECPT))
+          (if (memq type lyskom-recpt-types-list)
               (initiate-get-conf-stat 'filter 
                                       nil
                                       (misc-info->recipient-no misc)))))
