@@ -153,10 +153,12 @@ kom-ignore-message-senders for more information."
   (condition-case nil
       (or (memq (cond ((lyskom-conf-stat-p sender) (conf-stat->conf-no sender))
                       ((lyskom-uconf-stat-p sender) (uconf-stat->conf-no sender))
-                      (t sender)) kom-ignore-message-senders)
-          (memq (cond ((lyskom-conf-stat-p sender) (conf-stat->conf-no recipient))
-                      ((lyskom-uconf-stat-p sender) (uconf-stat->conf-no recipient))
-                      (t recipient)) kom-ignore-message-recipients))
+                      (t sender)) 
+                kom-ignore-message-senders)
+          (memq (cond ((lyskom-conf-stat-p recipient) (conf-stat->conf-no recipient))
+                      ((lyskom-uconf-stat-p recipient) (uconf-stat->conf-no recipient))
+                      (t recipient)) 
+                kom-ignore-message-recipients))
     (error nil)))
 
 
