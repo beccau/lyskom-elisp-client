@@ -889,8 +889,14 @@ The name of the file is read using the minibuffer and the default is kom-text."
 		(beginning-of-line)
 		(point)))
 	  (name (read-file-name 
-		 (lyskom-format 'save-on-file-q
-				(file-name-nondirectory lyskom-saved-file-name))
+		 (if kom-emacs-knows-iso-8859-1
+		     (lyskom-format 'save-on-file-q
+				    (file-name-nondirectory
+				     lyskom-saved-file-name))
+		   (iso-8859-1-to-swascii 
+		    (lyskom-format 'save-on-file-q
+				   (file-name-nondirectory
+				    lyskom-saved-file-name))))
 		 (file-name-directory lyskom-saved-file-name)
 		 lyskom-saved-file-name
 		 nil)))
