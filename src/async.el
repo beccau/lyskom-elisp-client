@@ -147,7 +147,16 @@ this function shall be with current-buffer the BUFFER."
      ((eq msg-no 11)
       (lyskom-save-excursion
        (set-buffer buffer)
-       (lyskom-insert-before-prompt (lyskom-get-string 'lyskom-is-full))))
+       (lyskom-insert-before-prompt (lyskom-get-string 'lyskom-is-full))
+;       (if (and (eq major-mode 'lyskom-mode)
+;		(not (listp lyskom-time-last-command))
+;		kom-auto-quit-when-idle)
+;	   (progn
+;	     (lyskom-insert-before-prompt
+;	      (lyskom-get-string 'session-auto-ended))
+;	      (kom-quit 1)
+))
+	   
 
      ((eq msg-no 12)			; Message to the user (or everybody)
       (let ((recipient (lyskom-parse-num))

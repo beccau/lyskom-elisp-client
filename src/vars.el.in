@@ -567,6 +567,9 @@ This is used by the command kom-busy-wait.")
 (defvar kom-quit-hook nil
   "Hook to run when the LysKOM session is correctly ended.")
 
+(defvar kom-quit-when-idle t
+  "*Non-niil to automatically quit when LysKOM is full and the session is idle")
+
 (defvar kom-permanent-filter-list nil
   "*List of patterns to filter permanently")
 

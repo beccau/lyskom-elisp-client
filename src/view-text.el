@@ -171,7 +171,9 @@ lyskom-reading-list to read the comments to this."
       (setq cs (blocking-do 'get-conf-stat conf-no)))
     (if cs
 	(lyskom-insert (conf-stat->name cs))
-      (lyskom-format-insert 'person-does-not-exist conf-no))))
+      (if (eq conf-no 0)
+	  (lyskom-format-insert 'person-is-anonymous)
+	(lyskom-format-insert 'person-does-not-exist conf-no)))))
 
 
 (defun lyskom-insert-conf-name (conf-no)

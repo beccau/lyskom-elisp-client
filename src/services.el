@@ -316,6 +316,15 @@ MESSAGE is a string. MISC-LIST should be created by lyskom-create-misc-list."
   (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-num)
   (lyskom-send-packet kom-queue
 		      (lyskom-format-objects 28 message misc-list)))
+
+(defun initiate-create-anonymous-text (kom-queue handler message 
+						 misc-list &rest data)
+  "Create a new anonymous text.
+Args: KOM-QUEUE HANDLER MESSAGE MISC-LIST &rest DATA.
+MESSAGE is a string. MISC-LIST should be created by lyskom-create-misc-list."
+  (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-num)
+  (lyskom-send-packet kom-queue
+		      (lyskom-format-objects 59 message misc-list)))
 				     
 (defun initiate-delete-text (kom-queue handler text-no &rest data)
   "Delete a text.
