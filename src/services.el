@@ -1229,7 +1229,7 @@ Args: KOM-QUEUE HANDLER SESSION-NO &rest DATA"
   "Send local-to-global to server."
   (lyskom-server-call
     (lyskom-call kom-queue lyskom-ref-no handler data
-                 'lyskom-parse-text-mapping)
+                 'lyskom-parse-text-mapping no-of-texts)
     (lyskom-send-packet kom-queue
                         (lyskom-format-objects 103 
                                                conf-no
@@ -1244,7 +1244,7 @@ Args: KOM-QUEUE HANDLER SESSION-NO &rest DATA"
   "Send map-created-texts to the server."
   (lyskom-server-call
     (lyskom-call kom-queue lyskom-ref-no handler data 
-                 'lyskom-parse-text-mappinng)
+                 'lyskom-parse-text-mappinng no-of-texts)
     (lyskom-send-packet kom-queue
                         (lyskom-format-objects 104
                                                author
@@ -1257,8 +1257,9 @@ Args: KOM-QUEUE HANDLER SESSION-NO &rest DATA"
   (lyskom-server-call
    (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-void)
    (lyskom-send-packet kom-queue (lyskom-format-objects 105 conf-no keep))
-   (cache-del-conf-stat conf-no)))  
-                                                       
+   (cache-del-conf-stat conf-no)))
+
+
 
 ;;; ================================================================
 
