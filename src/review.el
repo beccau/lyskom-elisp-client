@@ -459,7 +459,7 @@ Cannot be called from a callback."
           (progn
             (setq lyskom-last-review-saved-result-list 
                   (nfirst (- (length result) num) result))
-            (nthcdr (- (length result) num) result))
+            (nthcdr (max 0 (- (length result) num)) result))
         (progn
           (setq lyskom-last-review-saved-result-list
                 (nthcdr (- num) result))
@@ -740,7 +740,7 @@ Args: persno confno num &optional again pstart cstart"
               (setq lyskom-last-review-saved-result-list
                     (cons lyskom-last-review-saved-result-list
                           (make-list (- (length by-list) 1) nil)))
-              (nthcdr (- (length result-list) num) result-list))
+              (nthcdr (max 0 (- (length result-list) num)) result-list))
 
           (progn
             (setq lyskom-last-review-saved-result-list 
@@ -862,7 +862,7 @@ Cannot be called from a callback."
           (progn
             (setq lyskom-last-review-saved-result-list 
                   (nfirst (- (length result) num) result))
-            (nthcdr (- (length result) num) result))
+            (nthcdr (max 0 (- (length result) num)) result))
         (progn
           (setq lyskom-last-review-saved-result-list
                 (nthcdr (- num) result))
@@ -929,7 +929,7 @@ Cannot be called from a callback."
           (progn
             (setq lyskom-last-review-saved-result-list 
                   (nfirst (- (length result) num) result))
-            (nthcdr (- (length result) num) result))
+            (nthcdr (max 0 (- (length result) num)) result))
         (progn
           (setq lyskom-last-review-saved-result-list
                 (nthcdr (- num) result))
