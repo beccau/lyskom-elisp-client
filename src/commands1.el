@@ -1672,11 +1672,13 @@ Uses Protocol A version 9 calls"
     (lyskom-insert (lyskom-format 'total-users total-users))))
 
 (defun lyskom-insert-deferred-session-info (session-info defer-info)
-  (lyskom-replace-deferred defer-info
-			   (lyskom-combine-username
-			    (static-session-info->username session-info)
-			    (static-session-info->ident-user session-info)
-			    (static-session-info->hostname session-info))))
+  (if session-info
+      (lyskom-replace-deferred defer-info
+			       (lyskom-combine-username
+				(static-session-info->username session-info)
+				(static-session-info->ident-user session-info)
+				(static-session-info->hostname session-info)))
+    (lyskom-replace-deferred defer-info "")))
 
 ;;; =====================================================================
 ;;;                 Lista klienter - List clients
