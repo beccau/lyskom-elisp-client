@@ -144,7 +144,7 @@ This variable is stored in the LysKOM server.")
 
 (defvar kom-continuous-scrolling t
   "*Non-nil means scroll LysKOM window as text is inserted. The last viewed
-position (generally the most recent prompt) will alsways be visisble.
+position (generally the most recent prompt) will always be visible.
 
 This variable is stored in the LysKOM server.")
 
