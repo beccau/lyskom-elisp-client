@@ -518,7 +518,7 @@ i svensk datorhistoria. Läs mer på http://www.lysator.liu.se/history/")
 
     (moving-tree-what-action-q . "Vad vill du göra? (flytta) ")
     (moving-name . "Flyttar text %#3n från %#1M till %#2M...")
-    (moving-already-moved . "Inlägg %#1n har inte %#2M som mottagare.\nFlytter inte inlägget eller dess kommentarsträd.\n")
+    (moving-already-moved . "Inlägg %#1n har inte %#2M som mottagare.\nFlyttar inte inlägget eller dess kommentarsträd.\n")
     (text-to-add-q . "Vilket inlägg vill du addera som kommentar till %#1n? ")
     (text-to-remove-q . "Vilket inlägg vill du subtrahera som kommentar från %#1n? ")
     (text-to-add-footn-q . "Vilket inlägg vill du addera som fotnot till %#1n? ")
