@@ -1026,6 +1026,7 @@ Users are encouraged to use their best sense of humor."
 
     kom-next-kom
     kom-previous-kom
+    kom-next-unread-kom
     ))
 
 ;(defconst lyskom-elisp-variables
