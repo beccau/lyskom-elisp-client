@@ -3186,7 +3186,7 @@ be saved in the server. Otherwise it will be saved in your .emacs.")
 
     (kom-trim-buffer-minimum-doc . "\
   If you have limited the LysKOM buffer size, this variable determines
-  how much larget than the limit the buffer has to be before it is
+  how much larger than the limit the buffer has to be before it is
   trimmed back to the maximum size. The variable must be an integer;
   the default is 4096.")
 
