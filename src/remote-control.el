@@ -171,8 +171,11 @@ Handler to implement remote control of the ansaphone."
                        (string-match
                         "^Remote-command: \\([0-9]+\\) \\([0-9]+\\)\n\\(.*\\)\n\\(\\(\n\\|.\\)*\\)$"
                         text)))
-         (is-trusted (memq (conf-stat->conf-no sender)
-                           kom-remote-controllers)))
+         (is-trusted (or (memq (conf-stat->conf-no sender)
+                               kom-remote-controllers)
+                         (and kom-self-control
+                              (eq (conf-stat->conf-no sender)
+                                  lyskom-pers-no)))))
     (cond ((not is-remote) nil)
           (is-from-me t)
           ((not is-to-me) t)
