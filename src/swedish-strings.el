@@ -902,6 +902,7 @@ upptagna. Logga ut och kom tillbaks senare om du väntar nu.
     (has-left-r . "%#2@Nu har %#1P gått ur %#3s.\n")
     (Unknown . "Okänd")
     (unknown . "okänd")
+    (Unknown2 . "Okänt")
     (unknown-person . "Okänd person")
 
     (no-longer-member . "Du är inte längre medlem i %#1M.\n")
@@ -1905,6 +1906,7 @@ Du måste bli aktiv medlem för att gå till mötet.\n")
 (lyskom-language-var lyskom-filter-actions sv
       '((skip-text . "Hoppa över")
         (dontshow . "Visa inte")
+        (read . "Undanta från filtrering")
         (skip-tree . "Hoppa över kommentarer")))
                                
 

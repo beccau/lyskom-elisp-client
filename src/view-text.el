@@ -83,6 +83,7 @@ Note that this function must not be called asynchronously."
 	   'next-text)
 	  (t
 	   (if (not (or (null filter) 
+                        (eq filter 'read)
 			(eq filter 'dontshow)))
 	       (lyskom-message "%s" (lyskom-get-string 'invalid-filter-list)))
 	   (if (eq filter 'dontshow)

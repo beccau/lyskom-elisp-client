@@ -2230,7 +2230,7 @@ Return-value: 'no-session if there is no suitable session to switch to
       (read-list-enter-read-info
        (lyskom-create-read-info 'REVIEW
                                 nil
-                                (lyskom-get-current-priority)
+                                (lyskom-review-get-priority)
                                 (lyskom-create-text-list faq-list)
                                 nil t)
        lyskom-reading-list t)))))
