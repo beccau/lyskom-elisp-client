@@ -173,8 +173,9 @@ See lyskom-mode for details."
 						      'pers 'conf-no)))
 	    (if lyskom-pers-no
 		nil
-	      (let ((name (lyskom-read-conf-name (lyskom-get-string 'what-is-your-name)
-						 'pers nil "")))
+	      (let ((name (lyskom-read-conf-name
+			   (lyskom-get-string 'what-is-your-name)
+			   'pers nil "")))
 		(setq lyskom-pers-no
 		      (or (lyskom-read-conf-name-internal name 'pers 'conf-no)
 			  (lyskom-create-new-person name)))))

@@ -431,7 +431,7 @@ not mark the text as read in the server. That function is performed by
 lyskom-mark-as-read."
   (read-list-delete-text text-no lyskom-reading-list)
   (read-list-delete-text text-no lyskom-to-do-list)
-  (lyskom-is-read-handler (blocking-do 'get-text-stat text-no))
+  (initiate-get-text-stat 'main 'lyskom-is-read-handler text-no)
   (setq lyskom-normally-read-texts (cons text-no lyskom-normally-read-texts)))
 
 

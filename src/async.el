@@ -344,11 +344,11 @@ Non-nil NOBEEP means don't beep."
                           message
                           (cond
                            ((stringp sender) sender)
-                           (sender (conf-stat->name sender))
+                           (sender  sender)
                            (t (lyskom-get-string 'unknown)))
                           (cond
                            ((stringp recipient) recipient)
-                           (recipient (conf-stat->name recipient))
+                           (recipient recipient)
                            (t (lyskom-get-string 'unknown)))
                           when)))))
 
