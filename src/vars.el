@@ -64,6 +64,9 @@ uses the same window.")
 (defvar kom-created-texts-are-read t
   "*Non-nil means automatically mark texts that you create as read.")
 
+(defvar kom-dont-restore-window-after-editing nil
+  "*If non-nil then don't restore the window configuration after sending a text.")
+
 (defvar kom-default-mark 100
   "*If non-nil (must be an integer) then the user is not asked for type of mark.")
 

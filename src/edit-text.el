@@ -302,8 +302,10 @@ Entry to this mode runs lyskom-edit-mode-hook."
 	    (initiate-create-text 'sending 'lyskom-create-text-handler
 				  (concat subject "\n" message) misc-list
 				  buffer)))
-	(set-window-configuration lyskom-edit-return-to-configuration)
-	(set-buffer (window-buffer (selected-window)))
+	(if kom-dont-restore-window-after-editing
+	    (bury-buffer)
+	  (set-window-configuration lyskom-edit-return-to-configuration)
+	  (set-buffer (window-buffer (selected-window))))
 	(goto-char (point-max)))))
 
 
