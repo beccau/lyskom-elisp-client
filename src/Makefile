@@ -36,7 +36,7 @@
 # makefile too!
 #
 
-CLIENTVERSION = 0.46-BETA-D
+CLIENTVERSION = 0.46-BETA-E
 DOCFILES=NEWS-0.46
 DEBIANCLIENTVERSION = $(shell echo $(CLIENTVERSION) | tr - .)
 
@@ -56,7 +56,6 @@ TARGET=lyskom.elc
 TARGET-EL=$(TARGET:%.elc=%.el)
 
 LANGUAGE-EL=$(LANGUAGES:=-strings.el)
-EMACS-BATCH=$(EMACS) -batch
 SOURCES	 = 	$(LANGUAGE-EL) \
 		komtypes.el \
 		clienttypes.el \

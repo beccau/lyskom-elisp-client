@@ -385,7 +385,7 @@ the resulting string may be narrower than END-COLUMN."
 (defun lyskom-string-assoc (key list)
   "Return non-nil if KEY is the same string as the car of an element of LIST.
 The value is actually the element of LIST whose car equals KEY."
-  (let ((s (downcase key))
+  (let ((s (and key (downcase key)))
         (result nil))
     (while list
       (when (lyskom-string= s (downcase (car (car list))))
@@ -397,7 +397,7 @@ The value is actually the element of LIST whose car equals KEY."
 (defun lyskom-string-rassoc (key list)
   "Return non-nil if KEY is the same string as the cdr of an element of LIST.
 The value is actually the element of LIST whose car equals KEY."
-  (let ((s (downcase key))
+  (let ((s (and key (downcase key)))
         (result nil))
     (while list
       (when (lyskom-string= s (downcase (cdr (car list))))

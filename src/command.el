@@ -183,10 +183,18 @@
   "Reads and returns a command"
   (let* ((completion-ignore-case t)
 	 (minibuffer-setup-hook minibuffer-setup-hook)
-	 (alternatives (mapcar (function (lambda (pair)
-					   (cons (cdr pair) (car pair))))
-			       (lyskom-get-strings lyskom-commands
-						   'lyskom-command)))
+	 (alternatives (mapcar 
+			(lambda (pair)
+			  (cons 
+			   (if enable-multibyte-characters
+			       (cdr pair)
+			     (encode-coding-string
+			      (cdr pair)
+			      (or (lyskom-language-coding lyskom-language)
+				  'raw-text)))
+			   (car pair)))
+			(lyskom-get-strings lyskom-commands
+					    'lyskom-command)))
 	 (name nil)
          (prefix-text
           (cond ((eq prefix-arg '-) "- ")
