@@ -481,6 +481,11 @@ type TYPE before being send to lyskom-generate-button."
 			   (setq type 'pers))
 		       (setq xarg (conf-stat->conf-no arg)
 			     text (conf-stat->name arg)))
+                      ((lyskom-uconf-stat-p arg)
+		       (if (conf-type->letterbox (uconf-stat->conf-type arg))
+			   (setq type 'pers))
+		       (setq xarg (uconf-stat->conf-no arg)
+			     text (uconf-stat->name arg)))
 		      ((numberp arg)
                        (if (setq xarg (cache-get-conf-stat arg))
                            (progn
@@ -496,7 +501,9 @@ type TYPE before being send to lyskom-generate-button."
 		(cond ((lyskom-conf-stat-p arg)
 		       (setq xarg (conf-stat->conf-no arg)
 			     text (conf-stat->name arg)))
-		      ((lyskom-pers-stat-p arg)
+                      ((lyskom-uconf-stat-p arg)
+		       (setq xarg (uconf-stat->conf-no arg)
+			     text (uconf-stat->name arg)))		      ((lyskom-pers-stat-p arg)
 		       (setq xarg (pers-stat->pers-no arg)
 			     text 
                              (or (conf-stat->name
