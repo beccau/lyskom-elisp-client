@@ -36,6 +36,9 @@
       (concat lyskom-clientversion-long
 	      "$Id$\n"))
 
+(eval-when-compile
+  (require 'lyskom-command "command"))
+
 
 ;;;============================================================
 ;;;

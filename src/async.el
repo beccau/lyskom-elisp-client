@@ -57,7 +57,7 @@ this function shall be with current-buffer the BUFFER."
     (cond
      ((eq msg-no 0)			; New text
       (let* ((text-no (lyskom-parse-num))
-	     (text-stat (lyskom-parse-text-stat text-no)))
+	     (text-stat (lyskom-parse-text-stat-old text-no)))
 	(lyskom-save-excursion
 	 (set-buffer buffer)
 	 (lyskom-async-new-text text-stat)))) ;

@@ -67,6 +67,22 @@ Value returned is always nil."
 		      body
 		      (list '(setq __i__ (1+ __i__)))))))
 
+(defmacro lyskom-traverse-aux (atom sequence &rest body)
+  "Bind ATOM to each element in SEQUENCE and execute BODY.
+Value returned is always nil."
+  (let ((seq (make-symbol "aux-items")))
+    (` (let (((, seq) (, sequence))
+             ((, atom) nil))
+         (while (, seq)
+           (setq (, atom) (car (, seq)))
+           (if (not (aux-item-flags->deleted
+                     (aux-item->flags (, atom))))
+               (,@ body))
+           (setq (, seq) (cdr (, seq))))))))
+
+
+(put 'lyskom-traverse-aux 'edebug-form-spec
+     '(sexp form body))
 
 (put 'lyskom-traverse 'edebug-form-spec
      '(sexp form body))
