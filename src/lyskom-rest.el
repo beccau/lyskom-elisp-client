@@ -1188,7 +1188,9 @@ Args: FORMAT-STRING &rest ARGS"
             (lyskom-nbutlast lyskom-overlay-pool 
                              (- (length lyskom-overlay-pool)
                                 kom-max-overlays)))
-      (mapcar 'delete-overlay old))
+      (mapcar
+       (lambda (o) (lyskom-xemacs-or-gnu (delete-extent o)
+					 (delete-overlay o))) old))
     (setq lyskom-overlay-pool (cons val lyskom-overlay-pool)))
   val))
 
