@@ -984,6 +984,7 @@ probably a general Q&A conference where you can ask."
          (secmem (and (lyskom-have-feature long-conf-types)
                       (not (lyskom-j-or-n-p (lyskom-get-string 'secret-members-allowed)))))
 	 (life-expectancy (lyskom-read-number 'new-garb-nice-q))
+	 (keep-commented (lyskom-read-number 'new-keep-commented-q))
 	 (conf-no (blocking-do 'create-conf
 			       conf-name
 			       (lyskom-create-conf-type (not open)
@@ -1016,7 +1017,8 @@ probably a general Q&A conference where you can ask."
 				     nil ; Don't write a presentation
 				   'lyskom-create-conf-handler-2)
 				 conf-no conf-name)
-	(blocking-do 'set-garb-nice conf-no life-expectancy)))))
+	(blocking-do 'set-garb-nice conf-no life-expectancy)
+	(blocking-do 'set-keep-commented conf-no keep-commented)))))
 
 
 (defun lyskom-create-conf-handler-2 (conf-no conf-name)
