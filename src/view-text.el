@@ -107,9 +107,11 @@ Note that this function must not be called asynchronously."
 		   
 		   (setq end (point-max))
 
-		   (if (and (null filter)
+		   (if (and kom-text-properties
+			    (null filter)
 			    (not (lyskom-face-default-p 'kom-first-line-face)))
-		       (add-text-properties start end '(face kom-first-line-face)))
+		       (add-text-properties
+			start end '(face kom-first-line-face)))
 
 		   ;; All recipients and other header lines.
 

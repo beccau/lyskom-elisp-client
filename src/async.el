@@ -207,7 +207,8 @@ this function shall be with current-buffer the BUFFER."
   (cond
    (kom-presence-messages-in-buffer
     (lyskom-format-insert-before-prompt 'has-entered-r conf-stat
-					'(face kom-presence-face)))))
+					(and kom-text-properties
+					     '(face kom-presence-face))))))
 
 
 (defun lyskom-show-logged-out-person (conf-stat session-no)
@@ -219,7 +220,8 @@ this function shall be with current-buffer the BUFFER."
   (cond
    (kom-presence-messages-in-buffer
     (lyskom-format-insert-before-prompt 'has-left-r conf-stat
-					'(face kom-presence-face)))))
+					(and kom-text-properties
+					     '(face kom-presence-face))))))
 
 
 (defun lyskom-show-changed-person (personconfstat conf-num doing)

@@ -595,6 +595,7 @@ When a text is received the new text is displayed."
 	  ;; This is a bit trial-and-error stuff at the momemt.
 	  ;; o How to make personal messages appear *fast*
 	  ;; o How to enable C-g with a quick response
+	  (sit-for 0)
 	  (accept-process-output nil 1)
 	  (sit-for 0)
 	  (if lyskom-quit-flag

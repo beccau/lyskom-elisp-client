@@ -149,8 +149,7 @@ position (generally the most recent prompt) will always be visible.
 This variable is stored in the LysKOM server.")
 
 ;; Should this be set to nil if baud-rate is low?
-;; This is set to nil until we are sure that it works OK.
-(defvar kom-deferred-printing nil
+(defvar kom-deferred-printing t
   "*Non-nil means delay printing of some information not in the cache.
 You might want to turn this off to have the old, linear behaviour.
 
