@@ -2715,7 +2715,7 @@ in lyskom-messages."
 		    (progn (goto-char pos)
 			   (looking-at "[ \t\n\r]")))
 	  (setq pos (1- pos)))
-	(buffer-substring (point-min) pos))))))
+	(buffer-substring (point-min) (1+ pos)))))))
 
 (defun lyskom-fill-message-line-length ()
   (- (save-excursion (end-of-line)
