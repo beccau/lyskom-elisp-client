@@ -796,7 +796,7 @@ to some URL viewers."
 			    lyskom-view-url-w3)
                            ("windows"
                             ".*"
-                            "web brower"
+                            "web browser"
                             lyskom-view-url-windows)
 			   ("netscape"
 			    ".*"
