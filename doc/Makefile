@@ -23,6 +23,9 @@
 # Please mail bug reports to bug-lyskom@lysator.liu.se.
 #
 # $Log$
+# Revision 44.0  1996/08/30 14:41:32  davidk
+# Ändrade revisionsnumret till 44.0
+#
 # Revision 43.5  1996/08/30 12:32:08  davidk
 # *** empty log message ***
 #
