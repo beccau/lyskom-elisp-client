@@ -558,7 +558,7 @@ minutes, the seconds, the full name of the day of week, the abbreviated
 name of the day of week."
   (let ((now (decode-time)))
     (lyskom-format (or fmt 'time-yyyy-mm-dd-hh-mm)
-                   (elt now 5)
+                   (+ (elt now 5) 1900)
                    (elt now 4)
                    (elt now 3)
                    (elt now 2)
