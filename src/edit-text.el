@@ -746,17 +746,28 @@ BUG: does not descend in the maps."
 	  (lambda (event function)
 	    (define-key map event function)))
 	 newmap))
-      ((arrayp newmap)
-       (while (< r (length newmap))
-	 (if (aref newmap r)
-	     (define-key map (char-to-string r) (aref newmap r)))
-	 (setq r (1+ r))))
-      (t
-       (mapcar
-	(function
-	 (lambda (ele)
-	   (define-key map (char-to-string (car ele)) (cdr ele))))
-	(cdr newmap))))
+       ((and (string-match "^19" emacs-version)
+	     (arrayp (car (cdr newmap))))
+	(while (< r (length (car (cdr newmap))))
+	  (if (aref (car (cdr newmap)) r)
+	      (define-key map (char-to-string r) (aref (car (cdr newmap)) r)))
+	  (setq r (1+ r))))
+       ((arrayp newmap)
+	(while (< r (length newmap))
+	  (if (aref newmap r)
+	      (define-key map (char-to-string r) (aref newmap r)))
+	  (setq r (1+ r))))
+       (t
+	(mapcar
+	 (function
+	  (lambda (ele)
+	    (define-key map 
+	      (cond
+	       ((integerp (car ele))
+		(char-to-string (car ele)))
+	       ((vector (car ele))))
+	      (cdr ele))))
+	 (cdr newmap))))
       map))))
 
 
