@@ -930,6 +930,8 @@ If optional argument is non-nil then dont ask for confirmation."
 	(lyskom-ja-or-nej-p (lyskom-get-string 'really-quit))
 	)
     (initiate-logout 'main nil)
+    (setq lyskom-sessions-with-unread
+	  (delq lyskom-proc lyskom-sessions-with-unread))
     (set-process-sentinel lyskom-proc nil)
     (delete-process lyskom-proc)
     (setq lyskom-proc)

@@ -229,7 +229,7 @@ Dont change these. These are defined by the protocol.")
 ;;;                  Internal variables and constants
 
 
-(defconst lyskom-clientversion "0.37"
+(defconst lyskom-clientversion "0.38"
   "Version of the LysKOM elisp client.")
 
 (defconst lyskom-max-int 8388607
