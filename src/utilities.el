@@ -734,8 +734,8 @@ its first argument and remaining list items appended to the argument list."
       (while (and how (null text-no))
         (let* ((strategy-pred nil) ;; when a predicate to test the prefix
                (compare-value nil) ;; when a value to compare the prefix to
-               (applies-p (caar how)) ;; either one of the above
-               (what-text (cdar how))
+               (applies-p (car (car how))) ;; either one of the above
+               (what-text (cdr (car how)))
                (constraint-not-met nil))
           (if (or (eq applies-p '-) (not (functionp applies-p)))
               (setq compare-value applies-p)

@@ -1551,22 +1551,22 @@ appear more than once"
        . (lambda (buffer recpt-and-buffer text)
 	   (lyskom-edit-do-add-recipient/copy
 	    'RECPT (car recpt-and-buffer)
-	    (cadr recpt-and-buffer))))
+	    (car (cdr recpt-and-buffer)))))
       (lyskom-button-recpt-type-copy
        . (lambda (buffer recpt-and-buffer text)
 	   (lyskom-edit-do-add-recipient/copy
 	    'CC-RECPT (car recpt-and-buffer)
-	    (cadr recpt-and-buffer))))
+	    (car (cdr recpt-and-buffer)))))
       (lyskom-button-recpt-type-bcc
        . (lambda (buffer recpt-and-buffer text)
 	   (lyskom-edit-do-add-recipient/copy
 	    'BCC-RECPT (car recpt-and-buffer)
-	    (cadr recpt-and-buffer))))
+	    (car (cdr recpt-and-buffer)))))
       (lyskom-button-recpt-type-sub
        . (lambda (buffer recpt-and-buffer text)
 	   (lyskom-edit-sub-recipient/copy
 	    (car recpt-and-buffer)
-	    (cadr recpt-and-buffer))))))
+	    (car (cdr recpt-and-buffer)))))))
     (add-recipient-or-xref
      add-recipient-or-xref
      (lambda (buffer argument text) nil)
