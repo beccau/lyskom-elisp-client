@@ -993,7 +993,8 @@ Do not use this variable for proxy authentication.")
     ("kom.stacken.kth.se" . "TokKOM")
     ("com.helsinki.fi" . "HelKOM")
     ("kom.cd.chalmers.se" . "CD-KOM")
-    ("community.roxen.com" . "Roxen Community KOM"))
+    ("community.roxen.com" . "Roxen Community KOM")
+    ("dskom.studkar.hj.se" . "DSKOM"))
   "*An alist mapping server names to shorter identification strings")
 
 (def-kom-var kom-ansaphone-on nil
