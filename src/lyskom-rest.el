@@ -1512,7 +1512,7 @@ in lyskom-messages."
               (backward-char 1)
               (delete-horizontal-space))
           (error nil)))
-      (fill-region start (match-beginning 0) nil t))))
+      (fill-region start end justify nosqueeze to-eop))))
 
 (defun lyskom-fill-message (text)
   "Try to reformat a message."

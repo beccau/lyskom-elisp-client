@@ -123,7 +123,7 @@ Signal lyskom-protocol-error if the next token is not a number."
     (goto-char (point-max))
     (signal 'lyskom-parse-incomplete nil))
    (t (signal 'lyskom-protocol-error
-              (list "Expected number, got " (lyskom-string-to-parse)))))
+              (list ref-no "Expected number, got " (lyskom-string-to-parse)))))
 
 )
 
@@ -178,11 +178,11 @@ Signal lyskom-parse-incomplete if there is no nonwhite char to parse."
         (char (lyskom-parse-nonwhite-char))
 	(continue t))
     (while (and continue default)
-      (cond ((= char ?0) (setq result (cons nil result)
+      (cond ((eq char ?0) (setq result (cons nil result)
 			       default (cdr default)
 			       char (lyskom-parse-char)))
 
-            ((= char ?1) (setq result (cons t result)
+            ((eq char ?1) (setq result (cons t result)
 			       default (cdr default)
 			       char (lyskom-parse-char)))
             ((or (= char ?\ )
@@ -195,8 +195,8 @@ Signal lyskom-parse-incomplete if there is no nonwhite char to parse."
                        (list 'lyskom-parse-bitstring char
                              lyskom-parse-pos
                              (buffer-string))))))
-    (if (not (or (= char ?\ )
-                 (= char ?\n)))
+    (if (not (or (eq char ?\ )
+                 (eq char ?\n)))
 	;; This occurs when the received string is longer than
 	;; expected.
         (progn
