@@ -488,15 +488,14 @@ end."
 ;;; Author: Inge Wallin
 
 
-(defun kom-review-comments ()
+(def-kom-command kom-review-comments ()
   "View the comments to this text.
 If the current text has comments in (footnotes in) some texts then the first
 text is shown and a REVIEW list is built to shown the other ones."
   (interactive)
-  (lyskom-start-of-command 'kom-review-comments)
   (lyskom-tell-internat 'kom-tell-review)
-  (initiate-get-text-stat 'read 'lyskom-review-comments
-			  lyskom-current-text))
+  (lyskom-review-comments
+   (blocking-do 'get-text-stat lyskom-current-text)))
 
 
 (defun lyskom-review-comments (text-stat)
@@ -528,8 +527,7 @@ text is shown and a REVIEW list is built to shown the other ones."
 		lyskom-current-text)
 	       lyskom-reading-list t))
 	  (lyskom-view-text (car text-nos)))
-      (lyskom-insert-string 'no-such-text)))
-  (lyskom-run 'main 'lyskom-end-of-command))
+      (lyskom-insert-string 'no-such-text))))
 
 
 ;;; ================================================================

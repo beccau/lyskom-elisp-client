@@ -1760,18 +1760,16 @@ the user has used a prefix command argument."
 ;;; Author: David Byers
 ;;; Heavily based on code by Lars Willf|r
 
-(defun kom-add-comment (text-no-arg)
+(def-kom-command kom-add-comment (text-no-arg)
   "Add a text as a comment to another text."
   (interactive "P")
-  (lyskom-start-of-command 'kom-add-comment)
   (lyskom-add-sub-comment text-no-arg
 			  (lyskom-get-string 'text-to-add-comment-to)
 			  t))
 
-(defun kom-sub-comment (text-no-arg)
+(def-kom-command kom-sub-comment (text-no-arg)
   "Remove a comment from a text."
   (interactive "P")
-  (lyskom-start-of-command 'kom-sub-comment)
   (lyskom-add-sub-comment text-no-arg
 			  (lyskom-get-string 'text-to-delete-comment-from)
 			  nil))
