@@ -293,7 +293,9 @@ o
   "View text number TEXT-NO."
   (interactive "P")
   (let ((kom-page-before-command nil))
-    (lyskom-start-of-command 'kom-view))
+    (lyskom-start-of-command 'kom-view)
+    (lyskom-tell-internat 'kom-tell-review)
+    )
   (if (setq text-no (cond ((null text-no) nil)
 			  ((listp text-no) (car text-no))
 			  (t text-no)))
