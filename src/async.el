@@ -113,7 +113,11 @@ this function shall be with current-buffer the BUFFER."
 	    'name-has-changed-to-name-r 
 	    old-name 
 	    new-name
-	    (lyskom-default-button 'conf conf-no)))))))
+	    (lyskom-default-button 'conf conf-no))))
+
+         ;; Update in the mship-edit buffer
+
+         (lp--maybe-update-entry-for-conf conf-no))))
      
      ((eq msg-no 6)			;i_am_on - something is moving
       (let ((info (lyskom-parse-who-info)))
