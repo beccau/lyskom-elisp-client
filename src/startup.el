@@ -196,6 +196,7 @@ CONNECT %s:%d HTTP/1.0\r\n\
 	      (setq lyskom-default-user-name username)
 	      (setq lyskom-default-password password)
 	      (setq lyskom-server-name host)
+	      (setq lyskom-server-port port)
 	      (setq lyskom-proc proc)
 	      (lyskom-setup-faces)
 	      (lyskom-insert
