@@ -756,7 +756,7 @@ Args: TEXT-NO. Value: text-stat."
 i.e creates the buffer, sets all markers and pointers."
   (setq lyskom-is-parsing nil)
   (setq lyskom-unparsed-buffer 
-	(generate-new-buffer 
+	(lyskom-generate-new-buffer 
 	 (concat (if lyskom-debug-communications-to-buffer "" " ")
 		 (buffer-name)
 		 "-replies")))

@@ -85,6 +85,7 @@ Value returned is always nil."
 	      '(set-buffer __buffer__))))
 
 (put 'lyskom-save-excursion 'edebug-form-spec t)
+(put 'lyskom-provide-macro 'lisp-indent-hook 2)
 
 ;;; ======================================================================
 ;;; Some useful macros to make the code more readable.
@@ -242,6 +243,18 @@ the current buffer, and its value is copied from the LysKOM buffer."
 (lyskom-widget-wrapper widget-get)
 (lyskom-widget-wrapper widget-put)
 
+;;; ============================================================
+;;; Signal gunk
+;;;
+
+(defmacro lyskom-ignore-errors (&rest forms)
+  (` (condition-case nil
+         (progn (,@ forms))
+       (error nil))))
+
+(put 'ignore-errors 'edebug-form-spec
+     '(sexp form body))
+
 
 ;;; ============================================================
 ;;; Local variables
@@ -251,7 +264,8 @@ the current buffer, and its value is copied from the LysKOM buffer."
   (` (lyskom-set-default (quote (, name))
                          (, value))))
 
-
 ;;; Local Variables: 
 ;;; eval: (put 'lyskom-traverse 'lisp-indent-hook 2)
+;;; eval: (put 'lyskom-save-excursion 'lisp-indent-hook 2)
+;;; eval: (put 'lyskom-ignore-errors 'lisp-indent-hook 2)
 ;;; end: 

@@ -52,7 +52,7 @@
 (defvar lyskom-completing-lookup-name-cache nil
   "Temporary cache of server queries")
 
-(defvar lyskom-completing-use-dynamic-info)
+(defvar lyskom-completing-use-dynamic-info nil)
 
 (defun lyskom-completing-clear-cache ()
   (setq lyskom-completing-who-info-cache nil)
@@ -516,6 +516,7 @@ function work as a name-to-conf-stat translator."
 ;  (save-excursion
 ;    (pop-to-buffer (get-buffer-create "*kom*-complete"))
 ;    (erase-buffer)
+;    (setq enable-multibyte-characters nil)
 ;    (while data
 ;      (insert
 ;       (format "%s\n" (substring (aref (car data) 2)

@@ -111,7 +111,7 @@ See lyskom-mode for details."
 				 (apply 'lyskom-create-time time))))
 		       (setq name (buffer-name buffer))))
 		    (t
-		     (setq buffer (generate-new-buffer host))
+		     (setq buffer (lyskom-generate-new-buffer host))
 		     (setq name (buffer-name buffer))))
               (let* ((proxy-host-string
                       (cond ((stringp kom-www-proxy) kom-www-proxy)

@@ -555,6 +555,7 @@ to some URL viewers.")
 
 (def-kom-var kom-url-managers '(("default"
                             ".*"
+                            "Browse-URL"
                             lyskom-view-url-browse-url)
                            ("w3" 
 			    "\\(http\\|gopher\\|ftp\\)"
@@ -1872,6 +1873,12 @@ to be bold with yellow text on a red background."
 (defvar lyskom-expression-history nil)
 (defvar lyskom-message-history nil)
 (defvar lyskom-language-history nil)
+
+
+;;; ============================================================
+;;; MULE workaround
+
+(put 'enable-multibyte-characters 'permanent-local t)
 
 
 

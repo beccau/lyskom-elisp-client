@@ -248,7 +248,7 @@ otherwise return nil"
   (setq lyskom-who-info-cache (list 'WHO-INFO-LIST))
   (lyskom-save-excursion
    (setq lyskom-who-info-buffer 
-	 (get-buffer-create (concat (buffer-name) "-who")))
+	 (lyskom-get-buffer-create 'WHO-INFO (concat (buffer-name) "-who") t))
    (set-buffer lyskom-who-info-buffer)
    (make-local-variable 'kom-buffer)
    (setq lyskom-buffer kombuf)

@@ -2456,16 +2456,6 @@ Lists etc.   :  [INS] Add a line   [DEL] Remove a line   [*] Modify")
 
 (eval-when-compile (defvar kom-tell-phrases))
 
-(if (and (boundp 'kom-tell-phrases)
-         kom-tell-phrases)
-    (lyskom-language-strings kom-tell-phrases sv
-      (mapcar (function 
-               (lambda (x)
-                 (cond ((not (consp x)) x)
-                       ((not (consp (cdr x))) x)
-                       ((not (= (length (cdr x)) 1)) x)
-                       (t (cons (car x) (car (cdr x)))))))
-              kom-tell-phrases))
 (lyskom-language-strings kom-tell-phrases en
   '((kom-tell-silence		. "") ; Why ?
     (kom-tell-send		. "Is trying to post an article.")
@@ -2484,7 +2474,23 @@ Lists etc.   :  [INS] Add a line   [DEL] Remove a line   [*] Modify")
     (kom-tell-review		. "Is reviewing.")
     (kom-tell-change-name       . "Takes on a new name.")
     (kom-tell-change-supervisor . "Changes the supervisor of something.")
-    (kom-tell-next-lyskom	. "Moves to a different LysKOM."))))
+    (kom-tell-next-lyskom	. "Moves to a different LysKOM.")))
+
+(if (and (boundp 'kom-tell-phrases)
+         kom-tell-phrases)
+    (lyskom-language-strings kom-tell-phrases sv
+      (mapcar (function 
+               (lambda (x)
+                 (cond ((and (consp x)
+                             (symbolp (car x))
+                             (stringp (cdr x))) x)
+                       ((and (consp x)
+                             (symbolp (car x))
+                             (consp (cdr x))
+                             (stringp (car (cdr x))))
+                        (cons (car x) (car (cdr x))))
+                       (t nil))))
+              kom-tell-phrases)))
 
 
 ;; Placed here because this must NOT be evaluated before 

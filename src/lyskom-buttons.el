@@ -795,17 +795,20 @@ MANAGER is the URL manager that started Netscape.
 
 This function attempts to load the URL in a running Netscape, but failing
 that, starts a new one."
-  (let* ((proc (apply 'start-process "netscape"
+  (let* ((url-string (if (eq window-system 'win32)
+                         (list url)
+                       (list "-remote"
+                             (format "openUrl(%s)" url))))
+         
+         (proc (apply 'start-process "netscape"
                       nil
                       (if (listp kom-netscape-command)
                           (car kom-netscape-command)
                         kom-netscape-command)
                       (if (listp kom-netscape-command)
                           (append (cdr kom-netscape-command)
-                                  (list "-remote"
-                                        (format "openUrl(%s)" url)))
-                        (list "-remote"
-                              (format "openUrl(%s)" url)))))
+                                  url-string)
+                        url-string)))
          (status 'run)
          (exit nil))
     (lyskom-url-manager-starting manager)
