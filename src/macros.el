@@ -299,6 +299,7 @@ the current buffer, and its value is copied from the LysKOM buffer."
   (` (lyskom-set-default (quote (, name))
                          (, value))))
 
+
 (eval-and-compile (provide 'lyskom-macros))
 
 ;;; Local Variables: 

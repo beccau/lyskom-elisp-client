@@ -1652,6 +1652,7 @@ Du måste bli aktiv medlem för att gå till mötet.\n")
     ;; Help
 
     (help-with-what . "Vad vill du ha hjälp med? ")
+    (help-for . "Hjälp för \"%#1s\"\n")
 
     ;; Button actions
 
@@ -4296,6 +4297,9 @@ i servern. Annars sparas det i din .emacs.")
 
 (lyskom-language-var global lyskom-unread-title-format sv
   (lyskom-make-lyskom-unread-title-format))
+
+(defvar lyskom-sv-help-data (lyskom-help-compile sv))
+(lyskom-language-var local lyskom-help-data sv lyskom-sv-help-data)
 
 (provide 'lyskom-language-sv)
 

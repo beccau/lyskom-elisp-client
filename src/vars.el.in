@@ -106,14 +106,14 @@ are in the list.")
 if the variable is in kom-dont-read-saved-variables."
   `(cond ((eq kom-dont-read-saved-variables t) nil)
          ((memq ,var kom-dont-read-saved-variables) nil)
-         (t (set ,var (eval ,value)))))
+         (t (set ,var ,value))))
 
 (defmacro lyskom-maybe-setq-default (var value)
   "This is a wrapper around setq-default that does nothing
 if the variable is in kom-dont-read-saved-variables."
   `(cond ((eq kom-dont-read-saved-variables t) nil)
          ((memq ,var kom-dont-read-saved-variables) nil)
-         (t (set-default ,var (eval ,value)))))
+         (t (set-default ,var ,value))))
 
 
 ;;;; ================================================================
@@ -1241,6 +1241,11 @@ Each element is a cons cell consisting of the name of the month
 appear more than once"
   local
   inherited
+  language-force)
+
+(def-kom-var lyskom-help-data nil
+  "Help strings."
+  local
   language-force)
 
 (def-kom-var lyskom-onoff-table nil

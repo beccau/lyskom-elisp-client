@@ -1639,6 +1639,7 @@ You must become an active member of the conference to enter it.\n")
     ;; Help stuff
 
     (help-with-what . "What do you want help with? ")
+    (help-for . "Help for \"%#1s\"\n")
 
     ;; Button actions
 
@@ -3830,6 +3831,8 @@ be saved in the server. Otherwise it will be saved in your .emacs.")
 
 (lyskom-language-var global lyskom-unread-title-format en
   (lyskom-make-lyskom-unread-title-format))
+
+(lyskom-language-var local lyskom-help-data en nil)
 
 
 (provide 'lyskom-strings)
