@@ -45,6 +45,8 @@
 	   (item kom-review-comments)
 	   (item kom-review-tree)
 	   (item kom-find-root)
+           (item kom-find-root-review)
+           (item kom-review-clear)
 	   (hline jump-separator)
 	   (item kom-jump)
 	   (item kom-super-jump)

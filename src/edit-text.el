@@ -408,6 +408,12 @@ Put this in lyskom-send-text-hook"
   t)
 
 
+(eval-when-compile
+  (defvar ispell-dictionary nil)
+  (defvar ispell-message-text-end nil)
+  (defvar ispell-message-start-skip nil)
+  (defvar ispell-message-end-skip nil))
+
 (defun kom-ispell-message ()
   "Check spelling of the text.
 kom-ispell-dictionary is the dictionary to use to check spelling.

@@ -558,8 +558,13 @@ the current text"
           (lyskom-insert-string 'no-recipient)
             
         (lyskom-add-filter
-         (make-filter (list (cons 'subject lyskom-current-subject)
-                            (cons 'recipient-no filter-recipient))
+         (make-filter (list 
+                       (cons 'subject-re 
+                             (concat "\\([rR][eE]: *\\)*"
+                                     (replace-in-string
+                                      (regexp-quote lyskom-current-subject)
+                                      "[ \t]+" "[ \t]+")))
+                       (cons 'recipient-no filter-recipient))
                       (list (cons 'action 'skip-tree)
                             (cons 'expire t))))
         (lyskom-format-insert 'super-jump

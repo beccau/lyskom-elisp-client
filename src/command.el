@@ -144,7 +144,7 @@
                                  (list 'lambda '(alternative)	     
                                        (list 'lyskom-ok-command 'alternative
                                              lyskom-is-administrator))
-                                 t nil)))
+                                 t nil 'lyskom-command-history)))
     (cdr (lyskom-string-assoc name alternatives))))
 
 (defun lyskom-start-of-command (function &optional may-interrupt)

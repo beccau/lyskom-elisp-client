@@ -138,7 +138,9 @@ See lyskom-mode for details."
                                                        proxy-port))
                        (lyskom-process-send-string 
                         proc
-                        (format "connect %s:%d\r\n\r\n"
+                        (format "\
+connect %s:%d HTTP/1.0\r\n\
+\r\n"
                                 host port)))
                       (t (setq proc (open-network-stream name buffer
                                                          host port)))))
@@ -161,7 +163,8 @@ See lyskom-mode for details."
 	       (concat "A"
 		       (lyskom-format-objects
 			(concat (user-login-name)
-				"%" (system-name)))))
+				"%" (system-name)))
+                       "\n"))
 	      (while (eq 'lyskom-connect-filter (process-filter proc))
 		(accept-process-output proc))
 	      ;; Now we have got the correct response.
