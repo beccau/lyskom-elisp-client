@@ -2008,6 +2008,7 @@ then a newline is printed after the name instead."
 	  (princ output lyskom-unparsed-marker)	;+++lyskom-string-skip-whitespace
 	  (setq inhibit-quit nil)	;We are allowed to break here.
 	  (cond
+	   ((not (string-match "\n" output)))
 	   ((null lyskom-is-parsing)	;Parse one reply at a time.
 	    (setq lyskom-is-parsing t)
 	    (unwind-protect
