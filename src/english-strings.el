@@ -787,8 +787,8 @@ Help: \\[describe-mode] ---")
     (line . " /1 line/ ")
     (lines ." /%#1d lines/ ")
 
-    (marked-by-you . "Marked by you.\n")
-    (marked-by-you-and-others . "Marked by you and %#1?d%[someone else%]%[%#1d others%].\n")
+    (marked-by-you . "Marked by you (%#1d).\n")
+    (marked-by-you-and-others . "Marked by you (%#2d) and %#1?d%[someone else%]%[%#1d others%].\n")
     (marked-by-several . "Marked by %#1d user%#1?d%[%]%[s%].\n")
 
     (time-yyyy-mm-dd-hh-mm . "%4#1d-%02#2d-%02#3d %02#4d:%02#5d")

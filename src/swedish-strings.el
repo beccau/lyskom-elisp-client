@@ -793,8 +793,8 @@ Annat se \\[describe-mode] ---")
     (line . " /1 rad/ ")
     (lines ." /%#1d rader/ ")
 
-    (marked-by-you . "Markerad av dig.\n")
-    (marked-by-you-and-others . "Markerad av dig och %#1?d%[någon annan%]%[%#1d andra%].\n")
+    (marked-by-you . "Markerad av dig (%#1d).\n")
+    (marked-by-you-and-others . "Markerad av dig (%#2d) och %#1?d%[någon annan%]%[%#1d andra%].\n")
     (marked-by-several . "Markerad av %#1d person%#1?d%[%]%[er%].\n")
 
     (time-yyyy-mm-dd-hh-mm . "%4#1d-%02#2d-%02#3d %02#4d:%02#5d")

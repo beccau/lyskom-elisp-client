@@ -269,15 +269,18 @@ Note that this function must not be called asynchronously."
 		     (let ((num-marks (text-stat->no-of-marks text-stat))
 			   (is-marked-by-me (cache-text-is-marked
 					     (text-stat->text-no text-stat))))
-		       (if (> num-marks 0)
-			   (lyskom-insert 
-			    (if is-marked-by-me
-				(if (= num-marks 1)
-				    (lyskom-get-string 'marked-by-you)
-                                  (lyskom-format 'marked-by-you-and-others
-                                                 (1- num-marks)))
-                              (lyskom-format 'marked-by-several num-marks)))))
-		   
+		       (when (> num-marks 0)
+			 (if is-marked-by-me
+			     (if (= num-marks 1)
+				 (lyskom-format-insert 'marked-by-you
+						       (mark->mark-type
+							is-marked-by-me))
+			       (lyskom-format-insert 'marked-by-you-and-others
+						     (1- num-marks)
+						     (mark->mark-type
+						      is-marked-by-me)))
+			   (lyskom-format-insert 'marked-by-several num-marks))))
+
 		     (lyskom-print-text text-stat text
 					mark-as-read text-no flat-review))
 		   
@@ -329,8 +332,8 @@ Note that this function must not be called asynchronously."
                  (setq aux-items (cdr aux-items))))
              )))
     todo))
-	  
-	  
+
+
 
 
 (defun lyskom-follow-comments (text-stat conf-stat 
