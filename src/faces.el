@@ -298,10 +298,10 @@ This is a LysKOM face variable."
 
 (defun lyskom-setup-faces-for-buffer ()
   "Set up faces for the current buffer."
-    (setq lyskom-default-text-body-face 'default)
-    (setq lyskom-default-dashed-lines-face 'default)
-    (setq lyskom-default-async-text-body-face 'default)
-    (setq lyskom-default-async-dashed-lines-face 'default)
+    (setq lyskom-default-text-body-face nil)
+    (setq lyskom-default-dashed-lines-face nil)
+    (setq lyskom-default-async-text-body-face nil)
+    (setq lyskom-default-async-dashed-lines-face nil)
     (condition-case nil
 	(let ((faces (lyskom-generate-faces-for-background
 		      (or (face-background 'default)

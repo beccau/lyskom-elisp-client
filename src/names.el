@@ -2583,7 +2583,7 @@ Namnsdagar enligt någon finlandssvenskt namnlängd."
                                 (22 . ("Alina"))
                                 (23 . ("Georg" "Gäran" "Örjan" "Jöran" "Jörgen" "Jörn"))
                                 (24 . ("Albert" "Albertina"))
-                                (25 . ("mArkus"))
+                                (25 . ("Markus"))
                                 (26 . ("Teresia" "Teresa" "Terese"))
                                 (27 . ("Engelbrekt" "Engelbert"))
                                 (28 . ("Ture"))
