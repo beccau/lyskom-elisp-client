@@ -364,7 +364,8 @@ Deletes TEXT-NO from lyskom-reading-list and lyskom-to-do-list.
 Adds info in lyskom-membership.
 
 This function only modifies the internal state of the client. It does
-mark the text as read in the server."
+not mark the text as read in the server. That function is performed by
+lyskom-mark-as-read."
   (read-list-delete-text text-no lyskom-reading-list)
   (read-list-delete-text text-no lyskom-to-do-list)
   (initiate-get-text-stat 'background 'lyskom-is-read-handler
