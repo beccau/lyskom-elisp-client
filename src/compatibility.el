@@ -618,9 +618,6 @@ Otherwise treat \\ in NEWTEXT string as special:
 ;;; ================================================================
 ;;; Color stuff
 
-(defun lyskom-color-values (color)
-  nil)
-
 (lyskom-external-function set-specifier)
 (lyskom-external-function make-specifier)
 (lyskom-external-function color-rgb-components)
