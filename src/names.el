@@ -86,7 +86,8 @@ DATA is nameday data"
          (mlist (cdr (assq (time->mon time) alist)))
          (dlist (cdr (assq (time->mday time) mlist))))
     (if data
-        (cond ((null dlist) nil)
+        (cond ((null dlist) 
+               (lyskom-format 'no-nameday nil (and show-list-name (nameday-data->name data))))
               ((eq 1 (length dlist))
                (lyskom-format 'has-nameday-1 
                               (car dlist)

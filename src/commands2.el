@@ -3239,8 +3239,7 @@ that this command could take a very long time to complete."
     (while confs
       (let* ((conf (car confs))
              (conf-stat (blocking-do 'get-conf-stat conf))
-             (conf-type (conf-stat->conf-type conf-stat))
-             (unsubscribe nil))
+             (conf-type (conf-stat->conf-type conf-stat)))
         (setq lyskom-last-viewed (point-max))
         (lyskom-format-insert 'unsubscribe-to-2
                               conf-stat

@@ -1919,6 +1919,7 @@ teckenkodning.
 
     (has-nameday-1 . "%#1s har namnsdag i dag%#2?b%[ (%#2s)%]%[%].")
     (has-nameday-2 . "%#1s och %#2s har namnsdag i dag%#3?b%[ (%#3s)%]%[%].")
+    (no-nameday . "Ingen namnsdag i dag%#2?b%[ (%#2s)%]%[%]")
 
     (invalid-date-entry . "Ogiltigt datum")
     (number-out-of-range . "Otillåtet tal")

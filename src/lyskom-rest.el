@@ -2225,8 +2225,7 @@ in lyskom-messages."
 
 (defun lyskom-format-x-kom/user-area (text text-stat)
 ;  (condition-case nil
-      (let ((tmpbuf (lyskom-generate-new-buffer "lyskom-user-area"))
-            (result "")
+      (let ((result "")
             (user-area (lyskom-split-user-area text)))
         (while user-area
           (let ((key (car (car user-area)))

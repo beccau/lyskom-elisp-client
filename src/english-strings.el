@@ -1885,6 +1885,7 @@ environment to one that uses \"%#2s\" to encode text.
 
     (has-nameday-1 . "Today's name is %#1s%#2?b%[ (%#2s)%]%[%].")
     (has-nameday-2 . "Today's names are %#1s and %#2s%#3?b%[ (%#3s)%]%[%].")
+    (no-nameday . "No nameday today%#2?b%[ (%#2s)%]%[%]")
 
     (invalid-date-entry . "Invalid date")
     (number-out-of-range . "Invalid number")
