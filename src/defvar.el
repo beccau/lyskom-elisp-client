@@ -152,6 +152,7 @@ language-force  A language-variable whose value is to be forced."
           (server-doc nil)
           (language-force nil)
           (arglist args))
+;      (message "%S" name)
       (while arglist
         (cond ((stringp (car arglist)) (setq doc-string (car arglist)))
               ((consp (car arglist))
