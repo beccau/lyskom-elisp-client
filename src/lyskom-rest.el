@@ -1520,8 +1520,9 @@ One parameter - the prompt string."
   (let ((input-string "")
 	(input-char)
 	(cursor-in-echo-area t))
-    (while (not (eq (setq input-char (read-char))
-		    ?\r))
+    (while (not (or (eq (setq input-char (read-char))
+			?\r)
+		    (eq input-char ?\n)))
       (progn
 	(lyskom-message prompt-str)
 	(setq input-string
