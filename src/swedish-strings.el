@@ -2167,6 +2167,8 @@ Nuvarande rättigheter för %#1P (%#1p):
     (kom-review-clear         . "Återse hoppa")
     (kom-review-last-normally-read
      			      . "Återse igen")
+    (kom-review-cross-references
+     			      . "Återse alla korsreferenser")
     (kom-review-converted     . "Återse konverterat")
     (kom-review-noconversion  . "Återse omodifierat")
     (kom-review-next          . "Återse nästa")

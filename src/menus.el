@@ -63,6 +63,7 @@
                   (item kom-find-root)
                   (item kom-view-commented-text)
                   (item kom-review-comments)
+		  (item kom-review-cross-references)
                   (item kom-review-tree)
                   (item kom-find-root-review)
                   (hline)

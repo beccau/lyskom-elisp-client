@@ -2139,6 +2139,8 @@ Change privileges for %#1P (%#1p)...")
     (kom-review-clear         . "Review and skip")
     (kom-review-last-normally-read
      			      . "Review again")
+    (kom-review-cross-references
+     			      . "Review all cross references")
     (kom-review-converted     . "Review converted")
     (kom-review-noconversion  . "Review unconverted")
     (kom-review-next          . "Review next")
