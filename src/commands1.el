@@ -973,9 +973,9 @@ that text instead."
         (if (string-match "\n" str)
             (lyskom-private-answer text-stat
                                    (substring str
-                                              0 (match-beginning 0))))
-        (lyskom-private-answer text-stat ""))
-    (lyskom-format-insert 'no-such-text-no text-no)))
+                                              0 (match-beginning 0)))
+          (lyskom-private-answer text-stat ""))
+    (lyskom-format-insert 'no-such-text-no text-no))))
 
 
 (defun lyskom-private-answer (text-stat subject)
