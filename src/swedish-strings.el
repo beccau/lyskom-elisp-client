@@ -947,8 +947,7 @@ Cf. paragraph-start.")
     (kom-tell-change-supervisor "Ändrar organisat\366r f\366r n\345got.")
     )
   "These texts are used as arguments to lyskom-tell-server.
-The variable kom-mercial defaults to kom-tell-wait.
-Users are encouraged to change this dictionary for fun.")
+The variable kom-mercial defaults to kom-tell-wait.")
 
 
 ;; Placed here because this must NOT be evaluated before 
