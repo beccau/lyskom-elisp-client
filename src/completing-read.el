@@ -209,6 +209,9 @@ See lyskom-read-conf for a description of the parameters."
   (and (assq 'restrict predicate)
        (cdr (assq 'restrict predicate))))
 
+(defun lyskom-default-conference-empty (&rest args)
+  nil)
+
 
 (defun lyskom-default-conference-saved (sym &rest args)
   (and (cdr (assq (car sym) lyskom-read-conf-saved-inputs))
