@@ -100,7 +100,9 @@ Does lyskom-end-of-command."
     (setq lyskom-edit-handler handler)
     (setq lyskom-edit-handler-data data)
     (setq lyskom-edit-return-to-configuration config)
+    (buffer-disable-undo)
     (lyskom-edit-insert-miscs misc-list subject body)
+    (buffer-enable-undo)
     (goto-char (point-min))
     (re-search-forward (regexp-quote (lyskom-get-string
 				      'header-subject))
