@@ -1406,7 +1406,8 @@ Args: CONF-STAT MEMBERSHIP"
 
 (defun lyskom-go-to-empty-conf (conf-stat)
   "Go to a conference with no unseen messages. Args: CONF-STAT."
-  (blocking-do 'pepsi (conf-stat->conf-no conf-stat))
+  (unless lyskom-is-anonymous
+    (blocking-do 'pepsi (conf-stat->conf-no conf-stat)))
   (lyskom-run-hook-with-args 'lyskom-change-conf-hook 
                       lyskom-current-conf
                       (conf-stat->conf-no conf-stat))

@@ -3262,7 +3262,7 @@ If MEMBERSHIPs prioriy is 0, it always returns nil."
   "Handles changes in the lyskom-process."
   (lyskom-remove-unread-buffer proc)
   (set-buffer (process-buffer proc))
-  (lyskom-start-of-command (lyskom-get-string 'process-signal) t)
+  (lyskom-start-of-command (lyskom-get-string 'process-signal) t t)
   (lyskom-format-insert 'closed-connection sentinel 
                         (lyskom-client-date-string 'time-format-exact))
   (setq mode-line-process (lyskom-get-string 'mode-line-down))
