@@ -83,7 +83,10 @@ entering a conference.")
 (defvar kom-presence-messages t
   "*If non-nil, lyskom prints continuous info about what other people are doing.
 Info is printed on the message line and never in the buffer. If minibuffer is
-used then no message is printed.")
+used then no message is printed.
+
+If you want the messages in the buffer you could set the variable 
+kom-presence-messages-in-buffer.")
 
 (defvar kom-presence-messages-in-buffer nil
   "*If t, lyskom prints information about what other people are doing in buffer.

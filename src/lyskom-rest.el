@@ -1005,7 +1005,8 @@ lyskom-is-waiting nil.
   (lyskom-scroll)
   (if (pos-visible-in-window-p (point-max) (selected-window))
       (lyskom-set-last-viewed))
-  (lyskom-prefetch-and-print-prompt))
+  (lyskom-prefetch-and-print-prompt)
+  (run-hooks 'lyskom-after-command-hook))
 
 
 (defun lyskom-print-prompt ()
@@ -1078,7 +1079,7 @@ list."
     (lyskom-insert lyskom-prompt-text)
     (lyskom-maybe-do-when-starting))
 
-    (lyskom-set-mode-line))
+  (lyskom-set-mode-line))
 
 
 (defun lyskom-maybe-do-when-starting ()

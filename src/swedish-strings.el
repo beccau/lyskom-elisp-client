@@ -615,7 +615,7 @@ Personligt meddelande fr\345n %#1s (%#3s):
     (new-prio . "%6#1d")
 
     ; From flags.el:
-    (saving-settings . "Sparar flaggorna")
+    (saving-settings . "Sparar inst\344llningarna")
     (hang-on . "V\344nta ett tag...\n")
     (could-not-create-area . "Kunde ej skapa texten.\n")
     (could-not-set-user-area . "Kunde ej st\344lla om user-arean. Servern s\344ger felmeddelande: %#1d\n")
@@ -1041,7 +1041,7 @@ Users are encouraged to use their best sense of humor.")
     (34 . "F\366r m\345nga kommentarer")
     (35 . "F\366r m\345nga fotnoter")
     (36 . "F\366r m\345nga markeringar")
-    (37 . "Du \344r inte f\366rfattare till texten")
+    (37 . "Du \344r inte f\366rfattare till den fotnoterade texten")
     (38 . "Du kan inte koppla upp dig till servern")
     (39 . "Minnet slut")
     (40 . "Servern har ballat ur")

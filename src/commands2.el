@@ -644,7 +644,7 @@ When a text is received the new text is displayed."
 		     (read-info->priority
 		      (read-list->first lyskom-to-do-list))
 		     -2)))
-    (lyskom-tell-internat 'kom-tell-wait)
+    (lyskom-tell-server kom-mercial)
     (if (= waitfor -2)
 	(lyskom-insert-string 'waiting-for-anything)
       (lyskom-format-insert 'waiting-higher-than waitfor))
