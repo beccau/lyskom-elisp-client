@@ -2253,7 +2253,7 @@ in lyskom-messages."
 
 
 (defun lyskom-format-html-plaintext (text text-stat)
-  (lyskom-button-transform-text text-stat))
+  (lyskom-button-transform-text text text-stat))
 
 (defun lyskom-format-html (text text-stat package function)
   ;; Find settings for this author
