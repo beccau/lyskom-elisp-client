@@ -277,7 +277,8 @@ ARG: session-info"
 	 (insert " ")
 	 (narrow-to-region (point-min) (1- (point-max))))
        (setq min (point-max-marker))
-       (lyskom-print-who-info pers-conf-stat conf-conf-stat who-info sesno)
+       (lyskom-print-who-info pers-conf-stat conf-conf-stat who-info sesno
+			      'insert)
        (setq max (point-max-marker))
        (goto-char (point-max)))
      (delete-char 1))
