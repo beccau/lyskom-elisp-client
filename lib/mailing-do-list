@@ -50,3 +50,6 @@ ACTIVE -D -A kpj@emil.csd.uu.se
 
 # Hamkom
 ACTIVE -m hamcom@hh.se
+
+# Nixon
+ACTIVE -m nixon@lysator.liu.se
