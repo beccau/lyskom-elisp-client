@@ -829,8 +829,8 @@ customize buffer but do not save them to the server."
 (defun lyskom-ispell-dictionary-widget (type &optional args propl)
   (let ((tmp-dictionary-alist nil))
     (condition-case nil 
-        (require 'ispell)
-      (setq tmp-dictionary-alist ispell-dictionary-alist)
+        (progn (require 'ispell)
+               (setq tmp-dictionary-alist ispell-dictionary-alist))
       (error (if (null ispell-dictionary-alist)
                  (setq tmp-dictionary-alist '("american" "brasiliano"
                                               "british" "castellano"
