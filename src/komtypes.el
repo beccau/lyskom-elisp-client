@@ -812,21 +812,21 @@ TYPE is one of RECPT, CC-RECPT COMM-TO COMM-IN FOOTN-TO or FOOTN-IN."
 ;;; Constructor:
 
 (defsubst lyskom-create-privs (wheel
-			    admin
-			    statistic
-			    create_pers
-			    create_conf
-			    change_name
-			    flg7
-			    flg8
-			    flg9
-			    flg10
-			    flg11
-			    flg12
-			    flg13
-			    flg14
-			    flg15
-			    flg16)
+			       admin
+			       statistic
+			       create_pers
+			       create_conf
+			       change_name
+			       flg7
+			       flg8
+			       flg9
+			       flg10
+			       flg11
+			       flg12
+			       flg13
+			       flg14
+			       flg15
+			       flg16)
   "Create a privs from all parameters."
   (cons
    'PRIVS

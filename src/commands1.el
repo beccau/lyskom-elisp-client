@@ -373,8 +373,7 @@ Returns t if it was possible, otherwise nil."
 	    ;; The conference is protected. Tell the user to contact
 	    (let ((supervisorconf (blocking-do
 				   'get-conf-stat
-				   (conf-stat->supervisor conf-conf-stat)
-				   conf-conf-stat)))
+				   (conf-stat->supervisor conf-conf-stat))))
 	      (if supervisorconf
 		  (lyskom-format-insert 'is-read-protected-contact-supervisor
 					conf-conf-stat

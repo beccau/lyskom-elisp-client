@@ -445,30 +445,13 @@ Entry to this mode runs lyskom-edit-mode-hook."
   (let ((p (point)))
     (save-excursion
       (let* ((buffer (current-buffer))
-	     (endhead (progn
-			(goto-char (point-min))
-			(or (re-search-forward 
-			     (regexp-quote
-			      (if kom-emacs-knows-iso-8859-1
-				  lyskom-header-separator
-				lyskom-swascii-header-separator))
-			     nil t)
-			    (re-search-forward 
-			     (regexp-quote
-			      (if kom-emacs-knows-iso-8859-1
-				  lyskom-swascii-header-separator
-				lyskom-header-separator))))
-			(point)))
-	     (found (progn
-		      (goto-char (point-min))
-		      (or (re-search-forward "^K[^0-9]*\\([0-9]+\\)" endhead
-					     t)
-			  (re-search-forward "^Fot[^0-9]*\\([0-9]+\\)" endhead
-					     t))))
-	     (no (and found
-		      (string-to-int (buffer-substring
-				      (match-beginning 1)
-				      (match-end 1))))))
+	     (headers (cdr (lyskom-edit-parse-headers)))
+	     (no nil))
+	(while headers
+	  (if (or (eq (car headers) 'comm-to)
+		  (eq (car headers) 'footn-to))
+	      (setq no (car (cdr headers))
+		    headers nil)))
 	(cond
 	 (no
 	  (goto-char p)
