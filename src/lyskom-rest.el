@@ -646,7 +646,8 @@ CONF can be a a conf-stat or a string."
 	(setq mode-line-conf-name 
 	      (substring (concat
 			  (if (lyskom-conf-stat-p conf)
-			      (if (> lyskom-session-priority 0)
+			      (if (not (eq lyskom-session-priority 
+                                           kom-default-session-priority))
 				  (format "(%d/%d:%d) "
 					  unread total-unread
 					  lyskom-session-priority)
