@@ -118,10 +118,11 @@
 
 (defun lyskom-get-error-text (errno)
   "Get a string which is the error ERRNO in plain text."
-  (let ((pair (assoc errno lyskom-error-texts)))
-    (if pair 
-	(cdr pair)
-      (lyskom-format 'error-not-found errno))))
+  (or
+   (lyskom-get-string-internal (intern (concat "error-"
+					       (number-to-string errno)))
+			       'lyskom-error-texts)
+   (lyskom-format 'error-not-found errno)))
 
 (defun lyskom-report-command-answer (answer)
   "Handles a void return from call to the server."
@@ -2300,8 +2301,11 @@ One parameter - the prompt string."
 ;;; This code removed (lyskom-tell-phrases-validate)
 
 
+;;
+(lyskom-set-language lyskom-language)
+
 ;; Build the menus
-(lyskom-build-menus)
+;; (lyskom-build-menus)
 
 
 (or (memq 'lyskom-unread-mode-line global-mode-string)

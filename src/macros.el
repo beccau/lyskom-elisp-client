@@ -304,7 +304,9 @@ STRING should be given if the last search was by `string-match' on STRING."
              (setq r (1+ r))))
           (t (mapcar (function 
                       (lambda (x)
-                        (funcall fn (car x) (cdr x))))
+			;; It might be an inherited keymap
+                        (if (consp x)
+			    (funcall fn (car x) (cdr x)))))
                      (cdr keymap))))))
 
 

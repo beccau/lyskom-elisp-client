@@ -737,6 +737,8 @@ Also see the function \"lyskom-add-button-action\".
 
 This variable is not saved in the LysKOM server.")
 
+(put 'lyskom-button-actions 'lyskom-language-force t)
+
 (defvar kom-mercial nil
   "*When the user has seen all texts and has reached the view-time prompt,
 this string is used as the argument to lyskom-tell-server.
