@@ -719,6 +719,9 @@ This variable is not saved in the LysKOM server.")
 (defvar lyskom-server-name ""
   "The name of the server")
 
+(defvar lyskom-buffer-list nil
+  "List of all LysKOM buffers.")
+
 (defvar lyskom-who-info-cache nil
   "Cache of who info.")
 

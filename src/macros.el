@@ -161,6 +161,7 @@ Value returned is always nil."
 	(setq call-list (cdr call-list)))
       (lyskom-use 'blocking 'lyskom-blocking-do-multiple-1)
       (while (and (eq lyskom-multiple-blocking-return 'not-yet-gotten)
+		  (memq (process-status lyskom-proc) '(open run))
 		  (not lyskom-quit-flag))
 	(accept-process-output nil lyskom-apo-timeout-s lyskom-apo-timeout-ms))
       (if lyskom-quit-flag

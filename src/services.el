@@ -734,6 +734,7 @@ or get-text-stat."
 	     'blocking 'blocking-return
 	     data)
       (while (and (eq lyskom-blocking-return 'not-yet-gotten)
+		  (memq (process-status lyskom-proc) '(open run))
 		  (not lyskom-quit-flag))
 ;;        (if (input-pending-p)
 ;;            (execute-kbd-macro (read-key-sequence ""))

@@ -1480,7 +1480,8 @@ What chars are converted to is controlled by the iso-8859-1-table."
   "Searches backwards for a text start and recenters with that text at the top."
   (interactive "p")
   (let ((paragraph-start lyskom-text-start))
-    (backward-paragraph arg)))
+    (backward-paragraph arg))
+  (beginning-of-line))
 
 
 (defun forward-text (&optional arg)
