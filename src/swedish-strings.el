@@ -757,6 +757,7 @@ Gruppmeddelande till %#3M\nfr\345n %#2P (%#4s):
     (saving-settings . "Sparar inst\344llningarna...")
     (saving-settings-done . "Sparar inst\344llningarna...klart")
     (hang-on . "V\344nta ett tag...\n")
+    (no-changes . "Ingenting beh\366vde sparas eftersom inga variabler hade \344ndrats.\n")
     (could-not-save-options . "Kunde ej spara inst\344llningarna.\n")
     (could-not-create-area . "Kunde ej skapa texten.\n")
     (could-not-set-user-area . "Kunde ej st\344lla om user-arean. Servern s\344ger felmeddelande: %#1d\n")

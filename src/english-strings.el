@@ -724,6 +724,7 @@ Group message to %#3M\nfrom %#2P (%#4s):
     (saving-settings . "Saving options...")
     (saving-settings-done . "Saving options...done")
     (hang-on . "Wait a moment...\n")
+    (no-changes . "Nothing was saved since no options had been changed\n")
     (could-not-save-options . "Couldn't save options.")
     (could-not-create-area . "Couldn't create the article.\n")
     (could-not-set-user-area . "Couldn't alter the user-area. The server says error: %#1d\n")

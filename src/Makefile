@@ -25,7 +25,7 @@
 # $Id$
 #
 
-CLIENTVERSION = 0.42
+CLIENTVERSION = 0.43-beta
 
 SHELL = /bin/sh
 
