@@ -334,6 +334,30 @@ Note that this function must not be called asynchronously."
     todo))
 
 
+(defun lyskom-text-is-mail-p (text-stat)
+  "Ad-hoc test to determine whether a text is a mail by peeking at aux-items."
+  (lyskom-match-aux-items
+   (text-stat->aux-items text-stat)
+   (lambda (aux-item)
+     (let ((tag (aux-item->tag aux-item)))
+       (or (and (> tag 15)	; 16:mx-author,	17:mx-from,	18:mx-reply-to,
+		(< tag 22))	; 19:mx-to,	20:mx-cc,	21:mx-date,
+	   (= 24 tag))))))	; 24:mx-headers
+
+(defun lyskom-filter-signature-hook ()
+  "Filter out the signature of imported mail messages. Most useful
+when put in your `lyskom-view-text-hook'."
+  (unless (eq 'kom-review-noconversion lyskom-current-command)
+    (when (lyskom-text-is-mail-p text-stat)
+      (let* ((body (text->text-mass text))
+	     (sign (string-match "^-- $" body)))
+	(when sign
+	  (set-text->text-mass text (substring body 0 sign))
+	  (lyskom-signal-reformatted-text 'reformat-signature))))))
+
+;(add-hook 'lyskom-view-text-hook 'lyskom-filter-signature-hook)
+
+
 
 
 (defun lyskom-follow-comments (text-stat conf-stat 

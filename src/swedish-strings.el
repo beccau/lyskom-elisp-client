@@ -1241,7 +1241,9 @@ Uppkopplad sedan %#8s%#9s")
     (reformat-filled . "ombruten")
 
     (reformat-truncated . "nedkortad")
-    
+
+    (reformat-signature . "avsignerad")
+
     (need-library . "Paketet \"%#1s\" behövs för att utföra detta kommando.\n")
     (calc-expression . "Uttryck: ")
 
