@@ -195,7 +195,7 @@ otherwise: the conference is read with lyskom-completing-read."
                                 creator
                                 (if (and 
                                      (lyskom-conf-stat-p creator)
-                                     (> (length (conf-stat->name creator))
+                                     (> (lyskom-string-width (conf-stat->name creator))
                                         (- (lyskom-window-width) 46)))
                                     "\n"
                                   "")))
@@ -234,7 +234,7 @@ otherwise: the conference is read with lyskom-completing-read."
                                 superconf
                                 (if (and 
                                      (lyskom-conf-stat-p superconf)
-                                     (> (length (conf-stat->name superconf))
+                                     (> (lyskom-string-width (conf-stat->name superconf))
                                         (- (lyskom-window-width) 46)))
                                     "\n"
                                   "")))

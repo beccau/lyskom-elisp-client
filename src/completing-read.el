@@ -922,7 +922,7 @@ the LysKOM rules of string matching."
   (lyskom-insert "\n")
   (let* ((s-width (1+ (apply 'max (mapcar (function
 					   (lambda (x)
-					     (length (int-to-string x))))
+					     (string-width (int-to-string x))))
 					  sessions))))
 	 (format-string-s (lyskom-info-line-format-string s-width "s" "s"))
 	 (format-string-p (lyskom-info-line-format-string s-width "P" "M")))

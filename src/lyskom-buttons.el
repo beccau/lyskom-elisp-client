@@ -229,12 +229,12 @@ If there is no active area, then do something else."
         (e entries)
         (completion-ignore-case t))
     (while e
-      (if (> (length (car (car e))) maxlen)
-          (setq maxlen (length (car (car e)))))
+      (if (> (lyskom-string-width (car (car e))) maxlen)
+          (setq maxlen (lyskom-string-width (car (car e)))))
       (setq e (cdr e)))
     (setq prompt (concat 
                   (substring title 0
-                             (min (length title)
+                             (min (lyskom-string-width title)
                                   (- (window-width (minibuffer-window))
                                      maxlen 3))) ": "))
 

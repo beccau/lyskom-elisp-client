@@ -76,7 +76,8 @@
 
 (defun lyskom-mime-charset-coding-system (charset)
   (condition-case nil
-      (check-coding-system charset)
+      (and (check-coding-system charset)
+           charset)
     (error 'raw-text)))
 
 (defun lyskom-mime-encode-string (data)

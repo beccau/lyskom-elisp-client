@@ -63,6 +63,12 @@ Optional P and A initialize pattern and attributes, respectively."
   (list 'filter (vector p a
 			(lyskom-create-compile-filter-function p))))
 
+(defun lyskom-recompile-filter (filter)
+  "Re-compile the filter FILTER"
+  (set-filter->function filter
+                        (lyskom-create-compile-filter-function
+                         (filter->pattern filter))))
+
 (defun copy-filter (f)
   "Create a copy of the filter F"
   (make-filter (copy-tree (filter->pattern f))

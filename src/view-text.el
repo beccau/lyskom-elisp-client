@@ -562,7 +562,7 @@ blocking-do."
          (author-name-len nil)
          (have-author (and format (string-match "%=?[0-9]*P" format))))
 
-    (setq author-name-len (length (or author-name (conf-stat->name author))))
+    (setq author-name-len (lyskom-string-width (or author-name (conf-stat->name author))))
 
     ;; No user-specified format, so output dashes and stuff
 
@@ -594,12 +594,12 @@ blocking-do."
                   ""))
                (end-dash-chars
                 (- kom-text-footer-dash-length
-                   (length (int-to-string (text-stat->text-no text))) 
+                   (lyskom-string-width (int-to-string (text-stat->text-no text))) 
                    3                             ; Parens and space
                    (if kom-show-author-at-end
                        (+ author-name-len 2) 
                      0)
-                   (length format-flag-string)))
+                   (string-width format-flag-string)))
                (end-dash (if (> end-dash-chars 0)
                              (make-string end-dash-chars ?-)
                            "")))

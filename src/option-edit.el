@@ -1127,8 +1127,8 @@ customize buffer but do not save them to the server."
     (if (null size)
         (insert string)
       (insert string)
-      (if (< (length value) size)
-          (insert-char ?\  (- size (length value)))))
+      (if (< (lyskom-string-width value) size)
+          (insert-char ?\  (- size (lyskom-string-width value)))))
 
     (widget-put widget ':value-from (copy-marker from))
     (widget-put widget ':value-to (copy-marker (point)))
@@ -1195,8 +1195,8 @@ customize buffer but do not save them to the server."
     (if (null size)
         (insert string)
       (insert string)
-      (if (< (length value) size)
-          (insert-char ?\  (- size (length value)))))
+      (if (< (lyskom-string-width value) size)
+          (insert-char ?\  (- size (lyskom-string-width value)))))
 
     (widget-put widget ':value-from (copy-marker from))
     (widget-put widget ':value-to (copy-marker (point)))
@@ -1322,8 +1322,8 @@ customize buffer but do not save them to the server."
     (if (null size)
         (insert string)
       (insert string)
-      (if (< (length string) size)
-          (insert-char ?\  (- size (length string)))))
+      (if (< (lyskom-string-width string) size)
+          (insert-char ?\  (- size (lyskom-string-width string)))))
 
     (widget-put widget ':value-from (copy-marker from))
     (widget-put widget ':value-to (copy-marker (point)))
