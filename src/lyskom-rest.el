@@ -3007,7 +3007,7 @@ If MEMBERSHIPs prioriy is 0, it always returns nil."
                   (save-excursion
                     (set-buffer (get-buffer-create "*kom*-replies"))
                     (goto-char (point-max))
-                    (princ output (current-buffer))))
+                    (princ (string-as-unibyte output) (current-buffer))))
 
 	      (if lyskom-debug-communications-to-buffer
                   (if (not lyskom-debug-what-i-am-doing)
@@ -3017,7 +3017,7 @@ If MEMBERSHIPs prioriy is 0, it always returns nil."
                     (lyskom-debug-insert proc "From " output)))
 	      
 	      (set-buffer (process-buffer proc))
-	      (princ output lyskom-unparsed-marker)
+	      (princ (string-as-unibyte output) lyskom-unparsed-marker)
 	      ;;+++lyskom-string-skip-whitespace
 	      (if quit-flag		; We are allowed to break here.
 		  (setq inhibit-quit nil)) ; This will break
