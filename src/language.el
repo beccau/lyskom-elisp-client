@@ -39,12 +39,12 @@
 ;;  "Symbols with language data bound to them")
 
 (defvar lyskom-languages nil
-  "A alist of defined languages.
+  "An alist of defined languages.
 Each entry is a pair (SYMBOL . (NAME NAME ...)) where symbol is the symbol
 used for identification, and the NAMEs are names of the language.")
 
 (defvar lyskom-language-categories nil
-  "Categories used")
+  "Categories of language-specific variables.")
 
 (defvar lyskom-language-vars nil
   "A list of all language-dependent variables.")
@@ -81,10 +81,10 @@ used for identification, and the NAMEs are names of the language.")
 ;;; Keymaps
 
 (defvar lyskom-language-keymaps nil
-  "A list of all language-dependent variables.")
+  "A list of all language-dependent keymaps.")
 
 (defun lyskom-language-keymap-internal (keymap language langmap)
-  "Defines a language-local variable value."
+  "Defines a language-local keymap."
   ;; If the "real" keymap has no value, set it to an empty keymap
   (if (eval keymap)
       nil
