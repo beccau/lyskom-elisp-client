@@ -55,7 +55,8 @@
 
 (defun lyskom-Edit-options-modify (modfun)
   (save-excursion
-   (let ((buffer-read-only nil) var pos tmp)
+   (let ((inhibit-read-only t)
+	 var pos tmp)
      (re-search-backward "^;; \\|\\`")
      (forward-char 3)
      (setq pos (point))
