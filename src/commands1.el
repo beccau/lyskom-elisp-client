@@ -1228,14 +1228,15 @@ back on lyskom-to-do-list."
     (lyskom-go-to-conf conf))))
 
 
-(defun lyskom-go-to-conf (conf)
+(defun lyskom-go-to-conf (conf &optional no-prompt)
   "Go to the conference in CONF. CONF can be conf-no of conf-stat.
 Allowed conferences are conferences and the mailboxes you are 
-member of."
+member of.
+If NO-PROMPT is non-nil, don't print message that we have gone to conf."
   (if (numberp conf) (setq conf (blocking-do 'get-conf-stat conf)))
   (let ((membership (lyskom-get-membership (conf-stat->conf-no conf) t)))
-    (lyskom-format-insert 'go-to-conf
-			  conf)
+    (unless no-prompt
+      (lyskom-format-insert 'go-to-conf conf))
 
     ;; FIXME: DEBUG+++
     (let ((lyskom-inhibit-prefetch t))

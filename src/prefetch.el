@@ -177,7 +177,7 @@ This is used to prevent the prefetch code to reenter itself.")
 (defun lyskom-fetch-start-of-map (conf-stat membership)
   "Block fetching map for MEMBERSHIP until we see a text.
 Start the prefetch for the remainder of the map."
-  (let ((first-local (membership->last-text-read membership))
+  (let ((first-local (1+ (membership->last-text-read membership)))
         (last-local (1- (+ (conf-stat->no-of-texts conf-stat)
                            (conf-stat->first-local-no conf-stat))))
         (done nil))

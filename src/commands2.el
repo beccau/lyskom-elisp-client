@@ -706,7 +706,10 @@ send. If DONTSHOW is non-nil, don't display the sent message."
 	  (if (= conf-no lyskom-current-conf)
 	      (set-read-list-empty lyskom-reading-list))
 	  (read-list-delete-read-info conf-no lyskom-to-do-list)
-	  (lyskom-prefetch-map conf-no membership)
+          (if (= conf-no lyskom-current-conf)
+              (progn (lyskom-fetch-start-of-map conf-stat membership)
+                     (lyskom-go-to-conf lyskom-current-conf t))
+            (lyskom-prefetch-map conf-no membership))
 	  )))))
 
 
