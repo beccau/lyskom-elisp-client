@@ -8,6 +8,11 @@
 ;;;;
 
 
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
+
 ;;; ================================================================
 ;;;        Errors that are handled of use while parsing
 

@@ -10,6 +10,11 @@
 ;;;;
 
 
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
+
 (defvar lyskom-header-separator "--- Skriv texten nedanför denna rad ---"
   "*String to separate headers from text body.")
 

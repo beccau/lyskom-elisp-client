@@ -48,6 +48,11 @@
 ;;;;    work is needed.
 ;;;;
 
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
+
 ;;;; ================================================================
 ;;;;                             New errors.
 

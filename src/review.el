@@ -11,6 +11,11 @@
 ;;;;
 
 
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
+
 ;;; ================================================================
 ;;;              ]terse av, till - Review by X to Conference Y.
 

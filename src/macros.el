@@ -7,6 +7,10 @@
 ;;;; be compiled.
 ;;;;
 
+(defconst lyskom-clientversion-long "$Id$\n"
+  "Version for every file in the client.")
+
+
 
 ;;; lyskom-traverse - traverse a sequence.
 

@@ -1,6 +1,14 @@
 ;;; ================================================================
 ;;;              Prioritera medlemsskap - Prioritize membership
 
+
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
+
+
+
 ;;; Author: Per Cederqvist and Linus Tolke (some code from kom-membership)
 
 

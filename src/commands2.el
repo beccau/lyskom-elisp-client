@@ -6,6 +6,11 @@
 ;;;; This file contains the code for some high level commands.
 ;;;;
 
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
+
 ;;; ================================================================
 ;;;              Lista medlemsskap - List membership
 

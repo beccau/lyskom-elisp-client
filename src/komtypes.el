@@ -8,6 +8,11 @@
 ;;;; Author: ceder
 ;;;;
 
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
+
 ;;; ================================================================
 ;;;                            conf-no-list
 

@@ -8,6 +8,11 @@
 ;;;
 
 
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
+
 (defun lyskom-view-text (queue text-no &optional mark-as-read
 			       follow-comments conf-stat priority
 			       build-review-tree)

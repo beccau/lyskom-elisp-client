@@ -5,6 +5,11 @@
 ;;;; and parsing the result.
 ;;;;
 
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
+
 ;;; ================================================================
 ;;;                     Requests for services
 

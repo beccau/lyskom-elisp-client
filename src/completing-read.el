@@ -7,6 +7,11 @@
 ;;;; or a person name with completion and other help.
 ;;;;
 
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
+
 ;;; Author: Linus Tolke
 
 

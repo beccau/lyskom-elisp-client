@@ -11,6 +11,10 @@
 ;;;; Entry:  Inge Wallin
 ;;;;
 
+(setq lyskom-clientversion-long 
+      (concat lyskom-clientversion-long
+	      "$Id$\n"))
+
 
 (defun lyskom-parse-async (tokens buffer)
   "Parse an asynchronous message from the server.
