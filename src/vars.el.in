@@ -40,14 +40,14 @@
 (provide 'lyskom)
 
 
-;;;; ================================================================
-;;;;                    Emacs dependant variables
-
-(defvar kom-emacs-knows-iso-8859-1 t
-  "*If non-nil then dont convert texts and other things to swascii.
-This variable is not saved. It should be set in your .emacs
-
-This variable is not saved in the LysKOM server.")
+;;;;;; ================================================================
+;;;;;;                    Emacs dependant variables
+;;
+;;(defvar kom-emacs-knows-iso-8859-1 t
+;;  "*If non-nil then dont convert texts and other things to swascii.
+;;This variable is not saved. It should be set in your .emacs
+;;
+;;This variable is not saved in the LysKOM server.")
 
 
 ;;;; ================================================================
@@ -662,7 +662,7 @@ This variable is not saved in the LysKOM server.")
   ;; preference order.
   "*Which language to use.
 
-Supported languages are 'sv, 'en and 'swascii.")
+Supported languages are 'sv and 'en")
 
 
 ;;; =================================================================
