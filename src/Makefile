@@ -47,7 +47,7 @@ EMACS = xemacs
 LANGUAGES = english swedish
 
 # These files are included in all distribution archives.
-DOCFILES = ../doc/NEWS-0.46 ../doc/NEWS-0.46.1
+DOCFILES = ../doc/NEWS-0.47
 
 # Default target.
 TARGET = lyskom.elc
@@ -115,6 +115,7 @@ EXTRA-SRCDIST = \
 	distribution-Makefile.in
 EXTRA-SRCVERBATIM = \
 	envcheck.el lpath.el autoconf.el \
+	help-compile.el	help.en help.sv \
 	$(DOCFILES)
 
 # Included in the non-source distribution archives.
