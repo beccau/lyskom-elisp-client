@@ -208,6 +208,33 @@ the current buffer, and its value is copied from the LysKOM buffer."
                   (lyskom-default-value (quote (, keymap))))
             (use-local-map (, keymap)))))
 
+
+;;; ============================================================
+;;; Widget gunk
+;;;
+
+(defmacro lyskom-widget-wrapper (fn)
+  (` (if (not (fboundp (quote (, fn))))
+         (defun (, fn) (&rest args)
+           (require 'custom)            ; lww
+           (require 'widget)            ; lww
+           (require 'wid-edit)          ; lww
+           (require 'wid-browse)        ; lww
+           (require 'cus-edit)          ; lww
+           (require 'cus-face)          ; lww
+           (apply (quote (, fn)) args)))))
+
+(lyskom-widget-wrapper widget-at)
+(lyskom-widget-wrapper widget-value)
+(lyskom-widget-wrapper widget-button-click)
+(lyskom-widget-wrapper widget-setup)
+(lyskom-widget-wrapper widget-value-set)
+(lyskom-widget-wrapper widget-insert)
+(lyskom-widget-wrapper widget-create)
+(lyskom-widget-wrapper widget-get)
+(lyskom-widget-wrapper widget-put)
+
+
 ;;; ============================================================
 ;;; Local variables
 ;;;

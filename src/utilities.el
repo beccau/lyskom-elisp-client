@@ -43,13 +43,7 @@
 ;;; various files need to be loaded in a very specific order.
 ;;;
 
-(require 'custom)
-(require 'widget)
-(require 'wid-edit)
-(require 'wid-browse)
-(require 'cus-edit)
-(require 'cus-face)
-
+;;; Define widget wrappers for all the functions in macros.el
 
 ;;;
 ;;; Lisp utility functions

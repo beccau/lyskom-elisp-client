@@ -90,7 +90,8 @@
 
 (defvar lyskom-edit-menu-template
   '((menu lyskom
-	  ((item kom-edit-send)
+	  ((item kom-ispell-message)
+           (item kom-edit-send)
 ;	   (item kom-edit-send-anonymous)
 	   (hline reciever-separator)
 	   (item kom-edit-add-recipient)
