@@ -1789,7 +1789,7 @@ buglist style, automating the removal of closed subjects and change-marks."
 		    (goto-char delete-to)
 		    (beginning-of-line)
 		    ;; Are we looking at a headline?
-		    (if (thing-at-point-looking-at "^\\s-\\{0,2\\}[^ \t(*![]")
+		    (if (lyskom-thing-at-point-looking-at "^\\s-\\{0,2\\}[^ \t(*![]")
 			;; yes -- hence we need to move point somewhat
 			(progn
 			  (beginning-of-line)
