@@ -623,8 +623,8 @@ Otherwise treat \\ in NEWTEXT string as special:
 (lyskom-external-function make-specifier)
 (lyskom-external-function color-rgb-components)
 
-(lyskom-compatibility-definition (and (fboundp 'color-rgb-components) 
-                                      (fboundp 'make-specifier))
+(lyskom-compatibility-definition (not (and (fboundp 'color-rgb-components) 
+                                           (fboundp 'make-specifier)))
     (defun lyskom-color-values (color)
       (when (stringp color)
         (let ((spec nil))
