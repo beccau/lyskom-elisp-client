@@ -24,7 +24,10 @@
 #
 # $Id$
 # $Log$
-# Revision 35.22  1993/04/26 19:30:54  linus
+# Revision 36.1  1993/04/26 19:35:11  linus
+# New version
+#
+# Revision 35.22  1993/04/26  19:30:54  linus
 # Rewound to before prefetch.
 #
 # Revision 35.21  1993/02/04  04:00:48  linus
