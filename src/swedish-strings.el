@@ -800,6 +800,7 @@ Cf. paragraph-start.")
   (define-key lyskom-mode-map " " 'kom-next-command)
   (define-key lyskom-mode-map "\n" 'kom-page-next-command)
   (define-key lyskom-mode-map "\r" 'kom-line-next-command)
+  (define-key lyskom-mode-map "j" 'kom-page-next-command)
 
   (define-key lyskom-mode-map "?"  'describe-mode)
   (define-key lyskom-mode-map "b"  'kom-send-letter)
