@@ -1406,6 +1406,7 @@ Users are encouraged to use their best sense of humor."
     (conf-commands . (
                       [command kom-is-person-member-of-conference]
                       [command kom-who-is-on-in-conference]
+                      [command kom-who-is-present-in-conference]
                       [command kom-review-presentation]
                       [command kom-sub-self]
                       [command kom-add-self]
@@ -1462,6 +1463,7 @@ Users are encouraged to use their best sense of humor."
                        [command kom-stop-keep-alive]
                        [command kom-who-is-on]
                        [command kom-who-is-on-in-conference]
+                       [command kom-who-is-present-in-conference]
                        [command kom-who-am-i]
                        [command kom-get-appreciation]
                        [command kom-get-abuse]
@@ -1662,6 +1664,7 @@ is a list of vectors, where each vector specifies an item.
     kom-keep-alive
     kom-stop-keep-alive
 
+    kom-who-is-present-in-conference
     kom-is-person-member-of-conference
     kom-change-conf-faq
     ))
