@@ -66,14 +66,23 @@
 
 
 (defun lyskom-mime-string-charset (data)
-  (let ((cs (find-charset-string data))
-        (tmp lyskom-charset-alist)
-        (system lyskom-server-coding-system))
-    (while (and tmp cs)
-      (if (lyskom-subset-p cs (car (car tmp)))
-          (setq system (cdr (car tmp)) tmp nil)
-        (setq tmp (cdr tmp))))
-    system))
+  (let* ((cs (find-charset-string data))
+         (tmp lyskom-charset-alist)
+         (best-guess (let ((system nil))
+                       (while (and tmp cs)
+                         (if (lyskom-subset-p cs (car (car tmp)))
+                             (setq system (cdr (car tmp)) tmp nil)
+                           (setq tmp (cdr tmp))))
+                       system)))
+    (or
+     best-guess
+     (lyskom-xemacs-or-gnu
+      lyskom-server-coding-system
+      (let ((coding (find-coding-systems-for-charsets cs)))
+        (while (null (coding-system-get (car coding) 'mime-charset))
+          (setq coding (cdr coding)))
+        (coding-system-get (car coding) 'mime-charset)))
+    lyskom-server-coding-system)))
 
 (defun lyskom-mime-charset-coding-system (charset)
   (condition-case nil
