@@ -3905,6 +3905,9 @@ i servern. Annars sparas det i din .emacs.")
   Om detta är påslaget so visas extra statusinformation i kommandona
   Status (för) person, Status (för) möte och Status (för) servern 
   (om sådan information finns tillgänglig).")
+    (kom-color-text-background-doc . "\
+  Om detta är påslaget så visas inläggstexter med en annorlunda 
+  bakgrundsfärg än resten av LysKOM.")
 
 
     ;;
@@ -4074,6 +4077,7 @@ i servern. Annars sparas det i din .emacs.")
     (kom-auto-review-faqs-tag . "Visa nya FAQer automatiskt:")
     (kom-auto-list-faqs-tag . "Lista nya FAQer automatiskt:")
     (kom-extended-status-information-tag . "Utökad statusinformation:")
+    (kom-color-text-background-tag . "Annorlunda bakgrundsfärg på inlägg:")
     )
 )
 

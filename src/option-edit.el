@@ -182,6 +182,7 @@
     [kom-smileys]
     [kom-w3-simplify-body]
     "\n"
+    [kom-color-text-background]
     [kom-dashed-lines]
     [kom-long-lines]
     [kom-text-footer-format]
@@ -480,7 +481,8 @@ customize buffer but do not save them to the server."
   "List of user variables not in lyskom-custom-variables.")
 
 (defvar lyskom-custom-variables
-  '((kom-personal-messages-in-window (open-window))
+  '((kom-color-text-background (toggle (on off)))
+    (kom-personal-messages-in-window (open-window))
     (kom-write-texts-in-window (open-window))
     (kom-list-membership-in-window (open-window))
     (kom-edit-filters-in-window (open-window))

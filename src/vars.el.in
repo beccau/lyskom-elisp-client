@@ -101,6 +101,13 @@ are in the list.")
 
 ;;; User flags
 
+(def-kom-var kom-color-text-background t
+  "*If t, use an alternate background color for texts in LysKOM.
+If nil, do not use an alternate background. Other values are reserved
+for future use."
+  server
+)
+
 (def-kom-var kom-extended-status-information t
   "*If t, list extended status information for all objects in LysKOM.
 Extended status information include such information as read FAQs.
@@ -2785,6 +2792,7 @@ the value of  kom-tell-phrases for fun.")
 
 (def-kom-var lyskom-face-schemes
   '((default
+     (kom-text-background-face nil nil "#f8f8ff")
      (kom-active-face default "blue4" nil)
      (kom-url-face default "BlueViolet" nil)
      (kom-me-face bold "blue3" "lavender")
@@ -2800,6 +2808,7 @@ the value of  kom-tell-phrases for fun.")
      (kom-first-line-face default nil nil)
      (kom-dim-face default "gray" nil))
     (inverse
+     (kom-text-background-face nil nil "#080808")
      (kom-active-face default "lightblue" nil)
      (kom-url-face default "Moccasin" nil)
      (kom-me-face bold "gold" "black")
@@ -2815,6 +2824,7 @@ the value of  kom-tell-phrases for fun.")
      (kom-first-line-face default nil nil)
      (kom-dim-face default "gray" nil))
     (monochrome
+     (kom-text-background-face nil nil nil)
      (kom-active-face default nil nil)
      (kom-url-face default nil nil)
      (kom-me-face bold nil nil)
@@ -2830,6 +2840,7 @@ the value of  kom-tell-phrases for fun.")
      (kom-first-line-face default nil nil)
      (kom-dim-face default nil nil))
     (minimal
+     (kom-text-background-face nil nil nil)
      (kom-active-face default nil nil)
      (kom-url-face default nil nil)
      (kom-me-face default nil "lavender")
@@ -2845,6 +2856,7 @@ the value of  kom-tell-phrases for fun.")
      (kom-first-line-face default nil nil)
      (kom-dim-face default nil nil))
     (highlight
+     (kom-text-background-face nil nil "#f8f8ff")
      (kom-active-face    default   nil          "aliceblue")
      (kom-url-face       default   nil          "yellow")
      (kom-me-face        bold      "darkblue"   "thistle")

@@ -883,13 +883,14 @@ in lyskom-face-schemes."
                (fboundp 'lyskom-set-face-foreground)
                (fboundp 'lyskom-set-face-background))
       (mapcar 
-       (function
-        (lambda (spec)
-          (lyskom-copy-face (or (elt spec 1) 'default) (elt spec 0))
-          (if (elt spec 2)
-              (lyskom-set-face-foreground (elt spec 0) (elt spec 2)))
-          (if (elt spec 3)
-              (lyskom-set-face-background (elt spec 0) (elt spec 3)))))
+       (lambda (spec)
+         (if (elt spec 1)
+             (lyskom-copy-face (elt spec 1) (elt spec 0))
+           (make-face (elt spec 0)))
+         (when (elt spec 2)
+           (lyskom-set-face-foreground (elt spec 0) (elt spec 2)))
+         (when (elt spec 3)
+           (lyskom-set-face-background (elt spec 0) (elt spec 3))))
        (cdr tmp)))))
 
 
