@@ -2120,6 +2120,8 @@ teckenkodning.
     (kom-unread-root-review   . "Oläsmarkera träd")
     (kom-unread-last-normally-read
      			      . "Oläsmarkera igen")
+    (kom-unread-all           . "Oläsmarkera alla")
+    (kom-unread-first         . "Oläsmarkera första")
     ))
 
 (lyskom-language-var local lyskom-language-codes sv
@@ -2534,6 +2536,8 @@ teckenkodning.
   (define-key lyskom-sv-unread-prefix (kbd "s") 'kom-unread-by-to)
   (define-key lyskom-sv-unread-prefix (kbd "y") 'kom-unread-more)
   (define-key lyskom-sv-unread-prefix (kbd "t") 'kom-unread-root-review)
+  (define-key lyskom-sv-unread-prefix (kbd "A") 'kom-unread-all)
+  (define-key lyskom-sv-unread-prefix (kbd "f") 'kom-unread-first)
 
   (define-key lyskom-sv-review-prefix (kbd "SPC") 'kom-view)
   (define-key lyskom-sv-review-prefix (kbd "0") 'kom-initial-digit-view)
