@@ -878,9 +878,10 @@ probably a general Q&A conference where you can ask."
          (anarchy (j-or-n-p (lyskom-get-string 'anonymous-allowed)))
          (secmem (and (lyskom-have-feature long-conf-types)
                       (not (lyskom-j-or-n-p (lyskom-get-string 'secret-members-allowed)))))
-	 (conf-no (blocking-do 'create-conf 
+	 (life-expectancy (lyskom-read-number 'new-garb-nice-q))
+	 (conf-no (blocking-do 'create-conf
 			       conf-name
-			       (lyskom-create-conf-type (not open) 
+			       (lyskom-create-conf-type (not open)
 							(not orig)
 							secret
 							nil
@@ -907,7 +908,8 @@ probably a general Q&A conference where you can ask."
 				 (if secret
 				     nil ; Don't write a presentation
 				   'lyskom-create-conf-handler-2)
-				 conf-no conf-name)))))
+				 conf-no conf-name)
+	(blocking-do 'set-garb-nice conf-no life-expectancy)))))
 
 
 (defun lyskom-create-conf-handler-2 (conf-no conf-name)

@@ -783,7 +783,7 @@ Mark the envelope with \"LysKOM bug report\"\n\n")
    
     (conf-to-set-garb-nice-q . "Set expiration time for which conference? ")
     (new-garb-nice-q . "After how many days shall texts be removed? ")
-    (garb-nice-for-is . "Changing expiration for %#1M to %#2d...")
+    (garb-nice-for-is . "Changing expiration for %#1M to %#2d days...")
 
     (really-shutdown . "Are you sure you want to shut down the server? ")
     (closing-server . "Shutting down the server...")

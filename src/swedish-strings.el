@@ -814,8 +814,8 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
     (submitters-conf-for-is . "Ändra tillåtna författare för möte %#1M till\nmedlemmarna i %#2M...")
 
     (conf-to-set-garb-nice-q . "Vilket möte vill du sätta livslängd för? ")
-    (new-garb-nice-q . "Vilket värde vill du sätta livslängden till? ")
-    (garb-nice-for-is . "Ändra livslängden för %#1M till %#2d...")
+    (new-garb-nice-q . "Efter hur många dagar ska inlägg utplånas? ")
+    (garb-nice-for-is . "Ändrar livslängden för %#1M till %#2d dagar...")
 
     (really-shutdown . "Är du säker på att du vill stänga av servern? ")
     (closing-server . "Stänga av servern...")
