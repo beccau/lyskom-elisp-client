@@ -1213,9 +1213,7 @@ Args: KOM-QUEUE HANDLER SESSION-NO &rest DATA"
   (lyskom-server-call
     (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-void)
     (lyskom-send-packet kom-queue 
-                        (lyskom-format-objects 102 pers-no conf-no type))
-    (cache-del-conf-stat conf-no)
-    (cache-del-pers-stat pers-no)))
+                        (lyskom-format-objects 102 pers-no conf-no type))))
 
 (defun initiate-local-to-global (kom-queue handler 
                                            conf-no

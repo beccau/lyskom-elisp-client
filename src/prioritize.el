@@ -864,7 +864,7 @@ only tell server about that entry."
                (set-membership->priority 
                 (lyskom-get-membership conf-no t)
                 (prioritize-entry->priority entry))
-               (lyskom-ignoring-async (18)
+               (lyskom-ignoring-async (18 lyskom-pers-no conf-no)
                  (initiate-add-member 'priority
                                       'lyskom-prioritize-handler
                                       conf-no

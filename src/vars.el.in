@@ -456,7 +456,7 @@ for future use."
 passive. A second leave will actually remove the membership."
   server)
 
-(def-kom-var kom-membership-default-priority 100
+(def-kom-var kom-membership-default-priority 'ask
   "*Default priority when joining a new conference.
 If a valid priority then new conferences are read with this priority. 
 Otherwise ask the user for a priority.
@@ -985,7 +985,8 @@ hint for a new default action. The user has the option to ignore or used the
 hint.
 
 Also see the function \"lyskom-add-button-action\"."
-  local)
+  local
+  inherited)
 
 (put 'lyskom-button-actions 'lyskom-language-force t)
 

@@ -69,6 +69,17 @@ lyskom-membership list then this item is not entered."
 	(setq lyskom-membership (append lyskom-membership (list (car list)))))
       (setq list (cdr list)))))
 
+(defun lyskom-insert-memberships-in-membership (memberships)
+  (let ((list (listify-vector memberships)))
+    (while list
+      ;; If membership is already added or passive, don't add it
+      (if (memq (membership->conf-no (car list))
+		(mapcar (function membership->conf-no) lyskom-membership))
+	  nil
+	(setq lyskom-membership (cons (car list) lyskom-membership)))
+      (setq list (cdr list))))
+  (setq lyskom-membership (sort lyskom-membership 'lyskom-membership-<)))
+
 
 (defun lyskom-insert-membership (membership membership-list)
   "Add MEMBERSHIP into MEMBERSHIP-LIST, sorted by priority."
