@@ -347,7 +347,6 @@ Entry to this mode runs lyskom-edit-mode-hook."
 
 (defun lyskom-edit-send (send-function)
   "Send the text to the server by calling SEND-FUNCTION."
-  (interactive)
   (condition-case err
       (if (or (string= mode-name lyskom-edit-mode-name)
 	      (j-or-n-p (lyskom-get-string 'already-sent)))
