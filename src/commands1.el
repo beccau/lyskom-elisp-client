@@ -1310,8 +1310,10 @@ If you are not member in the conference it will be flagged with an asterisk."
 ;;; [ndrad av: Linus Tolke
 
 (def-kom-command kom-mark-text (text-no-arg)
-  "Mark a text. If the argument TEXT-NO-ARG is non-nil, the user has used
-a prefix command argument."
+  "Mark a text.
+If the argument TEXT-NO-ARG is non-nil, the user has used a prefix
+command argument. If kom-defaul-mark is a number it is used as the
+mark. If it is nil the user is prompted for the mark to use."
   (interactive "P")
   (lyskom-mark-text text-no-arg (lyskom-get-string 'text-to-mark) 1))
 
