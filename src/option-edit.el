@@ -213,6 +213,7 @@
     [kom-url-viewer-preferences]
     [kom-mosaic-command]
     [kom-netscape-command]
+    [kom-galeon-command]
 
     "\n\n"
     section
@@ -604,6 +605,7 @@ customize buffer but do not save them to the server."
                                         :indent 4))
     (kom-mosaic-command (file))
     (kom-netscape-command (file))
+    (kom-galeon-command (file))
     (kom-confirm-multiple-recipients
      (choice ((const (dont-check nil))
               (const (check-before-open before))
@@ -961,7 +963,11 @@ customize buffer but do not save them to the server."
                (list 'item
                      ':tag (lyskom-custom-string 'lynx-viewer)
                      ':format "%t"
-                     ':value "lynx")))
+                     ':value "lynx")
+	       (list 'item
+                     ':tag (lyskom-custom-string 'galeon-viewer)
+                     ':format "%t"
+                     ':value "galeon")))
    propl))
 
 (defun lyskom-open-window-widget (type &optional args propl)
