@@ -1747,6 +1747,7 @@ This command accepts text number prefix arguments \(see
   (if text-no
       (let ((lyskom-format-special nil)
             (kom-smileys nil)
+	    (kom-show-footnotes-immediately nil)
             (kom-autowrap nil))
           (unless kom-review-uses-cache
             (cache-del-text-stat text-no))
