@@ -496,6 +496,7 @@ Entry to this mode runs lyskom-mode-hook."
   (setq mode-name "LysKOM")
   (setq mode-line-process '(": %s"))
   (use-local-map lyskom-mode-map)
+  (lyskom-count-down-edits)
   (run-hooks 'lyskom-mode-hook))
 
 
@@ -564,6 +565,7 @@ Entry to this mode runs lyskom-mode-hook."
     (make-local-variable 'mode-line-conf-name)
     (make-local-variable 'lyskom-output-queue)
     (make-local-variable 'lyskom-options-done)
+    (make-local-variable 'lyskom-list-of-edit-buffers)
     (setq lyskom-proc proc)
     (setq lyskom-pers-no pers-no)
     (setq lyskom-membership membership)
@@ -574,4 +576,5 @@ Entry to this mode runs lyskom-mode-hook."
     (setq lyskom-server-info server-info)
     (setq lyskom-do-when-done (cons kom-do-when-done kom-do-when-done))
     (setq lyskom-output-queue (lyskom-queue-create))
+    (setq lyskom-list-of-edit-buffers nil)
     (lyskom-set-mode-line (lyskom-get-string 'not-present-anywhere))))

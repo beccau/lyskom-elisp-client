@@ -225,11 +225,13 @@ Skicka ett brev till %#2s f\366r medlemsskap.\n")
     (anyone-member . "F\345r vem som helst bli medlem? ")
     (secret-conf . "Hemligt m\366te? ")
     (comments-allowed . "F\345r man skriva kommentarer? ")
+    (what-comment-no . "Kommentera text nummer: ")
     (confusion-what-to-comment . "Jag f\366rst\345r inte vilken text du vill kommentera.\n")
     (confusion-what-to-footnote . "Jag f\366rst\345r inte vilken text du vill skriva en fotnot till.\n")
 
     (confusion-who-to-reply-to . "Jag f\366rst\345r inte vems inl\344gg du vill skriva ett privat svar till.\n")
     (confusion-what-to-answer-to . "Jag f\366rst\345r inte vilken text du vill besvara.")
+    (quit-in-spite-of-unsent . "Vill du avsluta sessionen trots os\344nt meddelande? ")
     (really-quit . "Vill du verkligen avsluta sessionen? ")
     (session-ended . "
 *****************************
