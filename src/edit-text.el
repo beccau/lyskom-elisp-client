@@ -955,18 +955,24 @@ Cannot be called from a callback."
                              (setq author-is-member t
                                    tmp nil))
                            (setq tmp (cdr tmp))))
-                             
+
                        (if (and (not author-is-member)
 				(not (zerop author-number))
                                 (lyskom-is-permitted-author
                                  (blocking-do 'get-conf-stat author-number))
                                 (lyskom-j-or-n-p
-                                 (let ((kom-deferred-printing nil))
-                                   (lyskom-format
-                                    'add-recipient-p
-                                    author-number)) t))
+                                 (lyskom-format
+                                  'add-recipient-p
+                                  author-number)
+                                 t))
                            (setq extra-headers
-                                 (nconc (list 'recpt 
+                                 (nconc (list (if (lyskom-j-or-n-p
+                                                   (lyskom-format
+                                                    'really-add-as-recpt-q
+                                                    author-number)
+                                                   t)
+                                                  'recpt
+                                                'cc-recpt)
                                               author-number)
                                         extra-headers)))))
                     author-list))))
