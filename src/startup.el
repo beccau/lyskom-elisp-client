@@ -274,7 +274,8 @@ Optional argument CONF-STAT is used to check for a msg-of-day on the person."
     (lyskom-prefetch-marks)
     (lyskom-prefetch-who-is-on)
     (lyskom-prefetch-membership pers-no)
-    (lyskom-start-prefetch))))
+    ;; Don't start prefetching until we have the first prompt.
+    )))
 
 
 (defun lyskom-register-unread-confs (unread-confs)

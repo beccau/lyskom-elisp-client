@@ -994,7 +994,7 @@ lyskom-is-waiting nil.
   (if (pos-visible-in-window-p (point-max) (selected-window))
       (lyskom-set-last-viewed))
   (lyskom-print-prompt)
-  (lyskom-continue-prefetch)		; Verify that prefetch i running
+  (lyskom-start-prefetch)		; Verify that prefetch i running
   (run-hooks 'lyskom-after-command-hook))
 
 
@@ -1119,8 +1119,7 @@ list."
    ((not (read-list-isempty lyskom-to-do-list))
     'next-conf)
    ((and lyskom-membership-is-read
-	 (= (1+ lyskom-last-conf-received)
-	    (length lyskom-membership)))
+	 (eq lyskom-membership-is-read t))
     'when-done)
    (t 'unknown)))
 
