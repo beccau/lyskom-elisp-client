@@ -140,7 +140,7 @@ a child of some buffer, reparent it."
         (setq done (cons current done))
         (setq queue (append queue (lyskom-get-buffer-children current)))
         (funcall function current)))))
-        
+
 
 (defun lyskom-map-buffer-children (function buffer)
   "Apply FUNCTION to each child of BUFFER and make a list of the results."

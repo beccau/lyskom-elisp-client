@@ -3909,8 +3909,7 @@ If MEMBERSHIPs prioriy is 0, it always returns nil."
     (delete-region (point-min) (- (point-max) lyskom-debug-communications-limit))))
 
 (defun lyskom-debug-insert (proc prefix string)
-  (let* ((buf (get-buffer-create
-	       lyskom-debug-communications-to-buffer-buffer))
+  (let* ((buf (get-buffer-create lyskom-debug-communications-to-buffer-buffer))
 	 (win (get-buffer-window buf 'visible)))
     (if win
 	(save-excursion

@@ -312,7 +312,7 @@ Signal lyskom-parse-incomplete if there is no nonwhite char to parse."
 
 (defun lyskom-parse-time ()
   "Parse a time from server. Args: none."
-  (lyskom-create-time
+  (lyskom-create-time-from-utc
    (lyskom-parse-num)			;sec
    (lyskom-parse-num)			;min
    (lyskom-parse-num)			;hour
@@ -320,7 +320,7 @@ Signal lyskom-parse-incomplete if there is no nonwhite char to parse."
    (1+ (lyskom-parse-num))		;mon
    (+ 1900 (lyskom-parse-num))		;year
    (lyskom-parse-num)			;wday
-   (lyskom-parse-num)			;yday
+   (1+ (lyskom-parse-num))		;yday
    (lyskom-parse-num)))			;isdst
 
 
@@ -1164,6 +1164,7 @@ i.e creates the buffer, sets all markers and pointers."
 	 (concat (if lyskom-debug-communications-to-buffer "" " ")
 		 (buffer-name)
 		 "-replies")))
+  (lyskom-set-buffer-parent lyskom-unparsed-buffer lyskom-buffer)
   (save-excursion (set-buffer lyskom-unparsed-buffer)
 		  (lyskom-set-buffer-multibyte nil))
   (setq lyskom-unparsed-marker 

@@ -261,6 +261,9 @@ clients of the event. See lyskom-mode for details on lyskom."
 	      (save-excursion
 		(lyskom-init-parse buffer))
 
+              ;; Set up timestamps and stuff
+              (lyskom-set-connection-time-format t)
+
               ;; Async messages
               (lyskom-accept-async)
 

@@ -2157,4 +2157,16 @@ suitable for use as initial input in a magic minibuffer."
    (lyskom-with-magic-minibuffer
     (or (read-from-minibuffer prompt initial-contents keymap read hist) def))))
 
+(defun lyskom-set-connection-time-format (val)
+  "Change protocol time format to UTC if VAL is non-nil."
+  (when (or (blocking-do 'set-connection-time-format val)
+            (null val))
+    (lyskom-traverse-buffer-hierarchy
+     (lambda (buf)
+       (save-excursion
+         (set-buffer buf)
+         (make-variable-buffer-local 'lyskom-server-uses-utc)
+         (setq lyskom-server-uses-utc val)))
+     lyskom-buffer)))
+
 (put 'lyskom-with-magic-minibuffer 'edebug-form-spec '(body))
