@@ -253,6 +253,9 @@ the user's kom-url-viewer setting.")
 When the user writes a comment to a text with more than one recipient
 he gets a y-or-n-p question for all recipients.")
 
+(defvar kom-max-buffer-size nil
+  "*If non-nil, ensure that buffers won't grow any larger than this")
+
 (defconst lyskom-elisp-variables '(
   kom-do-when-done
   kom-do-when-starting
