@@ -193,7 +193,7 @@ otherwise return nil"
 	 (get-buffer-create (concat (buffer-name) "-who")))
    (set-buffer lyskom-who-info-buffer)
    (make-local-variable 'kom-buffer)
-   (setq kom-buffer kombuf)
+   (setq lyskom-buffer kombuf)
    (local-set-key [mouse-2] 'kom-mouse-2)
    (erase-buffer))
   (mapcar 'cache-add-who-info
