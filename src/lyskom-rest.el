@@ -1058,7 +1058,7 @@ list."
 			      (lyskom-command-name (key-binding command))))
 			(t (lyskom-format 'the-command command))))))
 
-     (t (signal 'lyskom-internal-error '(lyskom-print-prompt) to-do))))
+     (t (signal 'lyskom-internal-error (list 'lyskom-print-prompt to-do)))))
 
   (if lyskom-no-prompt
       nil
