@@ -591,7 +591,9 @@ to see, set of call."
   (use-local-map lyskom-mode-map)
   (lyskom-count-down-edits)
   (run-hooks 'lyskom-mode-hook)
-  (lyskom-tell-phrases-validate))
+  (lyskom-tell-phrases-validate)
+  (buffer-disable-undo)
+  (setq buffer-read-only t))
 
 (defun lyskom-clear-vars ()
   "Set up buffer-local vars."
