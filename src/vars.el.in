@@ -218,6 +218,11 @@ The value of this variable is the file name on which to save new texts."
   server
   inherited)
 
+(def-kom-var kom-review-uses-cache t
+  "*If non-nil, review commands don't use the cache."
+  server
+  inherited)
+
 (def-kom-var kom-postpone-default 17
   "*The number of articles to postpone by default."
   server)

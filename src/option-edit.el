@@ -158,6 +158,7 @@
     [kom-follow-attachments]
     [kom-created-texts-are-read]
     [kom-created-texts-are-saved]
+    [kom-review-uses-cache]
     "\n"
     [kom-saved-file-name]
     [kom-default-mark]
@@ -492,6 +493,7 @@ customize buffer but do not save them to the server."
     (kom-enabled-prompt-format-executing (string))
     (kom-cite-string (string))
     (kom-created-texts-are-read (toggle (yes no)))
+    (kom-review-uses-cache (toggle (yes no)))
     (kom-created-texts-are-saved (choice ((const (no nil))
                                           (file nil :tag to-file))))
     (kom-default-mark (choice ((number (0 255) 

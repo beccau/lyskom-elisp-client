@@ -3234,7 +3234,12 @@ be saved in the server. Otherwise it will be saved in your .emacs.")
     (kom-print-seconds-in-time-strings-doc . "\
   If this setting is on, some time strings (for example the creation
   time of texts and sent messages) will include seconds.")
-
+    (kom-review-uses-cache-doc . "\
+  If this is turned on, commands that review texts will use saved copies
+  of the text rather then get new copies from the server. This makes the
+  commands run significantly faster, but in some cases the texts may 
+  have changed since they were copied, and you will not see those 
+  changes.")
 
     ;;
     ;; Tags for variables
@@ -3396,6 +3401,7 @@ be saved in the server. Otherwise it will be saved in your .emacs.")
     (kom-dont-check-commented-authors-tag . "Authors not to check:")
     (kom-print-relative-dates-tag . "Show relative dates:")
     (kom-print-seconds-in-time-strings-tag . "Include seconds in time strings:")
+    (kom-review-uses-cache-tag . "Review commands use cached texts:")
     )
 )
 

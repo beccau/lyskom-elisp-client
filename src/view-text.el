@@ -377,7 +377,9 @@ Note that this function must not be called asynchronously."
 		       (progn
 			 ;; this is a bit silly, as it prefetches all
 			 ;; the texts many times.
-			 (lyskom-prefetch-texttree text-no)
+                         (unless (and build-review-tree
+                                      kom-review-uses-cache)
+                           (lyskom-prefetch-texttree text-no))
 			 (lyskom-follow-comments text-stat
 						 conf-stat mark-as-read
 						 priority build-review-tree)))

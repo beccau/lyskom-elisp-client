@@ -1763,6 +1763,8 @@ the with-output-to-temp-buffer command is issued to make them both apear."
                (kom-deferred-printing nil))
            (save-selected-window
              (lyskom-display-buffer buf)
+             (unless kom-review-uses-cache
+               (cache-del-text-stat (text->text-no text)))
              (save-excursion (set-buffer buf)
                              (erase-buffer)
                              (lyskom-view-text (text->text-no text))
