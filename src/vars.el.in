@@ -1105,6 +1105,9 @@ Users are encouraged to use their best sense of humor."
     kom-add-faq
     kom-del-faq
     kom-review-faq
+
+    kom-add-footnote
+    kom-sub-footnote
     ))
 
 ;;; ================================================================
