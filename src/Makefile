@@ -98,7 +98,6 @@ SOURCES	 = 	komtypes.el \
 		view-text.el \
 		async.el \
 		mship-edit.el \
-		prioritize.el \
 		flags.el \
 		messages.el \
 		ansaphone.el \

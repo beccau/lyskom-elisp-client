@@ -794,18 +794,22 @@ be called from a callback."
                                             lyskom-pers-no 
                                             (conf-stat->conf-no whereto)
                                             t 0)))
-                    (read-list-delete-read-info (conf-stat->conf-no whereto) lyskom-to-do-list)
+                    (read-list-delete-read-info 
+                     (conf-stat->conf-no whereto) lyskom-to-do-list)
+                    (if (lyskom-try-get-membership (conf-stat->conf-no whereto) t)
+                        (lyskom-replace-membership mship)
+                      (lyskom-add-membership mship whereto t))
+                    (unless (membership->position mship)
+                      (set-membership->position mship position))
+
                     (if (< (membership->priority mship) lyskom-session-priority)
-                        (lyskom-format-insert-before-prompt
-                         'member-in-conf-with-low-priority
-                         whereto)
-                      (unless (membership->position mship)
-                        (set-membership->position mship position))
-                      (if (lyskom-try-get-membership (conf-stat->conf-no whereto) t)
-                          (progn (lyskom-replace-membership mship)
-                                 (lyskom-fetch-start-of-map whereto mship))
-                        (lyskom-add-membership mship whereto t))))
-                  (lp--update-buffer (conf-stat->conf-no whereto)))
+                        (progn (lyskom-format-insert-before-prompt
+                                'member-in-conf-with-low-priority
+                                whereto)
+                               (when (= (conf-stat->conf-no whereto) 
+                                        lyskom-current-conf)
+                                 (lyskom-leave-current-conf)))
+                      (lyskom-fetch-start-of-map whereto mship))))
                 (lyskom-insert-string 'done))))))))
     became-member))
 
@@ -922,9 +926,9 @@ See `kom-unsubscribe-makes-passive'."
                (lyskom-leave-current-conf))
 	     (read-list-delete-read-info (conf-stat->conf-no conf)
 					 lyskom-to-do-list))))))
-	   
 
-	 
+
+
 
 ;;; ================================================================
 ;;;                 Skapa m|te - Create a conference

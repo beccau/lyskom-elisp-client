@@ -2892,16 +2892,6 @@ preferred name of the month."
   "Keymap used in lyskom-prioritize-mode."
   local)
 
-(def-kom-var lyskom-prioritize-header-lines nil
-  "Number of lines in the header of the prioritization buffer."
-  local
-  language-force)
-
-(def-kom-var lyskom-prioritize-header nil
-  "Header for the reprioritization buffer."
-  inherited
-  language-force)
-
 (def-kom-var kom-ansaphone-default-reply nil
   "**Default message to send when automatic replies are on.
 

@@ -256,7 +256,8 @@ RLIST is a list of read-info."
 				      (car (cdr rlist))))
 	    conf-no)
 	(setcdr rlist (cdr (cdr rlist)))
-      (setq rlist (cdr rlist)))))
+      (setq rlist (cdr rlist))))
+  (lp--maybe-update-unreads conf-no))
  
 (defun read-list-rotate (read-list)
   "Put the first element of READ-LIST last in the same list. The second
