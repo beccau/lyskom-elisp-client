@@ -82,6 +82,7 @@ Note that this function must not be called asynchronously."
 	     (if (and text-stat
 		      text)
 		 (progn
+                   (run-hooks 'lyskom-view-text-hook)
 		   (setq start (point-max))
 		   (lyskom-format-insert "%#1n " 
 					 text-stat)

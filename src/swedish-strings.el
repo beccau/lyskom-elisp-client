@@ -112,6 +112,8 @@ Annat se \\[describe-mode] ---")
 (defvar lyskom-swascii-header-subject nil
   "The swascii version of lyskom-header-subject.")
 
+(defconst lyskom-missing-strings '())
+
 (defconst lyskom-strings 
   '(
     ; From vars.el: 
@@ -1157,6 +1159,8 @@ Uppkopplad sedan %#8s%#9s")
   "Regexp matching beginning of a text in lyskom buffer.
 Cf. paragraph-start.")
 
+
+(defconst lyskom-missing-bindings '(lyskom-previous-prefix))
 
 (if lyskom-mode-map
     nil

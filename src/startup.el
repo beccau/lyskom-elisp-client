@@ -42,6 +42,7 @@
 ;;;                         Start kom.
 
 
+;;;###autoload
 (defun lyskom (&optional host username password)
   "Start a LysKOM session.
 Optional arguments: HOST, USERNAME and PASSWORD.
@@ -668,6 +669,7 @@ to see, set of call."
     (make-local-variable 'lyskom-who-info-buffer)
     (make-local-variable 'lyskom-who-info-buffer-is-on)
     (make-local-variable 'lyskom-who-info-cache)
+    (make-local-variable 'lyskom-collate-table)
     (make-local-variable 'mode-line-conf-name)
     (setq lyskom-proc proc)
     (setq lyskom-pers-no pers-no)
@@ -680,6 +682,7 @@ to see, set of call."
     (setq lyskom-server-name server-name)
     (setq lyskom-do-when-done (cons kom-do-when-done kom-do-when-done))
     (setq lyskom-output-queues (make-vector 10 nil))
+    (setq lyskom-collate-table lyskom-default-collate-table)
     (let ((i 0))
       (while (< i 10)
 	(aset lyskom-output-queues i (lyskom-queue-create))
