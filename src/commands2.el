@@ -3386,7 +3386,8 @@ are advisory; clients may ignore them."
          (blocking-do 'set-membership-type
                       lyskom-pers-no
                       (uconf-stat->conf-no uconf-stat)
-                      (membership->type mship)))))))
+                      (membership->type mship)))
+        (lp--update-buffer (uconf-stat->conf-no uconf-stat))))))
 
 
 

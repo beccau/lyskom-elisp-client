@@ -567,6 +567,7 @@ See `kom-membership-default-priority' and
                            (conf-stat->conf-no whereto)
                            (membership->type mship))
               (lyskom-format-insert 'activate-mship-done whereto)
+              (lp--update-buffer (membership->conf-no mship))
               (lyskom-fetch-start-of-map whereto mship))
 
           ((and mship (not (membership-type->invitation
@@ -946,7 +947,8 @@ See `kom-unsubscribe-makes-passive'."
              (when (= (conf-stat->conf-no conf) lyskom-current-conf)
                (lyskom-leave-current-conf))
 	     (read-list-delete-read-info (conf-stat->conf-no conf)
-					 lyskom-to-do-list)))
+					 lyskom-to-do-list)
+             (lp--update-buffer (conf-stat->conf-no conf))))
 	  (t
            (when self
              (lyskom-prefetch-cancel-prefetch-map (conf-stat->conf-no conf)))
