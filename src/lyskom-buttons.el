@@ -247,7 +247,8 @@ If there is no active area, then do something else."
   "Do a keyboard menu selection."
   (let ((prompt nil)
         (maxlen 0)
-        (e entries))
+        (e entries)
+        (completion-ignore-case t))
     (while e
       (if (> (length (car (car e))) maxlen)
           (setq maxlen (length (car (car e)))))

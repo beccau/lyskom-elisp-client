@@ -332,7 +332,6 @@ This is used when executing the kom-display-who-buffer command."
   "*Non-nil means read comments and footnotes to a text before other texts."
   server)
 
-
 (def-kom-var kom-continuous-scrolling t
   "*Non-nil means scroll LysKOM window as text is inserted. The last viewed
 position (generally the most recent prompt) will always be visible."
@@ -425,6 +424,11 @@ persons who are not logged in. Values other than t or nil are reserved
 for future use."
   server)
 
+
+(def-kom-var kom-unsubscribe-makes-passive t
+  "*If non-nil subtracting oneself from a conference makes the membership
+passive. A second leave will actually remove the membership."
+  server)
 
 (def-kom-var kom-membership-default-priority 100
   "*Default priority when joining a new conference.
