@@ -9,9 +9,9 @@
 # B -- BYTEC.xx {r lyskom.elc sharad
 # udir -- lyskom.elc {r obel18 versionen av klienten med r{tt skyddskod.
 # D -- DOC.xx {r klientdocumentationen sharad.
-# ddir -- elisp-client-*.txt {r klientdocumentationen.
+# ddir -- elisp-client.txt {r klientdocumentationen.
 # I -- IDOC.xx {r klientdocumentationen sharad.
-# idir -- elisp-client-*.txt {r klientdocumentationen.
+# idir -- elisp-client {r klientdocumentationen info-format.
 #
 # $Id$
 # Copyright (C) 1991  Lysator Academic Computer Association.
@@ -135,12 +135,12 @@ do
 	fi
 	if [ X$doc != X ] 
 	then
-		file=elisp-client-*.txt;
+		file=elisp-client.txt;
 		uuencode $file ${doc}$file | Mail -s $file $1;
 	fi
 	if [ X$idoc != X ] 
 	then
-		file=elisp-client-*;
+		file=elisp-client;
 		uuencode $file ${idoc}$file | Mail -s $file $1;
 	fi
 done < $maillist
