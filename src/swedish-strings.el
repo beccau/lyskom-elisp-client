@@ -433,7 +433,6 @@ upptagna. Logga ut och kom tillbaks senare om du väntar nu.
     (has-entered-r . "Nu har %#1s gått in i LysKOM.\n")
     (has-left . "Nu har %#1s gått ur LysKOM.")
     (has-left-r . "Nu har %#1s gått ur LysKOM.\n")
-    (broadcast-from . "Allmänt meddelande från %#1s:\n\n%#2s\n")
     (unknown . "okänd")
 
     (message-broadcast . "Allmänt meddelande från %#1s (%#3s):\n\n%#2s\n")
