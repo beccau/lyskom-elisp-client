@@ -2912,6 +2912,6 @@ Tryck på enter för att fortsätta.
   (let ((visible-bell t))
     (ding))
   (let ((visible-bell nil))
-    (ding)))
+    (ding))
   (read-from-minibuffer 
    (lyskom-format "%#1@Tryck return eller enter för att gå vidare: " '(face kom-warning-face))))
