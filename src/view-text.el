@@ -1054,7 +1054,12 @@ Args: TEXT-STAT of the text being read."
       (setq author (lyskom-get-string 'email-name-prefix))
       (when mx-author (setq author (concat author (aux-item->data mx-author))))
       (when (and mx-from mx-author) (setq author (concat author " ")))
-      (when mx-from (setq author (concat author "<" (aux-item->data mx-from) ">")))
+      (when mx-from
+        (setq author (concat author
+                      (lyskom-format 
+                       "<%[%#1@%#2s%]>"
+                       (lyskom-default-button 'email (aux-item->data mx-from))
+                       (aux-item->data mx-from)))))
       (setq author (concat (lyskom-get-string 'email-name-suffix) author))
       )
     author))

@@ -669,6 +669,10 @@ A number means wrap articles shorter than the number (in bytes)."
 ;;;
 
 
+(defvar lyskom-transforming-external-text nil
+  "Dynamically bound to non-nil when transforming text in which text,
+conference and person buttons are not expected.")
+
 (def-kom-var lyskom-url-protocol-regexp
   "\\(file\\|ftp\\|gopher\\|http\\|https\\|news\\|wais\\|mailto\\|telnet\\):"
   "Regexp to match the protocol part of a URL.")
@@ -748,7 +752,7 @@ to some URL viewers."
 			    lyskom-view-url-w3)
                            ("windows"
                             ".*"
-                            "Windows web brower"
+                            "web brower"
                             lyskom-view-url-windows)
 			   ("netscape"
 			    ".*"

@@ -1358,6 +1358,10 @@ You must become an active member of the conference to enter it.\n")
     (passive-mt-type . "passive")
     (secret-mt-type . "secret")
 
+    (Invitation-mt-type . "Invited")
+    (Passive-mt-type . "Passive")
+    (Secret-mt-type . "Secret")
+
     (not-author-try-anyway-p . "You are not the author of the text. Try anyway? ")
     (what-no-comments-no . "Which text do you want to prevent comments to: ")
     (adding-no-comments . "Preventing commens to text %#1n...")
