@@ -47,6 +47,16 @@
   "When we have read all options this is turned non-nil."
   local)
 
+(def-kom-command kom-save-options ()
+  "Save options that have been set somewhere."
+  (interactive)
+  (lyskom-save-options (or lyskom-buffer 
+                           (current-buffer))
+                       (lyskom-get-string 'saving-settings)
+                       (lyskom-get-string 'saving-settings-done)
+                       (lyskom-get-string 'could-not-save-options)))
+
+
 ;;;============================================================
 ;;;  lyskom-save-options
 ;;;
