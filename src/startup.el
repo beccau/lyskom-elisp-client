@@ -608,7 +608,7 @@ shown to other users."
                          (lyskom-set-language kom-default-language 'global)
                          (lyskom-maybe-setq-default kom-default-language kom-default-language)
                          (setq-default lyskom-language kom-default-language))
-                       (lyskom-format-insert 
+                       (lyskom-format-insert-before-prompt
                         'language-set-to
                         (lyskom-language-name kom-default-language))))
                    (setq lyskom-have-one-login t)))
