@@ -140,7 +140,7 @@ See lyskom-read-conf for a description of the parameters."
   (let ((conf-z-info (lyskom-read-conf prompt type empty initial mustmatch)))
     (cond ((null conf-z-info) "")
           ((stringp conf-z-info) conf-z-info)
-	  ((lyskom-conf-stat-p conf-z-info) (conf-stat->name conf-z-info))n
+	  ((lyskom-conf-stat-p conf-z-info) (conf-stat->name conf-z-info))
 	  (t (conf-z-info->name conf-z-info)))))
 
 (defun lyskom-read-conf (prompt type &optional empty initial mustmatch)
