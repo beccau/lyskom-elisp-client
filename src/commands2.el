@@ -625,8 +625,7 @@ Runs `kom-send-message-setup-hook' when entering the minibuffer.
 
 See `kom-default-message-recipient'."
   (interactive)
-  (let* ((tmp nil)
-         (target (or who
+  (let* ((target (or who
                      (lyskom-read-conf-no
                       `(who-to-send-message-to ,(lyskom-get-string 'nobody))
                       (if kom-permissive-completion '(all) '(login conf))
