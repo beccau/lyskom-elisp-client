@@ -85,6 +85,12 @@ The value is actually the element of LIST whose cdr is KEY."
   list)
 
 
+(defun filter-list (test list)
+  (cond ((null list) '())
+	((apply test (car list) nil)
+	 (cons (car list) (filter-list test (cdr list))))
+	(t (filter-list test (cdr list)))))
+
 ;;;============================================================
 ;;;
 ;;; Utility functions.

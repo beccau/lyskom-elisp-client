@@ -370,6 +370,10 @@ Read all about it at http://www.lysator.liu.se/history/")
 
     (matching-regexp . "Conferences/users matching `%#1s'\n")
 
+    (who-is-active-all . "Showing all sessions.\n")
+    (who-is-active-last-minnutes . "Showing all sessions active tha last %#1d minutes.\n")
+    (showing-invisibles . "Showing invisible sessions.\n")
+
     ; From commands2.el:
 
     (your-memberships . "Your LysKOM conference memberships:\n")

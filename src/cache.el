@@ -218,6 +218,28 @@ otherwise return nil"
 
 
 ;;; ================================================================
+;;;                 Static-session-info cache
+
+
+(defun cache-get-static-session-info (session)
+  "Get static-session-info for session SESSION, or nil if nothing is cached."
+  (let ((tx (cache-assoc session lyskom-static-session-info-cache)))
+    (cond
+     ((static-session-info-p tx) tx))))
+
+  
+(defun cache-add-static-session-info (session info)
+  "Insert INFO in the cache."
+  (cache-add session info 'lyskom-static-session-info-cache))
+
+
+(defun cache-del-static-session-info (session)
+  "Delete a text from the cache. Args: SESSION."
+  (cache-del session 'lyskom-static-session-info-cache))
+
+
+
+;;; ================================================================
 ;;;                         who-info cache
 
 

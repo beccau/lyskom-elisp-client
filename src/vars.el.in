@@ -141,6 +141,12 @@ and what he is doing.
 
 This variable is stored in the LysKOM server.")
 
+(defvar kom-idle-hide 30
+  "*The number of minutes of idle-time before a user is excluded from the list
+of users. This can be overridden by a prefix argument to `kom-who-is-on'.
+
+This variable is not stored in the LysKOM server.")
+
 (defvar kom-show-footnotes-immediately t
   "*Non-nil means show footnotes immediately following the text.
 
@@ -834,6 +840,9 @@ This variable is not saved in the LysKOM server.")
 
 (defvar lyskom-who-info-cache nil
   "Cache of who info.")
+
+(defvar lyskom-static-session-info-cache nil
+  "Cache of session.")
 
 (defvar lyskom-conf-cache nil
   "Cache of conference statuses.")
