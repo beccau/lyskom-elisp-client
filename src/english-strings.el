@@ -2337,8 +2337,9 @@ environment to one that uses \"%#2s\" to encode text.
       '((skip-text . "Skip")
         (dontshow . "Don't show")
         (read . "Exclude from filter")
-        (skip-tree . "Skip comments")))
-                               
+        (skip-tree . "Skip comments")
+	(obliterate . "Obliterate")))
+
 (defconst lyskom-keybindings-missing nil)
 
 (defvar lyskom-en-mode-map nil)

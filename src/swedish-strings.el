@@ -2371,8 +2371,8 @@ teckenkodning.
       '((skip-text . "Hoppa över")
         (dontshow . "Visa inte")
         (read . "Undanta från filtrering")
-        (skip-tree . "Hoppa över kommentarer")))
-                               
+        (skip-tree . "Hoppa över kommentarer")
+	(obliterate . "Utplåna")))
 
 (defconst lyskom-keybindings-missing nil)
 
