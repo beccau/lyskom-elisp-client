@@ -2249,14 +2249,13 @@ in lyskom-messages."
 	      (make-extent (point) (point-max))
 	      (make-glyph
 	       (make-image-instance (vector imagetype :data imagedata))))
-	     (if (not (and (fboundp 'display-images-p) ; GNU Emacs
-			   (fboundp 'put-image) 
-			   (fboundp 'create-image)
-			   (display-images-p)
-			   (put-image (create-image imagedata imagetype t) 
-				      (point-max))))
-		 (setq msg (lyskom-get-string 'image-no-show))))
-		; Errors just marks it as a no show
+	     ; GNU Emacs
+	     (unless (and (lyskom-display-images-p)
+			  (lyskom-put-image 
+			   (lyskom-create-image imagedata imagetype t) 
+			   (point-max)))
+	       (setq msg (lyskom-get-string 'image-no-show))))
+	       ; Errors just marks it as a no show
 	  (error (setq msg (lyskom-get-string 'image-no-show)))) 
 	(lyskom-signal-reformatted-text 'reformat-image)
 	msg)))

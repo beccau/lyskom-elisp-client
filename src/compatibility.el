@@ -345,6 +345,13 @@ See `walk-windows' for the meaning of MINIBUF and FRAME."
     windows))
 
 
+; ==================================================================
+; Image display
+
+(lyskom-function-alias display-images-p () nil)
+(lyskom-function-alias put-image (what where) nil)
+(lyskom-function-alias create-image (file-or-data) nil)
+
 ;;; ================================================================
 ;;; Color stuff
 
