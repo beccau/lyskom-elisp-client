@@ -1044,7 +1044,7 @@ BCCREP is a list of all recipient that are going to be bcc-recipients."
 		 (not (and (= (length data) 2)
 			   (or (= lyskom-pers-no (conf-stat->conf-no
 						  (car data)))
-			       (= lyskom-pers-no (conf-stat->conf-no
+x			       (= lyskom-pers-no (conf-stat->conf-no
 						  (car (cdr data))))))))
 	    (let ((new-data nil))
 	      (while data
@@ -1085,7 +1085,7 @@ BCCREP is a list of all recipient that are going to be bcc-recipients."
 	    (setq data (cdr data)))
 	  ;; Add the user to the list of recipients if he isn't a member in
 	  ;; any of the recipients.
-	  (if (not member)
+	  (when (not member)
 	      (setq recver (append recver
 				   (list (cons 'recpt lyskom-pers-no)))))
 	  (lyskom-edit-text lyskom-proc 

@@ -371,6 +371,22 @@ The text to add is passed in TEXT-NO"
                       (mapcar (lambda (aux)
                                 (string-to-int (aux-item->data aux)))
                               (lyskom-get-aux-item aux-list 14)))))
+
+    ;; Filter out FAQs that don't exist
+    (let ((collector (make-collector)))
+      (lyskom-traverse faq faq-list
+        (initiate-get-text-stat 'background 
+                                (lambda (text-stat faq conf-no collector)
+                                  (if text-stat
+                                      (collector-push faq collector)
+                                    (lyskom-register-read-faq conf-no faq)))
+                                faq
+                                faq
+                                conf-no
+                                collector))
+      (lyskom-wait-queue 'background)
+      (setq faq-list (nreverse (collector->value collector))))
+
     (when faq-list
       (when kom-auto-list-faqs
         (lyskom-format-insert 'there-are-faqs (length faq-list) conf-no)
