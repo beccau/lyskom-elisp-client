@@ -251,3 +251,7 @@
 ;;;;Återse senaste			   Återse träd
 ;;;;Återse urinlägget		   Återstarta kom
 ;;;;Övergå till administratörsmod
+
+(provide 'lyskom-menus)
+
+;;; menus.el ends here

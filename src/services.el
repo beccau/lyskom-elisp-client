@@ -914,3 +914,8 @@ or get-text-stat."
 	    (signal 'quit nil)))
       (setq lyskom-quit-flag nil)
       lyskom-blocking-return)))
+
+
+(provide 'lyskom-services)
+
+;;; services.el ends here

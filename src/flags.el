@@ -292,7 +292,7 @@ If successful then set the buffer not-modified. Else print a warning."
 	  (setq lyskom-other-clients-user-areas)
 	  (if (zerop (pers-stat->user-area pers-stat))
 	      (progn
-		(lyskom-tell-phrases-validate)
+		;; (lyskom-tell-phrases-validate)
 		(setq lyskom-options-done t))
 	    (lyskom-read-options-eval 
 	     (blocking-do 'get-text

@@ -147,5 +147,8 @@ on the value of PLACE. If PLACE is nil, 'after is assumed."
 
 
     
-                             
 (lyskom-add-personal-message-handler 'lyskom-info-request-handler 'before)
+
+(provide 'lyskom-messages)
+
+;;; messages.el ends here

@@ -644,3 +644,8 @@ The element last pushed is first in the list."
 (defun collector-push (value collector)
   "Push VALUE onto the front of COLLECTOR's value"
   (setcdr collector (cons value (cdr collector))))
+
+
+(provide 'lyskom-clienttypes)
+
+;;; clienttypes.el ends here

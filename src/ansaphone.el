@@ -32,6 +32,15 @@
 ;;;; It must be loaded after messages.el
 ;;;;
 
+(eval-when-compile
+  (require 'lyskom-vars "vars")
+  (require 'lyskom-macros "macros")
+  (require 'lyskom-command "command")
+  (require 'lyskom-language "language")
+  (require 'lyskom-messages "messages")
+  (require 'lyskom-services "services"))
+
+
 (setq lyskom-clientversion-long 
       (concat lyskom-clientversion-long
 	      "$Id$\n"))
@@ -215,3 +224,6 @@ kom-ansaphone-default-reply and kom-ansaphone-replies."
                                      t)
 
 
+(provide 'lyskom-ansaphone)
+
+;;; ansaphone.el ends here
