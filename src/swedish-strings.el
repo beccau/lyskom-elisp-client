@@ -2930,7 +2930,10 @@ Nuvarande rättigheter för %#1P (%#1p):
   (define-key lyskom-sv-mode-map (kbd "<DEL>") 'scroll-down)
   (define-key lyskom-sv-mode-map (kbd "<delete>") 'scroll-down)
   (define-key lyskom-sv-mode-map (kbd "<BS>") 'scroll-down)
-)
+
+  (define-key lyskom-sv-mode-map (kbd "<") 'beginning-of-buffer)
+  (define-key lyskom-sv-mode-map (kbd ">") 'end-of-buffer)
+  )
 
 
 ;;; ================================================================

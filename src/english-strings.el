@@ -2824,6 +2824,9 @@ Change privileges for %#1P (%#1p)...")
   (define-key lyskom-en-mode-map (kbd "<DEL>") 'scroll-down)
   (define-key lyskom-en-mode-map (kbd "<delete>") 'scroll-down)
   (define-key lyskom-en-mode-map (kbd "<BS>") 'scroll-down)
+
+  (define-key lyskom-en-mode-map (kbd "<") 'beginning-of-buffer)
+  (define-key lyskom-en-mode-map (kbd ">") 'end-of-buffer)
   )
 
 
