@@ -1505,7 +1505,8 @@ in lyskom-messages."
 
 (defsubst lyskom-fill-message-colon-line ()
   "Return non-nil if the current line starts with a colon-like thing."
-  (looking-at "\\S-+\\s-*:"))
+  (save-match-data
+    (looking-at "\\S-+\\s-*:")))
 
 
 
