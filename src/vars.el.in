@@ -492,6 +492,11 @@ different packets.")
 (defvar lyskom-session-no 0
   "Session number in the server for this connection")
 
+(defvar lyskom-session-priority 0
+  "*This sessions priority.
+Only texts in conferences with a priority equal to or higher than this
+will be shown.")
+
 (defvar lyskom-proc nil
   "The process (network connection) that is associated with this buffer.")
 

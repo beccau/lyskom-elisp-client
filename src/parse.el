@@ -715,15 +715,14 @@ i.e creates the buffer, sets all markers and pointers."
    (set-buffer buffer)
    (let* ((kom-queue (cdr (assoc ref-no lyskom-pending-calls)))
 	  (call-info (lyskom-locate-ref-no kom-queue ref-no)))
-     (if (null call-info)
-	 nil ; This call has probably been cancelled
-       (set-buffer lyskom-unparsed-buffer)
-       (apply-parser call-info)
-       (set-buffer buffer)
-       (lyskom-decrease-pending-calls)
-       (setq lyskom-pending-calls
-	     (lyskom-assoc-dremove ref-no lyskom-pending-calls))
-       (lyskom-check-call kom-queue)))))
+     (set-buffer lyskom-unparsed-buffer)
+     (if call-info
+	 (apply-parser call-info))
+     (set-buffer buffer)
+     (lyskom-decrease-pending-calls)
+     (setq lyskom-pending-calls
+	   (lyskom-assoc-dremove ref-no lyskom-pending-calls))
+     (lyskom-check-call kom-queue))))
 
 
 (defun lyskom-locate-ref-no (kom-queue ref-no)

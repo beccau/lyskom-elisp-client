@@ -453,7 +453,8 @@ Entry to this mode runs lyskom-edit-mode-hook."
 	  (if (or (eq (car headers) 'comm-to)
 		  (eq (car headers) 'footn-to))
 	      (setq no (car (cdr headers))
-		    headers nil)))
+		    headers nil)
+	    (setq headers (cdr (cdr headers)))))
 	(cond
 	 (no
 	  (goto-char p)

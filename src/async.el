@@ -457,6 +457,8 @@ In that case, just discard this call."
     ;; Update the read-lists.
 
     (if (and (lyskom-conf-fetched-p (conf-stat->conf-no recipient))
+	     (lyskom-visible-membership
+	      (lyskom-member-p (conf-stat->conf-no recipient)))
 	     (not (read-list-enter-text text-no recipient lyskom-to-do-list)))
 	;; If we have already read all texts in the conference...
 	(let ((info (lyskom-create-read-info

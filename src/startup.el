@@ -242,7 +242,7 @@ This is called at login and after prioritize and set-unread."
 (defun lyskom-set-membership (membership)
   "Sets lyskom-membership to a new value.
 Args: MEMBERSHIP."
-  (setq lyskom-membership (sort (lyskom-array-to-list membership)
+  (setq lyskom-membership (sort (listify-vector membership)
 				'lyskom-membership-<))
   (setq lyskom-membership-is-read t))
 
@@ -527,6 +527,7 @@ to see, set of call."
     (make-local-variable 'lyskom-server-info)
     (make-local-variable 'lyskom-server-name)
     (make-local-variable 'lyskom-session-no)
+    (make-local-variable 'lyskom-session-priority)
     (make-local-variable 'lyskom-text-cache)
     (make-local-variable 'lyskom-text-mass-cache)
     (make-local-variable 'lyskom-to-be-printed-before-prompt)

@@ -396,6 +396,8 @@ Returns t if it was possible, otherwise nil."
   "Adds MEMBERSHIP to the sorted list of memberships.
 Args: MEMBERSHIP CONF-STAT THENDO DATA
 Also adds to lyskom-to-do-list."
+  ;;; +++ What should this do if the priority is lower than
+  ;;; kom-session-priority?
   (if membership
       (progn
 	(setq lyskom-membership (sort (cons membership lyskom-membership)
@@ -408,7 +410,7 @@ Also adds to lyskom-to-do-list."
 		    (conf-stat->no-of-texts conf-stat))))
 	  (if map
 	      (let ((texts (skip-first-zeros
-			    (sort (append (map->text-nos map) nil)
+			    (sort (listify-vector (map->text-nos map))
 				  '<))))
 		(if texts
 		    (read-list-enter-read-info

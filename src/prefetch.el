@@ -507,7 +507,7 @@ Put the requests on QUEUE."
 (defun lyskom-prefetch-membership-handler (membership pers-no queue)
   "Handle the return of the membership prefetch call."
   (lyskom-stop-prefetch)
-  (let ((list (lyskom-array-to-list membership)))
+  (let ((list (listify-vector membership)))
     (lyskom-add-membership-to-membership membership)
     (while list
       (lyskom-prefetch-map (membership->conf-no (car list))
@@ -541,7 +541,8 @@ Put the requests on QUEUE."
 Maps are `cached' in lyskom-to-do-list."
   (lyskom-stop-prefetch)
   (if map
-      (let ((list (lyskom-array-to-list (map->text-nos map))))
+      (let ((list (listify-vector (map->text-nos map))))
+	;; +++ Check kom-session-priority
 	(if list
 	    (lyskom-prefetch-map-using-conf-stat 
 	     conf-stat (+ first-local lyskom-fetch-map-nos)

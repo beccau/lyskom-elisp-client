@@ -521,6 +521,7 @@ M\344rk kuvertet \"LysKOM buggrapport f\366r elispklienten\".\n\n")
     (who-to-throw-out . "Vilken session vill du kasta ut? ")
     (throwing-out . "Kastar nu ut session %#1d... ")
     (postpone-prompt . "Hur lite vill du l\344sa nu? ")
+    (set-session-priority . "S\344tt l\344sniv\345:")
 
     ; From review.el:
     (latest-n . "senaste %#1d")
@@ -864,6 +865,7 @@ Text:
     (kom-list-news              "Lista nyheter")
     (kom-membership		"Lista medlemsskap")
     (kom-postpone		"Uppskjuta l\344sning")
+    (kom-set-session-priority	"S\344tt l\344sniv\345")
     (kom-prioritize		"Prioritera m\366ten")
     (kom-status-person		"Status (f\366r) person")
     (kom-status-conf		"Status (f\366r) m\366te")

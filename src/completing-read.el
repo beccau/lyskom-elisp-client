@@ -151,11 +151,6 @@ Logins is a list of conf-nos (only significant when PREDICATE is logins)."
 	   (memq (conf-stat->conf-no cs) logins))))
 
 
-;; +++ Where should this be put?
-(defsubst listify-vector (vector)
-  "Turn VECTOR into a list"
-  (append vector nil))
-
 (defun lyskom-read-conf-name-internal (string predicate all)
   "The \"try-completion\" for the lyskom-read name.
 STRING is the string to be matched.

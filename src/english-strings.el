@@ -497,6 +497,7 @@ Mark the envelope with \"LysKOM bug report\"\n\n")
     (who-to-throw-out . "Which session do you want to kill: ")
     (throwing-out . "Killing session %#1d... ")
     (postpone-prompt . "How much do you want to read now: ")
+    (set-session-priority . "Set reading level:")
 
     ; From review.el:
     (latest-n . "last %#1d")
@@ -828,6 +829,7 @@ Text:
     (kom-list-news              "List news")
     (kom-membership             "List subscriptions")
     (kom-postpone               "Postpone reading")
+    (kom-set-session-priority	"Set reading level")
     (kom-prioritize             "Prioritize conferences")
     (kom-status-person          "Status (of) user")
     (kom-status-conf            "Status (of) conference")
