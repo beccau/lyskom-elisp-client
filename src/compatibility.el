@@ -295,6 +295,13 @@ With optional argument N, returns Nth-to-last link (default 1)."
     (while (consp (cdr x)) (setq x (cdr x)))
     x))
 
+;;; ================================================================
+;;; Faces
+
+(lyskom-provide-function reset-face (face &optional locale tag-set exact-p)
+  )
+
+
 ;;; ======================================================================
 ;;; Event stuff
 
