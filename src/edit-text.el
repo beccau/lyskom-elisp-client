@@ -420,7 +420,9 @@ Entry to this mode runs lyskom-edit-mode-hook."
                       (eq lyskom-pers-no 698))
                  (setq text "Ärende, IDI!")))
            (save-excursion (insert text)))
-       (error nil)))))
+       (error nil)))
+    (lyskom-unknown-header
+     (lyskom-message (lyskom-get-string (car (cdr err)))))))
 
 
 (defun lyskom-send-transform-text (message)
@@ -639,7 +641,7 @@ easy to use the result in a call to `lyskom-create-misc-list'."
 				      nil)
 	    (setcar result (lyskom-edit-extract-subject)))
 	   (t
-	    (signal 'lyskom-unknown-header (list unknown-header (point))))))
+	    (signal 'lyskom-unknown-header (list 'unknown-header (point))))))
 	(forward-line 1)))
     result))
 
