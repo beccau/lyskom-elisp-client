@@ -64,6 +64,7 @@ SOURCES	 = 	$(LANGUAGE-EL) \
 		clienttypes.el \
 		deferred-insert.el \
 		utilities.el \
+		completing-read.el \
 		command.el \
 		buffers.el \
 		aux-items.el \
@@ -85,7 +86,6 @@ SOURCES	 = 	$(LANGUAGE-EL) \
 		lyskom-buttons.el \
 		view-text.el \
 		async.el \
-		completing-read.el \
 		mship-edit.el \
 		prioritize.el \
 		flags.el \

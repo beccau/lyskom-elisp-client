@@ -285,6 +285,7 @@ if 'lyskom-menu is not found."
            (lyskom-set-language-keymaps language)
            (lyskom-update-menus)
            (lyskom-update-prompt t)
+           (lyskom-update-command-completion)
            t)))
 
 			      

@@ -80,6 +80,7 @@
     [kom-page-before-command]
     [kom-deferred-printing]
     [kom-max-buffer-size]
+    [kom-trim-buffer-minimum]
     [kom-bury-buffers]
     [kom-keep-alive-interval]
     "\n"
@@ -240,7 +241,6 @@
     "\n"
     [kom-login-hook]
     [kom-do-when-done]
-    [kom-trim-buffer-minimum]
     ))
 
 ;;; ======================================================================

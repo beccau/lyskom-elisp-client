@@ -261,7 +261,8 @@ See lyskom-mode for details."
 	       (version-info->software-version lyskom-server-version-info))
 
               (when (lyskom-have-call 85)
-                (setq lyskom-collate-table (blocking-do 'get-collate-table)))
+                (setq lyskom-collate-table (blocking-do 'get-collate-table))
+                (lyskom-update-command-completion))
 	      (if (not (zerop (server-info->motd-of-lyskom
 			       lyskom-server-info)))
 		  (blocking-do-multiple ((text (get-text 

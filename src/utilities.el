@@ -347,7 +347,7 @@ is non-nil."
 (defun lyskom-unicase (s)
   "Smash case and diacritical marks of all chars in s." 
   (lyskom-save-excursion
-   (set-buffer lyskom-buffer)
+   (and lyskom-buffer (set-buffer lyskom-buffer))
    (let ((l (length s))
 	 (s2 (string-to-vector 
               (encode-coding-string s lyskom-server-coding-system))))
