@@ -50,15 +50,18 @@ cache it."
 (defun cache-construct-uconf-stat (conf)
   "If conf is non-nil, create an uconf-stat from conf and cache it.
 Return the new uconf-stat or nil"
-  (and conf
-       (cache-add-uconf-stat 
-	(lyskom-create-uconf-stat (conf-stat->conf-no conf)
-				  (conf-stat->name conf)
-				  (conf-stat->conf-type conf)
-				  (+
-				   (conf-stat->first-local-no conf)
-				   (conf-stat->no-of-texts conf))
-				  (conf-stat->garb-nice conf)))))
+  (let ((tmp nil))
+    (and conf
+         (cache-add-uconf-stat 
+          (setq tmp
+                (lyskom-create-uconf-stat (conf-stat->conf-no conf)
+                                          (conf-stat->name conf)
+                                          (conf-stat->conf-type conf)
+                                          (+
+                                           (conf-stat->first-local-no conf)
+                                           (conf-stat->no-of-texts conf))
+                                          (conf-stat->garb-nice conf)))))
+    tmp))
 
 (defun cache-add-uconf-stat (uconf-stat)
   "Insert a UCONF-STAT in the cache."

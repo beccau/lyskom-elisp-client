@@ -125,12 +125,17 @@ CONF-NO is a conf-no and CONF-NO-LIST is a conf-no-list."
 
 (defsubst uconf-stat->garb-nice (conf)
   "Get garb-nice from a conference."
-  (elt (cd conf) 4))
+  (elt (cdr conf) 4))
 
 
 ;;; Modifiers
-
 ;;; You shouldn't need modifiers
+
+;;; Predicate
+
+(defsubst lyskom-uconf-stat-p (object)
+  "Return t if OBJECT is a conf-stat."
+  (eq (car-safe object) 'UCONF-STAT))
 
 
 ;;; ================================================================
