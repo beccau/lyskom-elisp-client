@@ -100,7 +100,7 @@ lyskom.elc: lyskom.el
 lyskom.el: $(HEADER) $(SOURCES) 
 	cat $(HEADER) $(SOURCES) > lyskom.el
 
-install: all
+install: lyskom.elc
 	cp lyskom.el lyskom.elc $(LISPDIR)
 
 clean:

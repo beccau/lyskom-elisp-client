@@ -866,7 +866,7 @@ CC recipients."
 	(insert-at (point-min-marker))
 	(conf-stat (lyskom-read-conf-stat prompt '(all) nil "" t)))
     (lyskom-save-excursion
-     ;;(save-excursion
+     (save-excursion
      (set-buffer lyskom-buffer)
      ;; +++ The information about msg-of-day might be old. We should
      ;; make sure it is up-to-date.
@@ -892,7 +892,7 @@ CC recipients."
              (if what-to-do
                  (funcall what-to-do conf-stat insert-at edit-buffer)
                (lyskom-edit-insert-misc-conf conf-stat string
-                                             insert-at nil)))))))))
+                                             insert-at nil))))))))))
 
 
 
