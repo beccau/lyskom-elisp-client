@@ -3255,7 +3255,11 @@ prefix argument \(C-u -), list all sessions."
 
 (defun lyskom-return-username (who-info)
   "Takes the username from the WHO-INFO and returns it on a better format."
-  (let* ((username (who-info->username who-info))
+  (let* ((username (cond ((lyskom-static-session-info-p who-info)
+                          (static-session-info->username who-info))
+                         ((lyskom-session-info-p who-info)
+                          (session-info->username who-info))
+                         (t (who-info->username who-info))))
 	 (type (or 
 		(string-match "\\([^%@.]+\\)%\\(.+\\)@\\([^%@.]+\\)" username)
 		(string-match "\\([^%@.]+\\)@\\([^%@.]+\\)" username))))

@@ -385,6 +385,7 @@ the priority among links that match the same text is undefined."
     (kom-edit-insert-link (which-conf-to-link) (which-pers-to-link))
     (kom-status-conf (conf-for-status))
     (kom-status-session (session-for-status))
+    (kom-force-logout (who-to-throw-out))
     (kom-status-person (pers-for-status))
     (kom-set-garb-nice (conf-to-set-garb-nice-q))
     (kom-set-super-conf (conf-to-set-super-conf-q) (new-super-conf-q))
