@@ -415,10 +415,12 @@ Args: TEXT-STAT of the text being read."
 	(let* ((author (blocking-do 'get-conf-stat
 				    (text-stat->author text-stat)))
 	       (type (misc-info->type misc))
-	       (tyname (if (null author)
-			   (lyskom-format 'person-does-not-exist
-					  (text-stat->author text-stat))
-			 author)))
+	       (tyname (cond ((eq 0 (text-stat->author text-stat))
+                          (lyskom-get-string 'person-is-anonymous))
+                         ((null author)
+                          (lyskom-format 'person-does-not-exist
+                                         (text-stat->author text-stat)))
+                         (t author))))
 
 	  (cond
 	   ((eq type 'COMM-TO)

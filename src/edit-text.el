@@ -127,6 +127,8 @@ Does lyskom-end-of-command."
 			       "\\)")
 		       (point-max)
 		       'end)
+    (if (not (looking-at "\\s-*$"))
+        (goto-char (point-max)))
     (lyskom-message "%s" (lyskom-get-string 'press-C-c-C-c)))
   (set-buffer (process-buffer lyskom-proc))
   )
