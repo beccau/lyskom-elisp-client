@@ -723,6 +723,7 @@ Mark the envelope with \"LysKOM bug report\"\n\n")
 
     ; From review.el:
     (no-review-done . "You need to review something before you can review more.\n")
+    (not-reviewing . "You are currently not reviewing anything.\n")
     (review-how-many . "Review how many?")
     (review-how-many-more . "Review how many more?")
     (latest-n . "last %#1d")
