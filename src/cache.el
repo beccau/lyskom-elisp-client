@@ -481,8 +481,9 @@ CACHE is the name of the variable that points to the cache."
 ;;;         lyskom-tell-server (this is also a sort of cache)
 
 
-(defvar lyskom-what-i-am-doing nil
-  "What the client thinks the server thinks the user is doing.")
+(def-kom-var lyskom-what-i-am-doing nil
+  "What the client thinks the server thinks the user is doing."
+  local)
 
 
 (defun lyskom-tell-server (string)

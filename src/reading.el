@@ -84,7 +84,10 @@ replaceit with MEMBERSHIP into MEMBERSHIP-LIST."
 	  (progn
 	    (setcar list membership)
 	    (setq list nil))
-	(setq list (cdr list))))))
+	(setq list (cdr list)))))
+  (lyskom-run-hook-with-args 'lyskom-replace-membership-hook
+                             membership
+                             membership-list))
 
 (defun lyskom-remove-membership (conf-no membership-list)
   "Remove the membership for CONF-NO from MEMBERSHIP-LIST."
@@ -95,5 +98,7 @@ replaceit with MEMBERSHIP into MEMBERSHIP-LIST."
 	    (setcar list nil)
 	    (setq list nil))
 	(setq list (cdr list)))))
-  (setq lyskom-membership (delq nil lyskom-membership)))
+  (setq lyskom-membership (delq nil lyskom-membership))
+  (lyskom-run-hook-with-args 'lyskom-remove-membership-hook
+                             conf-no membership-list))
   
