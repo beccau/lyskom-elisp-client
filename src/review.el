@@ -86,7 +86,7 @@
   (lyskom-review-by-to 0))
 
 
-(def-kom-command kom-review-more (&optional count)
+(def-kom-command kom-review-more (count)
   "Review more articles using the same critera as the last review."
   (interactive "P")
   (if (not lyskom-have-review)
