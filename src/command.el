@@ -79,18 +79,19 @@
     `(defun ,cmd ,args
        ,doc
        ,(lyskom-fix-interactive-decl interactive-decl cmd)
-       (lyskom-start-of-command ',cmd)
-       (let ((,bufsym (current-buffer)))
-         (unwind-protect
-             (condition-case nil
-                 (progn ,@forms)
-               (quit (ding)
-                     (lyskom-insert-before-prompt
-                      (lyskom-get-string 'interrupted))))
-           (lyskom-save-excursion
-            (when (buffer-live-p ,bufsym)
-              (set-buffer ,bufsym))
-             (lyskom-end-of-command)))))))
+       (let ((lyskom-command-point (point)))
+         (lyskom-start-of-command ',cmd)
+         (let ((,bufsym (current-buffer)))
+           (unwind-protect
+               (condition-case nil
+                   (progn ,@forms)
+                 (quit (ding)
+                       (lyskom-insert-before-prompt
+                        (lyskom-get-string 'interrupted))))
+             (lyskom-save-excursion
+               (when (buffer-live-p ,bufsym)
+                 (set-buffer ,bufsym))
+               (lyskom-end-of-command))))))))
 
 ;;
 ;; def-kom-emacs-command works like def-kom-command, but the template 

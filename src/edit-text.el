@@ -1284,7 +1284,7 @@ WHAT-TO-DO is a function to call to do the insertion.
 RECPT-TYPE is the type of recipient to add."
   (let ((edit-buffer (current-buffer))
 	(insert-at (point-min-marker))
-	(conf-stat (lyskom-read-conf-stat prompt '(all) nil "" t)))
+	(conf-stat (lyskom-read-conf-stat prompt '(all) nil nil t)))
     (lyskom-save-excursion
      (save-excursion
      (set-buffer lyskom-buffer)

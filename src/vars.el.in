@@ -3628,6 +3628,10 @@ Most commands can't be interrupted by another command."
   "The command currently being executed."
   local)
 
+(def-kom-var lyskom-command-point nil
+  "The point where the most recent command was started."
+  local)
+
 (def-kom-var lyskom-current-function nil
   "Sometimes set to the current high-level function being executed."
   local)

@@ -395,7 +395,7 @@ This command accepts text number prefix arguments \(see
 	       (text-stat->author (blocking-do 'get-text-stat text-or-pers-no)))
 	     text-or-pers-no
              (lyskom-read-conf-no (lyskom-get-string 'pers-for-status)
-                                  '(pers) nil "" t)))
+                                  '(pers) nil nil t)))
         (kom-print-seconds-in-time-strings nil)
         conf-stat
         pers-stat)
@@ -610,7 +610,6 @@ See `kom-default-message-recipient'."
                       (if kom-permissive-completion
                           '(all)
                         '(login conf))
-                      ;; Initial string:
                       t
                       (cond
                        ((eq kom-default-message-recipient 'everybody) nil)
@@ -634,7 +633,7 @@ See `kom-default-message-recipient'."
                        (t 
                         (if lyskom-last-personal-message-sender
                             (cons lyskom-last-personal-message-sender 0)
-                          "")))
+                          nil)))
                       t))))
     (if (zerop target)
         (lyskom-format-insert 'message-use-alarm-instead

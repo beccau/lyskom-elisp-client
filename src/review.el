@@ -306,17 +306,7 @@ all review-related functions."
               (lyskom-format 'review-info
                              (lyskom-format 'info-to-conf info))
               '(all) 
-              t
-              ;; If person is not given we must give
-              ;; conf  -- Not anymore!
-              ;; (not (zerop by))
-              (if (or (null lyskom-current-conf)
-                      (zerop lyskom-current-conf))
-                  ""
-                (cons (conf-stat->name
-                         (blocking-do 'get-conf-stat
-                                      lyskom-current-conf)) 0))
-              t)))
+              t nil t)))
 
     (if (not (zerop to))
         (cache-del-conf-stat to))
@@ -394,18 +384,7 @@ texts, review the last N texts instead of the first (you can use
          (to (lyskom-read-conf-no 
               (lyskom-format 'unread-info
                              (lyskom-format 'info-to-conf info))
-              '(all) 
-              t
-              ;; If person is not given we must give
-              ;; conf  -- Not anymore!
-              ;; (not (zerop by))
-              (if (or (null lyskom-current-conf)
-                      (zerop lyskom-current-conf))
-                  ""
-                (cons (conf-stat->name
-                         (blocking-do 'get-conf-stat
-                                      lyskom-current-conf)) 0))
-              t)))
+              '(all) t nil t)))
 
     (if (not (zerop to))
         (cache-del-conf-stat to))

@@ -1508,7 +1508,7 @@ All key bindings:
                               (t 'which-name)))
                        (widget-get widget ':lyskom-predicate)
                        nil
-                       nil
+                       ""
                        t)))
   (widget-setup))
                
