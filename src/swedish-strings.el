@@ -158,6 +158,7 @@ kan skapa en ny:\n")
     (wrong-password-email . "* %#1t\n")
     (are-logged-in . "Du är nu inloggad. Vänta ett tag.\n")
     (you-have-motd . "\nDu har en lapp på dörren:\n\n")
+    (server-has-motd . "Servern har ett loginmeddelande:\n")
     (lyskom-motd-was-garbed . "\nLoginmeddelandet finns inte!
 Det meddelande som ska visas efter inloggning har försvunnit.
 Kontakta LysKOM-administratören.\n")
