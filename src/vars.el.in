@@ -730,7 +730,8 @@ part is optional. If it is not specified, port 80 is assumed.")
     ("kom.csd.uu.se" . "CSD-KOM")
     ("striterax.medio.mh.se" . "MedioKOM")
     ("kom.mds.mdh.se" . "MdS-KOM")
-    ("kom.stacken.kth.se" . "TokKOM"))
+    ("kom.stacken.kth.se" . "TokKOM")
+    ("com.helsinki.fi" . "HelKOM"))
   "*An alist mapping server names to shorter identification strings")
 
 (def-kom-var kom-ansaphone-on nil
