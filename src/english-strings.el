@@ -2661,7 +2661,7 @@ Change privileges for %#1P (%#1p)...")
   (define-key lyskom-en-mode-map (kbd "u") 'lyskom-en-unread-prefix)
 
   (define-key lyskom-en-mode-map (kbd "M-m") 'kom-toggle-mark-as-read-prefix)
-  (define-key lyskom-sv-mode-map (kbd "M-c") 'kom-toggle-cache-prefix)
+  (define-key lyskom-en-mode-map (kbd "M-c") 'kom-toggle-cache-prefix)
 
   (define-key lyskom-en-mode-map (kbd (lyskom-keys 'button2)) 'kom-button-click)
   (define-key lyskom-en-mode-map (kbd (lyskom-keys 'button3)) 'kom-popup-menu)
