@@ -747,6 +747,21 @@ Args: KOM-QUEUE HANDLER CONF-NO TEXT-NO &rest DATA"
   (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-void)
   (lyskom-send-packet kom-queue
 		      (lyskom-format-objects 40 conf-no no-of-unread))))
+
+(defun initiate-accept-async (kom-queue handler list &rest data)
+  "Request asynchronous messages in LIST
+Args: KOM-QUEUE HANDLER LIST &rest DATA"
+  (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-void)
+  (lyskom-send-packet kom-queue (lyskom-format-objects 80
+                                                       (cons 'LIST
+                                                             list))))
+
+(defun initiate-query-async (kom-queue handler &rest data)
+  "Request information on which async messages are being sent.
+Args: KOM-QUEUE HANDLER &rest DATA"
+  (lyskom-call kom-queue lyskom-ref-no handler data 
+               'lyskom-parse-number-array)
+  (lyskom-send-packet kom-queue (lyskom-format-objects 81)))
                                  
 
 

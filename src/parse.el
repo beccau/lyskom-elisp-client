@@ -504,6 +504,11 @@ than 0. Args: ITEMS-TO-PARSE PRE-FETCHED. Returns -1 if ITEMS-TO-PARSE is
 ;;;         High level parsing. Parsing of entire datatypes.
 
 
+(defun lyskom-parse-number-array ()
+  "Parse an array of integers."
+  (lyskom-parse-vector (lyskom-parse-num) 'lyskom-parse-num))
+
+
 (defun lyskom-parse-membership ()
   "Parse a membership."
   (lyskom-create-membership
