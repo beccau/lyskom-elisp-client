@@ -35,6 +35,14 @@
       (concat lyskom-clientversion-long
 	      "$Id$\n"))
 
+;;;
+;;; Require parts of the widget package. We do this to avoid generating
+;;; errors later on. This sucks. 
+;;;
+
+(require 'custom)
+(require 'widget)
+
 
 
 
