@@ -138,7 +138,7 @@ create. ALIST is a mapping from symbols to strings."
   (or (memq category lyskom-language-categories)
       (setq lyskom-language-categories
 	    (cons category lyskom-language-categories)))
-  (let ((record (get category 'lyskom-langauge-symbols)))
+  (let ((record (get category 'lyskom-language-symbols)))
     (mapcar (function (lambda (pair)
 			(let* ((symbol (car pair))
 			       (string (cdr pair))

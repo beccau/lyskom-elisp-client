@@ -127,8 +127,7 @@ invalid-value until a filter action has been selected.")
       ;; Block until done
       ;;
       (while (eq lyskom-filter-hack 'invalid-value)
-        (accept-process-output lyskom-proc
-			       lyskom-apo-timeout-s lyskom-apo-timeout-ms))
+        (lyskom-accept-process-output))
       lyskom-filter-hack)))
     
 (defun lyskom-filter-text-p-2 (text-stat)

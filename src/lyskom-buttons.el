@@ -119,7 +119,6 @@ on such functions see the documentation for lyskom-add-button-action."
     (cond (href (w3-widget-button-click event))
           (t (lyskom-button-press pos)))))
 
-
 (defun kom-popup-menu (event)
   "Pop up a menu of actions to be taken at the active area under the mouse."
   (interactive "@e")

@@ -153,8 +153,7 @@ of the lyskom-provide-* functions instead."
 ;;;
 
 (lyskom-provide-function map-keymap (fn keymap &optional sort-first)
-  (let ((lis nil)
-        (r 0))
+  (let ((r 0))
     (cond ((vectorp keymap)
            (while (< r (length keymap))
              (if (aref keymap r)

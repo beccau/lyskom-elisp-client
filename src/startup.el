@@ -367,7 +367,9 @@ variable documentation for lyskom-server-feautres"
         (run-hooks 'lyskom-login-hook)
         (run-hooks 'kom-login-hook))
     (error (lyskom-format-insert-before-prompt
-            'error-in-login-hook (format "%s" err)))))
+            'error-in-login-hook (format "%s" err))))
+  (unless (eq lyskom-language kom-default-language)
+    (lyskom-set-language kom-default-language)))
 
 
 (defun lyskom-refetch ()

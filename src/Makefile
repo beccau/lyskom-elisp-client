@@ -106,8 +106,8 @@ lyskom.elc: lyskom.el
 	$(EMACS-BATCH) -l ./lpath.el -f batch-byte-compile lyskom.el
 
 .PHONY: check
-check: 
-	$(EMACS-BATCH) -l check-strings.el -f run
+check: lyskom.el
+	$(EMACS-BATCH) -l ./lyskom.el  -l ./check-strings.el -f lyskom-check-strings
 
 # Do "make verbose" to see where things go wrong
 .PHONY: verbose

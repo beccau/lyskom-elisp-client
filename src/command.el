@@ -86,7 +86,7 @@
 
 (defsubst lyskom-command-name (command)
   "Get the command name for the command COMMAND"
-  (condition-case arg
+  (condition-case nil
       (lyskom-get-string command 'lyskom-command)
     (error nil)))
 

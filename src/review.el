@@ -1113,6 +1113,7 @@ text is shown and a REVIEW list is built to shown the other ones."
 		  (signal 'lyskom-internal-error '(kom-review-noconversion))))))
   (lyskom-start-of-command 'kom-review-noconversion)
   (let ((kom-emacs-knows-iso-8859-1 t))
+    (ignore kom-emacs-knows-iso-8859-1)
     (lyskom-view-text text-no))
   (lyskom-end-of-command))
 

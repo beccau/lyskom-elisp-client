@@ -78,7 +78,9 @@
 	   (item kom-review-presentation)
 	   (hline change-separator)
 	   (item kom-change-name)
-	   (item kom-change-password))))
+	   (item kom-change-password)))
+    (menu other
+          ((item kom-customize))))
   "The menus used in LysKOM.")
 
 (defvar lyskom-popup-menu-template
@@ -149,6 +151,7 @@
 (defun lyskom-define-menu-xemacs (menus)
   (let ((type nil)
         (parameters nil))
+    (ignore type parameters)            ; Are they ever used?
     (cond ((null (car menus)))
           ((listp (car menus))          ; Menu bar
            (mapcar 'lyskom-define-menu-xemacs

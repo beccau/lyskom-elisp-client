@@ -1506,20 +1506,22 @@ If MARK-NO == 0, review all marked texts."
 						 (time->sec  time))))
 		       (error nil))))))
             lyskom-times)
-    (let ((tmp (lyskom-nameday time)))
-      (when tmp
-        (lyskom-insert "\n")
-        (lyskom-insert tmp))))
+;;; +++ FIXME specialhack för svenska. Borde det generaliseras?
+    (when (eq lyskom-language 'sv)
+      (let ((tmp (lyskom-nameday time)))
+        (when tmp
+          (lyskom-insert "\n")
+          (lyskom-insert tmp)))))
   (lyskom-insert "\n"))
 
 
-(def-kom-command kom-display-calendar ()
-  "Nothing yet"
-  (interactive)
-  (let* ((time (blocking-do 'get-time))
-         (nameday (lyskom-nameday time))
-         (special (lyskom-special-date time)))
-    ))
+;(def-kom-command kom-display-calendar ()
+;  "Nothing yet"
+;  (interactive)
+;  (let* ((time (blocking-do 'get-time))
+;         (nameday (lyskom-nameday time))
+;         (special (lyskom-special-date time)))
+;    ))
     
 (defvar lyskom-nameday-alist
   '((1 . ((1 . ())
