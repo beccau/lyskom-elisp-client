@@ -660,7 +660,7 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
     (review-marked . "Återse %#1d markerade.\n")
     (review-text-no . "Återse text nummer %#1n\n")
     (review-one-comment . "Återse en kommentar till inlägg %#1n.\n")
-    (review-many-comments . "Äterse %#2d kommentarer till inlägg %#1n.\n")
+    (review-many-comments . "Återse %#2d kommentarer till inlägg %#1n.\n")
     (read-normally-read . "Hur många vill du se igen? ")
 
     (review-conf-gone . "Mötet finns inte.\n")
