@@ -841,6 +841,17 @@ Do nothing if the TLIST is less than N elements long."
    (values          :default nil))
   :nil-safe)
 
+(def-komtype static-server-info
+  ((boot-time       :read-only t)
+   (save-time       :read-only t)
+   (db-status       :read-only t)
+   (existing-texts  :read-only t)
+   (highest-text-no :read-only t)
+   (existing-confs  :read-only t)
+   (existing-persons :read-only t)
+   (highest-conf-no :read-only t))
+  :nil-safe)
+
 
 ;;; ================================================================
 

@@ -1313,6 +1313,11 @@ Args: KOM-QUEUE HANDLER SESSION-NO &rest DATA"
     (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-stats-array)
     (lyskom-send-packet kom-queue (lyskom-format-objects 112 what))))
 
+(defun initiate-get-boottime-info (kom-queue handler &rest data)
+  (lyskom-server-call
+    (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-static-server-info)
+    (lyskom-send-packet kom-queue (lyskom-format-objects 113))))
+
 
 ;;; ================================================================
 

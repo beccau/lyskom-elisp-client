@@ -1107,6 +1107,17 @@ Args: TEXT-NO. Value: text-stat."
   "Parse an array of Stats"
   (lyskom-parse-vector (lyskom-parse-num) 'lyskom-parse-stats))
 
+(defun lyskom-parse-static-server-info ()
+  "Parse a static-server-info"
+  (lyskom-create-static-server-info (lyskom-parse-time)
+                                    (lyskom-parse-time)
+                                    (lyskom-parse-string)
+                                    (lyskom-parse-num)
+                                    (lyskom-parse-num)
+                                    (lyskom-parse-num)
+                                    (lyskom-parse-num)
+                                    (lyskom-parse-num)))
+
 
 ;;; ================================================================
 ;;;          Parsing of complex datatypes without cache.
