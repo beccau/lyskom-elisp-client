@@ -3129,6 +3129,28 @@ Users are encouraged to use their best sense of humor."
   server)
 
 
+(defconst lyskom-commands-not-in-menu
+  '(
+    kom-unread-previous-commented-text
+    kom-create-aux-item
+    kom-become-nonanonymous
+    kom-become-anonymous
+    kom-send-alarm
+    kom-get-abuse
+    kom-get-appreciation
+    kom-list-clients
+    kom-view-previous-commented-text
+    kom-membership
+    kom-delete-text
+    kom-quick-mode
+    kom-slow-mode
+    kom-busy-wait
+    kom-comment-previous
+    kom-private-answer-previous
+    kom-change-language
+    )
+  "Commands that are not supposed to appear in menus.")
+
 (defconst lyskom-commands
   '(
     kom-help
