@@ -2372,7 +2372,7 @@ Other objects are converted correctly."
    (lyskom-format-bool (conf-type->secret conf-type))
    (lyskom-format-bool (conf-type->letterbox conf-type))
    (if lyskom-long-conf-types-flag
-       (progn
+       (concat
          (lyskom-format-bool (conf-type->anarchy conf-type))
          (lyskom-format-bool (conf-type->rsv1 conf-type))
          (lyskom-format-bool (conf-type->rsv2 conf-type))
