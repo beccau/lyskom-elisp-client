@@ -537,8 +537,10 @@ anonymously and take actions to avoid revealing the sender."
                               (t (concat (or subject "") "\n" message))))
                        (content-type (lyskom-get-aux-item aux-list 1))
                        (charset (and content-type
-                                     (cdr (lyskom-mime-decode-content-type
-                                           (aux-item->data (car content-type))))))
+                                     (lyskom-mime-content-type-get
+                                      (lyskom-mime-decode-content-type
+                                           (aux-item->data (car content-type)))
+                                      'charset)))
                        (mime-charset (lyskom-mime-string-charset full-message)))
 
                   ;; If the charset isn't already set, encode the string

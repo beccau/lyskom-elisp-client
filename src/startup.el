@@ -667,9 +667,14 @@ shown to other users."
           (when ignored-user-area-vars
             (lyskom-format-insert-before-prompt
              'ignored-user-area-var
-             (mapconcat 'symbol-name 
+             (mapconcat (lambda (x) (symbol-name (car x)))
                         ignored-user-area-vars
-                        "\n    ")))
+                        "\n    ")
+             (lyskom-string= lyskom-clientversion lyskom-settings-version)
+             lyskom-settings-version
+             lyskom-clientversion
+             72)
+            (setq lyskom-saved-unknown-variables ignored-user-area-vars))
 
           ;; Show motd and encourage writing a presentation
 

@@ -350,6 +350,9 @@ the current buffer, and its value is copied from the LysKOM buffer."
      (when (< lyskom-ref-no 0) (setq lyskom-ref-no 1))))
 
 
+(defsubst lyskom-mime-content-type (ct) (car ct))
+(defsubst lyskom-mime-content-type-get (ct param) (cdr (assq param (cdr ct))))
+
 (eval-and-compile (provide 'lyskom-macros))
 
 ;;; Local Variables: 

@@ -347,11 +347,11 @@ Automatically created with def-komtype" type)
            (content-type (and (car item)
                               (lyskom-mime-decode-content-type
                                (aux-item->data (car item))))))
-      (if (cdr content-type)
-          (lyskom-mime-decode-string str (cdr content-type))
+      (if (lyskom-mime-content-type-get content-type 'charset)
+          (lyskom-mime-decode-string str (lyskom-mime-content-type-get content-type 'charset))
         str))))
 
-				   
+
 
 ;;; ================================================================
 ;;;                          misc-info

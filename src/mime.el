@@ -118,10 +118,25 @@
       data)))
 
 (defun lyskom-mime-decode-content-type (data)
-  (string-match "^\\([^;]*\\)\\(;.*charset=\\([^;]*\\)\\)?" data)
-  (cons (match-string 1 data)
-        (if (match-string 3 data)
-            (intern (match-string 3 data))
-          nil)))
+  (let ((content-type nil)
+        (params nil)
+        (start 0))
+
+  (when (string-match "^[^;]*" data)
+    (setq content-type (match-string 0 data))
+    (setq start (match-end 0)))
+
+  (while (string-match ";\\([^=;]*\\)\\(=\\([^;]*\\)\\)" data start)
+    (let ((param-name (intern (match-string 1 data)))
+          (param-value (match-string 3 data)))
+      (when (and (memq param-name '(charset format))
+                 param-value)
+        (setq param-value (intern param-value)))
+
+      (setq params (cons (cons param-name (or param-value t)) params)))
+    (setq start (match-end 0)))
+
+  (cons content-type params)))
+
 
 (provide 'lyskom-mime)

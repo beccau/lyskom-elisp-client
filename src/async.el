@@ -334,7 +334,12 @@ this function shall be with current-buffer the BUFFER."
   (when (and need-reread
              new-user-area
              (not (zerop new-user-area)))
-    (initiate-get-text 'follow 'lyskom-read-options-eval new-user-area)))))
+    (initiate-get-text 'follow (lambda (text)
+                                 (when text
+                                   (lyskom-format-insert-before-prompt 'reading-settings-from-server)
+                                   (setq lyskom-saved-unknown-variables
+                                    (lyskom-read-options-eval text))))
+                       new-user-area)))))
 
 
 (defun lyskom-async-forced-leave-conf (conf-stat conf-no)

@@ -2108,6 +2108,7 @@ Deferred insertions are not supported."
 
 (lyskom-try-require 'latin-unity)
 (lyskom-with-external-functions (smiley-region latin-unity-remap-region)
+
   (defun lyskom-format-text-body (text &optional text-stat)
     "Format a text for insertion. Does parsing of special markers in the text."
     (let* ((ct-item (and text-stat (car (text-stat-find-aux text-stat 1))))
