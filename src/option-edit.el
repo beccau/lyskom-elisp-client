@@ -473,7 +473,7 @@ customize buffer but do not save them to the server."
                                        :format "%[%t%] (%v)"
                                        :size 0)
                                (const (ask nil)))))
-    (kom-reading-puts-comments-in-pointers-last (toggle (before after)))
+    (kom-reading-puts-comments-in-pointers-last (toggle (after before)))
     (kom-autowrap (choice ((const (on t))
                            (const (off nil))
                            (number nil :tag max-text-length))))
