@@ -2886,11 +2886,13 @@ Set lyskom-current-prompt accordingly. Tell server what I am doing."
 			  (lyskom-default-button
 			   'timestamp lyskom-current-prompt-timestamp
 			   (list 'timestamp-popup-title
-				 (format-time-string "%Y-%m-%d %H:%M"
-						     lyskom-current-prompt-timestamp)))
+				 (let ((kom-print-relative-dates nil))
+                                   (lyskom-format-time
+                                    'date-and-time
+                                    lyskom-current-prompt-timestamp))))
 			  '(lyskom-prompt t))
 			 text)
-    (when executing (setq lyskom-current-prompt-timestamp (current-time)))
+    (when executing (setq lyskom-current-prompt-timestamp (lyskom-current-client-time)))
     text))
            
 
