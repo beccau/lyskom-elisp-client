@@ -1955,9 +1955,7 @@ Return-value: 'no-session if there is no suitable session to switch to
                                          (conf-type->rsv3
                                           (uconf-stat->conf-type uconf-stat)))))
           (progn (lyskom-insert-string 'nope)
-                 (lyskom-format-insert 'error-code
-                                       (lyskom-get-error-text lyskom-errno)
-                                       lyskom-errno))))))
+                 (lyskom-insert-error))))))
 
 
 ;;; ============================================================

@@ -603,6 +603,7 @@ is the position where the membership was placed."
         (progn
           (lyskom-insert-string 'nope)
           (let* ((errno lyskom-errno)
+                 (err-stat lyskom-err-stat)
                  (is-supervisor (lyskom-is-supervisor (conf-stat->conf-no conf-conf-stat)
                                                       lyskom-pers-no))
                  (is-member (lyskom-is-member (conf-stat->conf-no conf-conf-stat)
@@ -615,7 +616,7 @@ is the position where the membership was placed."
                                          pers-conf-stat
                                          conf-conf-stat))
                   ((and rd-prot is-supervisor)
-                   (lyskom-format-insert 'error-code (lyskom-get-error-text errno)))
+                   (lyskom-insert-error errno err-stat))
 
                   (rd-prot (let ((supervisorconf (blocking-do
                                                   'get-conf-stat
@@ -627,9 +628,7 @@ is the position where the membership was placed."
                                (lyskom-format-insert 'cant-find-supervisor
                                                      conf-conf-stat))))
 
-                  (t (lyskom-format-insert 'error-code
-                                           (lyskom-get-error-text lyskom-errno)
-                                           lyskom-errno)))))
+                  (t (lyskom-insert-error errno err-stat)))))
 
       ;;+++Borde {ndra i cachen i st{llet.
       (cache-del-pers-stat (conf-stat->conf-no pers-conf-stat))
@@ -802,9 +801,7 @@ of the person."
 	(progn
 	  (lyskom-format-insert 'could-not-create-conf
 				conf-name)
-	  (lyskom-format-insert 'error-code
-				(lyskom-get-error-text lyskom-errno)
-				lyskom-errno))
+	  (lyskom-insert-error))
       (progn
 	(let ((conf-stat (blocking-do 'get-conf-stat conf-no)))
 	  (lyskom-format-insert 'created-conf-no-name 
