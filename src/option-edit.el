@@ -893,9 +893,9 @@ customize buffer but do not save them to the server."
         ':args
         (list (list 'item 
                     ':tag (lyskom-custom-string 'turned-off)
-                    ':value nil
+                    ':value 0
                     ':format "%t"
-                    ':match '(lambda (w v) (or (null v) (eq v 0))))
+                    ':match '(lambda (w v) (eq v 0)))
               (list 'lyskom-number
                     ':tag (lyskom-custom-string 'number-of-times)
                     ':help-echo (lyskom-custom-string 'select-number)

@@ -1543,6 +1543,7 @@ current conference to another session."
 			       rlist)))
 	    (setcdr rlist cell))
 	  (setq finished t))
+         ((eq type 'RE-EDIT-TEXT))
 	 (t
 	  (signal 'lyskom-internal-error '("lyskom-remove-comment-chains")))))
       (-- len)))
