@@ -556,8 +556,8 @@ Args: persno confno num &optional again pstart cstart"
                (and (conf-type->rd_prot (conf-stat->conf-type confstat))
                     (null (map->text-nos 
                            (blocking-do 'get-map
-                                        (conf-stat->conf-no conf)
-                                        (conf-stat->first-local-no conf)
+                                        (conf-stat->conf-no confstat)
+                                        (conf-stat->first-local-no confstat)
                                         1)))))
            (not (eq persno confno)))
       (lyskom-get-letters-to persno confno num again pstart))
