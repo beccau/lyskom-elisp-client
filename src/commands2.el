@@ -1066,18 +1066,18 @@ Format is 23:29 if the text is written today. Otherwise 04-01."
 ;;; Author: Linus Tolke
 
 
-(def-kom-command kom-display-who-buffer ()
-  "Make the who-buffer appear on the screen as a temp buffer."
-  (interactive)
-  (let ((win (selected-window))
-	(who (display-buffer lyskom-who-info-buffer)))
-    (unwind-protect
-	(progn
-	  (select-window who)
-	  (if (numberp kom-who-buffer-size-when-displaying)
-	      (enlarge-window (- kom-who-buffer-size-when-displaying 
-				 (window-height who)))))
-      (select-window win))))
+;;(def-kom-command kom-display-who-buffer ()
+;;  "Make the who-buffer appear on the screen as a temp buffer."
+;;  (interactive)
+;;  (let ((win (selected-window))
+;;	(who (display-buffer lyskom-who-info-buffer)))
+;;    (unwind-protect
+;;	(progn
+;;	  (select-window who)
+;;	  (if (numberp kom-who-buffer-size-when-displaying)
+;;	      (enlarge-window (- kom-who-buffer-size-when-displaying 
+;;				 (window-height who)))))
+;;      (select-window win))))
 
 
 
