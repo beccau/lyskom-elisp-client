@@ -1223,6 +1223,7 @@ Users are encouraged to use their best sense of humor."
     kom-go-to-conf
     kom-go-to-next-conf
     kom-jump
+    kom-list-created-conferences
     kom-list-conferences 
     kom-list-persons
     kom-list-news

@@ -147,30 +147,63 @@ Signal lyskom-protocol-error if the next token is not a string."
   (lyskom-parse-nonwhite-char)
   (setq lyskom-parse-pos (1- lyskom-parse-pos))
   ;; End kludge.
-  (let ((to-parse (lyskom-string-to-parse)))
-    (cond
-     ((string-match "\\`[0-9]*\\(\\|H\\)\\'" to-parse)
-      (signal 'lyskom-parse-incomplete nil))
-     ((null (string-match "\\`[0-9]+H" to-parse))
-      (lyskom-protocol-error 'lyskom-parse-string
-                             "Expected hollerith, got %S" 
-                             to-parse)) ;Not a legal string.
-     (t
-      (let ((end (match-end 0))
-	    (len (string-to-int to-parse)))
-	(setq lyskom-parse-pos (+ lyskom-parse-pos end))
-	(cond
-	 ((< (point-max) (+ lyskom-parse-pos len))
-	  (lyskom-setq-default lyskom-string-bytes-missing
-		(- (+ lyskom-parse-pos len)
-		   (point-max)))
-	  (signal 'lyskom-parse-incomplete nil))
-	 (t
-	  (prog1 (buffer-substring lyskom-parse-pos 
-				   (+ lyskom-parse-pos len))
-            (lyskom-setq-default lyskom-string-bytes-missing 0)
-	    (setq lyskom-parse-pos (+ lyskom-parse-pos len))))))))))
+  (goto-char lyskom-parse-pos)
+  (cond
+   ((looking-at "[0-9]*\\(\\|H\\)\\'")
+    (signal 'lyskom-parse-incomplete nil))
+   ((null (looking-at "[0-9]+H"))
+    (lyskom-protocol-error 'lyskom-parse-string
+                           "Expected hollerith, got %S" 
+                           (lyskom-string-to-parse)))   ;Not a legal string.
+   (t
+    (let* ((num (match-string 0))
+           (end (match-end 0))
+           (len (string-to-int num)))
+      (setq lyskom-parse-pos end)
+      (cond
+       ((< (point-max) (+ lyskom-parse-pos len))
+        (lyskom-setq-default lyskom-string-bytes-missing
+                             (- (+ lyskom-parse-pos len)
+                                (point-max)))
+        (signal 'lyskom-parse-incomplete nil))
+       (t
+        (prog1 (buffer-substring lyskom-parse-pos 
+                                 (+ lyskom-parse-pos len))
+          (lyskom-setq-default lyskom-string-bytes-missing 0)
+          (setq lyskom-parse-pos (+ lyskom-parse-pos len)))))))))
 
+
+;;(defun lyskom-parse-raw-string ()
+;;  "Parse next token as a raw string.
+;;Signal lyskom-parse-incomplete if the string is not complete.
+;;Signal lyskom-protocol-error if the next token is not a string."
+;;  ;; Kludge to deal with leading spaces.
+;;  (lyskom-parse-nonwhite-char)
+;;  (setq lyskom-parse-pos (1- lyskom-parse-pos))
+;;  ;; End kludge.
+;;  (let ((to-parse (lyskom-string-to-parse)))
+;;    (cond
+;;     ((string-match "\\`[0-9]*\\(\\|H\\)\\'" to-parse)
+;;      (signal 'lyskom-parse-incomplete nil))
+;;     ((null (string-match "\\`[0-9]+H" to-parse))
+;;      (lyskom-protocol-error 'lyskom-parse-string
+;;                             "Expected hollerith, got %S" 
+;;                             to-parse)) ;Not a legal string.
+;;     (t
+;;      (let ((end (match-end 0))
+;;            (len (string-to-int to-parse)))
+;;        (setq lyskom-parse-pos (+ lyskom-parse-pos end))
+;;        (cond
+;;         ((< (point-max) (+ lyskom-parse-pos len))
+;;          (lyskom-setq-default lyskom-string-bytes-missing
+;;                (- (+ lyskom-parse-pos len)
+;;                   (point-max)))
+;;          (signal 'lyskom-parse-incomplete nil))
+;;         (t
+;;          (prog1 (buffer-substring lyskom-parse-pos 
+;;                                   (+ lyskom-parse-pos len))
+;;            (lyskom-setq-default lyskom-string-bytes-missing 0)
+;;            (setq lyskom-parse-pos (+ lyskom-parse-pos len))))))))))
 
 (defun lyskom-parse-coding ()
   "Parse next token as a raw string.

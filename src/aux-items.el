@@ -553,7 +553,8 @@ return non-nil if the item is to be included in the list."
    (lyskom-aux-item-terminating-button item obj)))
 
 (defun lyskom-print-creating-software (item &optional obj)
-  (when kom-show-creating-software
+  (when (or kom-show-creating-software
+            (eq lyskom-current-command 'kom-review-noconversion))
     (concat
      (lyskom-format 'creating-software-aux (aux-item->data item))
      (lyskom-aux-item-terminating-button item obj))))
