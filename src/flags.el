@@ -256,6 +256,8 @@ or not."
 
 
 (defun lyskom-read-options-eval-get-holerith ()
+  (while (string-match "\\s-" (substring txt 0 1))
+    (setq txt (substring txt 1)))
   (let ((len (string-to-int txt))
 	(start (progn (string-match "[0-9]+H" txt)
 		      (match-end 0))))
