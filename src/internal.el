@@ -356,6 +356,14 @@ with big strings."
 	  (progn (lyskom-process-send-string-2 process string)
 		 nil)
 	(file-error
+	 (if lyskom-debug-communications-to-buffer
+	     (save-excursion
+	       (set-buffer (get-buffer-create
+			    lyskom-debug-communications-to-buffer-buffer))
+	       (save-excursion
+		 (goto-char (point-max))
+		 (insert (concat "Error: " (format "%s" err) "\n")))
+	       (set-buffer (process-buffer process))))
 	 (cond
 	  ((and (string= "writing to process" (car (cdr err)))
 		(or (string= "message too long" (car (cdr (cdr err))))
