@@ -1366,13 +1366,14 @@ TYPE is either 'pres or 'motd, depending on what should be changed."
       'pres)))
 
 (def-kom-command kom-set-motd-text (arg)
-  "Add a presentation for a person or conference."
+  "Add a motd for a person or conference."
   (interactive "P")
    (let ((conf-no (lyskom-read-conf-no
-                   (lyskom-get-string 'what-to-set-pres-you)
+                   (lyskom-get-string 'what-to-set-motd-you)
                    '(all) t nil t))
-         (text-no (lyskom-read-text-no-prefix-arg 'what-text-to-set-as-pres-no t
-                                                  lyskom-previous-text)))
+         (text-no (lyskom-read-text-no-prefix-arg
+                   'what-text-to-set-as-motd-no t
+                   lyskom-previous-text)))
      (when (zerop conf-no)
          (setq conf-no lyskom-pers-no))
      (lyskom-set-pres-or-motd-2

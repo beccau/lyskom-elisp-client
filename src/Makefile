@@ -160,7 +160,7 @@ $(TARGET-EL) lyskom-all-$(CLIENTVERSION).el: \
 %-help.el: help-%.xml
 	$(EMACS) -batch -l help-compile.el $^ -f lyskom-help-compile-to-el
 
-lyskom-%-$(CLIENTVERSION).el: $(HEADER) %-strings.el $(SOURCES)
+lyskom-%-$(CLIENTVERSION).el: $(HEADER) %-strings.el %-help.el $(SOURCES)
 	cat $^ >$@
 
 verbose: verbose-el $(TARGET)

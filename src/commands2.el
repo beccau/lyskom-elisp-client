@@ -1883,7 +1883,9 @@ Return-value: 'no-session if there is no suitable session to switch to
 
 (defun lyskom-switch-to-kom-buffer (buffer &optional current)
   (when buffer
-    (when (and kom-bury-buffers (eq current (current-buffer)))
+    (when (and kom-bury-buffers
+               (or (null current)
+                   (eq current (current-buffer))))
       (kom-bury))
 
     ;; Switch to the new buffer
