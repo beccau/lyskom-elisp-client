@@ -815,6 +815,12 @@ to see, set of call."
   (use-local-map lyskom-mode-map)
   (lyskom-set-menus 'lyskom-mode lyskom-mode-map)
   (run-hooks 'lyskom-mode-hook)
+  (add-hook 'kill-buffer-hook '(lambda ()
+				 (let ((lyskom-trim-buffer-delete-to
+					(point-max)))
+				   (run-hooks 'lyskom-trim-buffer-hook)))
+	    nil t)
+
   (buffer-disable-undo (current-buffer))
   (setq buffer-read-only t))
 
