@@ -23,8 +23,11 @@
 # Please mail bug reports to bug-lyskom@lysator.liu.se.
 #
 # $Log$
+# Revision 43.5  1996/08/30 12:32:08  davidk
+# *** empty log message ***
+#
 # Revision 43.4  1996/08/15 19:30:47  davidk
-# Version 0.43.2 slÃ¤ppt.
+# Version 0.43.2 släppt.
 #
 # Revision 43.3  1996/08/14 13:49:16  byers
 # Nya filer för dokumentationsdatabasen, lite upptadering i dokumentationen
@@ -67,7 +70,7 @@
 #
 # If you edit this, make sure it works afterwards also. /Linus
 
-CLIENTVERSION = 0.43.2
+CLIENTVERSION = 0.44
 
 SHELL = /bin/sh
 RM = rm -vf
