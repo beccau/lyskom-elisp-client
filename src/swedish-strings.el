@@ -1585,7 +1585,7 @@ Innehåll:    \"%#9s\"
   (define-prefix-command 'lyskom-sv-next-prefix)
   (define-prefix-command 'lyskom-sv-list-prefix)
   (define-prefix-command 'lyskom-sv-S-prefix)
-  (define-prefix-command 'lyskom-fast-reply-prefix)
+  (define-prefix-command 'lyskom-sv-fast-reply-prefix)
   (define-prefix-command 'lyskom-sv-filter-get-prefix)
 
   (define-key lyskom-sv-mode-map (kbd "f") 'lyskom-sv-filter-get-prefix)
