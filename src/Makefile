@@ -36,7 +36,7 @@
 # makefile too!
 #
 
-CLIENTVERSION = 0.46-BETA-A
+CLIENTVERSION = 0.46-BETA-B
 DOCFILES=NEWS-0.46
 
 FTPDIR=/home/davby/www-pub
