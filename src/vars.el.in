@@ -1245,6 +1245,21 @@ each time ."
      (lambda (buffer argument text) nil)
      ((lyskom-button-copy-timestamp-action . lyskom-button-copy-timestamp))
      nil)
+    (recpt-type
+     recpt-type-popup-title
+     (lambda (buffer argument text) nil)
+     ((lyskom-button-recpt-type-recipient
+       . (lambda (buffer argument text)
+	   (lyskom-edit-do-add-recipient/copy
+	    'recpt (car argument) (cadr argument))))
+      (lyskom-button-recpt-type-copy
+       . (lambda (buffer argument text)
+	   (lyskom-edit-do-add-recipient/copy
+	    'cc-recpt (car argument) (cadr argument))))
+      (lyskom-button-recpt-type-bcc
+       . (lambda (buffer argument text)
+	   (lyskom-edit-do-add-recipient/copy
+	    'bcc-recpt (car argument) (cadr argument))))))
     )
   "This variable defines valid button types in LysKOM. Each element is a
 list consisting of (TYPE LABEL DEFAULT ACTIONS HINTS).
