@@ -3489,8 +3489,7 @@ PRED is a predicate to check entered data. It should return nil or a string. If
 it returns a string, the data is not valid and the string is used as an error 
 message."
   (let ((lyskom-verified-read-predicate pred))
-    (lyskom-with-lyskom-minibuffer
-     (lyskom-read-from-minibuffer prompt initial lyskom-verified-read-map))))
+    (lyskom-read-from-minibuffer prompt initial lyskom-verified-read-map)))
 
 
 (defun lyskom-read-num-range-or-date (low high prompt &optional initial empty default)

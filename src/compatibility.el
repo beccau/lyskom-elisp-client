@@ -384,46 +384,6 @@ string to search in."
            (t (string-width str))))))
 
 
-(eval-and-compile
-  (cond ((eval-when-compile (string-match "XEmacs" (emacs-version)))
-         (defun lyskom-completing-read (prompt
-                                        table 
-                                        &optional predicate require-match
-                                        init hist def inherit-input-method)
-           (completing-read prompt table predicate require-match init hist)))
-        ((eval-when-compile (> emacs-major-version 19))
-         (fset 'lyskom-completing-read (symbol-function 'completing-read)))
-        (t 
-         (defun lyskom-completing-read (prompt
-                                        table 
-                                        &optional predicate require-match
-                                        init hist def inherit-input-method)
-           (completing-read prompt table predicate require-match init hist)))))
-
-(eval-and-compile
-  (cond ((eval-when-compile (string-match "XEmacs" (emacs-version)))
-	 (defun lyskom-read-from-minibuffer (prompt 
-					     &optional initial-contents
-					     keymap read hist default-value
-					     inherit-input-method)
-	   (read-from-minibuffer prompt
-				 initial-contents
-				 keymap
-				 read
-				 hist)))
-	((eval-when-compile (> emacs-major-version 19))
-	 (fset 'lyskom-read-from-minibuffer 
-	       (symbol-function 'read-from-minibuffer)))
-	(t (defun lyskom-read-from-minibuffer (prompt 
-					       &optional initial-contents
-					       keymap read hist default-value
-					       inherit-input-method)
-	     (read-from-minibuffer prompt
-				   initial-contents
-				   keymap
-				   read
-				   hist)))))
-
 (if (fboundp 'minibuffer-contents)
     (defalias 'lyskom-minibuffer-contents 'minibuffer-contents)
   (defalias 'lyskom-minibuffer-contents 'buffer-string))

@@ -439,7 +439,7 @@ If NEWLINE is non-nil, insert a newline after the header."
                                              (1- (length filter-edit-currently-edited-filter-entry-list)))))
           (insert "\n"))
       (goto-char filter-edit-list-end))
-      
+
       (setq action (lyskom-completing-read (lyskom-get-string 'filter-edit-filter-how)
                                            (lyskom-maybe-frob-completion-table
                                             rev-actions)
