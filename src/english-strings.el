@@ -294,6 +294,7 @@ instead of removing it.")
     (cancelled . "cancelled.\n")
     (nope . "didn't work.\n")
     (add-already-member . "%#1P is already a member of %#2M.\n")
+    (you-already-member . "You are already a member of %#1M.\n")
 
     (cant-find-supervisor . "Can't find supervisor of %#1M.\n")
     (is-read-protected-contact-supervisor . "%#1M is closed.

@@ -290,6 +290,7 @@ för att radera det.")
     (cancelled . "avbrutet.\n")
     (nope . "det gick inte.\n")
     (add-already-member . "%#1P är redan medlem i %#2M.\n")
+    (you-already-member . "Du är redan medlem i %#1M.\n")
 
     (cant-find-supervisor . "Hittar inte organisatören för %#1M.\n")
     (is-read-protected-contact-supervisor . "%#1M är slutet.
