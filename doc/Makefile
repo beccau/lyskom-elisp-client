@@ -22,7 +22,7 @@
 #
 # Please mail bug reports to bug-lyskom@lysator.liu.se.
 
-CLIENTVERSION = 0.46-BETA-J
+CLIENTVERSION = 0.46-BETA-K
 
 SHELL = /bin/sh
 RM = rm -vf
