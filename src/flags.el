@@ -159,26 +159,21 @@ If successful then set the buffer not-modified. Else print a warning."
   "Reads the user-area and sets the variables according to the choises.
 Also run lyskom-login-hook (regardless of whether the person has a userarea
 or not."
-  (lyskom-halt 'main)
   (if (and lyskom-pers-no
 	   (not (zerop lyskom-pers-no)))
-      (initiate-get-pers-stat 'options 'lyskom-read-options-2 lyskom-pers-no)))
-
-
-(defun lyskom-read-options-2 (pers-stat)
-  "Handles the call from when we have the pers-stat."
-  (if pers-stat				;+++ Other error handler.
-      (progn 
+      (let ((pers-stat (blocking-do 'get-pers-stat lyskom-pers-no)))
+	(if (not pers-stat)  ;+++ Other error handler.
+	    (lyskom-insert-string 'you-dont-exist)
 	  (setq lyskom-other-clients-user-areas)
 	  (if (zerop (pers-stat->user-area pers-stat))
 	      (prog1
 		  (setq lyskom-do-when-starting kom-do-when-starting)
 		(run-hooks 'lyskom-login-hook)
-		(lyskom-resume 'main)
+		(lyskom-tell-phrases-validate)
 		(setq lyskom-options-done t))
-	    (initiate-get-text 'options 'lyskom-read-options-eval
-			       (pers-stat->user-area pers-stat))))
-    (lyskom-insert-string 'you-dont-exist)))
+	    (lyskom-read-options-eval 
+	     (blocking-do 'get-text
+			  (pers-stat->user-area pers-stat))))))))
 
 
 (defun lyskom-read-options-eval (text)
@@ -254,7 +249,6 @@ or not."
 		(while (stringp (cdr (car (cdr pos))))
 		  (setq pos (cdr pos)))
 		(setcdr pos nil))))))
-  (lyskom-resume 'main)
   (setq lyskom-options-done t))
 
 

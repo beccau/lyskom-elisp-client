@@ -649,23 +649,13 @@ or get-text-stat."
   (save-excursion
     (set-buffer (process-buffer (or lyskom-proc
 				    lyskom-blocking-process)))
-    (cond
-     ((and (eq command 'get-conf-stat)
-	   (cache-get-conf-stat (car data))))	 
-     ((and (eq command 'get-pers-stat)
-	   (cache-get-pers-stat (car data))))
-     ((and (eq command 'get-text-stat)
-	   (cache-get-text-stat (car data))))
-     ((and (eq command 'get-text)
-	   (cache-get-text (car data))))
-     (t
-      (let ((lyskom-blocking-return 'not-yet-gotten))
-	(apply (intern-soft (concat "initiate-"
-				    (symbol-name command)))
-	       'blocking 'blocking-return
-	       data)
-	(while (eq lyskom-blocking-return 'not-yet-gotten)
-	  (accept-process-output))
-	lyskom-blocking-return)))))
+    (let ((lyskom-blocking-return 'not-yet-gotten))
+      (apply (intern-soft (concat "initiate-"
+				  (symbol-name command)))
+	     'blocking 'blocking-return
+	     data)
+      (while (eq lyskom-blocking-return 'not-yet-gotten)
+	(accept-process-output))
+      lyskom-blocking-return)))
 
 
