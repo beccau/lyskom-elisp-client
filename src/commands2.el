@@ -743,16 +743,26 @@ send. If DONTSHOW is non-nil, don't display the sent message."
                            (<= 0 narg)
                            (<= narg (conf-stat->no-of-texts conf-stat)))
                       narg
-                    (lyskom-read-num-range 
-                     0 (conf-stat->no-of-texts conf-stat)
-                     (lyskom-format 'only-last
-                                    (conf-stat->no-of-texts conf-stat)
-                                    (conf-stat->name conf-stat)))))
-               (result (blocking-do 'set-unread conf-no n))
-               (membership (blocking-do 'query-read-texts
-                                        lyskom-pers-no
-                                        conf-no)))
-          (lyskom-ignore result)
+                    (lyskom-read-num-range-or-date 0 (conf-stat->no-of-texts conf-stat)
+                                                   (lyskom-format 'only-last
+                                                                  (conf-stat->no-of-texts conf-stat)
+                                                                  (conf-stat->name conf-stat)))))
+               (membership nil))
+          (cond ((listp n)
+                 (lyskom-format-insert 'set-unread-date 
+                                       (elt n 0)
+                                       (car (rassq (elt n 1) lyskom-month-names))
+                                       (elt n 2))
+                 (let* ((target-date (lyskom-create-time 0 0 0 (elt n 2) (elt n 1) (elt n 0) 0 0 nil))
+                        (text (lyskom-find-text-by-date conf-stat target-date)))
+                   (when text
+                     (blocking-do 'set-last-read 
+                                  (conf-stat->conf-no conf-stat)
+                                  (car text)))))
+                ((numberp n) 
+                 (lyskom-format-insert 'set-unread-n n)
+                 (blocking-do 'set-unread conf-no n)))
+          (setq membership (blocking-do 'query-read-texts lyskom-pers-no conf-no))
           (lyskom-replace-membership membership)
           (if (= conf-no lyskom-current-conf)
               (set-read-list-empty lyskom-reading-list))
