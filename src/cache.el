@@ -490,15 +490,14 @@ CACHE is the name of the variable that points to the cache."
 
 (defun lyskom-tell-server (string)
   "Tell the server what the user is doing. Args: STRING."
-  (when lyskom-is-anonymous
-    (setq string (lyskom-tell-string 'kom-tell-is-being-anonymous)))
-  (save-excursion
-    (when lyskom-buffer
-      (set-buffer lyskom-buffer))
-    (cond
-     ((equal string lyskom-what-i-am-doing))
-     (t
-      (setq lyskom-what-i-am-doing string)
-      (initiate-change-what-i-am-doing 'background nil string)))))
+  (unless lyskom-is-anonymous
+    (save-excursion
+      (when lyskom-buffer
+        (set-buffer lyskom-buffer))
+      (cond
+       ((equal string lyskom-what-i-am-doing))
+       (t
+        (setq lyskom-what-i-am-doing string)
+        (initiate-change-what-i-am-doing 'background nil string))))))
 
 (provide 'lyskom-cache)

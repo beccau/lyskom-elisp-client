@@ -318,9 +318,10 @@ chosen according to this"
        (lyskom-set-last-viewed))
    (lyskom-prefetch-and-print-prompt)
    (run-hooks 'lyskom-after-command-hook)
-   (if (lyskom-have-feature idle-time)
-       (save-excursion (set-buffer lyskom-buffer)
-                       (initiate-user-active 'background nil)))
+   (when (and (lyskom-have-feature idle-time)
+              (not lyskom-is-anonymous))
+     (save-excursion (set-buffer lyskom-buffer)
+                     (initiate-user-active 'background nil)))
    (if kom-inhibit-typeahead
        (discard-input))
    ;; lyskom-pending-commands should probably be a queue or a stack.

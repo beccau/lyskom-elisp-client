@@ -686,3 +686,18 @@ name of the day of week."
     (if (string= tmp "") 
         tmp
       (concat "[" tmp "]"))))
+
+(defun lyskom-find-unread (conf-no)
+  "Return the number of unread texts in CONF-NO.
+If this function is unable to calculate the number of unread texts it will
+return nil."
+  (save-excursion
+   (set-buffer lyskom-buffer)
+   (let ((rlist (read-list->all-entries lyskom-to-do-list))
+         (found nil))
+     (while (and (not found) rlist)
+       (when (eq conf-no (conf-stat->conf-no
+                          (read-info->conf-stat (car rlist))))
+         (setq found (length (cdr (read-info->text-list (car rlist))))))
+       (setq rlist (cdr rlist)))
+     found)))

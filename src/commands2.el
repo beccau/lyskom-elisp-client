@@ -1804,6 +1804,32 @@ Return-value: 'no-session if there is no suitable session to switch to
 
 
 ;;;============================================================
+;;; Bli anonym
+
+(def-kom-command kom-become-anonymous ()
+  "Become pseudo-anonymous"
+  (interactive)
+  (if lyskom-is-anonymous
+      (lyskom-insert 'you-are-already-anonymous)
+;    (initiate-pepsi 'main nil 0)
+    (setq lyskom-is-anonymous t)
+    (lyskom-tell-server kom-mercial)
+    (lyskom-insert 'you-are-anonymous)
+    (lyskom-update-prompt t)))
+
+(def-kom-command kom-become-nonanonymous ()
+  "Leave pseudo-anonymous mode"
+  (interactive)
+  (if lyskom-is-anonymous
+      (progn (when (and lyskom-current-conf 
+                        (not (zerop lyskom-current-conf)))
+               (initiate-pepsi 'main nil lyskom-current-conf))
+             (setq lyskom-is-anonymous nil)
+             (lyskom-update-prompt t)
+             (lyskom-insert 'you-are-nonanonymous))
+    (lyskom-insert 'you-are-already-nonanonymous)))
+
+;;;============================================================
 ;;;   Ändra mötestyp                    (kom-change-conf-type)
 ;;;
 ;;;   Author: Tomas Abrahamsson & David Byers
