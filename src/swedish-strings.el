@@ -277,7 +277,7 @@ Skicka ett brev till %#2P för medlemskap.\n")
     (what-comment-no . "Kommentera text nummer: ")
     (what-footnote-no . "Fotnotera text nummer: ")
     (what-private-no . "Personligt svar till text nummer: ")
-    (quit-in-spite-of-unsent . "Vill du avsluta sessionen trots osänt meddelande? ")
+    (quit-in-spite-of-unsent . "Vill du avsluta sessionen trots oinskickat inlägg? ")
     (really-quit . "Vill du verkligen avsluta sessionen? ")
     (session-ended . "
 *****************************
