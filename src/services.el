@@ -125,6 +125,9 @@ Args: KOM-QUEUE HANDLER &rest DATA."
   "Change working conference.
 Args: KOM-QUEUE HANDLER CONF-NO &rest DATA."
   (lyskom-server-call
+    (let ((mship (lyskom-try-get-membership conf-no t)))
+      (when mship
+        (set-membership->last-time-read mship (lyskom-current-client-time))))
     (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-void)
     (lyskom-send-packet kom-queue (lyskom-format-objects 2 conf-no))))
 

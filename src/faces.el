@@ -560,7 +560,7 @@ Do not change this face unless you know what you're doing."
 (defface kom-face--default--morons-face
   '((((background light))
      (:foreground "blue3"
-     :background "yellow")
+     :background "#ffff60")
      )
     (((background dark))
      (:foreground "yellow")
