@@ -2094,7 +2094,7 @@ exist."
           (setq mark-type (cdr mark-assoc)))
 
          ;; Incorrect completion, integer entered.
-         ((string-match "\\`[0-9]+\\'" mark)
+         ((string-match "\\`\\s-*[0-9]+\\s-*\\'" mark)
           (setq mark-type (string-to-int mark)))
 
          ;; Incorrect completion; create new symbolic mark type.

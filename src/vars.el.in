@@ -196,6 +196,20 @@ The cdrs on the list may be either of:
   (funcall my-get-text-no (abs prefix-arg) prompt default nil 17 4711)."
   )
 
+(def-kom-var kom-url-transformation-rules 
+  '(("http://[^/]*aftonbladet\\.se/.*" . "\\&."))
+  "*An alist specifying transformations to be applied to URLs.
+
+Elements in this list are of the form `(REGEXP . NEWTEXT)'. Before an
+URL is opened, it is transformed by replacing REGEXP with NEWTEXT.
+Each element in the list is applied in order.
+
+The list elements REGEXP and NEWTEXT correspond to the REGEXP and
+NEWTEXT arguments to `replace-in-string'."
+  server
+  )
+
+
 (def-kom-var kom-check-configuration-on-startup t
   "*When non-nil, check Emacs configuration on client startup.")
 

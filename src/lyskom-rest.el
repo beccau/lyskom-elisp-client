@@ -3393,7 +3393,7 @@ to return nil."
 	     (setq number numdefault done t))
             ((and (string= numstr "") nildefault)
              (setq number nil done t))
-	    ((string-match "\\`[0-9]+\\'" numstr)
+	    ((string-match "\\`\\s-*[0-9]+\\s-*\\'" numstr)
 	     (setq number (string-to-int numstr))
              (setq done number))
 	    (t (beep))))

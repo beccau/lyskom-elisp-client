@@ -226,6 +226,7 @@
     (urls bold centered)
     section
     "\n"
+    [kom-url-transformation-rules]
     [kom-url-viewer-preferences]
     [kom-windows-browser-command]
     [kom-mosaic-command]
@@ -726,6 +727,8 @@ customize buffer but do not save them to the server."
     (kom-extended-status-information (toggle (yes no)))
     (kom-edit-hide-add-button (noggle (yes no)))
     (kom-keyboard-menu-immediate-selection (noggle (yes no)))
+    (kom-url-transformation-rules (repeat (cons ((string nil :tag url-transform-regexp)
+                                                 (string nil :tag url-transform-newtext)))))
 ))
 
 (defvar lyskom-widget-functions 
