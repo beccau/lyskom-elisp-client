@@ -406,6 +406,8 @@ the priority among links that match the same text is undefined."
     (kom-filter-subject (filter-in-conf))
     (kom-filter-recipient (filter-recipient))
     (kom-filter-text (filter-in-conf))
+    (kom-change-conf-type (what-conf-to-change))
+    (kom-change-privileges (what-pers-privs-to-change))
 
     (t (t (default . (lyskom-default-conference-at-point
                       lyskom-default-conference-current))))
@@ -3332,6 +3334,7 @@ Users are encouraged to use their best sense of humor."
     kom-list-server-faqs
     kom-list-new-conferences
     kom-list-new-persons
+    kom-change-privileges
     ))
 
 ;;; ================================================================
@@ -4268,7 +4271,8 @@ the value of  kom-tell-phrases for fun.")
     kom-add-server-faq 
     kom-del-server-faq
     kom-change-server-faq
-    kom-recommend-conference))
+    kom-recommend-conference
+    kom-change-privileges))
 
 
 ;;; ================================================================

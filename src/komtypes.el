@@ -265,7 +265,7 @@ Automatically created with def-komtype" type)
 (def-komtype pers-stat 
   ((pers-no                 :read-only t) 
    (username                :read-only t)
-   (privileges              :read-only t)
+   privileges
    (flags                   :read-only t)
    (last-login              :read-only t)
    user-area
