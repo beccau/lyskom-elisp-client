@@ -235,6 +235,7 @@ otherwise return nil"
   (cache-add session info 'lyskom-static-session-info-cache))
 
 
+;; NOTUSED: cache-del-static-session-info
 (defun cache-del-static-session-info (session)
   "Delete a text from the cache. Args: SESSION."
   (cache-del session 'lyskom-static-session-info-cache))

@@ -1145,12 +1145,6 @@ depending on the value of `kom-lynx-terminal'."
    (t (lyskom-error "Bad Lynx terminal: %s" kom-lynx-terminal))
    ))
 
-;;;
-;;;	email buttons
-;;;
-
-(defun lyskom-button-send-mail (to)
-  (mail nil to))
 
 ;;;
 ;;;     aux-item buttons

@@ -1157,6 +1157,7 @@ WINDOW plus any optional arguments given in ARG-LIST."
 (defvar Info-current-node)
 (defvar Info-current-file)
 
+;; NOTUSED: kom-yank-info-nodename
 (defun kom-yank-info-nodename ()
   "Put the current Info-node on the kill-ring."
   (interactive)
@@ -1165,6 +1166,8 @@ WINDOW plus any optional arguments given in ARG-LIST."
 		    (file-name-nondirectory Info-current-file)
 		    Info-current-node)))
 
+
+;; NOTUSED: kom-insert-last-info-nodename
 (defun kom-insert-last-info-nodename ()
   "Insert a reference to the most recently visited info node."
   (interactive)
