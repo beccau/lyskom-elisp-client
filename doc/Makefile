@@ -28,8 +28,8 @@ RM = rm
 GENERIC-CLEAN = core
 
 elisp-client: elisp-client.latexinfo
-	emacs -batch -l /usr/local/lib/elisp/latexinfo-mode \
-	-l /usr/local/lib/elisp/latexinfo \
+	emacs -batch -l /usr/local/var/elisp/latexinfo-mode \
+	-l /usr/local/var/elisp/latexinfo \
 	-f batch-latexinfo-format `pwd`/$?
 
 elisp-client.txt: elisp-client
