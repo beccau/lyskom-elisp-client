@@ -1452,7 +1452,8 @@ MARK:   A number that is used as the mark."
 		       (lyskom-format 'unmarking-textno text-no)
 		     (lyskom-format 'marking-textno text-no)))
     (initiate-mark-text 'main 'lyskom-mark-text-answer
-			text-no mark text-no mark)))
+			text-no mark text-no mark)
+    (cache-del-text-stat text-no)))
 
 
 (defun lyskom-mark-text-answer (answer text-no mark)
