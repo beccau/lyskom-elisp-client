@@ -439,6 +439,17 @@ in the current conf is placed."
 	   (read-list->first lyskom-to-do-list)
 	   lyskom-reading-list)
 
+	;; Prefetch this conf
+	(let ((textlist (nreverse 
+			 (lyskom-array-to-list
+			  (text-list->texts 
+			   (read-info->text-list 
+			    (read-list->first lyskom-reading-list)))))))
+	  (lyskom-stop-prefetch)
+	  (while textlist
+	    (lyskom-prefetch-texttree (car textlist))
+	    (setq textlist (cdr textlist)))
+	  (lyskom-start-prefetch))
 	;; Tell server which conf the user is reading.
 	(if (read-info->conf-stat (read-list->first lyskom-reading-list))
 	    (let ((conf-stat (read-info->conf-stat
@@ -993,9 +1004,13 @@ lyskom-is-waiting nil.
   (lyskom-scroll)
   (if (pos-visible-in-window-p (point-max) (selected-window))
       (lyskom-set-last-viewed))
-  (lyskom-print-prompt)
-  (lyskom-start-prefetch)		; Verify that prefetch i running
-  (run-hooks 'lyskom-after-command-hook))
+  (if (eq (lyskom-what-to-do) 'unknown)
+      (progn
+	(lyskom-stop-prefetch)
+	(lyskom-fetch-until-we-have-an-unread))
+    (lyskom-print-prompt)
+    (lyskom-start-prefetch)		; Verify that prefetch i running
+    (run-hooks 'lyskom-after-command-hook)))
 
 
 (defun lyskom-print-prompt ()
