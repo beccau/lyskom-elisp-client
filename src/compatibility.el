@@ -176,6 +176,11 @@ KEYS should be a string in the format used for saving keyboard macros
 (lyskom-compatibility-forms (fboundp 'frame-width)
     (fset 'frame-width 'screen-width))
 
+(lyskom-provide-function signum (num)
+  (cond ((< num 0) -1)
+        ((> num 0) 1)
+        (t 0)))
+
 
 ;;; ======================================================================
 ;;; Definition of map-keymap that hopefully works like the one in XEmacs
