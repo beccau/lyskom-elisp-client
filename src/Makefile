@@ -36,7 +36,7 @@
 # Version of the client.
 #
 # Also remember to change version number in ../doc/Makefile!
-CLIENTVERSION = 0.47.1-BETA-2
+CLIENTVERSION = 0.47.1
 
 ######################################################################
 

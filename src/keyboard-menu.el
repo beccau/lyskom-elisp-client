@@ -82,7 +82,10 @@ Like read-event in Gnu Emacs or next-command-event in XEmacs."
     (mapcar (lambda (s)
               (lyskom-xemacs-or-gnu
                s
-               (encode-coding-string s default-keyboard-coding-system)))
+               (encode-coding-string 
+                s 
+                (and (boundp 'default-keyboard-coding-system)
+                     default-keyboard-coding-system))))
             (nconc (nreverse a-lc)
                    (nreverse b-lc)
                    (nreverse c-lc)
