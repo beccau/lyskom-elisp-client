@@ -82,7 +82,11 @@ sessions."
    (lambda (spec)
      (let ((var (car spec))
            (var-scope (cdr spec)))
-       (when (or (eq scope 'global) (eq var-scope 'local))
+       (when (or (eq scope 'global)
+                 (eq var-scope 'local))
+         (when (eq scope 'global)
+           (set-default var (eval (cdr (assq language
+                                     (get var 'lyskom-language-var))))))
          (when (or (not (symbol-value var))
                    (get var 'lyskom-language-force))
            (set var (eval (cdr (assq language
