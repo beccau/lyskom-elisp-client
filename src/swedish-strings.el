@@ -3020,6 +3020,11 @@ i servern. Annars sparas det i din .emacs.")
     (kom-check-commented-author-membership . "")
     (kom-confirm-multiple-recipients-doc . "")
     (kom-check-commented-author-membership-doc . "")
+    (kom-complete-numbers-before-names-doc . "\
+  När detta är påslaget och man matar in en text som kan tolkas både som
+  ett mötesnamn eller ett mötesnummer vid inläsning av mötesnamn, så
+  tolkar klienten det i första hand som ett nummer. När detta är avslaget
+  så tolkas det i första hand som ett mötesnamn.")
 
 
     ;;
@@ -3167,6 +3172,7 @@ i servern. Annars sparas det i din .emacs.")
     (kom-mercial-tag . "Text när allt är utläst")
     (kom-server-priority-tag . "Sessionsprioritet")
     (kom-server-priority-breaks-tag . "Byt till LysKOM med olästa")
+    (kom-complete-numbers-before-names-tag . "Läs mötesnummer före mötesnamn")
     )
 )
 

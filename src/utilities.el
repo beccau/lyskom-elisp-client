@@ -725,11 +725,11 @@ name of the day of week."
 ;;; Keymap utilities
 
 (defun lyskom-lookup-key (keymap event &optional accept-default)
+  (if (not (arrayp event))
+      (setq event (vector event)))
   (if (null keymap)
       (and accept-default 
            (lookup-key global-map event))
-    (if (not (arrayp event))
-	(setq event (vector event)))
     (or (lookup-key keymap event)
         (lyskom-lookup-key (keymap-parent keymap) event accept-default))))
 

@@ -133,6 +133,7 @@
     [kom-print-number-of-unread-on-entrance]
     [kom-allow-incompleteness]
     [kom-permissive-completion]
+    [kom-complete-numbers-before-names]
     [kom-continuous-scrolling]
     [kom-inhibit-typeahead]
     "\n"
@@ -640,6 +641,7 @@ customize buffer but do not save them to the server."
     (kom-w3-simplify-body (toggle (on off)))
     (kom-bury-buffers (toggle (on off)))
     (kom-ansaphone-replies (ansaphone))
+    (kom-complete-numbers-before-names (toggle (on off)))
 ))
 
 (defvar lyskom-widget-functions 
