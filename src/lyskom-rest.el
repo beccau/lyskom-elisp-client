@@ -2995,11 +2995,7 @@ Set lyskom-current-prompt accordingly. Tell server what I am doing."
                 (save-excursion
                   (set-buffer (lyskom-get-prioritized-session))
                   (list
-                   (or (cdr (lyskom-string-assoc
-                             lyskom-server-name
-                             (append kom-server-aliases
-                                     kom-builtin-server-aliases)))
-                       lyskom-server-name)))))
+		   (lyskom-session-nickname)))))
 
          ((eq to-do 'next-pri-text)
           (setq prompt
