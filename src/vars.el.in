@@ -257,8 +257,10 @@ This variable is stored in the LysKOM server.")
 
 This variable is stored in the LysKOM server.")
 
-(defvar lyskom-no-prompt nil
-  "Tells the session that we have no prompt.
+(defvar lyskom-current-prompt nil
+  "The current prompt or nil.
+This is either nil, indicating that there is currently no prompt, or
+one a symbol indcating which prompt is shown in the LysKOM buffer.
 
 This variable is not saved in the LysKOM server.")
 

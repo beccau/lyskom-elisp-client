@@ -598,7 +598,7 @@ to see, set of call."
     (make-local-variable 'lyskom-marked-text-cache)
     (make-local-variable 'lyskom-membership)
     (make-local-variable 'lyskom-membership-is-read)
-    (make-local-variable 'lyskom-no-prompt)
+    (make-local-variable 'lyskom-current-prompt)
     (make-local-variable 'lyskom-normally-read-texts)
     (make-local-variable 'lyskom-number-of-pending-calls)
     (make-local-variable 'lyskom-options-done)

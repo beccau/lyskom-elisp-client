@@ -405,14 +405,7 @@ converted, before insertion."
   "Print a message if the user was waiting. Change the prompt. run hooks."
   (if (and (not lyskom-dont-change-prompt) ;We shall change it
 	   (not lyskom-executing-command)) ;We have time to do it.
-      ;; Alter the prompt.
-      (let ((buffer-read-only nil))
-	(save-excursion
-	 (goto-char (point-max))
-	 (beginning-of-line)
-	 (delete-region (point) (point-max)))
-	(lyskom-run 'async 'lyskom-print-prompt)))
-
+	(lyskom-update-prompt))
 
   (let ((no-message nil))
     (run-hooks 'lyskom-new-text-hook)
