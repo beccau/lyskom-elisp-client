@@ -2090,7 +2090,7 @@ If MEMBERSHIPs prioriy is 0, it always returns nil."
 	(delq proc lyskom-sessions-with-unread))
   (set-buffer (process-buffer proc))
   (lyskom-start-of-command (lyskom-get-string 'process-signal) t)
-  (lyskom-format-insert 'closed-connection sentinel)
+  (lyskom-format-insert 'closed-connection sentinel (current-time-string))
   (setq mode-line-process (lyskom-get-string 'mode-line-down))
   (beep)
   (lyskom-scroll))

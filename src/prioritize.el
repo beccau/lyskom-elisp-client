@@ -618,7 +618,7 @@ of conferences you are a member of."
                       (lyskom-display-buffer 
                        tmp-buffer
                        'kom-prioritize-in-window
-                       'kom-dont-restore-after-prioritize)
+                       'kom-dont-restore-window-after-prioritize)
                       (setq lyskom-prioritize-entry-list
                             (nreverse (collector->value
                                        collector)))

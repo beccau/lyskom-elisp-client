@@ -332,6 +332,7 @@ variable documentation for lyskom-server-feautres"
                 (lyskom-insert-string 'presentation-encouragement)))
           (if (not lyskom-dont-read-user-area)
               (lyskom-read-options))
+          (setq lyskom-current-conf 0)
           (lyskom-refetch)
           ;; (cache-initiate-who-info-buffer (blocking-do 'who-is-on))
           (cache-set-marked-texts (blocking-do 'get-marks))

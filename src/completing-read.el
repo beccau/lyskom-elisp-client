@@ -444,7 +444,7 @@ function work as a name-to-conf-stat translator."
                                                         predicate
                                                         login-list
                                                         candidate-list)
-                 (list string))
+                 t)
                 (t nil))))
 
        ;;

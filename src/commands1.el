@@ -1551,8 +1551,8 @@ Uses Protocol A version 9 calls"
   (let* ((wants-invisibles (or (and (numberp arg) (< arg 0))
                                (and (symbolp arg) (eq '- arg))))
 	 (idle-hide (if (numberp arg) (abs arg) 
-                      (cond ((numberp kom-idle-hide) kom-idle-hide)
-                            ((eq '- arg) 0)
+                      (cond ((eq '- arg) 0)
+                            ((numberp kom-idle-hide) kom-idle-hide)
                             (kom-idle-hide 30)
                             (t 0))))
 	 (who-info-list (blocking-do 'who-is-on-dynamic
