@@ -65,7 +65,7 @@ Does lyskom-end-of-command."
 	(config (current-window-configuration)))
     (setq lyskom-list-of-edit-buffers (cons buffer 
 					    lyskom-list-of-edit-buffers))
-    (condition-case emacs-18.55
+    (condition-case emacs-18\.55
 	(process-kill-without-query (get-buffer-process (current-buffer)) t)
       (error
        ;; You loose some...
@@ -781,7 +781,7 @@ buffer and edit buffers."
       (while (and lyskom-list-of-edit-buffers
 		  (not (memq (car lyskom-list-of-edit-buffers) (buffer-list))))
 	(setq lyskom-list-of-edit-buffers (cdr lyskom-list-of-edit-buffers)))
-      (condition-case emacs-18.55
+      (condition-case emacs-18\.55
 	  (if lyskom-list-of-edit-buffers
 	      (process-kill-without-query proc t)
 	    (process-kill-without-query proc nil))
