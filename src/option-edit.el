@@ -344,7 +344,7 @@ customize buffer but do not save them to the server."
                                        (symbol-value (elt e 0)))
                                  var-list)))))
        lyskom-customize-buffer-format)
-      
+
       (let* ((actual-save-options-init-file
               (or (and (boundp 'save-options-init-file)
                        save-options-init-file)
@@ -860,11 +860,15 @@ customize buffer but do not save them to the server."
                        ':lyskom-storage-widget storage-widget
                        )
                  (cdr spec))))
+
     (let ((widget (apply 'widget-create spec)))
       (condition-case nil
           (progn
             (if (string= "" (lyskom-custom-string doc-sym))
-                (widget-insert "\n")
+                (progn (widget-insert (lyskom-format " %#1@(%#2s)" 
+                                                     `(face ,kom-dim-face)
+                                                     (symbol-name variable)))
+                       (widget-insert "\n"))
               (widget-insert "  ")
               (widget-create 'lyskom-widget-help
                              ':value (lyskom-default-value 'kom-customize-format)
@@ -884,7 +888,9 @@ customize buffer but do not save them to the server."
                                          ""
                                          (lyskom-custom-string 'show-doc)
                                          "?"))
-                             ':format "%[[%T]%]\n%D")))
+                             ':format (lyskom-format "%%[[%%T]%%] %[%#1@(%#2s)%]\n%%D"
+                                                     `(face ,kom-dim-face)
+                                                     (symbol-name variable)))))
         (error (widget-insert "\n")))
         widget)))
 

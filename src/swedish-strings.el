@@ -4020,7 +4020,7 @@ i servern. Annars sparas det i din .emacs.")
     (kom-remote-controllers-tag . "Tillåtna fjärrstyrare:")
 
     (kom-customize-format-tag . "Visa hjälptexterna för inställningar:")
-    (kom-default-language-tag . "Språk:           ")
+    (kom-default-language-tag . "Språk:")
     (kom-ispell-dictionary-tag . "Ordlista:")
     (kom-show-namedays-tag .    "Visa dagens namn:")
 
