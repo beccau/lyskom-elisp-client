@@ -1740,7 +1740,7 @@ Ignoring the following variables in your settings:
 These variables are not registered as LysKOM variables and cannot be
 read from the server. If the variables corresponds to settings that
 have been removed, you can fix the problem by giving the command
-\"Save variables\".\n\n")
+\"Save options\".\n\n")
 
 
     (unknown-aux-item . "Okänd tilläggsinformation")
