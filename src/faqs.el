@@ -136,7 +136,7 @@ do this. To add a FAQ, use `kom-add-server-faq'."
 
 (def-kom-command kom-del-faq ()
   "Remove a FAQ from a conference. To add a FAQ, use
-`kom-add-conf-faq'."
+`kom-add-faq'."
   (interactive)
   (let* ((conf-stat (lyskom-read-conf-stat 'conf-to-del-faq
                                            '(conf pers) nil nil t)))

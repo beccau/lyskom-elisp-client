@@ -572,9 +572,9 @@ user is a member of.
 
 To change existing filters, use `kom-filter-edit'.
 
-This command accepts text number prefix arguments (see
+This command accepts text number prefix arguments \(see
 `lyskom-read-text-no-prefix-arg')."
-  (interactive (lyskom-read-text-no-prefix-arg 'super-jump-q))
+  (interactive (list (lyskom-read-text-no-prefix-arg 'super-jump-q)))
   (if (or (null lyskom-current-text)
           (zerop lyskom-current-text))
       (lyskom-insert-string 'have-to-read)
