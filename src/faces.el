@@ -98,6 +98,24 @@ This is a LysKOM face variable."
   server
   inherited)
 
+(def-kom-var kom-active-strikethrough-face 'kom-face--default--active-strikethrough-face
+  "*Face used for some \"clickable\" areas.
+The value should be either a symbol naming a face or nil.
+The default value is kom-face--default--active-strikethrough-face.
+
+This is a LysKOM face variable."
+  server
+  inherited)
+
+(def-kom-var kom-active-highlight-face 'kom-face--default--active-highlight-face
+  "*Face used for some \"clickable\" areas.
+The value should be either a symbol naming a face or nil.
+The default value is kom-face--default--active-highlight-face.
+
+This is a LysKOM face variable."
+  server
+  inherited)
+
 (def-kom-var kom-url-face 'kom-face--default--url-face
   "*Face used for URLs.
 The value should be either a symbol naming a face or nil.
@@ -429,6 +447,36 @@ Do not alter this face unless you know what you're doing."
   :group 'lyskom-faces
   )
 
+(defface kom-face--default--active-strikethrough-face
+  '((((background light))
+     (:foreground "blue4"
+      :strike-through t)
+     )
+    (((background dark))
+     (:foreground "lightblue"
+      :strike-through t)
+     )
+    )
+  "Face suitable for some \"clickable\" areas.
+Do not alter this face unless you know what you're doing."
+  :group 'lyskom-faces
+  )
+
+(defface kom-face--default--active-highlight-face
+  '((((background light))
+     (:foreground "blue4"
+      :weight bold)
+     )
+    (((background dark))
+     (:foreground "lightblue"
+      :weight bold)
+     )
+    )
+  "Face suitable for some \"clickable\" areas.
+Do not alter this face unless you know what you're doing."
+  :group 'lyskom-faces
+  )
+
 
 (defface kom-face--default--url-face
   '((((background light))
@@ -590,6 +638,35 @@ Do not change this face unless you know what you're doing."
      )
     )
   "Face suitable for most \"clickable\" areas."
+  :group 'lyskom-faces
+  )
+
+
+(defface kom-face--user-defined--active-strikethrough-face
+  '((((background light))
+     (:foreground "blue4"
+      :strike-through t)
+     )
+    (((background dark))
+     (:foreground "lightblue"
+      :strike-through t)
+     )
+    )
+  "Face suitable for some \"clickable\" areas."
+  :group 'lyskom-faces
+  )
+
+(defface kom-face--user-defined--active-highlight-face
+  '((((background light))
+     (:foreground "blue4"
+      :weight bold)
+     )
+    (((background dark))
+     (:foreground "lightblue"
+      :weight bold)
+     )
+    )
+  "Face suitable for some \"clickable\" areas."
   :group 'lyskom-faces
   )
 
@@ -769,6 +846,11 @@ Do not change this face unless you know what you're doing."
                                  kom-face--user-defined--async-text-body-face))
     (kom-async-dashed-lines-face . (kom-face--default--async-dashed-lines-face
                                     kom-face--user-defined--async-dashed-lines-face))
+    (kom-active-highlight-face . (kom-face--default--active-highlight-face
+                                  kom-face--user-defined--active-highlight-face))
+    (kom-active-strikethrough-face . (kom-face--default--active-strikethrough-face
+                                      kom-face--user-defined--active-strikethrough-face))
+
     )
   "Alist of predefined faces suitable for each face variable.
 Used for customization and nothing else."

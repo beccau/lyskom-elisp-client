@@ -1316,6 +1316,7 @@ Cannot be called from a callback."
           ((lyskom-is-member (conf-stat->supervisor conf-stat) viewer-no) t)
           (t nil))))
 
+
 (defun lyskom-is-member (conf-no pers-no &optional queue)
   "Return the membership in CONF-NO of PERS-NO
 Optional argument QUEUE is the queue to send the queries on.
