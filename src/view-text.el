@@ -130,9 +130,10 @@ Note that this function must not be called asynchronously."
 			  ((eq type 'COMM-IN)
 			   (if kom-reading-puts-comments-in-pointers-last
 			       nil
-			     (lyskom-print-header-comm
-			      (misc-info->comm-in misc)
-			      misc)))
+                             (if lyskom-show-comments ; +++SOJGE
+                                 (lyskom-print-header-comm
+                                  (misc-info->comm-in misc)
+                                  misc))))
 			  ((eq type 'FOOTN-IN)
 			   (if kom-reading-puts-comments-in-pointers-last
 			       nil
@@ -212,7 +213,8 @@ lyskom-reading-list."
        ((eq (misc-info->type misc) 'FOOTN-IN)
 	(setq list (cons (misc-info->footn-in misc) list)))
        ((eq (misc-info->type misc) 'COMM-IN)
-	(setq list (cons (misc-info->comm-in misc) list)))))
+        (if lyskom-show-comments        ; +++SOJGE
+            (setq list (cons (misc-info->comm-in misc) list))))))
 
     (let ((comments nil))
       (lyskom-traverse no list
@@ -442,7 +444,8 @@ Args: TEXT-STAT of the text being read."
     (let ((type (misc-info->type misc)))
       (cond
        ((eq type 'COMM-IN)
-	(lyskom-print-header-comm (misc-info->comm-in misc) misc))
+        (if lyskom-show-comments        ;+++SOJGE
+            (lyskom-print-header-comm (misc-info->comm-in misc) misc)))
        ((eq type 'FOOTN-IN)
 	(lyskom-print-header-comm (misc-info->footn-in misc) misc))))))
 

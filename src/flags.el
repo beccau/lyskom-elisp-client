@@ -57,6 +57,15 @@
 (defvar lyskom-options-text nil
   "Text mass when reading options.")
 
+(def-kom-command kom-save-options ()
+  "Save options that have been set somewhere."
+  (interactive)
+  (lyskom-save-options (or lyskom-buffer 
+                           (current-buffer))
+                       (lyskom-get-string 'saving-settings)
+                       (lyskom-get-string 'saving-settings-done)
+                       (lyskom-get-string 'could-not-save-options)))
+
 
 (defun kom-edit-options ()
   "Edit options for the lyskom client."

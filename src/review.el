@@ -136,9 +136,9 @@ The defaults for this command is the conference that you are in."
               ;; (not (zerop by))
               (if (zerop lyskom-current-conf)
                   ""
-                (conf-stat->name
-                 (blocking-do 'get-conf-stat
-                              lyskom-current-conf)))
+                (cons (conf-stat->name
+                         (blocking-do 'get-conf-stat
+                                      lyskom-current-conf)) 0))
               t)))
 
     (if (not (zerop to))

@@ -286,7 +286,7 @@ result is assigned to the element."
                            original
                            secret
                            letterbox
-                           anarchy
+                           (eq anarchy t)
                            (and (not (eq anarchy 'space))
                                 (lyskom-parse-1-or-0))
                            (and (not (eq anarchy 'space))
