@@ -168,17 +168,17 @@ Note that this function must not be called asynchronously."
                                             (text-stat->aux-items text-stat)
                          (when (and
                              (or (eq (lyskom-aux-item-definition-field aux
-                                                                 'print-when)
+                                                                 'text-print-when)
                                      'header)
                               (and (eq (lyskom-aux-item-definition-field aux
-                                                                  'print-when)
+                                                                  'text-print-when)
                                        'comment)
                                (not kom-reading-puts-comments-in-pointers-last)
                                ))
                              (setq text 
                                    (lyskom-aux-item-definition-call 
                                     aux
-                                    'print
+                                    'text-print
                                     aux
                                     text-stat)))
                            (lyskom-insert text)
@@ -212,17 +212,17 @@ Note that this function must not be called asynchronously."
                                             (text-stat->aux-items text-stat)
                          (when (and
                              (or (eq (lyskom-aux-item-definition-field aux
-                                                                 'print-when)
+                                                                 'text-print-when)
                                      'footer)
                               (and (eq (lyskom-aux-item-definition-field aux
-                                                                  'print-when)
+                                                                  'text-print-when)
                                        'comment)
                                    kom-reading-puts-comments-in-pointers-last
                                ))
                              (setq text 
                                    (lyskom-aux-item-definition-call 
                                     aux
-                                    'print
+                                    'text-print
                                     aux
                                     text-stat)))
                            (lyskom-insert text)

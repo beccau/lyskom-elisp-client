@@ -970,7 +970,7 @@ depending on the value of `kom-lynx-terminal'."
                                 (blocking-do 'get-text-stat (elt arg 1))))
                               ((eq 'conf (car arg))
                                (conf-stat->aux-items 
-                                (blocking-do 'get-conof-stat (elt arg 1))))
+                                (blocking-do 'get-conf-stat (elt arg 1))))
                               (t nil))))
              (while items
                (when (eq (aux-item->aux-no (car items)) (elt arg 2))
@@ -1003,7 +1003,7 @@ depending on the value of `kom-lynx-terminal'."
                                 (blocking-do 'get-text-stat (elt arg 1))))
                               ((eq 'conf (car arg))
                                (conf-stat->aux-items 
-                                (blocking-do 'get-conof-stat (elt arg 1))))
+                                (blocking-do 'get-conf-stat (elt arg 1))))
                               (t nil))))
              (while items
                (when (eq (aux-item->aux-no (car items)) (elt arg 2))

@@ -93,6 +93,8 @@ Value returned is always nil."
 (put 'lyskom-traverse-aux 'edebug-form-spec
      '(sexp form body))
 
+(put 'lyskom-traverse-aux 'lisp-indent-hook 2)
+
 (put 'lyskom-traverse 'edebug-form-spec
      '(sexp form body))
 

@@ -202,7 +202,9 @@ A string:    A name that matched nothing in the database."
 
     (while keep-going
       (lyskom-with-lyskom-minibuffer
-       (setq read-string (completing-read prompt
+       (setq read-string (completing-read (cond ((stringp prompt) prompt)
+                                                ((symbolp prompt) (lyskom-get-string prompt))
+                                                (t (lyskom-get-string 'conf-prompt)))
                                           'lyskom-read-conf-internal
                                           type
                                           mustmatch

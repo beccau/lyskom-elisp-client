@@ -2593,9 +2593,9 @@ to return nil."
       (setq numstr
 	    (prog1
 		(lyskom-read-string
-		 (concat (if prompt 
-			     prompt
-			   (lyskom-get-string 'give-a-number))
+		 (concat (cond ((null prompt) (lyskom-get-string 'give-a-number))
+                               ((symbolp prompt) (lyskom-get-string prompt))
+                               (t prompt))
 			 (if numdefault 
 			     (format " (%d) " numdefault)
 			   " "))
