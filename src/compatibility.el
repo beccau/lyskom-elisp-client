@@ -175,6 +175,9 @@ KEYS should be a string in the format used for saving keyboard macros
 (lyskom-provide-function characterp (obj)
   (integerp obj))
 
+(lyskom-provide-function int-to-char (obj)
+  obj)
+
 (lyskom-compatibility-forms (fboundp 'frame-width)
     (fset 'frame-width 'screen-width))
 

@@ -1115,11 +1115,11 @@ Note that it is not allowed to use deferred insertions in the text."
      ;;  it into the result list
      ;;
      ((= format-letter ?c)
-      (setq result (if (integerp arg)
-                       (char-to-string arg)
-                     (signal 'lyskom-internal-error
-                             (list 'lyskom-format
-                                   ": argument error")))))
+      (setq result (cond ((integerp arg) (char-to-string (int-to-char arg)))
+                         ((characterp arg) (char-to-string arg))
+                         (t (signal 'lyskom-internal-error
+                                    (list 'lyskom-format
+                                          ": argument error"))))))
      ;;
      ;;  Format a literal percent character by inserting a string
      ;;  containing it into the result list
