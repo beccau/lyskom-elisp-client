@@ -1907,8 +1907,8 @@ teckenkodning.
 
 ")
 
-    (has-nameday-1 . "%#1s har namnsdag i dag.")
-    (has-nameday-2 . "%#1s och %#2s har namnsdag i dag.")
+    (has-nameday-1 . "%#1s har namnsdag i dag%#2?b%[ (%#2s)%]%[%].")
+    (has-nameday-2 . "%#1s och %#2s har namnsdag i dag%#3?b%[ (%#3s)%]%[%].")
 
     (invalid-date-entry . "Ogiltigt datum")
     (number-out-of-range . "Otillåtet tal")
@@ -2991,7 +2991,8 @@ teckenkodning.
     (url-transform-newtext . " Till:")
 
     (default-namedays . "Namnsdagar för aktuellt språk")
-    (specific-namedays . "Specifik namnlängd:")
+    (specific-namedays . "Specifik namnlängd")
+    (several-name-lists . "Flera namnlängder")
 
     (link-pattern-for . "Mönster för")
     (all-conferences . "Alla mottagare")

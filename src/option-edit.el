@@ -741,6 +741,10 @@ customize buffer but do not save them to the server."
     (kom-ispell-dictionary (ispell-dictionary))
     (kom-show-namedays (choice ((const (off nil))
                                 (const (default-namedays t))
+                                (repeat (nameday nil :format "%[%t%]: `%v'\n" :tag specific-namedays)
+                                        :tag several-name-lists
+                                        :menu-tag several-name-lists
+                                        :indent 4)
                                 (nameday nil :tag specific-namedays))))
 
     (kom-show-week-number (toggle (on off)))
