@@ -88,12 +88,13 @@
 
 (def-kom-command kom-review-more (&optional count)
   "Review more articles using the same critera as the last review."
-  (interactive "P")
+  (interactive "p")
   (if (not lyskom-have-review)
       (lyskom-format-insert 'no-review-done)
-    (let* ((count (lyskom-read-number
-                   (lyskom-get-string 'review-how-many-more)
-                   (abs lyskom-last-review-num)))
+    (let* ((count (or count
+		      (lyskom-read-number
+		       (lyskom-get-string 'review-how-many-more)
+		       (abs lyskom-last-review-num))))
            (info (progn (if (and (listp count)
                                  (integerp (car count))
                                  (null (cdr count)))

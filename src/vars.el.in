@@ -771,9 +771,9 @@ conference and person buttons are not expected.")
 
     ;; JySKom enhancements
 
-    ("<(?m[|ö]te *\\([0-9]+\\)[^0-9>]*)?>" conf 0 1 nil)
-    ("<(?text *\\([0-9]+\\)[^0-9>]*)?>" text 0 1 nil)
-    ("<(?person *\\([0-9]+\\)[^0-9>]*)?>" pers 0 1 nil)
+    ("<(?m[|ö]te[ \t\n]*\\([0-9]+\\)[^0-9>]*)?>" conf 0 1 nil)
+    ("<(?text[ \t\n]*\\([0-9]+\\)[^0-9>]*)?>" text 0 1 nil)
+    ("<(?person[ \t\n]*\\([0-9]+\\)[^0-9>]*)?>" pers 0 1 nil)
 
     ;; Info node reference
 
