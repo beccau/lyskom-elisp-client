@@ -222,7 +222,7 @@ If successful then set the buffer not-modified. Else print a warning."
       (initiate-set-user-area 'options 'lyskom-save-options-3
                               lyskom-pers-no text-no kombuf 
                               done-message error-message)
-    (save-excusrsion
+    (save-excursion
      (set-buffer kombuf)
      (lyskom-insert-string 'could-not-save-options)
      (lyskom-message (lyskom-get-string 'could-not-save-options)))))
