@@ -1643,6 +1643,7 @@ You must become an active member of the conference to enter it.\n")
     ;; Button actions
 
     (lyskom-button-view-text-action . "View text")
+    (lyskom-button-copy-text-no-action . "Copy text number")
     (lyskom-button-review-noconversion-action . "Review unconverted")
     (lyskom-button-find-root-review-action . "Review tree")
     (lyskom-button-find-root-action . "Review root text")

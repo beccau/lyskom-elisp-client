@@ -678,7 +678,6 @@ The element last pushed is first in the list."
   "Push VALUE onto the front of COLLECTOR's value"
   (setcdr collector (cons value (cdr collector))))
 
-
 (eval-and-compile (provide 'lyskom-clienttypes))
 
 ;;; clienttypes.el ends here

@@ -682,6 +682,21 @@ destructive operations on the result may affect either operand."
       (unless (memq x b) (setq result (cons x result))))
     (nconc (nreverse result) b)))
 
+(defun lyskom-delete-duplicates (list &optional key)
+  "Removes all but one instance of each element in LIST.
+If optional argument KEY is non-nil, apply KEY to each element before
+comparison. Comparison is done with eq."
+  (let ((clist (mapcar (lambda (el)
+                         (if key
+                             (cons (funcall key el) el)
+                           (cons el el)))
+                       list))
+        (result nil))
+    (lyskom-traverse el clist
+      (unless (assq (car el) result)
+        (setq result (cons el result))))
+    (nreverse (mapcar 'cdr result))))
+
 
 
 ;;; ======================================================================

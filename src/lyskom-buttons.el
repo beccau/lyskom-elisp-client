@@ -591,6 +591,12 @@ This is a LysKOM button action."
            (goto-char (point-max))
            (kom-view arg))))
 
+(defun lyskom-button-copy-text-no (but arg text)
+  "In the LysKOM buffer BUF, ignore ARG and copy TEXT to the kill ring.
+This is a LysKOM button action."
+  (kill-new text))
+
+
 (defun lyskom-button-review-noconversion (buf arg text)
   "In the LysKOM buffer BUF, view the text ARG without conversion. 
 Last argument TEXT is ignored. This is a LysKOM button action."
