@@ -914,7 +914,7 @@ that, starts a new one."
          (exit nil))
     (lyskom-url-manager-starting manager)
     (while (eq status 'run)
-      (accept-process-output)
+      (lyskom-accept-process-output)
       (setq status (process-status proc)))
     (setq exit (process-exit-status proc))
     (cond ((and (eq status 'exit) 
