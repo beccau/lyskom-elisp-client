@@ -1545,7 +1545,7 @@ is generated while the command COMMAND is being executed, HINT is used as a
 hint for a new default action. The user has the option to ignore or used the 
 hint.
 
-Also see the function \"kom-add-button-action\".
+Also see the function \"lyskom-add-button-action\".
 
 This variable is not saved in the LysKOM server.")
         
