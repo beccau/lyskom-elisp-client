@@ -4053,7 +4053,7 @@ i servern. Annars sparas det i din .emacs.")
     (kom-review-uses-cache-tag . "Återsekommandon använder sparade inlägg:")
     (kom-review-marks-texts-as-read-tag . "Återsekommandon läsmarkerar visade texter:")
     (kom-auto-review-faqs-tag . "Visa nya FAQer automatiskt:")
-    (kom-auto-list-faqs-tag "Lista nya FAQer automatiskt:")
+    (kom-auto-list-faqs-tag . "Lista nya FAQer automatiskt:")
     )
 )
 

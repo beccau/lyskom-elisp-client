@@ -518,8 +518,8 @@ customize buffer but do not save them to the server."
     (kom-autowrap (choice ((const (on t))
                            (const (off nil))
                            (number nil :tag max-text-length))))
-    (kom-auto-list-faqs (toggle on off))
-    (kom-auto-review-faqs (toggle on off))
+    (kom-auto-list-faqs (toggle (on off)))
+    (kom-auto-review-faqs (toggle (on off)))
     (kom-dashed-lines (toggle (on off)))
     (kom-show-author-at-end (toggle (on off)))
 
