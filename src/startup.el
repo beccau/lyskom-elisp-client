@@ -616,7 +616,7 @@ to see, set of call."
                           lyskom-unparsed-marker
                           lyskom-server-info
                           lyskom-server-name)
-      (kill-all-local-variables)
+      (kill-all-local-variables))
     (lyskom-setup-local-variables)
     (setq lyskom-do-when-done (cons kom-do-when-done kom-do-when-done))
     (setq lyskom-output-queues (make-vector 10 nil))
@@ -626,7 +626,7 @@ to see, set of call."
         (setq i (1+ i))))
     (setq lyskom-pending-calls nil)
     (lyskom-set-mode-line
-     (lyskom-get-string 'not-present-anywhere))))
+     (lyskom-get-string 'not-present-anywhere)))
 
 
 

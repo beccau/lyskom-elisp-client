@@ -82,7 +82,7 @@ is saved before executing FORMS and restored when FORMS have finished."
          (unwind-protect 
              (progn (,@ forms))
            (while (, sym1)
-             (if (car (, sym3)) (make-local-variable (car (, sym1))))
+             (if (car (, sym3)) (make-local-variable (car (, sym2))))
              (set (car (, sym2)) (car (, sym1)))
              (setplist (car (, sym2)) (car (, sym4)))
              (setq (, sym1) (cdr (, sym1))
