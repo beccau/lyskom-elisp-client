@@ -289,7 +289,8 @@ if 'lyskom-menu is not found."
                        (symbol-name language)))))
 
 (defun lyskom-set-language (language scope)
-  "Set the current language to LANGUAGE."
+  "Set the current language to LANGUAGE.
+Returns non-nil on success and nil on failure."
   (cond ((not (assq language lyskom-languages))
          (lyskom-format-insert-before-prompt 'language-not-loaded
                                              (lyskom-language-name language))

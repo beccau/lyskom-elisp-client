@@ -560,7 +560,7 @@ shown to other users."
                        (when (lyskom-set-language kom-default-language 'local)
                          (unless lyskom-have-one-login
                            (lyskom-set-language kom-default-language 'global)
-                           (setq-default kom-default-language kom-default-language)
+                           (lyskom-maybe-setq-default kom-default-language kom-default-language)
                            (setq-default lyskom-language kom-default-language))
                          (lyskom-format-insert 
                           'language-set-to
