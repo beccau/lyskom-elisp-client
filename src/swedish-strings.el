@@ -345,7 +345,7 @@ du har l\344st klart allting. Kom tillbaks senare.
 
     (your-memberships . "Ditt medlemskap i olika KOM-m\366ten:\n")
     (memberships-header . "Senast inne	   Prio	Ol\344sta	M\366tesnamn\n")
-    (memberships-line . "%#16s  %#2d\t%#3d\t%#4M\n")
+    (memberships-line . "%16#1s  %#2d\t%#3d\t%#4M\n")
     (conf-for-status . "Vilket m\366te vill du se statusen f\366r? ")
     (no-such-conf . "M\366tet finns ej.")
     (status-record . "Status f\366r m\366te %#1M (%#2m) %#3s\n\n")

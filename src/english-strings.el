@@ -335,7 +335,7 @@ and you have finished reading. Please come back later.
 
     (your-memberships . "Your LysKOM conference subscriptions:\n")
     (memberships-header . "Last access	   Prio	Unread	Conference\n")
-    (memberships-line . "%#16s  %#2d\t%#3d\t%#4M\n")
+    (memberships-line . "%16#1s  %#2d\t%#3d\t%#4M\n")
     
     (conf-for-status . "Get status of which conference: ")
     (no-such-conf . "The conference doesn't exist.")
