@@ -732,7 +732,7 @@ the LysKOM rules of string matching."
 (defun lyskom-complete-string-advance (data-list)
   (lyskom-traverse 
    el data-list
-   (string-match "\\([ \t]-+\\|[ \t]-\\|$\\)"
+   (string-match "\\([ \t]+\\|[^ \t]\\|$\\)"
                  (aref el 2)
                  (aref el 0))
    (aset el 0 (match-end 0))))
@@ -740,7 +740,7 @@ the LysKOM rules of string matching."
 (defun lyskom-complete-string-skip-whitespace (data-list)
   (lyskom-traverse
    el data-list
-   (string-match "[ \t]-*" (aref el 2) (aref el 0))
+   (string-match "[ \t]*" (aref el 2) (aref el 0))
    (aset el 0 (match-end 0))))
 
 ;;;
@@ -750,7 +750,7 @@ the LysKOM rules of string matching."
 (defun lyskom-complete-string-advance-to-end-of-word (data-list)
   (lyskom-traverse
    el data-list
-   (aset el 0 (string-match "\\([ \t]-\\|$\\)" 
+   (aset el 0 (string-match "\\([ \t]\\|$\\)" 
                             (aref el 2)
                             (aref el 0)))))
 

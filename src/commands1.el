@@ -1273,7 +1273,7 @@ Args: CONF-STAT MEMBERSHIP"
   "write a text."
   (interactive "P")
   (let ((recpt nil))
-    (cond ((listp arg) (setq recpt
+    (cond ((consp arg) (setq recpt
                          (lyskom-read-conf-no
                           (lyskom-get-string 'who-send-text-to)
                           '(all) nil nil t)))
