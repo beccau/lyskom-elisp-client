@@ -963,6 +963,10 @@ On since %#8s%#9s")
     (unknown-doing-what . "Exists")
     (doing-where-conn . "in")
     (doing-nowhere-conn . "but is")
+
+    ;; From slow.el
+    (no-such-command . "There is no such command.\n")
+    (command-completions . "You may mean one of the following:\n %#1s\n")
     )
   "Assoc list containing pairs of atoms and strings")
 
