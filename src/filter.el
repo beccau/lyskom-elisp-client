@@ -419,18 +419,12 @@ invalid-value until a filter action has been selected.")
      (rassoc
       (completing-read (lyskom-get-string 'filter-action)
                        (lyskom-reverse-pairs 
-                        (if kom-emacs-knows-iso-8859-1
-                            lyskom-filter-actions
-                          lyskom-swascii-filter-actions))
+                        lyskom-filter-actions)
                        nil
                        nil
-                       (cdr (car (if kom-emacs-knows-iso-8859-1
-                                     lyskom-filter-actions
-                                   lyskom-swascii-filter-actions)))
+                       (cdr (car lyskom-filter-actions))
                        t)
-      (if kom-emacs-knows-iso-8859-1
-          lyskom-filter-actions
-        lyskom-swascii-filter-actions)))))
+      lyskom-filter-actions))))
 
 
 (defun lyskom-filter-read-permanent ()
