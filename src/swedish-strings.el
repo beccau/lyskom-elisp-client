@@ -39,7 +39,7 @@
 	      "$Id$\n"))
 
 
-(defvar lyskom-header-separator "--- Skriv texten nedanför denna rad ---"
+(defvar lyskom-header-separator "--- Skriv nedan. Skicka in=C-c C-c, Avbryt=C-c C-k, Annat se C-h m ---"
   "*String to separate headers from text body.")
 
 
