@@ -2133,11 +2133,9 @@ One parameter - the prompt string."
 ;;
 (defun lyskom-mode-name-from-host ()
   "Calculate what to identify the buffer with."
-  (if (string-match "kom\\.ludd\\.luth\\.se.*" 
-		    (process-name (get-buffer-process (current-buffer))))
-      "LuddKOM"
-    "LysKOM"))
-	       
+  (let ((server  (process-name (get-buffer-process (current-buffer)))))
+    (or (cdr (assoc server lyskom-server-aliases))
+	(format "LysKOM(%s)" server))))
 
 
 ;;; Validation of kom-tell-phrases

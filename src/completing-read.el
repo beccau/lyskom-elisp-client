@@ -74,7 +74,7 @@ If EMPTY is non-nil then the empty string is allowed (returns 0).
 INITIAL is the initial contents of the input field."
   (let (read)
     (while (and (string= (setq read
-				(lyskom-read-conf-name prompt type t initial))
+			       (lyskom-read-conf-name prompt type t initial))
 			 "")
 		(not empty)))
     (if (string= read "")

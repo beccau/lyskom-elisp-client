@@ -1,4 +1,4 @@
-#
+# -*- Makefile -*-
 # $Id$
 # Copyright (C) 1991  Lysator Academic Computer Association.
 #
@@ -75,7 +75,6 @@ vars.elc: vars.el macros.elc
 
 macros.elc: macros.el
 	$(EMACS-BATCH) -f batch-byte-compile $*.el
-	
 
 # influenced by autoconf? Yes.
 vars.el: vars.el.in Makefile
@@ -126,7 +125,7 @@ installatlysator: lyskom-$(CLIENTVERSION).elc lyskom.el
 
 lyskom-$(CLIENTVERSION).elc: lyskom.el
 	$(EMACS-BATCH) -f batch-byte-compile lyskom.el
-	mv lyskom.elc lyskom-$(CLIENTVERSION).elc
+	cp lyskom.elc lyskom-$(CLIENTVERSION).elc
 
 lyskom.elc-compatibility: lyskom.el
 	$(EMACS-BATCH) -l ./compatibility.el -f batch-byte-compile lyskom.el

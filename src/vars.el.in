@@ -256,6 +256,13 @@ he gets a y-or-n-p question for all recipients.")
 (defvar kom-max-buffer-size nil
   "*If non-nil, ensure that buffers won't grow any larger than this")
 
+(defvar lyskom-server-aliases
+  '(("kom.lysator.liu.se" . "LysKOM")
+    ("kom.ludd.luth.se" . "LuddKOM")
+    ("rydkom.rydnet.lysator.liu.se" . "RydKOM")
+    ("kom.csd.uu.se" . "CSD-KOM"))
+  "An alist mapping server names to shorter identification strings")
+
 (defconst lyskom-elisp-variables '(
   kom-do-when-done
   kom-do-when-starting
