@@ -1866,8 +1866,9 @@ If optional argument NOCHANGE is non-nil then the list wont be altered."
 
 (defun lyskom-prefetch-all-confs ()
   "Gets all conferences using prefetch."
-  (while (numberp lyskom-membership-is-read)
-    (lyskom-continue-prefetch))  )
+  ;; (while (numberp lyskom-membership-is-read)
+  ;;   (accept-process-output nil lyskom-apo-timeout-s lyskom-apo-timeout-ms))
+  )
 
 ;; ---------------------------------------------------------
 ;; prefetch conf-stats
