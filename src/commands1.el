@@ -530,7 +530,9 @@ of the person."
 (def-kom-command kom-create-conf (&optional name)
   "Create a conference."
   (interactive)
-  (let* ((conf-name (or name (lyskom-read-string (lyskom-get-string 'name-of-conf))))
+  (let* ((conf-name (or name
+			(lyskom-read-string
+			 (lyskom-get-string 'name-of-conf))))
 	 (open (j-or-n-p (lyskom-get-string 'anyone-member)))
 	 (secret (if (not open)
 		     (j-or-n-p (lyskom-get-string 'secret-conf))))
@@ -547,9 +549,12 @@ of the person."
                                                         nil
                                                         nil))))
     (if (null conf-no)
-	(lyskom-format-insert 'could-not-create-conf
-			      conf-name
-			      lyskom-errno)
+	(progn
+	  (lyskom-format-insert 'could-not-create-conf
+				conf-name)
+	  (lyskom-format-insert 'error-code
+				(lyskom-get-error-text lyskom-errno)
+				lyskom-errno))
       (progn
 	(let ((conf-stat (blocking-do 'get-conf-stat conf-no)))
 	  (lyskom-format-insert 'created-conf-no-name 

@@ -319,7 +319,7 @@ du har l\344st klart allting. Kom tillbaks senare.
     (unsubscribe-failed . "\nDet gick inte. %#1P var kanske aldrig medlem i %#2M?\n")
 
     (You . "Du")
-    (could-not-create-conf . "M\366tet \"%#1s\" kunde ej skapas.\nFelkod: %#2d.\n")
+    (could-not-create-conf . "M\366tet \"%#1s\" kunde ej skapas.\n")
     (created-conf-no-name . "M\366te nummer %[%#3@%#1:m %#2:M%], skapat.\n")
     (cant-read-textno . "Du f\345r inte l\344sa text %#1:n")
 

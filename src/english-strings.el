@@ -322,7 +322,7 @@ and you have finished reading. Please come back later.
     (unsubscribe-failed . "\nDidn't work. Perhaps %#1P isn't a member of %#2M?\n")
 
     (You . "You")
-    (could-not-create-conf . "Couldn't create the conference \"%#1s\".\nError: %#2d.\n")
+    (could-not-create-conf . "Couldn't create the conference \"%#1s\".\n")
     (created-conf-no-name . "Conference number %[%#3@%#1:m %#2:M%] has been created.\n")
     (cant-read-textno . "You are not allowed to read article %#1:n")
 
