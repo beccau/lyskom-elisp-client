@@ -720,8 +720,8 @@ BUTTON-ARG-MATCH is the number of the expression to used as the button argument.
 FACE is the text face to apply to the button, or nil to use the default face.")
 
 (def-kom-var kom-url-viewer-preferences '("emacs"
-				    "netscape"
-				    "w3")
+                                          "windows"
+                                          "w3")
 
   "*LysKOM will attempt to use URL viewers in the order specified here.
 kom-url-managers is a list of all available viewers. Note that the elements
@@ -746,6 +746,10 @@ to some URL viewers."
 			    "\\(http\\|gopher\\|ftp\\)"
 			    "Emacs W3" 
 			    lyskom-view-url-w3)
+                           ("windows"
+                            ".*"
+                            "Windows web brower"
+                            lyskom-view-url-windows)
 			   ("netscape"
 			    ".*"
 			    "Netscape Navigator"

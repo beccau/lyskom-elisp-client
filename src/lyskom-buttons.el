@@ -821,6 +821,30 @@ This is a LysKOM button action."
   (mail nil (substring url (match-beginning 1) (match-end 1))))
 
 
+(defun lyskom-view-url-windows (url manager)
+  "View the URL URL in Microsoft Windows. MANGER is the URL manager.
+Fall back on Netscape if not running in Microsoft Windows."
+  (cond ((or (eq window-system 'win32)
+             (eq window-system 'mswindows)
+             (eq window-system 'w32))
+         (let ((programs '("start"
+                           "explorer"
+                           "C:\\Program Files\\Netscape\\Communicator\\Program\\netscape.exe"
+                           "C:\\Program Files\\Netscape\\Navigator\\Program\\netscape.exe")))
+           (while programs
+             (condition-case nil
+                 (progn
+                   (start-process (car programs) 
+                                  nil
+                                  (car programs)
+                                  url)
+                   (lyskom-url-manager-starting manager)
+                   (setq programs nil))
+               (error (setq programs (cdr programs)))))))
+                                
+        (t (lyskom-view-url-netscape url manager))))
+
+
 (defun lyskom-view-url-netscape (url manager)
   "View the URL URL using Netscape Navigator. The second argument
 MANAGER is the URL manager that started Netscape.

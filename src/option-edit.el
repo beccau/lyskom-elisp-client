@@ -827,27 +827,42 @@ customize buffer but do not save them to the server."
    propl))
 
 (defun lyskom-ispell-dictionary-widget (type &optional args propl)
-  (require 'ispell)
-  (lyskom-build-simple-widget-spec 
-   'menu-choice
-   (list ':format "%[%t%] %v"
-         ':case-fold nil
-         ':args
-         (cons (list 'item
-                     ':tag "ispell-dictionary"
-                     ':format "%t"
-                     ':value nil)
-               (delq nil
-                     (mapcar 
-                      (function
-                       (lambda (x)
-                         (and (car x)
-                              (list 'item
-                                    ':tag (car x)
-                                    ':format "%t"
-                                    ':value (car x)))))
-                      ispell-dictionary-alist))))
-   propl))
+  (let ((tmp-dictionary-alist nil))
+    (condition-case nil 
+        (require 'ispell)
+      (setq tmp-dictionary-alist ispell-dictionary-alist)
+      (error (if (null ispell-dictionary-alist)
+                 (setq tmp-dictionary-alist '("american" "brasiliano"
+                                              "british" "castellano"
+                                              "castellano8" "czech" 
+                                              "dansk" "deutsch"
+                                              "deutsch8" "english" 
+                                              "esperanto" "esperanto-tex"
+                                              "francais7" "francais" 
+                                              "francais-tex" "nederlands"
+                                              "nederlands8" "norsk"
+                                              "norsk7-tex" "polish"
+                                              "russian" "svenska")))))
+    (lyskom-build-simple-widget-spec 
+     'menu-choice
+     (list ':format "%[%t%] %v"
+           ':case-fold nil
+           ':args
+           (cons (list 'item
+                       ':tag "ispell-dictionary"
+                       ':format "%t"
+                       ':value nil)
+                 (delq nil
+                       (mapcar 
+                        (function
+                         (lambda (x)
+                           (and (car x)
+                                (list 'item
+                                      ':tag (car x)
+                                      ':format "%t"
+                                      ':value (car x)))))
+                        tmp-dictionary-alist))))
+     propl)))
 
 (defun lyskom-url-viewer-widget (type &optional args propl)
   (lyskom-build-simple-widget-spec
@@ -864,6 +879,10 @@ customize buffer but do not save them to the server."
                      ':tag (lyskom-custom-string 'default-viewer)
                      ':format "%t"
                      ':value "default")
+               (list 'item
+                     ':tag (lyskom-custom-string 'windows-viewer)
+                     ':format "%t"
+                     ':value "windows")
                (list 'item
                      ':tag (lyskom-custom-string 'netscape-viewer)
                      ':format "%t"
