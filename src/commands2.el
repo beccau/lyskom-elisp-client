@@ -489,7 +489,7 @@ Args: MEMBERSHIP-LIST CONF-STAT."
   (condition-case error
       (lyskom-send-message 
        (lyskom-read-conf-no (lyskom-get-string 'who-to-send-message-to)
-			    'logins t))
+			    'pers t))
     (quit (lyskom-end-of-command)
 	  (signal 'quit "Quitting in kom-send-message"))))
   
