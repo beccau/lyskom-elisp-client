@@ -627,7 +627,7 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
     (set-session-priority . "Sätt läsnivå: ")
 
     ;; From review.el:
-    (no-review-done . "Du måste återse innan du han återse mer.\n")
+    (no-review-done . "Du måste återse innan du kan återse mer.\n")
     (review-how-many . "Återse hur många?")
     (review-how-many-more . "Återse ytterligare hur många?")
     (latest-n . "senaste %#1d")

@@ -97,7 +97,7 @@ The order of the list a is kept."
 
 
 (def-kom-command kom-review-more (&optional count)
-  "Review more articlies using the same critera as the last review."
+  "Review more articles using the same critera as the last review."
   (interactive "P")
   (if (not lyskom-have-review)
       (lyskom-format-insert 'no-review-done)
