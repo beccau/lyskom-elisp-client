@@ -428,6 +428,10 @@ so it's not as clean as it ought to be."
                                       (substitute-command-keys
                                        (lyskom-get-string 'header-separator)))
                                      "$\\|" paragraph-separate))
+    (make-local-variable 'comment-start)
+    (make-local-variable 'comment-end)
+    (setq comment-start kom-cite-string
+	  comment-end "")
     (run-hooks 'lyskom-edit-mode-hook)))
 
 (defun lyskom-edit-sending-mode (arg)

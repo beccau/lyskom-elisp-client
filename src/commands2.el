@@ -654,7 +654,7 @@ send. If DONTSHOW is non-nil, don't display the sent message."
 ;;; Rehacked: Inge Wallin
 
 
-(defvar lyskom-special-conf-name "\\`Inl.gg .t mig\\'"
+(defvar lyskom-special-conf-name "\\`\\(Inl.gg .t mig\\|NL:\\)\\'"
   "Regexp to match conf names that are special.")
 
 (def-kom-command kom-list-news (&optional num)
