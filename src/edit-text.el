@@ -634,9 +634,11 @@ Point must be located on the line where the subject is."
   (cond
    ((null text-no)
     (lyskom-insert-before-prompt
-     (lyskom-format 'could-not-create-text lyskom-errno))
+     (lyskom-format 'could-not-create-text lyskom-errno
+		    (lyskom-get-error-text lyskom-errno)))
     (beep)
-    (lyskom-message (lyskom-format 'could-not-create-text lyskom-errno))
+    (lyskom-message (lyskom-format 'could-not-create-text lyskom-errno
+				   (lyskom-get-error-text lyskom-errno)))
     (set-buffer edit-buffer)
     (setq mode-name lyskom-edit-mode-name)
     (sit-for 0))

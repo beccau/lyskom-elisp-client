@@ -200,6 +200,10 @@ Guran vill helst s\344tta en giftpil i dig.\n\n")
     (done . "klart.\n")
     (nope . "Det gick inte.\n")
 
+    (cant-find-supervisor . "Hittar inte organisat\366ren f\366r %#1s.\n")
+    (is-read-protected-contact-supervisor . "%#1s \344r slutet.
+Skicka ett brev till %#2s f\366r medlemsskap.\n")
+
     (conf-does-not-exist . "\nM\366tet finns inte.\n")
 
     (who-to-exclude . "Vem vill du utesluta? ")
@@ -502,7 +506,7 @@ M\344rk kuvertet LysKOM buggrapport.\n\n")
     (added-carbon-copy . "Extra kopia till m\366te: ")
     (conf-has-motd-no . "M\366tet har en lapp p\345 d\366rren. (%#1d)\n\n%#2s")
     (still-want-to-add . "Vill du fortfarande addera m\366tet? ")
-    (could-not-create-text . "\nTexten kunde ej skapas. Felkod: %#1d.\n")
+    (could-not-create-text . "\nTexten kunde ej skapas. Felet: %#2s.\n")
     (no-get-text . "Du fick inte h\344mta texten.")
 
 
