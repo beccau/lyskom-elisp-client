@@ -186,12 +186,7 @@
 	 (alternatives (mapcar 
 			(lambda (pair)
 			  (cons 
-			   (if enable-multibyte-characters
-			       (cdr pair)
-			     (encode-coding-string
-			      (cdr pair)
-			      (or (lyskom-language-coding lyskom-language)
-				  'raw-text)))
+                           (lyskom-maybe-recode-string (cdr pair))
 			   (car pair)))
 			(lyskom-get-strings lyskom-commands
 					    'lyskom-command)))

@@ -959,6 +959,7 @@ Gruppmeddelande till %#3M\nfrån %#2P (%#4s):
     (error-in-options . "Det fanns ett fel i en av dina variabler (%#1s)
 Det stod \"%#2s\" i user-arean. Den sätts till nil istället.
 Skicka en bugrapport.\n")
+    (error-in-options-short . "Det fanns ett fel i dina inställningar. Vissa inställningar har inte lästs in.")
 
     ;; From elib-string.el:
     ;; No entries.
@@ -1487,7 +1488,6 @@ Du måste bli aktiv medlem för att gå till mötet.\n")
     (kom-unset-conf-motd      . "Ta bort lapp på dörren")
     (kom-save-text	      . "Arkivera inlägg (till fil)")
     (kom-save-text-body	      . "Spara inläggstext (på fil)")
-    (kom-edit-options	      . "Ändra variabler")
     (kom-save-options         . "Spara variabler")
     (kom-shutdown-server      . "Stäng av servern")
     (kom-sync-database        . "Spara databasen")
