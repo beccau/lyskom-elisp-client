@@ -655,7 +655,8 @@ CONF can be a a conf-stat or a string."
 		(delq lyskom-proc lyskom-sessions-with-unread-letters))
 	(or (assq lyskom-proc lyskom-sessions-with-unread-letters)
 	    (setq lyskom-sessions-with-unread-letters
-		  (cons lyskom-proc lyskom-sessions-with-unread-letters))))))
+		  (cons lyskom-proc lyskom-sessions-with-unread-letters)))))
+  (force-mode-line-update))
 
 
 ;;; ================================================================

@@ -141,13 +141,7 @@ See lyskom-mode for details."
 (defun lyskom-connect-filter (proc output)
   "Receive connection acknowledgement from server."
   (if lyskom-debug-communications-to-buffer
-      (lyskom-debug-insert proc "-----> " output)
-;;;      (save-excursion
-;;;	(set-buffer
-;;;	 (get-buffer-create lyskom-debug-communications-to-buffer-buffer))
-;;;	(goto-char (point-max))
-;;;	(insert "\n" (format "%s" proc) "-----> " output))
-    )
+      (lyskom-debug-insert proc "-----> " output))
   (cond
    ((string-match "^LysKOM\n" output)
     (set-process-filter proc 'lyskom-filter))))
