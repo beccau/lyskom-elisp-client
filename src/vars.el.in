@@ -1521,7 +1521,7 @@ appear more than once"
      nil)
     (aux-edit-menu
      nil
-     aux-edit-menu-text
+     nil
      ((lyskom-edit-toggle-secret-aux-action . lyskom-edit-toggle-secret-aux)
       (lyskom-edit-toggle-anonymous-aux-action . lyskom-edit-toggle-anonymous-aux)
       (lyskom-edit-toggle-inherit-aux-action . lyskom-edit-toggle-inherit-aux)
@@ -1569,7 +1569,7 @@ appear more than once"
 	    (car (cdr recpt-and-buffer)))))))
     (add-recipient-or-xref
      add-recipient-or-xref
-     (lambda (buffer argument text) nil)
+     nil
      ((lyskom-button-recpt-add-recipient
        . (lambda (buffer buffer text)
            (set-buffer buffer)

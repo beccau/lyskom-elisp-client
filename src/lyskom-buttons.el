@@ -100,7 +100,14 @@ on such functions see the documentation for lyskom-add-button-action."
 (defun kom-button-press ()
   "Simulate a mouse button press at point."
   (interactive)
-  (lyskom-button-press (point)))
+  (let* ((type  (get-text-property (point) 'lyskom-button-type))
+         (data  (assq type lyskom-button-actions))
+         (hint (get-text-property (point) 'lyskom-button-hint))
+         (act  (or (and kom-use-button-hints hint)
+                   (and data (elt data 2)))))
+    (cond ((null data) (lyskom-button-press (point)))
+          ((null act) (lyskom-button-menu (point) 'key))
+          (t (lyskom-button-press (point))))))
 
 (defun kom-menu-button-press-or-self-insert-command ()
   "Simulate a menu mouse button press at point, if there is a button."
