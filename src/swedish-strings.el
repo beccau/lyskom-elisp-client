@@ -1380,6 +1380,7 @@ Uppkopplad sedan %#8s%#9s")
     (other-fast-reply-aux . "  \"%#1t\" /%#2P/")
     
     (faq-for-conf-aux . "Texten är FAQ för %#1M <%#1m>") 
+    (faq-for-server-aux . "Texten är FAQ för LysKOM-servern") 
     (faq-in-text-aux . "FAQ i inlägg:                   %10#1n %#2D")
     (conf-to-add-faq . "Vilket möte vill du lägga till en FAQ för? ")
     (text-to-add-as-faq . "Vilken text vill du lägga till som FAQ? ")

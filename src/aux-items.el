@@ -607,9 +607,11 @@ return non-nil if the item is to be included in the list."
     (lyskom-insert "\n")))
 
 (defun lyskom-print-faq-for-conf (item &optional obj)
-  (concat 
-   (lyskom-format 'faq-for-conf-aux (string-to-int (aux-item->data item)))
-   (lyskom-aux-item-terminating-button item obj)))
+  (let ((conf-no (string-to-int (aux-item->data item))))
+    (concat 
+     (cond ((zerop conf-no) (lyskom-get-string 'faq-for-server-aux))
+          (t (lyskom-format 'faq-for-conf-aux conf-no)))
+     (lyskom-aux-item-terminating-button item obj))))
 
 (defun lyskom-print-creating-software (item &optional obj)
   (when (or kom-show-creating-software
