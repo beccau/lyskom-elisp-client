@@ -83,6 +83,7 @@ SOURCES	 = 	$(LANGUAGE-EL) \
 		view-text.el \
 		async.el \
 		completing-read.el \
+		mship-edit.el \
 		prioritize.el \
 		flags.el \
 		messages.el \

@@ -132,6 +132,8 @@ The insertion will be at (point)."
 (defun lyskom-replace-deferred (defer-info &rest replacement-data)
   "Replace some defered text."
   (save-excursion
+    (when (marker-buffer (defer-info->pos defer-info))
+      (set-buffer (marker-buffer (defer-info->pos defer-info))))
     (goto-char (defer-info->pos defer-info))
     (apply 'lyskom-format-insert-at-point
 	   (defer-info->format defer-info)

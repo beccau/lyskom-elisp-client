@@ -284,14 +284,11 @@ chosen according to this"
   (setq lyskom-current-prompt nil)
   (lyskom-insert "\n")
   (if (and (eq (window-buffer (selected-window))
-               (current-buffer))
-           ;; (= (point) (point-max))
-	   ) 
+               (current-buffer))) 
       (progn
 	(if (pos-visible-in-window-p (1- (point-max)))
 	    (goto-char (point-max)))
 	(sit-for 0)))
-                                        ;  (lyskom-scroll)
   (run-hooks 'lyskom-before-command-hook)
   (if kom-page-before-command           ;Nice with dumb terminals.
       (if (or (not (listp kom-page-before-command))
