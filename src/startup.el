@@ -86,7 +86,7 @@ See lyskom-mode for details."
 	  (switch-to-buffer buffer)
 	(unwind-protect
 	    (progn
-	      (cond (buffer
+	      (cond ((and buffer (not (lyskom-buffer-p buffer)))
 		     (set-buffer buffer)
 		     (goto-char (point-max))
 		     (let ((time (decode-time (current-time))))

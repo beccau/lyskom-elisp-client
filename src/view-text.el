@@ -305,7 +305,7 @@ recipients to it that the user is a member in."
 	    (if (and membership
 		     (> loc-no (membership->last-text-read membership))
 		     (not (lyskom-vmemq loc-no
-				       (membership->read-texts membership))))
+					(membership->read-texts membership))))
 		(setq res nil)))))))
     (if (eq res 'not-member)
 	(not kom-follow-comments-outside-membership)
