@@ -1332,6 +1332,8 @@ On since %#8s%#9s")
 
     (reformat-signature . "designed")
 
+    (reformat-deswascii . "was swascii")
+
     (need-library . "The \"%#1s\" package is required for this command.\n")
     (calc-expression . "Expression: ")
 
