@@ -116,7 +116,7 @@ vars.el: vars.el.in Makefile
 	chmod 444 vars.el
 
 %.elc: %.el header.el
-	$(EMACS-BATCH) -l ./header.el -l ./lpath.el -f batch-byte-compile $<
+	$(EMACS-BATCH)  -l ./lpath.el -l ./header.el -f batch-byte-compile $<
 
 header.el: $(HEADER)
 	cat $(HEADER) > header.el

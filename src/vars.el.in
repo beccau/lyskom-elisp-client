@@ -1811,7 +1811,7 @@ an unknown person.")
   "This should always be set to nil unless you are Klaus Zeuge.") ;+++SOJGE
 
 (def-kom-var kom-w3-simplify-body t
-  "Strip color information from body tag.")
+  "*Strip color information from body tag.")
 
 (def-kom-var lyskom-format-special 
   '(("html"               . lyskom-format-html)
