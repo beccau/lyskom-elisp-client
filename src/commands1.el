@@ -1950,7 +1950,7 @@ If no such existed either, nil is returned."
                 (< i 256))
       (when (not (assq i used)) ; mark type i not presently used?
 	(when list
-	  (if (= i (cdar list)) ; already named?
+	  (if (= i (cdr (car list))) ; already named?
 	      (setq list (cdr list))
 	    (setq found t)))) ; neither used nor named!
       (when (not found)
@@ -1976,7 +1976,7 @@ increasing number of marks per mark type (and, when equal, by mark type)."
 	     (type (mark->mark-type mark))
 	     (tcnt (assq type cnt-alist)))
 	(when tcnt (setq tcnt (cdr tcnt)))
-	(set-alist 'cnt-alist type (if (null tcnt) 1 (1+ tcnt))))
+	(lyskom-set-alist cnt-alist type (if (null tcnt) 1 (1+ tcnt))))
       (setq mark-list (cdr mark-list)))
 
     ;; Sort the list, least-used, lowest number of mark type first:
@@ -1986,6 +1986,7 @@ increasing number of marks per mark type (and, when equal, by mark type)."
 		       ((< (cdr x) (cdr y)) t)
 		       ((= (cdr x) (cdr y)) (< (car x) (car y)))
 		       (t nil)))))))
+
 
 
 ;;; ================================================================
