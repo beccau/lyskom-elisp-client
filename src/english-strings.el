@@ -1857,8 +1857,12 @@ environment to one that uses \"%#2s\" to encode text.
     (number-out-of-range . "Invalid number")
     (or-date . "or date")
 
-    (set-unread-n . "Only read the most recent %#1d?[text%]%[%#1d texts%].\n")
+    (set-unread-n . "Only read the most recent %#1?d%[text%]%[%#1d texts%].\n")
     (set-unread-date . "Only read texts sinse %#2s %#3d, %#1d.\n")
+
+    (jump-from-text . "Skip comments to which text? ")
+    (jumping-from-text . "Skipping comments to text %#1n.\n")
+    (jumping-from-text-review . "Skipping reviewed comments.\n")
     ))
 
 

@@ -1875,8 +1875,12 @@ teckenkodning.
     (number-out-of-range . "Otillåtet tal")
     (or-date . "eller datum")
 
-    (set-unread-n . "Endast läsa %#1d?[det senaste inlägget%]%[de senase %#1d inläggen%].\n")
+    (set-unread-n . "Endast läsa %#1?d%[det senaste inlägget%]%[de senase %#1d inläggen%].\n")
     (set-unread-date . "Endast läsa inlägg sedan %#3d %#2s %#1d.\n")
+
+    (jump-from-text . "Hoppa över kommentarer till vilken text? ")
+    (jumping-from-text . "Hoppar över kommentarer till inlägg %#1n.\n")
+    (jumping-from-text-review . "Hoppar över återsedda kommentarer.\n")
     ))
 
 (lyskom-language-var local lyskom-month-names sv
