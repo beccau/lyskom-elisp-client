@@ -388,9 +388,12 @@ recipients to it that the user is a member in."
       res)))
 
 
-(defun lyskom-text-read-at-least-once-p (text-stat)
+(defun lyskom-text-read-at-least-once-p (text-stat &optional bg)
   "Return t if TEXT-STAT has been marked as read in any of the recipients
-the user is a member of. Uses blocking-do. Returns t if TEXT-STAT is nil."
+the user is a member of. Uses blocking-do. Returns t if TEXT-STAT is nil.
+
+If BG is non-nil, this function is run in the background and must not use
+blocking-do."
   (if text-stat
       (let* ((misc-info-list (text-stat->misc-info-list text-stat))
              (misc-item nil)
@@ -405,8 +408,11 @@ the user is a member of. Uses blocking-do. Returns t if TEXT-STAT is nil."
           (cond ((or (eq type 'RECPT) 
                      (eq type 'BCC-RECPT)
                      (eq type 'CC-RECPT))
-                 (setq membership (lyskom-get-membership
-                                   (misc-info->recipient-no misc-item)))
+                 (setq membership (if bg
+                                      (lyskom-try-get-membership
+                                       (misc-info->recipient-no misc-item))
+                                    (lyskom-get-membership
+                                     (misc-info->recipient-no misc-item))))
                  (when membership
                    (setq is-member t)
                    (when (or (<= (misc-info->local-no misc-item)

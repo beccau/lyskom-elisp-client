@@ -1546,9 +1546,15 @@ set the local variable no-message non-nil."
 
 (def-kom-var lyskom-deleted-text-hook nil
   "*Hook to run when a text is deleted.
+This hook is run after the prompt is removed if it shall be changed but 
+before the new prompt is printed."
+  server)
+
+(def-kom-var lyskom-new-recipient-hook nil
+  "*Hook to run when a text gains a new recipient.
 This hook is run after the prompt is removed if it shall be changed but before
-the text Text 4711 {r skapad! is printed in the message area. And before the
-new prompt is printed."
+the new prompt is printed. It is not run if the text has been marked as read
+in any conference other than the person's letterbox."
   server)
 
 (def-kom-var lyskom-who-info-has-changed-hook nil

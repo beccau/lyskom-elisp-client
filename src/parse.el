@@ -1081,9 +1081,8 @@ CALL-INFO is destructively changed to
       (setq lyskom-pending-calls
 	    (lyskom-assoc-dremove ref-no lyskom-pending-calls))
       (lyskom-decrease-pending-calls)
-      (if call-info
-	  (lyskom-tr-call-to-parsed call-info nil)
-	(lyskom-message "Bug i lyskom-parse-error"))
+      (when call-info
+	  (lyskom-tr-call-to-parsed call-info nil))
       (lyskom-check-call kom-queue))))
 
 
