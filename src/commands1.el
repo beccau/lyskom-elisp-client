@@ -4145,9 +4145,9 @@ Arguments:
 (defun lyskom-read-cross-reference-and-get-aux-item ()
   "Query user about cross reference type and value, and return the
 corresponding aux-item."
-  (let* ((completions (list (cons (lyskom-get-string 'conference) 'conf)
-                            (cons (lyskom-get-string 'person) 'pers)
-                            (cons (lyskom-get-string 'text) 'text)))
+  (let* ((completions (list (cons (lyskom-get-string 'Conference) 'conf)
+                            (cons (lyskom-get-string 'Person) 'pers)
+                            (cons (lyskom-get-string 'Text) 'text)))
          (completion-ignore-case t)
          (type (cdr (lyskom-string-assoc
                      (lyskom-completing-read
@@ -4191,9 +4191,9 @@ corresponding aux-item."
 (defun lyskom-read-link ()
   "Query user about link type and value, and return the corresponding
 link as a string."
-  (let* ((completions (list (cons (lyskom-get-string 'conference) 'conf)
-                            (cons (lyskom-get-string 'person) 'pers)
-                            (cons (lyskom-get-string 'text) 'text)))
+  (let* ((completions (list (cons (lyskom-get-string 'Conference) 'conf)
+                            (cons (lyskom-get-string 'Person) 'pers)
+                            (cons (lyskom-get-string 'Text) 'text)))
          (completion-ignore-case t)
          (type (cdr (lyskom-string-assoc
                      (lyskom-completing-read

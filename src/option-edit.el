@@ -556,7 +556,10 @@ All key bindings:
 
 
 (defvar lyskom-custom-variables-missing '(kom-permanent-filter-list
-                                          kom-quit-hook)
+                                          kom-quit-hook lyskom-last-known-conf-no
+                                          lyskom-last-known-pers-no
+                                          kom-presence-messages
+                                          kom-dont-complain-about-missing-presentation)
   "List of user variables not in lyskom-custom-variables.")
 
 (defvar lyskom-custom-variables
