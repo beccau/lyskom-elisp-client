@@ -247,6 +247,13 @@ Guran vill helst sätta en giftpil i dig.\n\n")
     (delete-marked-by-you . "markerat av dig")
     (delete-marked-by-you-and-others . "markerad av dig och %#1?d%[någon annan%]%[%#1d andra%]")
     (delete-marked-by-several . "markerat av %#1d person%#1?d%[%]%[er%]")
+    (delete-commented-text-help . "\
+Inlägget du håller på att radera har kommentarer. Om du tar bort inlägget
+så kommer dessa kommentarer att förlora sitt sammanhang. Detta irriterar
+många läsare. Överväg att flytta inlägget till ett annat möte istället
+för att radera det.")
+    (delete-commented-text . "Inlägget har kommentarer. Radera ändå? ")
+    (really-delete-commented-text . "Att radera kommenterade inlägg irriterar många läsare. Radera ändå?")
     (deleting-text . "Radering av text %#1:n...")
 
     (presentation-for-whom . "Vilket möte/person? ")

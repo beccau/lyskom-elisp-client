@@ -273,6 +273,13 @@ Be ashamed of being You! You have a very good reason.\n\n")
     (delete-marked-by-you . "marked by you")
     (delete-marked-by-you-and-others . "marked by you and %#1?d%[someone else%]%[%#1d others%]")
     (delete-marked-by-several . "marked by %#1d user%#1?d%[%]%[s%]")
+    (delete-commented-text-help . "\
+The text you are about to remove has comments. If you remove it the 
+comments will lose their context, and this annoys and even angers
+many readers. You should consider moving it to another conference
+instead of removing it.")
+    (delete-commented-text . "The text has comments. Remove anyway? ")
+    (really-delete-commented-text . "Removing a commented text may annoy many readers. Remove anyway?")
     (deleting-text . "Removing text %#1:n...")
 
     (presentation-for-whom . "Which conference/user? ")
