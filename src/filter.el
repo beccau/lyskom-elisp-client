@@ -60,8 +60,10 @@
 (defun make-filter (&optional p a)
   "Creates and returns a filter structure.
 Optional P and A initialize pattern and attributes, respectively."
-  (list 'filter (vector p a
-			(lyskom-create-compile-filter-function p))))
+  (lyskom-create-filter p a (lyskom-create-compile-filter-function p)))
+
+(defun lyskom-create-filter (pattern attribute-list function)
+  (list 'filter (vector pattern attribute-list function)))
 
 (defun lyskom-recompile-filter (filter)
   "Re-compile the filter FILTER"

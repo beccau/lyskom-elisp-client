@@ -81,7 +81,7 @@
                        (lambda (var)
                          (lyskom-format-objects
                           (substring (symbol-name var) 4)
-                          (prin1-to-string (symbol-value var)))))
+                          (lyskom-flag-value-to-string var))))
                       lyskom-global-non-boolean-variables
                       "\n")
            ))
@@ -92,7 +92,7 @@
 			     (length (symbol-name var))
 			     (symbol-name var))
 		     " "
-		     (let* ((data (prin1-to-string (symbol-value var)))
+		     (let* ((data (lyskom-flag-value-to-string var))
 			    (coding 
 			     (lyskom-mime-charset-coding-system
 			      (lyskom-mime-string-charset data)))
@@ -314,3 +314,15 @@ It returns nil, and writes a message when an error occurs."
 	   (lyskom-format-insert (lyskom-get-string 'error-in-options)
 				 var string)
 	   nil)))))
+
+
+(defun lyskom-flag-value-to-string (symbol)
+  "Convert value of SYMBOL to a string."
+  (cond ((eq symbol 'kom-permanent-filter-list)
+         (prin1-to-string 
+          (mapcar (lambda (filter)
+                    (lyskom-create-filter (filter->pattern filter)
+                                          (filter->attribute-list filter)
+                                          nil))
+                  kom-permanent-filter-list)))
+        (t (prin1-to-string (symbol-value symbol)))))
