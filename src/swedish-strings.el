@@ -86,6 +86,7 @@ du är osäker.\n")
     (presentation-subject . "%#1s")
     (presentation-form . "Namn:\t\nAdress:\t\n\t\nTelefon:
 Email-adress:\n\nAnnat:\t")
+    (presentation-help . "Du skriver just  nu din presentation.\n")
     (not-present-anywhere . "Ej närvarande i något möte.")
 
 
