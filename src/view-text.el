@@ -582,13 +582,12 @@ recipients to it that the user is a member in."
 	  ;; Is this function ever called asynchronously? If not, we
 	  ;; can use lyskom-get-membership istead.
 	  (let ((membership (lyskom-try-get-membership
-			     (misc-info->recipient-no misc-info) t))
+			     (misc-info->recipient-no misc-info) nil))
 		(loc-no (misc-info->local-no misc-info)))
 
 	    ;; Make a note that this text really is in a group we are
 	    ;; a member of.
 	    (if (and res membership) (setq res t))
-	    
 	    (if (and membership
 		     (> loc-no (membership->last-text-read membership))
 		     (not (lyskom-vmemq loc-no
@@ -621,7 +620,8 @@ blocking-do."
                                       (lyskom-try-get-membership
                                        (misc-info->recipient-no misc-item) t)
                                     (lyskom-get-membership
-                                     (misc-info->recipient-no misc-item) t)))
+                                     (misc-info->recipient-no misc-item) nil)))
+
                  (when membership
                    (setq is-member t)
                    (when (or (<= (misc-info->local-no misc-item)

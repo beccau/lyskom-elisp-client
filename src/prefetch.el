@@ -586,7 +586,8 @@ Return t if an element was prefetched, otherwise return nil."
                                'lyskom-prefetch-read-texts-handler
                                (elt request 2)
                                (elt request 1)
-                               t 0
+                               t
+                               0
                                (elt request 1)
                                queue))
 
@@ -595,7 +596,8 @@ Return t if an element was prefetched, otherwise return nil."
 	(initiate-get-part-of-membership 
 	 'prefetch 'lyskom-prefetch-membership-handler
 	 (cdr request)
-	 lyskom-membership-is-read lyskom-fetch-membership-length 
+	 lyskom-membership-is-read 
+         lyskom-fetch-membership-length 
 	 (cdr request)
 	 queue)
       ; We are done

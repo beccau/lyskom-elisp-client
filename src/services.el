@@ -716,18 +716,18 @@ Args: KOM-QUEUE HANDLER PERS-NO FIRST-IN-LIST LENGHT &rest DATA."
            (lyskom-send-packet 
             kom-queue 
             (lyskom-format-objects 108 pers-no first length
-                                   1 lyskom-max-int)))
+                                   0 0)))
           ((lyskom-have-call 99)
            (lyskom-call kom-queue lyskom-ref-no handler data
                         'lyskom-parse-membership-list)
            (lyskom-send-packet 
             kom-queue 
-            (lyskom-format-objects 99 pers-no first length 1)))
+            (lyskom-format-objects 99 pers-no first length 0)))
           (t (lyskom-call kom-queue lyskom-ref-no handler data
                           'lyskom-parse-membership-list-old)
              (lyskom-send-packet 
               kom-queue 
-              (lyskom-format-objects 46 pers-no first length 1))))))
+              (lyskom-format-objects 46 pers-no first length 0))))))
 
 
 (defun initiate-get-created-texts (kom-queue handler pers-no first-local
