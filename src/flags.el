@@ -179,12 +179,16 @@
       (lyskom-message "%s" error-message))))
 
 
-(defun lyskom-read-options ()
+(defun lyskom-read-options (&optional buffer)
   "Reads the user-area and sets the variables according to the choises.
-Returns a list of variables that were ignored."
+Returns a list of variables that were ignored. If optional BUFFER is
+non-nil, read settings in that buffer."
   (if (and lyskom-pers-no
 	   (not (zerop lyskom-pers-no)))
-      (let ((pers-stat (blocking-do 'get-pers-stat lyskom-pers-no)))
+      (let ((pers-stat 
+             (save-excursion
+               (when buffer (set-buffer buffer))
+               (blocking-do 'get-pers-stat lyskom-pers-no))))
 	(if (not pers-stat)  ;+++ Other error handler.
 	    (progn (lyskom-insert-string 'you-dont-exist)
                    nil)
@@ -195,8 +199,10 @@ Returns a list of variables that were ignored."
 		(setq lyskom-options-done t)
                 nil)
 	    (lyskom-read-options-eval 
-	     (blocking-do 'get-text
-			  (pers-stat->user-area pers-stat))))))
+             (save-excursion
+               (when buffer (set-buffer buffer))
+               (blocking-do 'get-text
+                            (pers-stat->user-area pers-stat)))))))
     nil))
 
 (defun lyskom-read-options-eval (text)

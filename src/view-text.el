@@ -852,14 +852,16 @@ Args: TEXT-STAT TEXT MARK-AS-READ TEXT-NO FLAT-REVIEW."
           (lyskom-insert-string 'head-Subject)
           (let ((lyskom-current-function-phase 'subject))
             (lyskom-format-insert "%#1r\n" 
-                                  (copy-sequence lyskom-current-subject)))
-            (lyskom-format-insert 
-             "%#2$%#1s\n"
-             (if kom-dashed-lines
-                 (make-string kom-text-header-dash-length ?-)
-               "")
-             (when kom-highlight-dashed-lines
-               '(face kom-dashed-lines-face)))
+                                  (cons text-stat 
+                                        (copy-sequence
+                                         lyskom-current-subject))))
+          (lyskom-format-insert 
+           "%#2$%#1s\n"
+           (if kom-dashed-lines
+               (make-string kom-text-header-dash-length ?-)
+             "")
+           (when kom-highlight-dashed-lines
+             '(face kom-dashed-lines-face)))
 
           ;; (setq t1 (point-max))
 

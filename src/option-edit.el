@@ -232,7 +232,6 @@
     [kom-mosaic-command]
     [kom-netscape-command]
     [kom-galeon-command]
-    [kom-my-bugzilla]
 
     "\n\n"
     section
@@ -732,7 +731,6 @@ customize buffer but do not save them to the server."
     (kom-keyboard-menu-immediate-selection (noggle (yes no)))
     (kom-url-transformation-rules (repeat (cons ((string nil :tag url-transform-regexp)
                                                  (string nil :tag url-transform-newtext)))))
-    (kom-my-bugzilla (string))
 ))
 
 (defvar lyskom-widget-functions 

@@ -678,6 +678,33 @@ The element last pushed is first in the list."
   "Push VALUE onto the front of COLLECTOR's value"
   (setcdr collector (cons value (cdr collector))))
 
+
+;;; ================================================================
+;;; Specification for text links (cached)
+;;;
+;;; We don't use def-komtype since the accessors should be able to
+;;; work on user settings too.
+
+(defun lyskom-create-lyskom-text-link (pattern replacement 
+                                               highlight ignore-case)
+  (cons 'LYSKOM-TEXT-LINK (vector pattern replacement highlight ignore-case)))
+
+(defsubst lyskom-text-link->pattern (link)
+  (if (symbolp (car link)) (elt (cdr link) 0) (elt link 0)))
+
+(defsubst lyskom-text-link->replacement (link)
+  (if (symbolp (car link)) (elt (cdr link) 1) (elt link 1)))
+
+(defsubst lyskom-text-link->highlight (link)
+  (if (symbolp (car link)) (elt (cdr link) 2) (elt link 2)))
+
+(defsubst lyskom-text-link->ignore-case (link)
+  (if (symbolp (car link)) (elt (cdr link) 3) (elt link 3)))
+
+
+
+
+
 (eval-and-compile (provide 'lyskom-clienttypes))
 
 ;;; clienttypes.el ends here
