@@ -259,7 +259,7 @@ If the text is longer (in lines) then the threshold it will be
 truncated to `kom-truncate-show-lines' length."
   server)
 
-(def-kom-var kom-truncate-show-lines nil
+(def-kom-var kom-truncate-show-lines 10
   "*How many lines to show after truncating.
 If the text is truncated by `kom-truncate-threshold', show this many
 lines.  If this is greater than the threshold, the threshold will be
