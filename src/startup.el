@@ -528,6 +528,7 @@ Entry to this mode runs lyskom-mode-hook."
     (make-local-variable 'lyskom-server-info)
     (make-local-variable 'lyskom-default-user-name)
     (make-local-variable 'lyskom-default-password)
+    (make-local-variable 'lyskom-time-last-command)
     (make-local-variable 'lyskom-who-info-cache)
     (make-local-variable 'lyskom-who-info-buffer)
     (make-local-variable 'lyskom-who-info-buffer-is-on)
@@ -577,4 +578,8 @@ Entry to this mode runs lyskom-mode-hook."
     (setq lyskom-do-when-done (cons kom-do-when-done kom-do-when-done))
     (setq lyskom-output-queue (lyskom-queue-create))
     (setq lyskom-list-of-edit-buffers nil)
+    (condition-case emacs-18.55
+	(setq lyskom-time-last-command (current-time))
+      (error ; No function current-time
+       ))
     (lyskom-set-mode-line (lyskom-get-string 'not-present-anywhere))))

@@ -628,7 +628,7 @@ Personligt meddelande fr\345n %#1s (%#3s):
 
     ; From lyskom-rest.el:
 
-    (mode-line-unread " Ol\344sta")
+    (mode-line-unread . " Ol\344sta")
 
     (error-code . "Felkod %#2d: %#1s.\n")
     (extended-command . "LysKOM: ")
@@ -993,6 +993,8 @@ Cf. paragraph-start.")
     (kom-tell-change-name       "\304ndrar sitt namn till n\345got annat.")
     (kom-tell-change-supervisor "\304ndrar organisat\366r f\366r n\345got.")
     (kom-tell-next-lyskom       "Hoppar till ett annat LysKOM.")
+    (kom-tell-is-back		"\304r tillbaka.")
+    (kom-tell-is-idle		"Har inte r\366rt lyskom p\345 en bra stund.")
     )
   "These texts are used as arguments to lyskom-tell-server.
 The variable kom-mercial defaults to kom-tell-wait.

@@ -215,6 +215,10 @@ to conf-no translator."
 Where every word matches the corresponding word in the car part of ALIST.
 parst matching ([^)]) in string and alist are disgarded."
   (let* ((a-whitespace "\\([ \t]\\|([^)]*)\\)+")
+	 (string (let ((initwhite (concat "\\`" a-whitespace)))
+		   (if (string-match initwhite string)
+		       (substring string (match-end 0))
+		     string)))
 	 (endfirstword (string-match a-whitespace string))
 	 (firstword (substring string 0 endfirstword))
 	 (reststring (and endfirstword

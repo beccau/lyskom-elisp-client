@@ -540,6 +540,8 @@ unread texts in list-unread.")
     (kom-tell-change-name)
     (kom-tell-change-supervisor)
     (kom-tell-next-lyskom)
+    (kom-tell-is-back)
+    (kom-tell-is-idle)
     )
   "Users must not change this constant, but are encouraged to change
 the value of  kom-tell-phrases  for fun.")
