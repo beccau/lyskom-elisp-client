@@ -181,6 +181,7 @@
     [kom-show-imported-envelope-sender]
     [kom-smileys]
     [kom-w3-simplify-body]
+    [kom-format-html-authors]
     "\n"
     [kom-highlight-first-line]
     [kom-highlight-dashed-lines]
@@ -694,6 +695,10 @@ customize buffer but do not save them to the server."
     (kom-show-personal-message-date (toggle (on off)))
     (kom-mercial (string))
     (kom-w3-simplify-body (toggle (on off)))
+    (kom-format-html-authors (repeat (cons ((choice ((person nil :tag some-person :lyskom-predicate (pers))
+                                                     (const (all-others t) :format "%t\n"))
+                                                    :format "%[%v%]")
+                                            (toggle (yes no) :tag format-html)))))
     (kom-bury-buffers (toggle (on off)))
     (kom-ansaphone-replies (ansaphone))
     (kom-complete-numbers-before-names (toggle (on off)))

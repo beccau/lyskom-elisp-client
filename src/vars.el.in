@@ -2482,6 +2482,13 @@ See lyskom-compute-char-classes."
   "*Strip color information from body tag."
   server)
 
+(def-kom-var kom-format-html-authors '((t . t))
+  "*Controls from which authors we accept HTML.
+Each element of this list is a cons cell (PERS . VAL), where PERS is
+a person number and VAL is t or nil. If VAL is t, then we format HTML
+written by PERS. Otherwise not."
+  server)
+
 (def-kom-var lyskom-format-special 
   '(("html"               . lyskom-format-html)
     ("enriched"           . lyskom-format-enriched)
