@@ -626,7 +626,12 @@ Otherwise treat \\ in NEWTEXT string as special:
 (eval-and-compile
   (condition-case nil
       (symbol-value ':default-help-echo)
-    (error (set ':default-help-echo ':default-help-echo))))
+    (error (set ':default-help-echo ':default-help-echo)))
+  (condition-case nil
+      (symbol-value ':group)
+    (error (set ':group ':group))))
+
+
 
 
 ;;; Local Variables:
