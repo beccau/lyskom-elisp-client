@@ -205,7 +205,7 @@ The value of this variable is the file name on which to save new texts."
   "*Where to prioritize conferences. See kom-write-texts-in-window."
   server)
 
-(def-kom-var kom-default-mark 100
+(def-kom-var kom-default-mark nil
   "*If non-nil (must be an integer), the user is not asked for type of mark."
   server)
 
