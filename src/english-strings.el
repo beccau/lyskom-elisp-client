@@ -395,6 +395,10 @@ Read all about it at http://www.lysator.liu.se/history/")
     (add-recipient-p . "Add recipient %#1P? ")
     (checking-rcpt . "Checking recipients...")
     (checking-rcpt-done . "Checking recipients...done")
+    (checking-comments . "Checking commented articles...")
+    (checking-comments-done . "Checking commented articles...done")
+    (please-check-commented-texts . "Review the commented text and its comments.")
+    (have-unread-comment . "Send despite unread comments to text %#1n? ")
 
     (matching-regexp . "Conferences/users matching `%#1s'\n")
 

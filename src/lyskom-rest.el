@@ -1397,8 +1397,11 @@ A symbol other than t means call it as a function."
 
 (defun lyskom-face-default-p (f1)
   "Return t if f1 is undefined or the default face."
-  (or (not (facep f1))
-      (face-equal f1 'default)))
+  (lyskom-xemacs-or-gnu (or (not (find-face f1))
+                            (face-equal (find-face f1)
+                                        (find-face 'default)))
+                        (or (not (facep f1))
+                            (face-equal f1 'default))))
 		  
 
 ;;;; ================================================================

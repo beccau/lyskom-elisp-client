@@ -157,10 +157,15 @@ local-hook      A hook variable that is made local in LysKOM buffers."
               ((symbolp (car arglist))
                (cond ((eq (car arglist) 'server)
                       (setq elisp-block
-                            (` ((add-to-list 'lyskom-elisp-variables
-                                             (quote (, name)))
-                                (add-to-list 'lyskom-local-variables
-                                             (quote (, name)))))))
+                            (` ((if (and (not (memq (quote (, name))
+                                                      lyskom-global-boolean-variables))
+                                           (not (memq (quote (, name))
+                                                      lyskom-global-non-boolean-variables)))
+                                    (progn
+                                      (add-to-list 'lyskom-elisp-variables
+                                                   (quote (, name)))
+                                      (add-to-list 'lyskom-local-variables
+                                                   (quote (, name)))))))))
 
                      ((eq (car arglist) 'server-hook)
                       (setq elisp-block

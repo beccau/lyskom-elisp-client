@@ -234,6 +234,21 @@ categories")
                                          'lyskom-associated-buffer-list)))))))
 
 
+(defun lyskom-quit-query ()
+  (if (and (boundp 'lyskom-buffer)
+           (local-variable-p 'lyskom-buffer (current-buffer))
+             (eq lyskom-buffer (current-buffer))
+             (lyskom-buffers-of-category 'write-texts))
+    (unwind-protect
+        (progn
+          (display-buffer (car (lyskom-buffers-of-category 'write-texts)))
+          (lyskom-ja-or-nej-p (lyskom-get-string 'quit-in-spite-of-unsent)))
+      nil)
+    t))
+
+(add-hook 'kill-buffer-query-functions 'lyskom-quit-query)
+(add-hook 'kill-emacs-query-functions 'lyskom-quit-query)
+
 (defun lyskom-get-buffer-create (category name &optional unique)
   "Create a new buffer of category CATEGORY with name generated from NAME. 
 If UNIQUE is non-nil, re-use the first existing buffer of category
