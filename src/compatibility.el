@@ -205,12 +205,12 @@ KEYS should be a string in the format used for saving keyboard macros
          (setcdr tail new-parent))))
 
 (defconst lyskom-gnu-keysym
-  '((button1   . "<mouse-1>")
-    (button2   . "<mouse-2>")
-    (button3   . "<mouse-3>")
-    (button1up . "<down-mouse-1>")
-    (button2up . "<down-mouse-2>")
-    (button3up . "<down-mouse-3>")))
+  '((button1   . "<down-mouse-1>")
+    (button2   . "<down-mouse-2>")
+    (button3   . "<down-mouse-3>")
+    (button1up . "<mouse-1>")
+    (button2up . "<mouse-2>")
+    (button3up . "<mouse-3>")))
 
 (defconst lyskom-xemacs-keysym
   '((button1   . "<button1>")

@@ -200,8 +200,8 @@
      "\n"
      (lyskom-format
       'aux-item-info
-      (aux-item->tag item)
       (aux-item->aux-no item)
+      (aux-item->tag item)
       (if def
           (lyskom-aux-item-definition->name def)
         "unknown")

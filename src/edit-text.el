@@ -212,7 +212,7 @@ footn-to	-> Fotnot till text %d."
              (lambda (item)
                (let ((data (lyskom-aux-item-definition-call
                             item '(edit-insert print)
-                            item nil lyskom-pers-no)))
+                            item lyskom-pers-no)))
                  (when data
                    (lyskom-princ
                     (concat (lyskom-get-string 'aux-item-prefix) data "\n")

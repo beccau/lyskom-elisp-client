@@ -69,7 +69,7 @@
   (define-prefix-command 'lyskom-en-edit-aux-prefix)
   (define-prefix-command 'lyskom-en-edit-add-prefix)
   (define-key lyskom-en-edit-mode-map "\C-c"	'lyskom-en-edit-prefix)
-  (define-key lyskom-sv-edit-mode-map "\C-c\C-x" 'lyskom-en-edit-aux-prefix)
+  (define-key lyskom-en-edit-mode-map "\C-c\C-x" 'lyskom-en-edit-aux-prefix)
   (define-key lyskom-en-edit-mode-map "\C-c?"	'lyskom-help)
   (define-key lyskom-en-edit-mode-map "\C-c\C-r" 'lyskom-en-edit-review-prefix)
   (define-key lyskom-en-edit-mode-map "\C-c\C-i" 'lyskom-en-edit-insert-prefix)
