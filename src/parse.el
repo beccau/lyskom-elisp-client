@@ -701,10 +701,11 @@ Args: TEXT-NO. Value: text-stat."
 (defun lyskom-init-parse ()
   "Does all initialization of the parsing routines.
 i.e creates the buffer, sets all markers and pointers."
-  (setq lyskom-unparsed-buffer (generate-new-buffer 
-				(concat " "
-					(buffer-name)
-					"-replies")))
+  (setq lyskom-unparsed-buffer 
+	(generate-new-buffer 
+	 (concat (if lyskom-debug-communications-to-buffer "" " ")
+		 (buffer-name)
+		 "-replies")))
   (setq lyskom-unparsed-marker 
 	(lyskom-save-excursion
 	 (let ((proc lyskom-proc))

@@ -486,7 +486,7 @@ kom-go-to-next-conf might go to the same conference again.)")
   "Non-nil means all communications with the server is stored in a buffer.
 The name is stored in lyskom-debug-communications-to-buffer-buffer.")
   
-(defvar lyskom-debug-communications-to-buffer-buffer nil
+(defvar lyskom-debug-communications-to-buffer-buffer "*kom*-debugs"
   "Name of the buffer to insert the communications with the server into if
 lyskom-debug-communications-to-buffer is non-nil.")
 

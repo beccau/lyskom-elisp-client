@@ -1463,7 +1463,7 @@ MARK:   A number that is used as the mark."
 	(if (= mark 0)
 	    (cache-del-marked-text text-no)
 	  (cache-add-marked-text text-no mark)))
-    (lyskom-insert-string 'nope))
+    (lyskom-insert-string 'nope))	;+++ lyskom-errno?
   (lyskom-end-of-command))
 
 

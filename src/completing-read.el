@@ -143,7 +143,7 @@ When C-G is pressed then lyskom-end-of-command is evaled."
 
      ((and (string= result "")
 	   (eq control ?X))
-      (lyskom-message (concat prompt " " result " [Not sole completion]"))
+      (lyskom-message "%s" (concat prompt " " result " [Not sole completion]"))
       (sit-for 2)
       (lyskom-completing-read-2 kom-queue handler prompt type new empty result
 				data curwin))
@@ -227,11 +227,11 @@ When C-G is pressed then lyskom-end-of-command is evaled."
 			 what kom-queue handler prompt type new empty initial
 			 data curwin))
        (t
-	(lyskom-message (concat prompt initial
-			 (if (= (length choice)
-				0)
-			     " [No match]"
-   			   " [Next char not unique]")))
+	(lyskom-message "%s" (concat prompt initial
+				     (if (= (length choice)
+					    0)
+					 " [No match]"
+				       " [Next char not unique]")))
 	(sit-for 2)
 	(lyskom-completing-read-2 kom-queue handler prompt type new empty 
 				  initial data curwin)))))
@@ -314,7 +314,7 @@ then completing and trying to read again."
      ((null (cdr conf-stats))		;Sole completion.
       (if (string= initial (conf-stat->name (car conf-stats)))
 	  (progn
-	    (lyskom-message (concat prompt initial " [Sole completion]"))
+	    (lyskom-message "%s" (concat prompt initial " [Sole completion]"))
 	    (sit-for 2)))
       (lyskom-completing-read-2 kom-queue handler prompt type new empty
 				(conf-stat->name (car conf-stats))
