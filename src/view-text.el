@@ -103,7 +103,8 @@ lyskom-reading-list to read the comments to this."
 		   ;; All recipients and other header lines.
 
 		   (if (eq filter 'dontshow)
-		       nil
+		       (lyskom-mark-as-read
+			(blocking-do 'get-text-stat text-no))
 		     (lyskom-traverse misc
 			 (text-stat->misc-info-list text-stat)
 		       (let ((type (misc-info->type misc)))

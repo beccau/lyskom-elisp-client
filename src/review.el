@@ -505,9 +505,9 @@ text is shown and a REVIEW list is built to shown the other ones."
 			      (text-stat->misc-info-list text-stat)))
 	 (misc-infos (and misc-info-list
 			  (append (lyskom-misc-infos-from-list 
-				   'COMM-IN misc-info-list)
+				   'FOOTN-IN misc-info-list)
 				  (lyskom-misc-infos-from-list 
-				   'FOOTN-IN misc-info-list))))
+				   'COMM-IN misc-info-list))))
 	 (text-nos (and misc-infos
 			(mapcar
 			 (function
