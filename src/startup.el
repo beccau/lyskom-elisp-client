@@ -613,6 +613,7 @@ shown to other users."
 
             ;; Now we are logged in.
             (setq lyskom-pers-no new-me)
+            (setq lyskom-is-administrator nil)
             (lyskom-insert-string 'are-logged-in)
 
             (unless lyskom-is-running-compiled

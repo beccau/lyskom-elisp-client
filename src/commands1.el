@@ -889,7 +889,7 @@ See `kom-unsubscribe-makes-passive'."
    (blocking-do 'get-conf-stat lyskom-pers-no)
    (if conf (blocking-do 'get-conf-stat conf)
      (lyskom-read-conf-stat (lyskom-get-string 'leave-what-conf)
-                            '(all) nil 
+                            '(membership) nil 
                             (let ((ccn 
                                    (if (or (null lyskom-current-conf)
                                            (zerop lyskom-current-conf))

@@ -2978,6 +2978,7 @@ Users are encouraged to use their best sense of humor."
     kom-leave-all-conferences
     kom-will-person-read-text
     kom-limit-import
+    kom-change-message-flag
     ))
 
 ;;; ================================================================

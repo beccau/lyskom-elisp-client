@@ -1211,7 +1211,12 @@ TIME defaults to the current client time."
           (delete nil
                   (list (if (membership-type->invitation mt) (lyskom-get-string 'invitation-mt-type) nil)
                         (if (membership-type->passive mt) (lyskom-get-string 'passive-mt-type) nil)
-                        (if (membership-type->secret mt) (lyskom-get-string 'secret-mt-type) nil)))
+                        (if (membership-type->secret mt) (lyskom-get-string 'secret-mt-type) nil)
+                        (if (eq (membership-type->message-flag mt)
+                                (membership-type->passive mt))
+                            (lyskom-get-string (if (membership-type->message-flag mt)
+                                                   'message-flag-on-mt-type
+                                                 'message-flag-off-mt-type)))))
           ", ")))
     (if (string= tmp "") 
         tmp

@@ -250,7 +250,8 @@ nil             -> Ingenting."
 				 (substitute-command-keys
 				  (lyskom-get-string 'header-separator))
 				 body 
-				 (lyskom-get-string 'header-subject))
+				 (lyskom-get-string 'header-subject)
+                                 `(read-only t))
 		  where-put-misc)
     (set-buffer edit-buffer)
     (goto-char where-put-misc)

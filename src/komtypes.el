@@ -480,11 +480,18 @@ Automatically created with def-komtype" type)
    (membership-type     :read-only t))
   :nil-safe)
 
+;;;
+;;; Note that message-flag here is *not* the same as in the
+;;; protocol. The value of message-flag is computed from
+;;; message-invert in the protocol when received and when
+;;; sent.
+;;;
+
 (def-komtype membership-type
   (invitation
    passive
    secret
-   (rsv1                :read-only t)
+   message-flag
    (rsv2                :read-only t)
    (rsv3                :read-only t)
    (rsv4                :read-only t)

@@ -597,8 +597,14 @@ than 0. Args: ITEMS-TO-PARSE PRE-FETCHED. Returns -1 if ITEMS-TO-PARSE is
 
 (defun lyskom-parse-membership-type ()
   "Parse a membership type"
-  (apply 'lyskom-create-membership-type
-         (lyskom-parse-bitstring '(nil nil nil nil nil nil nil nil))))
+  (let ((type
+         (apply 'lyskom-create-membership-type
+                (lyskom-parse-bitstring '(nil nil nil nil nil nil nil nil)))))
+    (set-membership-type->message-flag
+     type
+     (eq (membership-type->passive type)
+         (membership-type->message-flag type)))
+    type))
 
 (defun lyskom-parse-member-old ()
   "Parse an old-style member record."
