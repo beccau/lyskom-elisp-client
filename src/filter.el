@@ -576,7 +576,7 @@ the current text"
           (lyskom-insert-string 'no-recipient)
             
         (let ((text lyskom-current-subject))
-          (when (string-match lyskom-current-subject "^\\s-*$") (setq text ""))
+          (when (string-match "^\\s-*$" lyskom-current-subject) (setq text ""))
 
           (lyskom-add-filter
            (make-filter (list 
