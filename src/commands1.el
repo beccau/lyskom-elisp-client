@@ -1663,7 +1663,7 @@ MY-SESSION-NO is the session number of the running session.
 	       (lyskom-fix-str (/ (* 36 (- (lyskom-window-width) 7)) 73)
 			       string2))))
     (while (string= (substring line -1) " ")
-      (setq line (substring line 0 -2)))
+      (setq line (substring line 0 -1)))
     (concat line "\n")))
 
     

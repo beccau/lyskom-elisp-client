@@ -216,7 +216,7 @@ Dont change this. These are defined by the protocol.")
   "List of flags that are to be saved in the common block.
 These are the non-boolean ones. See: lyskom-global-boolean-variables.
 
-Dont change this. These are defined by the protocol.")
+Dont change these. These are defined by the protocol.")
 
 
 ;;; ================================================================
