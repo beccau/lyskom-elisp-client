@@ -351,11 +351,16 @@ otherwise: the conference is read with lyskom-completing-read."
 ;;; Heavily enhanced: Inge Wallin (lyskom-status-pers-3 and beyond)
 
 
-(def-kom-command kom-status-person (&optional pers-no)
-  "Prints status for a person."
-  (interactive)
+(def-kom-command kom-status-person (&optional text-or-pers-no)
+  "Prints status for a person. If a prefix argument is given, the status of the
+author of that text will be shown."
+  (interactive (and current-prefix-arg ; only peek at textno:s when prefixed!
+		    (list (lyskom-read-text-no-prefix-arg
+			   'text-to-see-author-status-of))))
   (let ((pers-no
-         (or pers-no
+         (or (when (interactive-p)
+	       (text-stat->author (blocking-do 'get-text-stat text-or-pers-no)))
+	     text-or-pers-no
              (lyskom-read-conf-no (lyskom-get-string 'pers-for-status)
                                   '(pers) nil "" t)))
         (kom-print-seconds-in-time-strings nil)
