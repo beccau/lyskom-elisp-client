@@ -1760,6 +1760,9 @@ is a list of vectors, where each vector specifies an item.
     kom-add-request-confirm
 
     kom-review-mail-headers
+
+    kom-compare-texts
+
     kom-become-anonymous
     kom-become-nonanonymous
 
