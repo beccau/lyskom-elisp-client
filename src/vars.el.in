@@ -1479,6 +1479,7 @@ Users are encouraged to use their best sense of humor."
                        [command kom-who-is-on]
                        [command kom-who-is-on-in-conference]
                        [command kom-who-is-present-in-conference]
+                       [command kom-who-is-on-and-friend]
                        [command kom-who-am-i]
                        [command kom-get-appreciation]
                        [command kom-get-abuse]
@@ -1579,6 +1580,7 @@ is a list of vectors, where each vector specifies an item.
     kom-view-next-text
     kom-who-is-on
     kom-who-is-on-in-conference
+    kom-who-is-on-and-friend
     kom-who-am-i
     ;;   kom-display-who-buffer
     kom-list-clients

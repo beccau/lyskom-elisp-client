@@ -1895,6 +1895,8 @@ Visa vilka personer som är inloggade i LysKOM-systemet.")
     (kom-who-is-on-in-conference . "\
 Visa vilka personer som är inloggade i LysKOM-systemet och som är
 medlemmar i ett visst möte.") 
+    (kom-who-is-on	      . "\
+Visa vilka vänner som är inloggade i LysKOM-systemet.") 
     (kom-who-am-i             . "\
 Visa information om din egen session.")
     (kom-list-clients	      . "\
