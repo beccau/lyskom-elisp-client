@@ -308,8 +308,8 @@ otherwise: the conference is read with lyskom-completing-read."
                                             1)))
                              (lyskom-format-insert 'conf-membership-line
                                                    (if (zerop unread)
-                                                       "         "
-                                                     (format "%7d  " unread))
+                                                       "           "
+                                                     (format "%9d  " unread))
                                                    (member->pers-no member)
                                                    (lyskom-return-membership-type (member->membership-type member))
                                                    )
@@ -472,7 +472,7 @@ otherwise: the conference is read with lyskom-completing-read."
 				  1)))
 		   (lyskom-format-insert
 		    'pers-membership-line
-		    (if (zerop unread) "       " (format "%6d " unread))
+		    (if (zerop unread) "          " (format "%9d " unread))
 		    (if (= (conf-stat->conf-no conf-stat)
 			   (conf-stat->supervisor member-conf-stat))
 			(lyskom-get-string 'is-supervisor-mark)
