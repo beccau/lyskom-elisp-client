@@ -903,8 +903,7 @@ Args: TEXT-STAT TEXT MARK-AS-READ TEXT-NO FLAT-REVIEW."
 			    pos nil
 			    truncated t)))))
 		    
-          (let ((lyskom-current-function-phase 'body)
-                (start (point)))
+          (let ((lyskom-current-function-phase 'body))
             (lyskom-format-insert "%#2$%#1t\n" 
                                   (cons text-stat body)
                                   (and kom-color-text-background

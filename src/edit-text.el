@@ -912,7 +912,6 @@ Cannot be called from a callback."
       (let ((raw-author-list (make-collector))
             (author-list nil)
             (authors-to-ask-about nil)
-            (authors-to-add nil)
             (recipient-list (let ((result nil))
                               (lyskom-traverse misc (cdr misc-list)
                                 (when (memq (car misc) 

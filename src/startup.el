@@ -577,7 +577,7 @@ shown to other users."
       (setq lyskom-is-new-user nil)
 
       ;; Do some FAQ handling
-      (condition-case err
+      (condition-case nil
           (progn (lyskom-update-read-faqs)
                  (lyskom-update-rejected-recommendations)
                  (lyskom-startup-check-faqs)

@@ -578,14 +578,13 @@ return non-nil if the item is to be included in the list."
           (lyskom-aux-item-terminating-button item obj)))
 
 (defun lyskom-print-faq-format-subject (text text-stat text-no)
-  (let ((subject ""))
-    (if (and text text-stat)
-        (concat "\""
-                (cond ((string-match "\n" (text->decoded-text-mass text text-stat))
-                       (substring (text->decoded-text-mass text text-stat) 0 (match-beginning 0)))
-                      (t ""))
-                "\"")
-      (lyskom-format 'no-such-text-no text-no))))
+  (if (and text text-stat)
+      (concat "\""
+	      (cond ((string-match "\n" (text->decoded-text-mass text text-stat))
+		     (substring (text->decoded-text-mass text text-stat) 0 (match-beginning 0)))
+		    (t ""))
+	      "\"")
+    (lyskom-format 'no-such-text-no text-no)))
 
 (defun lyskom-deferred-print-faq (text-stat defer-info)
   (if text-stat

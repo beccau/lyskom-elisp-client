@@ -465,12 +465,15 @@ If DIR-FLAG is non-nil, create a new empty directory instead of a file."
 	       (progn
 		 (setq file
 		       (make-temp-name
-			(expand-file-name prefix temporary-file-directory)))
+			(expand-file-name prefix 
+                                          (lyskom-xemacs-or-gnu
+                                           (temp-directory)
+                                           temporary-file-directory))))
 		 (if dir-flag
 		     (make-directory file)
 		   (write-region "" nil file nil 'silent nil 'excl))
 		 nil)
-	    (file-already-exists t))
+             (file-already-exists t))
       ;; the file was somehow created by someone else between
       ;; `make-temp-name' and `write-region', let's try again.
       nil)

@@ -1850,7 +1850,7 @@ is a list of vectors, where each vector specifies an item.
 (defconst lyskom-clientversion "@@CLIENTVERSION@@"
   "Version of the LysKOM elisp client.")
 
-(defconst lyskom-max-int 8388607
+(defvar lyskom-max-int 8388607
   "The largest int Emacs, and thus this LysKOM client, can handle.")
 
 (defconst lyskom-server-features
