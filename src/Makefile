@@ -24,7 +24,10 @@
 #
 # $Id$
 # $Log$
-# Revision 36.9  1994/01/06 00:55:12  linus
+# Revision 38.0  1994/01/06 01:56:09  linus
+# New version
+#
+# Revision 36.9  1994/01/06  00:55:12  linus
 # Removed installation of doc.
 #
 # Revision 36.8  1993/12/14  02:21:29  linus
