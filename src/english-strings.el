@@ -3803,10 +3803,16 @@ up menus.")
 
 
     (kom-membership-default-priority-doc . "\
-  This specifies the how the initial priority of a conference is set when
+  This specifies how the initial priority of a conference is set when
   you first become a member. If it is a number between 1 and 255, that is
   the priority assigned. If it is something else, LysKOM will ask for a 
   priority every time you become a member of a conference.")
+
+    (kom-membership-default-message-flag-doc . "\
+  This specifies if group messages are received for conferences you join.
+  `Yes' means group messages are received, `No' that they aren't and 
+  `Ask every time' that the client will ask every time you become a member
+  of a conference.")
 
     (kom-show-personal-messages-in-buffer-doc . "\
   This setting specifies how personal, group and public messages are shown.
@@ -4372,6 +4378,8 @@ up menus.")
 "Show footnotes immediately:                       ")
     (kom-membership-default-priority-tag . 
 "Default priority for new memberships:             ")
+   (kom-membership-default-message-flag-tag . 
+"Receive group messages for new memberships:       ")
     (kom-dashed-lines-tag . 
 "Dashed lines around the text body:                ")
     (kom-autowrap-tag . 

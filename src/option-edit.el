@@ -208,6 +208,7 @@
     [kom-saved-file-name]
     [kom-default-mark]
     [kom-symbolic-marks-alist]
+    [kom-membership-default-message-flag]
     [kom-membership-default-priority]
     [kom-membership-default-placement]
     [kom-unsubscribe-makes-passive]
@@ -708,6 +709,10 @@ All key bindings:
                       :help-echo select-priority
                       :format "%[%t%] (%v)"
                       :size 0))))
+    (kom-membership-default-message-flag
+     (choice ((const (ask-every-time ask))
+              (const (yes t))
+              (const (no nil)))))
     (kom-show-personal-messages-in-buffer
      (choice ((const (messages-in-lyskom-buffer t))
               (const (discard-messages nil))

@@ -1939,6 +1939,17 @@ the client will ask for a priority when joining new conferences.
 Values other than those listed are reserved for future use."
   server)
 
+(def-kom-var kom-membership-default-message-flag 'ask
+  "**Default message flag when joining a new conference.
+
+If set to `nil', messages will not be received for new conferences,
+if set to `t', messages will be received. When set to the symbol `ask',
+the client will ask if you want to receive messages when you join new 
+conferences.
+
+Values other than those listed are reserved for future use."
+  server)
+
 (def-kom-var kom-membership-default-placement 'last
   "**Default placement of new memberships.
 

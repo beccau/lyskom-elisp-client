@@ -3921,6 +3921,10 @@ ta fram menyer.")
   I annat fall kommer klienten att fråga för varje nytt medlemskap vilken
   prioritet det skall ha.")
 
+    (kom-membership-default-message-flag-doc . "\
+  Detta bestämmer om gruppmeddelanden tas emot i möten man går med i. `Ja'  
+  betyder att gruppmeddelanden tas emot, `Nej' att meddelanden inte tas
+  emot. `Fråga varje gång' att klienten frågar när du går med i möten.")
 
     (kom-show-personal-messages-in-buffer-doc . "\
   Denna inställning bestämmer var personliga meddelanden, gruppmeddelanden
@@ -4494,6 +4498,8 @@ ta fram menyer.")
 "Visa fotnoter omedelbart:                 ")
     (kom-membership-default-priority-tag . 
 "Prioritet för nya medlemskap:             ")
+    (kom-membership-default-message-flag-tag . 
+"Mottag gruppmeddelanden för nya medlemskap: ")
     (kom-dashed-lines-tag . 
 "Streckade linjer kring inläggstexten:     ")
     (kom-autowrap-tag . 
