@@ -1369,3 +1369,27 @@ current conference to another session."
     (read-list-delete-text nil lyskom-to-do-list)))
 
   (lyskom-end-of-command))
+
+
+
+;;; ================================================================
+;;;              Begrav lyskom-sessionen - kom-bury
+
+;;; Author: Linus Tolke
+
+(defun kom-bury () 
+  "Puts the kom-session in the background."
+  (interactive)
+  (let ((session-name (buffer-name (current-buffer)))
+	(buffer (current-buffer)))
+    (if lyskom-debug-communications-to-buffer
+	(bury-buffer lyskom-debug-communications-to-buffer))
+    (if lyskom-who-info-buffer
+	(bury-buffer lyskom-who-info-buffer))
+    (bury-buffer)
+    (while (and (string-match (regexp-quote session-name) (buffer-name (current-buffer)))
+		(not (eq buffer (current-buffer))))
+      (bury-buffer (current-buffer)))))
+
+
+
