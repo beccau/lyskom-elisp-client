@@ -70,12 +70,20 @@ Value returned is always nil."
              ,@body
              (setq ,idx-sym (1+ ,idx-sym))))))))
 
+
 (defmacro lyskom-traverse-membership (var &rest forms)
   "Traverse the membership list.
 Variable VAR is bound to each membership, in turn, and FORMS are evaluated."
-  `(catch 'lyskom-traverse
-     (lyskom-avltree-traverse
-      (lambda (,var) ,@forms) (lyskom-with-lyskom-buffer (lyskom-mship-cache-data)))))
+  (let ((el-sym (make-symbol "el")))
+    `(catch 'lyskom-traverse
+       (let ((,el-sym (membership-list->head
+                       (lyskom-with-lyskom-buffer (lyskom-mship-cache-data))))
+             (,var nil))
+         (while ,el-sym
+           (setq ,var (mship-list-node->data ,el-sym))
+           ,@forms
+           (setq ,el-sym (mship-list-node->next ,el-sym)))))))
+
 
 (defmacro lyskom-traverse-aux (atom sequence &rest body)
   "Bind ATOM to each element in SEQUENCE and execute BODY.

@@ -70,9 +70,6 @@ LANGUAGE-EL := $(LANGUAGES:=-strings.el) $(LANGUAGES:=-help.el)
 # Finally, other source files.
 SOURCES	 = 	komtypes.el \
 		clienttypes.el \
-		elib-node.el \
-		stack-m.el \
-		avltree.el \
 		faces.el \
 		deferred-insert.el \
 		utilities.el \
