@@ -107,7 +107,7 @@
   (define-key lyskom-en-edit-prefix (kbd "C-a C-c") 'kom-edit-add-copy)
   (define-key lyskom-en-edit-prefix (kbd "C-a <RET>") 'kom-edit-move-text)
   (define-key lyskom-en-edit-prefix (kbd "C-a C-x") 'kom-edit-add-cross-reference)
-  (define-key lyskom-en-edit-prefix (kbd "C-a C-l") 'kom-edit-add-link)
+  (define-key lyskom-en-edit-prefix (kbd "C-a C-l") 'kom-edit-insert-link)
   (define-key lyskom-en-edit-prefix (kbd "C-x C-p") 'kom-edit-add-personal-comments)
   (define-key lyskom-en-edit-prefix (kbd "C-x C-n") 'kom-edit-add-no-comments)
   (define-key lyskom-en-edit-prefix (kbd "C-x C-r") 'kom-edit-add-read-confirm-request)
