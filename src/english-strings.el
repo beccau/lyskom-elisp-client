@@ -802,6 +802,7 @@ Text %#1n has more than one root but only one of the trees will be shown.\n")
     (blank-carbon-copy . "Blind Carbon copy")
     (carbon-copy-prefix . "[Cc]\\([Aa]\\|[Cc]\\)")
     (blank-carbon-copy-prefix . "[Bb]\\([Ll]\\|[Cc][Cc]\\)")
+    (add-recipient . "Add a recipient")
 
     (secret-aux-flag . "secret")
     (anonymous-aux-flag . "anonymous")

@@ -1268,6 +1268,21 @@ each time ."
 	   (lyskom-edit-sub-recipient/copy
 	    (car recpt-and-buffer)
 	    (cadr recpt-and-buffer))))))
+    (add-recipient
+     add-recipient
+     (lambda (buffer argument text) nil)
+     ((lyskom-button-recpt-type-recipient
+       . (lambda (buffer buffer text)
+           (set-buffer buffer)
+	   (kom-edit-add-recipient)))
+      (lyskom-button-recpt-type-copy
+       . (lambda (buffer buffer text)
+           (set-buffer buffer)
+	   (kom-edit-add-copy)))
+      (lyskom-button-recpt-type-bcc
+       . (lambda (buffer buffer text)
+           (set-buffer buffer)
+	   (kom-edit-add-bcc)))))
     )
   "This variable defines valid button types in LysKOM. Each element is a
 list consisting of (TYPE LABEL DEFAULT ACTIONS HINTS).

@@ -796,11 +796,12 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
     ;; From edit-text.el:
     (press-C-c-C-c . "Tryck C-c C-c för att skicka in texten.")
     (recipient . "Mottagare")
-    (recipient-prefix . "[Mm]")
     (carbon-copy . "Extra kopia")
     (blank-carbon-copy . "Dold kopia")
+    (recipient-prefix . "[Mm]")
     (carbon-copy-prefix . "[Ee]")
     (blank-carbon-copy-prefix . "[Dd]")
+    (add-recipient . "Addera mottagare")
 
     (secret-aux-flag . "hemlig")
     (anonymous-aux-flag . "anonym")
