@@ -893,6 +893,10 @@ Cf. paragraph-start.")
 					; Created *-tell-*
 
 
+;;; To coders of the elisp-client:
+;;; You not only have to change the text here, you also have to change 
+;;; in vars.el if you want add/rename/remove one of these.
+
 (defconst kom-tell-phrases
   '(
     (kom-tell-silence		"") ; Why ?
