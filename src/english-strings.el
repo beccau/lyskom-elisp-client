@@ -640,7 +640,7 @@ Mark the envelope with \"LysKOM bug report\"\n\n")
     (yesterday-time-format-string . "%#6s %02#4d:%02#5d")
     (today . "today")
     (yesterday . "yesterday")
-    (no-such-text-no . "The article doesn't exist. (%#1n)\n")
+    (no-such-text-no . "The article doesn't exist. (%#1:n)\n")
 
     (head-Subject . "Subject: ")
     (Recipient . "Recipient")

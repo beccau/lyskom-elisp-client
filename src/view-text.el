@@ -181,7 +181,7 @@ Note that this function must not be called asynchronously."
 		       (lyskom-follow-comments text-stat conf-stat mark-as-read
 					       priority build-review-tree))
 		   )
-	       (lyskom-format-insert 'no-such-text text-no)))))
+	       (lyskom-format-insert 'no-such-text-no text-no)))))
     todo))
 	  
 	  

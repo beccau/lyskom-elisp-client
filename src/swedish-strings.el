@@ -665,7 +665,7 @@ M\344rk kuvertet \"LysKOM buggrapport f\366r elispklienten\".\n\n")
     (yesterday-time-format-string . "%#6s %02#4d:%02#5d")
     (today . "idag")
     (yesterday . "ig\345r")
-    (no-such-text-no . "Det finns ingen s\345dan text. (%#1n)\n")
+    (no-such-text-no . "Det finns inget s\345dant inl\344gg. (%#1:n)\n")
 
     (head-Subject . "\304rende: ")
     (Recipient . "Mottagare")
