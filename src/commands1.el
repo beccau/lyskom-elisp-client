@@ -1341,7 +1341,8 @@ If you are not member in the conference it will be flagged with an asterisk."
 	  (lyskom-insert (conf-stat->name conf-stat))
 	  (lyskom-scroll)
 	  (lyskom-tell-internat 'kom-tell-change-name)
-	  (setq name (read-from-minibuffer (lyskom-get-string 'new-name)))
+	  (setq name (read-from-minibuffer (lyskom-get-string 'new-name)
+					   (conf-stat->name conf-stat)))
 	  (initiate-change-name 'main 'lyskom-change-name-2
 				(conf-stat->conf-no conf-stat)
 				name name))
