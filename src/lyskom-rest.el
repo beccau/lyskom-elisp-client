@@ -3043,6 +3043,7 @@ One parameter - the prompt string."
 (lyskom-set-queue-priority 'main 9)
 (lyskom-set-queue-priority 'sending 9)
 (lyskom-set-queue-priority 'follow 9)
+(lyskom-set-queue-priority 'options 9)
 (lyskom-set-queue-priority 'deferred 6)
 (lyskom-set-queue-priority 'background 6)
 (lyskom-set-queue-priority 'modeline 6)
