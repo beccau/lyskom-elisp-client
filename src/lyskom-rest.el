@@ -691,7 +691,7 @@ The text is converted according to the value of kom-emacs-knows-iso-8859-1."
   (let ((was-at-max (= (save-excursion (end-of-line) (point)) (point-max))))
     (save-excursion
       (goto-char (point-max))
-      (let ((buffer-read-only nil))
+      (let ((inhibit-read-only t))
 	(insert (if kom-emacs-knows-iso-8859-1
 		    string
 		  (iso-8859-1-to-swascii string))))

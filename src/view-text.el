@@ -52,7 +52,8 @@ lyskom-reading-list to read the comments to this.
 
 Note that this function must not be called asynchronously."
 
-  (let ((filter (and filter-active
+  (let ((inhibit-read-only t)
+	(filter (and filter-active
                      (lyskom-filter-text-p text-no)))
         (start nil)
         (end nil)

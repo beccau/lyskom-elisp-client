@@ -99,7 +99,7 @@ See lyskom-mode for details."
 		       (setcar (cdr (cdr (cdr (cdr (cdr time)))))
 			       (- (car (cdr (cdr (cdr (cdr (cdr time))))))
 				  1900))
-		       (insert
+		       (lyskom-insert
 			(format (lyskom-get-string 'new-session-in-buffer)
 				(lyskom-format-time
 				 (apply 'lyskom-create-time time))))
