@@ -208,11 +208,14 @@
   (define-key lyskom-command-completion-map (kbd "SPC")
     'lyskom-command-complete-word))
 
+(defvar last-exact-completion)
+
 (defun lyskom-read-extended-command (&optional prefix-arg)
   "Reads and returns a command"
   (let* ((completion-ignore-case t)
 	 (minibuffer-setup-hook minibuffer-setup-hook)
 	 (name nil)
+         (last-exact-completion nil)
          (prefix-text
           (cond ((eq prefix-arg '-) "- ")
                 ((equal prefix-arg '(4)) "C-u ")
@@ -372,8 +375,9 @@ and back of the string."
     (cond ((null completion) (minibuffer-message " [No match]") nil)
 	  ((eq completion t) nil)
 	  (t (let* ((tmp (buffer-string)))
-	       (when (string-equal (lyskom-unicase completion)
-				   (lyskom-unicase tmp))
+	       (when (and (string-equal (lyskom-unicase completion)
+                                        (lyskom-unicase tmp))
+                          (not (string-match "\\s-$" completion)))
 		 (if (stringp (setq tmp (try-completion 
 					 (concat tmp " ")
 					 minibuffer-completion-table
