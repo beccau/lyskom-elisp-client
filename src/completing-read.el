@@ -550,18 +550,15 @@ function work as a name-to-conf-stat translator."
     result))
 
 
-(defun lyskom-completing-strip-name (string &optional dont-strip-spaces)
-  "Strip parens and crap from a name.
-If optional DONT-STRIP-SPACES is non-nil, don't strip spaces at front
-and back of the string."
+(defun lyskom-completing-strip-name (string)
+  "Strip parens and crap from a name."
   (while (string-match "([^()]*)" string)
     (setq string (replace-match " " t t string)))
   (while (string-match "\\s-\\s-+" string)
     (setq string (replace-match " " t t string)))
   (while (string-match "([^()]*$" string)
     (setq string (substring string 0 (match-beginning 0))))
-  (if (and (not dont-strip-spaces)
-	   (string-match "^\\s-*\\(.*\\S-\\)\\s-*$" string))
+  (if (string-match "^\\s-*\\(.*\\S-\\)\\s-*$" string)
       (match-string 1 string)
     string))
 
