@@ -306,6 +306,20 @@ this function shall be with current-buffer the BUFFER."
             (set-conf-stat->msg-of-day (cache-get-conf-stat conf-no)
                                        new-motd)))))
 
+     ((eq msg-no 22)                    ; async-text-aux-changes
+      (let* ((text-no (lyskom-parse-num))
+             (deleted-aux (lyskom-parse-aux-item-list))
+             (added-aux (lyskom-parse-aux-item-list))
+             (text-stat nil))
+        (lyskom-save-excursion
+          (set-buffer buffer)
+          (setq text-stat (cache-get-text-stat text-no))
+          (when text-stat
+            (set-text-stat->aux-items text-stat
+                                      (lyskom-aux-item-modify-list
+                                       (text-stat->aux-items text-stat)
+                                       deleted-aux
+                                       added-aux))))))
      (t
       (lyskom-skip-tokens tokens)))))
 

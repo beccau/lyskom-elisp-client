@@ -299,7 +299,7 @@ Automatically created with def-komtype" type)
    (no-of-marks         :read-only t)
    (misc-info-list      :read-only t)
    &optional 
-   (aux-items           :read-only t))
+   (aux-items))
   :nil-safe)
 
 ;;; ================================================================

@@ -844,12 +844,12 @@ Args: persno confno num &optional again pstart cstart"
           ;;
 
           (setq result-list
-                (mapcar2 (function
-                          (lambda (x y)
-                            (lyskom-intersection y
-                                                 (nconc x by))))
-                         result-list
-                         to-list))
+                (lyskom-mapcar2 (function
+                                 (lambda (x y)
+                                   (lyskom-intersection y
+                                                        (nconc x by))))
+                                result-list
+                                to-list))
 
           (setq result-size (apply '+ (mapcar 'length result-list)))
 

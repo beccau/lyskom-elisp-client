@@ -82,7 +82,7 @@ Like read-event in Gnu Emacs or next-command-event in XEmacs."
     (mapcar (lambda (s)
               (lyskom-xemacs-or-gnu
                s
-               (encode-coding-string 
+               (lyskom-encode-coding-string 
                 s 
                 (and (boundp 'default-keyboard-coding-system)
                      default-keyboard-coding-system))))
@@ -280,7 +280,7 @@ Returns the selected string."
                              (eq c ?\r)
                              (eq c ?\n))
                          (setq result lyskom-keyboard-menu-selection))
-                        ((and (characterp c)
+                        ((and (lyskom-characterp c)
                               (assoc (make-string 1 c) 
                                      lyskom-keyboard-menu-menu))
                          (if kom-keyboard-menu-immediate-selection

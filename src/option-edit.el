@@ -435,7 +435,7 @@ customize buffer but do not save them to the server."
 
 (defun lyskom-widget-click (event)
   (interactive "e")
-  (let ((pos (event-point event)))
+  (let ((pos (lyskom-event-point event)))
     (if (and pos (widget-at pos))
         (widget-button-click event)
       (popup-mode-menu))))

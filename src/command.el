@@ -207,7 +207,7 @@
 (defvar lyskom-command-minibuffer-local-must-match-map
   (let ((map (copy-keymap minibuffer-local-must-match-map)))
     (lyskom-xemacs-or-gnu 
-     (progn (set-keymap-parent map lyskom-minibuffer-local-completion-map)
+     (progn (lyskom-set-keymap-parent map lyskom-minibuffer-local-completion-map)
             (define-key map " " 'lyskom-command-complete-word))
      (define-key map " " 'lyskom-command-complete-word))
     map)
@@ -392,7 +392,7 @@ and back of the string."
     (let ((completion (try-completion string
                                       minibuffer-completion-table
                                       minibuffer-completion-predicate)))
-      (cond ((null completion) (minibuffer-message " [No match]") nil)
+      (cond ((null completion) (lyskom-minibuffer-message " [No match]") nil)
             ((eq completion t) nil)
             (t (let* ((tmp string))
                  (when (and (string-equal (lyskom-unicase completion)

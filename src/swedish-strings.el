@@ -896,7 +896,7 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
     (no-review-info . "Ej tillåtet återse %#1s\n")
     ;; +++
     (unread-info . "Oläsmarkera %#1s")
-    (unread-info-by-to . "Oläsmarkera  %#1s av %#2P till %#3M.\n")
+    (unread-info-by-to . "Oläsmarkera %#1s av %#2P till %#3M.\n")
     (unread-more-info-by-to . "Oläsmarkera %#1s av %#2P till %#3M.\n")
     (unread-rest . "resten")
     (unread-more . "nästa %#1d")

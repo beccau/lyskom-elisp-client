@@ -351,18 +351,20 @@ categories")
 (add-hook 'kill-emacs-query-functions 'lyskom-quit-query)
 
 (defun lyskom-recode-buffer-name (name)
-  (cond ((and (multibyte-string-p name) (not enable-multibyte-characters))
-	 (encode-coding-string name 
+  (cond ((and (lyskom-multibyte-string-p name)
+              (not enable-multibyte-characters))
+	 (lyskom-encode-coding-string name 
 			       (or (and lyskom-language
 					(lyskom-language-coding
 					 lyskom-language))
 				   'raw-text)))
-	((and (not (multibyte-string-p name)) enable-multibyte-characters)
-	 (decode-coding-string name 
-			       (or (and lyskom-language
-					(lyskom-language-coding
-					 lyskom-language))
-				   'raw-text)))
+	((and (not (lyskom-multibyte-string-p name)) 
+              enable-multibyte-characters)
+	 (lyskom-decode-coding-string name 
+                                      (or (and lyskom-language
+                                               (lyskom-language-coding
+                                                lyskom-language))
+                                          'raw-text)))
 	(t name)))
 
 (defun lyskom-generate-new-buffer (name)

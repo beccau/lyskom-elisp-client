@@ -48,7 +48,7 @@
         ((assq 'view-mode minor-mode-alist)
          (let* ((keymap (copy-keymap lyskom-view-mode-map)))
            (make-variable-buffer-local 'minor-mode-map-alist)
-           (set-keymap-parent keymap view-mode-map)
+           (lyskom-set-keymap-parent keymap view-mode-map)
            (setq minor-mode-map-alist (cons (cons 'view-mode keymap)
                                             minor-mode-map-alist))
            (view-mode)))

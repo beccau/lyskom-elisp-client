@@ -94,7 +94,7 @@ Currently the prompt is assumed to be on the last line of the buffer."
 (defun kom-slow-click-or-yank (event)
   "Click on a LysKOM button or do the default action if after the prompt."
   (interactive "@e")
-  (let ((pos (event-closest-point event)))
+  (let ((pos (lyskom-event-closest-point event)))
     (if (and (lyskom-slow-on-prompt-line pos)
              (<= (lyskom-slow-start-of-line-pos) pos))
         (let ((fn (lookup-key global-map (this-command-keys))))
@@ -166,7 +166,7 @@ Currently the prompt is assumed to be on the last line of the buffer."
 	  (when (lyskom-string= (lyskom-unicase longest) (lyskom-unicase text))
             (if (or have-space eager-completion)
 		(lyskom-slow-list-completions completes))
-            (unless (or eager-completion (eq ?\  (char-before (point))) (insert " "))))
+            (unless (or eager-completion (eq ?\  (lyskom-char-before (point))) (insert " "))))
           ))
 	 (t (signal 'lyskom-internal-error '()))))))
     command))

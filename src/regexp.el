@@ -236,12 +236,12 @@ Returns the modified parse."
   (let ((acc nil)
         (result nil))
     (while parse
-      (when (and (not (characterp (car parse))) acc)
+      (when (and (not (lyskom-characterp (car parse))) acc)
         (setq result (cons (regexp-quote (apply 'string (nreverse acc)))
                            result)
               acc nil))
       (cond 
-       ((characterp (car parse))
+       ((lyskom-characterp (car parse))
         (setq acc (cons (car parse) acc)))
        ((symbolp (car parse))
         (cond ((eq (car parse) '\.) (setq result (cons "." result)))

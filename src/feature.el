@@ -74,7 +74,7 @@
   "List all feature values. mapcar ROCKS!"
   (mapcar 'lyskom-insert-before-prompt
           (mapcar (lambda (x) (apply 'format "%S: %S\n" x))
-                  (mapcar2 'list
+                  (lyskom-mapcar2 'list
                            (mapcar 'car lyskom-feature-defaults)
                            (mapcar 'symbol-value 
                                    (mapcar 'lyskom-feature-variable

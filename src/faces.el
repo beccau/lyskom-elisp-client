@@ -305,7 +305,7 @@ This is a LysKOM face variable."
     (condition-case nil
 	(let ((faces (lyskom-generate-faces-for-background
 		      (or (face-background 'default)
-			  (frame-property (selected-frame) 'background-color)
+			  (lyskom-frame-property (selected-frame) 'background-color)
 			  "#ffffff"))))
 	  (setq lyskom-default-text-body-face
 		(cdr (assq 'text-body faces))
