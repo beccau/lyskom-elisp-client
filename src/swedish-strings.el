@@ -181,7 +181,7 @@ Lyskom-sessionen är avslutad.
 
     (who-to-remove-motd-for . "Vilket möte/person vill du ta bort lapp på dörr för: ")
 
-    (conf-all-read . "Du har sett alla texter i detta möte.\n")
+    (conf-all-read . "%#1s - inga ol{sta.\n")
     (no-in-conf . "Du är inte närvarande i något möte.\n")
 
     (search-for-pers . "Ange sökvillkor (RETURN för alla personer) ")
