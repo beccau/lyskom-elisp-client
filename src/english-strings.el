@@ -655,6 +655,8 @@ Group message to %#3M from %#2P (%#4s):
     (could-not-create-area . "Couldn't create the article.\n")
     (could-not-set-user-area . "Couldn't alter the user-area. The server says error: %#1d\n")
     (you-dont-exist . "You don't exist. Go away.\n")
+    (error-in-options . "There was an error in one of your variables (%#1s)
+It is set to nil instead. Send a bug report.\n")
 
     ; From elib-string.el:
     ; No entries.

@@ -303,14 +303,14 @@ If successful then set the buffer not-modified. Else print a warning."
 		    (setq name (concat "UNK-" gname))
 		    (setq lyskom-global-non-boolean-variables
 			  (cons name lyskom-global-non-boolean-variables))))
-		(set (intern name) (car (read-from-string value))))))
+		(lyskom-set-var-from-string name value))))
 	   ((= r elisp-no)
 	    (let ((txt working)
 		  name value)
 	      (while (> (length txt) 2)
 		(setq name (lyskom-read-options-eval-get-holerith))
 		(setq value (lyskom-read-options-eval-get-holerith))
-		(set (intern name) (car (read-from-string value))))))
+		(lyskom-set-var-from-string name value))))
 	   (t
 	    (let ((pos lyskom-other-clients-user-areas))
 	      (while (and pos
@@ -342,3 +342,14 @@ If successful then set the buffer not-modified. Else print a warning."
     (prog1
 	(substring txt start (+ start len))
       (setq txt (substring txt (+ start len))))))
+
+(defun lyskom-set-var-from-string (var string)
+  "This is a wrapper aroud read-from-string.
+It returns nil, and writes a message when an error occurs."
+  (set (intern var)
+       (car
+	(condition-case err
+	    (read-from-string string)
+	  (invalid-read-syntax
+	   (lyskom-format-insert (lyskom-get-string 'error-in-options) var)
+	   nil)))))

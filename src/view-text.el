@@ -152,8 +152,7 @@ lyskom-reading-list to read the comments to this."
 				(lyskom-format 'marked-by-several
 					       num-marks))))))
 		   
-		     (lyskom-print-text text-stat (blocking-do
-						   'get-text text-no)
+		     (lyskom-print-text text-stat text
 					mark-as-read text-no))
 		   
 		   

@@ -684,6 +684,8 @@ Gruppmeddelande till %#3M fr\345n %#2P (%#4s):
     (could-not-create-area . "Kunde ej skapa texten.\n")
     (could-not-set-user-area . "Kunde ej st\344lla om user-arean. Servern s\344ger felmeddelande: %#1d\n")
     (you-dont-exist . "Du finns inte.\n")
+    (error-in-options . "Det fanns ett fel i en av dina variabler (%#1s)
+Den sätts till nil istället. Skicka en bugrapport.\n")
 
     ; From elib-string.el:
     ; No entries.
