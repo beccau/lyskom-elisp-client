@@ -461,7 +461,8 @@ elisp variable VAR."
 (defun lyskom-flag-write-symbol-list (val)
   (cond ((symbolp val)
          (lyskom-format-objects (symbol-name val)))
-        (t (mapcar (lambda (x) (lyskom-format-objects (symbol-name x))) val))))
+        (t (mapconcat (lambda (x) (lyskom-format-objects (symbol-name x)))
+                      val " "))))
 
 (defun lyskom-flag-read-symbol-list (str)
   (mapcar 'intern (lyskom-get-holerith-list str)))
