@@ -882,8 +882,13 @@ The default subject is SUBJECT. TYPE is either 'comment or 'footnote."
                                             (misc-info->recipient-no misc-info))
                                data))))))
          (text-stat->misc-info-list text-stat))
-        (lyskom-comment-recipients data lyskom-proc text-stat
-                                   subject type ccrep bccrep)))))
+        (lyskom-comment-recipients (nreverse data)
+                                   lyskom-proc 
+                                   text-stat
+                                   subject 
+                                   type 
+                                   (nreverse ccrep) 
+                                   (nreverse bccrep))))))
 
 
 (defun lyskom-comment-recipients (data lyskom-proc text-stat

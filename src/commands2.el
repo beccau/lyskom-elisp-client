@@ -2499,4 +2499,4 @@
            (let ((category (elt item 1))
                  (flags (and (> (length item) 2)
                              (elt item 2))))
-             (lyskom-display-help-category (elt item 1) flags))))))
+             (lyskom-display-help-category category flags))))))
