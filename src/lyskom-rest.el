@@ -1054,14 +1054,16 @@ list."
 	(let ((command (car lyskom-do-when-starting))
 	      (lyskom-executing-command nil))
 	  (setq lyskom-do-when-starting (cdr lyskom-do-when-starting))
-	  (cond
-	   ((stringp command)
-	    (execute-kbd-macro command))
-	   ((commandp command)
-	    (call-interactively command))
-	   (t 
-	    (lyskom-insert
-	     (lyskom-format 'error-in-do-when-starting command))))))))
+	  (save-window-excursion
+	    (switch-to-buffer (current-buffer))
+	    (cond
+	     ((stringp command)
+	      (execute-kbd-macro command))
+	     ((commandp command)
+	      (call-interactively command))
+	     (t 
+	      (lyskom-insert
+	       (lyskom-format 'error-in-do-when-starting command)))))))))
 
 
 (defun lyskom-what-to-do ()
