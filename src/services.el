@@ -210,7 +210,7 @@ Args: KOM-QUEUE HANDLER PERS-NO CONF-NO &rest DATA"
                                                       max-ranges)))
           ((lyskom-have-call 98)
            (lyskom-call kom-queue lyskom-ref-no handler data 
-                        'lyskom-parse-membership)
+                        'lyskom-parse-membership-10)
            (lyskom-send-packet kom-queue
                                (lyskom-format-objects 98 pers-no conf-no)))
           (t
@@ -694,12 +694,12 @@ Args: KOM-QUEUE HANDLER PERS-NO &rest DATA."
                                    1 lyskom-max-int)))
           ((lyskom-have-call 99)
            (lyskom-call kom-queue lyskom-ref-no handler data
-                        'lyskom-parse-membership-list-old)
+                        'lyskom-parse-membership-list-10)
            (lyskom-send-packet 
             kom-queue 
             (lyskom-format-objects 99 pers-no 0 lyskom-max-int 1)))
           (t (lyskom-call kom-queue lyskom-ref-no handler data
-                          'lyskom-parse-membership-list)
+                          'lyskom-parse-membership-list-old)
              (lyskom-send-packet 
               kom-queue 
               (lyskom-format-objects 46 pers-no 0 lyskom-max-int 1))))))
@@ -719,7 +719,7 @@ Args: KOM-QUEUE HANDLER PERS-NO FIRST-IN-LIST LENGHT &rest DATA."
                                    0 0)))
           ((lyskom-have-call 99)
            (lyskom-call kom-queue lyskom-ref-no handler data
-                        'lyskom-parse-membership-list)
+                        'lyskom-parse-membership-list-10)
            (lyskom-send-packet 
             kom-queue 
             (lyskom-format-objects 99 pers-no first length 0)))

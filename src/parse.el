@@ -676,7 +676,7 @@ than 0. Args: ITEMS-TO-PARSE PRE-FETCHED. Returns -1 if ITEMS-TO-PARSE is
      (lyskom-parse-time)                ;added-at
      (lyskom-parse-membership-type))))
 
-(defun lyskom-parse-membership ()
+(defun lyskom-parse-membership-10 ()
   "Parse a membership."
     (lyskom-create-membership
      (lyskom-parse-num)                 ;position
@@ -1136,9 +1136,9 @@ Args: TEXT-NO. Value: text-stat."
   "Parse a membership-list. Returns a vector."
    (lyskom-parse-vector (lyskom-parse-num) 'lyskom-parse-membership-11))
 
-(defun lyskom-parse-membership-list ()
+(defun lyskom-parse-membership-list-10 ()
   "Parse a membership-list. Returns a vector."
-   (lyskom-parse-vector (lyskom-parse-num) 'lyskom-parse-membership))
+   (lyskom-parse-vector (lyskom-parse-num) 'lyskom-parse-membership-10))
 
 (defun lyskom-parse-membership-list-old ()
   "Parse a membership-list. Returns a vector."
