@@ -35,6 +35,11 @@
       (concat lyskom-clientversion-long
 	      "$Id$\n"))
 
+(defvar lyskom-mule-compiled
+  (eval-when-compile (and (boundp 'enable-multibyte-characters)
+                          enable-multibyte-characters))
+  "Non-nil if the client was compiled with multibyte characters enabled")
+
 (provide 'lyskom)
 
 (require 'lyskom-defvar "defvar")

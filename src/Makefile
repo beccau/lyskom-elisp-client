@@ -95,6 +95,7 @@ SOURCES	 = 	$(LANGUAGE-EL) \
 		menus.el slow.el \
 		elib-string.el \
 		option-edit.el \
+		talkback.el \
 		lyskom-rest.el
 
 HEADER = 	defvar.el \

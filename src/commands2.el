@@ -1133,10 +1133,12 @@ Format is 23:29 if the text is written today. Otherwise 04-01."
    (version-info->software-version lyskom-server-version-info))
 
   (lyskom-format-insert 'who-i-am-client
-                        lyskom-clientversion)
+                        lyskom-clientversion
+                        lyskom-mule-compiled)
 
   (lyskom-format-insert 'who-i-am-emacs
-                        (emacs-version)))
+                        (emacs-version)
+                        enable-multibyte-characters))
                         
 
 
