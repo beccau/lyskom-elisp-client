@@ -374,6 +374,14 @@ conf-stats from server.")
   "*Number of text-nos lyskom will fetch when fetching maps.
 +++ This is not yet used everywhere.")
 
+(defvar lyskom-fetch-membership-length 6
+  "*Number of entries in the membership-list that is fetched at a time.
+This should be optimized depending on how often you read lyskom and
+the activity in the first groups in you membership list.
+
+Best performance is achieved if you, when logging in, always have an unread
+article in one of the first lyskom-fetch-membership-length conferences.")
+
 (defvar lyskom-last-conf-fetched -1
   "Last conf asked about. Number on the list lyskom-membership.")
 
