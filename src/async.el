@@ -709,7 +709,7 @@ converted, before insertion."
 		      "Unexpected misc-info in new text "
 		      type))))))
 
-;  (lyskom-prefetch-text-stat-all text-stat)
+  (lyskom-prefetch-text-stat-all text-stat)
 
   ;; Give a message if the user is waiting. Update the prompt.
   (lyskom-run 'async 'lyskom-default-new-text-hook text-stat)
