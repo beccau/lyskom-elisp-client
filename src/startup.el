@@ -94,6 +94,7 @@ Optional arguments: HOST, USERNAME and PASSWORD."
 
 (defun lyskom-connect-filter (proc output)
   "Receive connection acknowledgement from server."
+  (sit-for 0)
   (let ((cur (current-buffer)))
     (set-buffer (process-buffer proc))
     (cond

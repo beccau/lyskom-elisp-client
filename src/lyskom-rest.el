@@ -1513,6 +1513,7 @@ then a newline is printed after the name instead."
 
 (defun lyskom-filter (proc output)
   "Receive replies from LysKOM server."
+  (sit-for 0)
   (let ((inhibit-quit t)		;inhibit-quit is automatically set
 					;to t in version 18.57, but not in
 					;all older versions of emacs.
