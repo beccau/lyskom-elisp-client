@@ -1973,6 +1973,9 @@ version %#3s av elispklienten, medan detta är version %#4s.
     (review-marking-as-read . "Återse läsmarkerar")
     (review-not-marking-as-read . "Återse läsmarkerar inte")
 
+    (review-using-cache . "Återse använder cache")
+    (review-not-using-cache . "Återse använder inte cache")
+
     (using-ssh-connection . "Använder ssh-uppkoppling till %#1s...")
     (opening-ssh-connection . "Öppnar ssh-uppkoppling till %#1s...")
     (ssh-cant-connect . "Kan inte göra ssh-uppkopplingen: %s")
@@ -2724,6 +2727,7 @@ Nuvarande rättigheter för %#1P (%#1p):
   (lyskom-try-define-key lyskom-sv-mode-map [3941]    'lyskom-sv-review-prefix)
 
   (define-key lyskom-sv-mode-map (kbd "M-m") 'kom-toggle-mark-as-read-prefix)
+  (define-key lyskom-sv-mode-map (kbd "M-c") 'kom-toggle-cache-prefix)
 
   (define-key lyskom-sv-mode-map (kbd (lyskom-keys 'button2)) 'kom-button-click)
   (define-key lyskom-sv-mode-map (kbd (lyskom-keys 'button3))   'kom-popup-menu)

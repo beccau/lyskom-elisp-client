@@ -104,6 +104,21 @@ kom-review-marks-texts-as-read toggled."
     (when (commandp command)
       (call-interactively command))))
 
+(defun kom-toggle-cache-prefix ()
+  "Read one key sequence and run one command with state of
+kom-review-marks-texts-as-read toggled."
+  (interactive)
+  (let* ((kom-review-uses-cache (not kom-review-uses-cache))
+         (sequence (read-key-sequence
+                    (format "%s: " 
+                            (lyskom-get-string
+                             (if kom-review-uses-cache 
+                                 'review-using-cache
+                               'review-not-using-cache)))))
+         (command (lookup-key (current-local-map) sequence)))
+    (when (commandp command)
+      (call-interactively command))))
+
 
 ;;; ================================================================
 ;;;              ]terse av, till - Review by X to Conference Y.
