@@ -618,11 +618,10 @@ buffer"
       (when (and (window-live-p dedicated-window)
                  (eq (get-buffer buffer)
                      (window-buffer dedicated-window)))
-        (cond ((null (delq dedicated-window
-                           (window-list (window-frame dedicated-window))))
-               (bury-buffer buffer))
-              (t (delete-window dedicated-window)))
-          (setq dedicated-window nil))
+	(if (eq dedicated-window (next-window dedicated-window))
+	    (bury-buffer buffer)
+	    (delete-window dedicated-window))
+	(setq dedicated-window nil))
       (when saved-window-configuration
         (lyskom-set-partial-window-configuration
          saved-window-configuration)))
