@@ -1407,7 +1407,7 @@ RECPT-TYPE is the type of recipient to add."
     (delete-region (point) (save-excursion (forward-line 1) (point)))))
 
 
-(defun lyskom-edit-insert-aux-item-flags (flags)
+(defun lyskom-edit-generate-aux-item-flags (flags)
   (save-excursion
     (let ((str (mapconcat 'identity
                           (delq nil
@@ -1420,9 +1420,11 @@ RECPT-TYPE is the type of recipient to add."
                                       (lyskom-get-string 'inherit-aux-flag))))
                           ", ")))
       (when (not (string= str ""))
-          (end-of-line)
-          (insert (format " [%s]" str))))))
+        (format " [%s]" str)))))
 
+(defun lyskom-edit-insert-aux-item-flags (flags)
+  (end-of-line)
+  (insert (lyskom-edit-generate-aux-item-flags flags)))
 
 (defun lyskom-edit-toggle-aux-item-flag (buf arg text flag)
   (beginning-of-line)
