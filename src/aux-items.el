@@ -160,11 +160,9 @@ return non-nil if the item is to be included in the list."
   (info  . lyskom-aux-item-info))
 
 (def-aux-item fast-reply 2
-  (text-print-when . footer)
   (parse . nil)
   (parse-data . lyskom-aux-item-decode-data)
   (encode-data . lyskom-aux-item-encode-data)
-  (text-print . lyskom-print-fast-reply)
   (info . lyskom-aux-item-info))
 
 (def-aux-item cross-reference 3
@@ -280,6 +278,12 @@ return non-nil if the item is to be included in the list."
   (text-print-when . header)
   (info . lyskom-aux-item-info))
 
+(def-aux-item recommended-conf 29
+  (info . lyskom-aux-item-info))
+
+(def-aux-item allowed-content-type 30
+  (info . lyskom-aux-item-info))
+
 
 
 
@@ -346,12 +350,6 @@ return non-nil if the item is to be included in the list."
 (defun lyskom-parse-content-type ()
   (and (looking-at (lyskom-get-string 'content-type-regexp))
        (match-string 1)))
-
-(defun lyskom-print-fast-reply (item &optional obj)
-  (concat (lyskom-format 'fast-reply-aux
-                         (aux-item->data item)
-                         (aux-item->creator item))
-          (lyskom-aux-item-terminating-button item obj)))
 
 (defun lyskom-parse-cross-reference ()
   (or (and (looking-at (lyskom-get-string 'cross-reference-text-regexp))

@@ -1304,7 +1304,10 @@ Uppkopplad sedan %#8s%#9s")
     
     (agreeing . "Håller med om inlägg %#1n...")
     (fast-replying . "Kort replik till inlägg %#1n...")
-    (fast-reply-aux . "\"%#1t\" /%#2P/")
+    (author-fast-replies . "Av författaren tillagd information:")
+    (author-fast-reply-aux . "  \"%#1t\"")
+    (other-fast-replies . "Tillagd information:")
+    (other-fast-reply-aux . "  \"%#1t\" /%#2P/")
     
     (faq-for-conf-aux . "Texten är FAQ för %#1M <%#1m>") 
     (faq-in-text-aux . "FAQ i inlägg:                   %10#1n")
