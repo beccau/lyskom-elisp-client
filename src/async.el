@@ -463,6 +463,9 @@ converted, before insertion."
 		      "Unexpected misc-info in new text "
 		      type))))))
 
+  ;; A little to much work, really
+  (lyskom-prefetch-text-all (text-stat->text-no text-stat))
+
   ;; Give a message if the user is waiting. Update the prompt.
   (lyskom-run 'async 'lyskom-default-new-text-hook text-stat)
 
