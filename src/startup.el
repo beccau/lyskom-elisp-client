@@ -822,8 +822,9 @@ WANT-PERSONS is t for persons, nil for confs."
 
 (defun lyskom-read-server-name (prompt)
   "Read the name of a LysKOM server.
-Copmpletion is done on the servers i kom-server-aliases. If an
-alias name is entered, the corresponding address is returned."
+Copmpletion is done on the servers i kom-server-aliases and
+kom-builtin-server-aliases. If an alias name is entered, the
+corresponding address is returned."
   ;; Create a completion table like
   ;; (("kom.lysator.liu.se" . "kom.lysator.liu.se")
   ;;  ("LysKOM" . "kom.lysator.liu.se"))

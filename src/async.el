@@ -353,8 +353,10 @@ according to the value of FLAG."
 
 (defun lyskom-show-logged-in-person (conf-stat)
   "Visa p} kommandoraden vem som loggat in."
-  (let ((server (or (cdr (lyskom-string-assoc lyskom-server-name
-                                              kom-server-aliases))
+  (let ((server (or (cdr (lyskom-string-assoc
+                          lyskom-server-name
+                          (append kom-server-aliases
+                                  kom-builtin-server-aliases)))
                     lyskom-server-name)))
     (cond
      ((lyskom-is-in-minibuffer))
@@ -385,8 +387,10 @@ according to the value of FLAG."
 
 (defun lyskom-show-logged-out-person (conf-stat session-no)
   "Visa p} kommandoraden vem som loggat ut."
-  (let ((server (or (cdr (lyskom-string-assoc lyskom-server-name
-                                              kom-server-aliases))
+  (let ((server (or (cdr (lyskom-string-assoc
+                          lyskom-server-name
+                          (append kom-server-aliases
+                                  kom-builtin-server-aliases)))
                     lyskom-server-name)))
   (cond
    ((lyskom-is-in-minibuffer))
