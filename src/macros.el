@@ -334,6 +334,13 @@ STRING should be given if the last search was by `string-match' on STRING."
                      (cdr keymap))))))
 
 
+(lyskom-provide-function set-keymap-parent (keymap new-parent)
+   (let ((tail keymap))
+     (while (and tail (cdr tail) (not (eq (car (cdr tail)) 'keymap)))
+       (setq tail (cdr tail)))
+     (if tail
+         (setcdr tail new-parent))))
+
 ;;; Local Variables: 
 ;;; eval: (put 'lyskom-traverse 'lisp-indent-hook 2)
 ;;; eval: (put 'lyskom-provide-macro 'lisp-indent-hook 2)

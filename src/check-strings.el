@@ -6,7 +6,7 @@
 ;;;;  This file is used for checking swedish-strings.el and
 ;;;;  english-strings.el. Run using
 ;;;;
-;;;;  emacs -batch -l check-strings.el -f lyskom-check-strings
+;;;;  emacs -batch -l check-strings.el -f run
 ;;;;
 ;;;;
 
