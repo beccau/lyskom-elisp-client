@@ -283,7 +283,7 @@ instead of removing it.")
     (who-letter-to . "Send a letter to whom? ")
     (who-send-text-to . "Send text to which conference? ")
     (has-motd . "%#1P has a notice on his/her mailbox:\n\n")
-    (motd-persist-q . "Send the letter? ")
+    (motd-persist-q . "Do you still want to write the text? ")
 
     (who-to-add . "Whom do you want to add? ")
     (where-to-add . "To which conference? ")
