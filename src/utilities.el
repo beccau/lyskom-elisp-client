@@ -664,6 +664,7 @@ non-negative integer and 0 means the given text-no."
   (let ((check (assq command kom-text-no-prompts)))
     (if check (cdr check) (memq command lyskom-text-no-prompts-defaults))))
 
+
 (defun lyskom-read-text-no-prefix-arg (prompt &optional always-prompt
 				       default constraint)
   "Call in interactive list to read text-no for lyskom-commands using

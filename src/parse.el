@@ -1132,6 +1132,10 @@ Args: TEXT-NO. Value: text-stat."
 ;;;          Parsing of complex datatypes without cache.
 
 
+(defun lyskom-parse-membership-list-11 ()
+  "Parse a membership-list. Returns a vector."
+   (lyskom-parse-vector (lyskom-parse-num) 'lyskom-parse-membership-11))
+
 (defun lyskom-parse-membership-list ()
   "Parse a membership-list. Returns a vector."
    (lyskom-parse-vector (lyskom-parse-num) 'lyskom-parse-membership))
