@@ -194,6 +194,16 @@ tree.
 
 This variable is stored in the LysKOM server.")
 
+(defvar lyskom-send-message-hook '(lyskom-send-message-trim-newlines)
+  "*Hook that is called before a personal, group or common message is sent. 
+
+When called, lyskom-message-string is bound to the message that will be sent
+and lyskom-message-recipient to the conf-stat of the recipient or nil if
+the recipient does not exist or if the message is a common message.
+
+If lyskom-message-string is set to nil by a hook, the message will not
+be sent.")
+
 (defvar lyskom-send-message-setup-hook nil
   "*Hook that is called when the minibuffer is entered to read a message.")
 
