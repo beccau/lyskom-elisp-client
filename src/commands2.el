@@ -2040,7 +2040,10 @@ global effect, including changes to key binding."
                     'lyskom-language-history)))
     (when (lyskom-string-assoc language table)
       (lyskom-set-language (cdr (lyskom-string-assoc language table)) 
-                           (if global 'global 'local)))))
+                           (if global 'global 'local))
+      (lyskom-format-insert 
+       'language-set-to 
+       (lyskom-language-name (cdr (lyskom-string-assoc language table)))))))
 
 
 
