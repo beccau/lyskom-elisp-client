@@ -1200,7 +1200,8 @@ each time ."
       (lyskom-button-view-pers-status-action . lyskom-button-view-pers-status)
       (lyskom-button-mail-action . lyskom-button-mail)
       (lyskom-button-send-message-action . lyskom-button-send-message))
-     nil)
+     ((kom-list-news . lyskom-button-goto-conf)
+      (kom-membership . lyskom-button-goto-conf)))
     (url 
      url-popup-title
      lyskom-button-open-url
@@ -1745,6 +1746,9 @@ is a list of vectors, where each vector specifies an item.
 
     kom-make-review-mark-as-read
     kom-make-review-not-mark-as-read
+    kom-set-presentation
+    kom-set-motd-text
+    kom-remove-presentation
     ))
 
 ;;; ================================================================
