@@ -294,6 +294,24 @@ of \(current-time\)."
        (aset s2 l (lyskom-unicase-char (aref s2 l))))
      s2)))
 
+(defun lyskom-looking-at (s)
+  "Version of looking-at that will work in Gnu Emacs 20.3"
+  (save-excursion
+    (let ((start (point)))
+      (and (re-search-forward s nil t)
+	   (eq (match-beginning 0) start)))))
+
+;; Don't slow things down with our own looking-at unless we have to
+
+(eval-and-compile
+ (condition-case nil
+     (if (and (eq emacs-major-version 20)
+	      (eq emacs-minor-version 3))
+	 nil
+       (fset 'lyskom-looking-at (symbol-function 'looking-at)))
+   (error nil)))
+
+
 
 ;; Stolen from Gnu Emacs
 
@@ -867,12 +885,3 @@ Cannot be called from a callback."
                                    collector)
         (lyskom-wait-queue (or queue 'background))
         (car (collector->value collector)))))
-
-
-
-
-
-            
-
-          
-                          

@@ -86,6 +86,8 @@ from being called in the wrong buffer."
          (set-buffer initiate-something-saved-buffer)))))
 
 (put 'lyskom-server-call 'lisp-indent-function 0)
+(put 'lyskom-server-call 'edebug-form-spec t)
+     
 
 ;;; ================================================================
 ;;;                     Requests for services

@@ -103,7 +103,7 @@
      "Internal LysKOM error")
 
 (put 'lyskom-format-error 'error-conditions
-     '(error lyskom-error lyskom-format-error))
+    '(error lyskom-error lyskom-format-error))
 (put 'lyskom-internal-error 'error-message
      "Internal LysKOM format error")
 
@@ -3287,10 +3287,11 @@ Other objects are converted correctly."
   
 (defun lyskom-prot-a-format-string (string)
   (let ((tmp (encode-coding-string string lyskom-server-coding-system)))
-    (format "%dH%s" (string-bytes tmp) tmp)))
+    (string-as-unibyte (format "%dH%s" (string-bytes tmp) tmp))))
 
 (defun lyskom-prot-a-format-raw-string (string)
-  (format "%dH%s" (string-bytes (cdr string)) (cdr string)))
+  (string-as-unibyte (format "%dH%s" (string-bytes (cdr string)) 
+			     (cdr string))))
 
 
 
