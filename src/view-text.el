@@ -711,6 +711,8 @@ Args: TEXT-STAT TEXT MARK-AS-READ TEXT-NO FLAT-REVIEW."
       (setq lyskom-previous-text lyskom-current-text)
       (setq lyskom-current-text text-no))
      (t
+      (when (eq (text-stat->author text-stat) lyskom-pers-no)
+        (setq lyskom-last-seen-written (text-stat->text-no text-stat)))
       (let* ((str (text->decoded-text-mass text text-stat))
 	     (truncated nil)
              ;; s1 s2 t1 t2

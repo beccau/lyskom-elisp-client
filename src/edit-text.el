@@ -1666,7 +1666,7 @@ Point must be located on the line where the subject is."
     ;; Record the text number
 
     (lyskom-setq-default lyskom-last-written text-no)
-
+    (lyskom-setq-default lyskom-last-seen-written text-no)
 
     ;; Select the old configuration.
 
