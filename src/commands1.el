@@ -3891,7 +3891,7 @@ corresponding aux-item."
 
 (defun lyskom-read-link ()
   "Query user about link type and value, and return the corresponding
-aux-item."
+link as a string."
   (let* ((completions (list (cons (lyskom-get-string 'conference) 'conf)
                             (cons (lyskom-get-string 'person) 'pers)
                             (cons (lyskom-get-string 'text) 'text)))
