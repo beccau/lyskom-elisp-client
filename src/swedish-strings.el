@@ -4279,6 +4279,10 @@ ta fram menyer.")
   bra de olika valen fungerar beror på vilken variant av Netscape eller
   Mozilla man använder, och till och med vilket operativsystem man
   använder.")
+    (kom-auto-confirm-new-conferences-doc . "\
+  Om den här inställningen är påslagen så kommer kommandona \"Lista
+  nya möten\" och \"Lista nya personer\" automatiskt markera nya
+  möten och personer som kända.")
 
     ;;
     ;; Tags for variables
@@ -4486,6 +4490,7 @@ ta fram menyer.")
     (kom-show-sync-messages-tag . "Visa databasen-sparar-meddelanden:")
     (kom-highlight-conferences-tag . "Färgläggning av namn:")
     (kom-netscape-variant-tag . "Var ska Netscape/Mozilla öppna URLer:")
+    (kom-auto-confirm-new-conferences-tag . "Markera alltid nya möten och personer som kända:")
     )
 )
 

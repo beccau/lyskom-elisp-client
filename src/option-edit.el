@@ -71,6 +71,8 @@
     [kom-auto-list-faqs]
     [kom-auto-review-faqs]
     "\n"
+    [kom-auto-confirm-new-conferences]
+    "\n"
     [kom-idle-hide]
     [kom-show-where-and-what]
     [kom-show-since-and-when]
@@ -897,6 +899,7 @@ All key bindings:
     (kom-netscape-variant (choice ((const (default-netscape nil))
                                    (const (new-window-netscape new-window))
                                    (const (new-tab-netscape new-tab)))))
+    (kom-auto-confirm-new-conferences (toggle (yes no)))
 ))
 
 (defvar lyskom-widget-functions 

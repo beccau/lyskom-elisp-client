@@ -433,7 +433,7 @@ clients of the event. See lyskom-mode for details on lyskom."
                       (setq proc (start-process
                                   procname
                                   bufname
-                                  "ssh" "-n" "-x"
+                                  kom-ssh-command "-n" "-x"
                                   "-L" (format "%d:%s:%d" relay-port server port)
                                   kom-ssh-relay-host
                                   "sh -c \"while :; do echo ok; sleep 600; done\"")))
