@@ -510,7 +510,8 @@
 
 (defun lyskom-define-menu-gnu (map menus &optional specials)
   (let ((specials (or specials
-                      (lyskom-menu-guess-shortcuts (current-local-map)))))
+		      (when (current-local-map)
+			(lyskom-menu-guess-shortcuts (current-local-map))))))
     (when menus
       (lyskom-define-menu-gnu map (cdr menus) specials)
       (let ((type (car (car menus)))
