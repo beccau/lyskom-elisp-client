@@ -1161,11 +1161,11 @@ TYPE is either 'pres or 'motd, depending on what should be changed."
            (if (and (eq type 'pres)
                     (conf-type->letterbox (conf-stat->conf-type conf-stat)))
                (lyskom-get-string 'presentation-form)
-             ""))))
-      (cond
-       ((eq type 'pres) 'lyskom-set-presentation)
-       ((eq type 'motd) 'lyskom-set-conf-motd))
-      (conf-stat->conf-no conf-stat)))
+             ""))
+         (cond
+          ((eq type 'pres) 'lyskom-set-presentation)
+          ((eq type 'motd) 'lyskom-set-conf-motd))
+         (conf-stat->conf-no conf-stat)))))
    (t
     (lyskom-format-insert 'not-supervisor-for
 			  conf-stat))))
