@@ -154,11 +154,11 @@ lyskom-%-$(CLIENTVERSION).el: $(HEADER) %-strings.el $(SOURCES)
 verbose: verbose-el $(TARGET)
 
 verbose-el: $(HEADER) $(LANGUAGE-EL) $(SOURCES)
-	cp /dev/null $@
+	cp /dev/null $(TARGET-EL)
 	for i in $^ ; do \
 		echo '(eval-when-compile (message "Compiling %s" "'$$i'"))' \
-			>>$@ ; \
-		cat $$i >>$@ ; \
+			>>$(TARGET-EL) ; \
+		cat $$i >>$(TARGET-EL) ; \
 	    done
 
 %.elc: %.el _header.el
