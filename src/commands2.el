@@ -2517,3 +2517,15 @@ the text on one line."
                  (flags (and (> (length item) 2)
                              (elt item 2))))
              (lyskom-display-help-category category flags))))))
+
+(def-kom-command kom-make-review-mark-as-read ()
+  "Makes all review commands mark texts as read. Overrides the value of the
+configurable variable `kom-review-marks-texts-as-read' in the current buffer."
+  (interactive)
+  (setq kom-review-marks-texts-as-read t))
+
+(def-kom-command kom-make-review-not-mark-as-read ()
+  "Makes all review commands not mark texts as read. Overrides the value of the
+configurable variable `kom-review-marks-texts-as-read' in the current buffer."
+  (interactive)
+  (setq kom-review-marks-texts-as-read nil))

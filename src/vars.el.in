@@ -223,6 +223,11 @@ The value of this variable is the file name on which to save new texts."
   server
   inherited)
 
+(def-kom-var kom-review-marks-texts-as-read nil
+  "*If non-nil, review commands mark the reviewed texts as read."
+  server
+  inherited)
+
 (def-kom-var kom-postpone-default 17
   "*The number of articles to postpone by default."
   server)
@@ -1695,6 +1700,9 @@ is a list of vectors, where each vector specifies an item.
     kom-who-is-present-in-conference
     kom-is-person-member-of-conference
     kom-change-conf-faq
+
+    kom-make-review-mark-as-read
+    kom-make-review-not-mark-as-read
     ))
 
 ;;; ================================================================
