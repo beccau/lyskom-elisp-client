@@ -593,6 +593,11 @@ The value is actually the element of LIST whose car equals KEY."
 ;;; ============================================================
 ;;; Prefix arguments
 
+(defun lyskom-read-text-no-prompt-p (command)
+  "Return non-nil if the COMMAND should prompt for a text number."
+  (let ((check (assq command kom-text-no-prompts)))
+    (if check (cdr check) (memq command lyskom-text-no-prompts-defaults))))
+
 (defun lyskom-read-text-no-prefix-arg (prompt &optional always-read default)
   "Call in interactive list to read text-no.
 If optional argument ALWAYS-READ is non-nil the user is prompted if an
@@ -621,7 +626,7 @@ number means use that text as the default."
     (cond
      ((null current-prefix-arg)
       (if (or always-read
-              (memq lyskom-current-command kom-prompt-for-text-no)
+              (lyskom-read-text-no-prompt-p lyskom-current-command)
               (null default))
           (lyskom-read-number prompt default)
         default))

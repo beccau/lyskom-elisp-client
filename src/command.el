@@ -201,10 +201,13 @@
      (fnc (call-interactively fnc))
      (t (kom-next-command)))) )
 
-(defun lyskom-read-extended-command (&optional prefix-arg)
+(defun lyskom-read-extended-command (&optional prefix-arg prompt)
   "Reads and returns a command"
   (let* ((completion-ignore-case t)
 	 (minibuffer-setup-hook minibuffer-setup-hook)
+         (base-prompt (cond ((null prompt) (lyskom-get-string 'extended-command))
+                            ((symbolp prompt) (lyskom-get-string prompt))
+                            (t prompt)))
 	 (alternatives (mapcar 
 			(lambda (pair)
 			  (cons 
@@ -223,8 +226,8 @@
                  (format "%d " (car prefix-arg)))
                 (t nil)))
          (prompt (if prefix-text
-                     (concat prefix-text (lyskom-get-string 'extended-command))
-                   (lyskom-get-string 'extended-command))))
+                     (concat prefix-text base-prompt)
+                   base-prompt)))
 
     (lyskom-with-lyskom-minibuffer
      (setq name (lyskom-completing-read prompt
