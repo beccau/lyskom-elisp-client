@@ -2042,9 +2042,12 @@ then a newline is printed after the name instead."
 (defun lyskom-visible-membership (membership)
   "Is this conference visible?
 Return t is MEMBERSHIPs priority is higher than or equal to
-lyskom-session-priority and nil otherwise."
-  (>= (membership->priority membership)
-      lyskom-session-priority))
+lyskom-session-priority and nil otherwise.
+
+If MEMBERSHIPs prioriy is 0, it always returns nil."
+  (let ((priority (membership->priority membership)))
+    (and (> priority 0)
+	 (>= priority lyskom-session-priority))))
 
 ;;; The filter.
 

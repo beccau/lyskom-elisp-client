@@ -999,11 +999,12 @@ Cf. paragraph-start.")
 
   (define-key lyskom-mode-map [mouse-2] 'kom-mouse-2)
   (define-key lyskom-mode-map [down-mouse-3] 'kom-mouse-3)
+  (define-key lyskom-mode-map [mouse-3] 'kom-mouse-null)
   (define-key lyskom-mode-map "*" 'kom-key-mouse-2)
   (define-key lyskom-mode-map "\M-f" 'kom-next-link)
   (define-key lyskom-mode-map "\M-b" 'kom-previous-link)
 
-  ; These should be first in order to be last in the menu of alternatives.
+  ;; These should be first in order to be last in the menu of alternatives.
   (define-key lyskom-mode-map "A?" 'lyskom-help)
   (define-key lyskom-mode-map "r?" 'lyskom-help)
   (define-key lyskom-mode-map "f?" 'lyskom-help)
@@ -1093,7 +1094,7 @@ Cf. paragraph-start.")
   (define-key lyskom-mode-map "sa" 'kom-save-text)
 
   (define-key lyskom-mode-map "\C-?" 'scroll-down)
-)
+  )
 
 
 ;;;==============================================================
