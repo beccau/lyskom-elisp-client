@@ -335,7 +335,7 @@ Invalid tests are silently ignored."
 
 (def-aux-item send-comments-to 33
   (text-name aux-send-comments-to-name)
-  (info . lyskom-print-aux-item-info)
+  (info . lyskom-aux-item-info)
   (status-print . lyskom-print-send-comments-to))
 
 (def-aux-item world-readable 34
