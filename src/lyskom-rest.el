@@ -2568,6 +2568,11 @@ A string means start the command kom-audio-player with the string as argument.
 A symbol other than t means call it as a function.
 A list of pairs means OPTARG will be used as a key to look up the real
   value of ARG. The special key t is used when OPTARG is not found."
+  (setq optarg
+	(cond ((lyskom-conf-stat-p optarg) (conf-stat->conf-no optarg))
+	      ((lyskom-uconf-stat-p optarg) (uconf-stat->conf-no optarg))
+	      (t optarg)))
+
   (cond ((null arg))
         ((eq t arg) (ding t))
         ((numberp arg) (while (> arg 0)
