@@ -471,9 +471,10 @@ the current kom buffer."
 	  current-prefix-arg
 	(save-excursion
 	  (backward-text (- 1 current-prefix-arg))
-	  (string-to-int
-	   (buffer-substring (point)
-			     (search-forward " ")))))))
+	  (if (looking-at "\\([0-9]+\\)\\s-")
+	      (string-to-int (match-string 1))
+	    (lyskom-error (lyskom-get-string 'bad-text-no-prefix)
+	    current-prefix-arg))))))
    ((listp current-prefix-arg)
     (lyskom-read-number prompt (lyskom-text-at-point)))
    (t (lyskom-error (lyskom-get-string 'bad-text-no-prefix)
