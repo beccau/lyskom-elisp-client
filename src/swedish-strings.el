@@ -4165,6 +4165,11 @@ i servern. Annars sparas det i din .emacs.")
     (error-54 . "Otillåten typ på medlemskap")
 ))
 
+(lyskom-language-var lyskom-unread-mode-line sv
+  (lyskom-make-lyskom-unread-mode-line))
+
+(lyskom-language-var lyskom-unread-title-format sv
+  (lyskom-make-lyskom-unread-title-format))
 
 (provide 'lyskom-language-sv)
 

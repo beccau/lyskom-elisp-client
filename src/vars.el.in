@@ -1184,6 +1184,14 @@ appear more than once"
   server
   inherited)
 
+(def-kom-var lyskom-unread-mode-line nil
+  "This variable will become part of mode-line-format"
+  language-force)
+
+(def-kom-var lyskom-unread-title-format nil
+  "This variable will become part of frame-title-format"
+  language-force)
+
 (def-kom-var lyskom-button-actions
   '((text
      text-popup-title

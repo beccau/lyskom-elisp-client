@@ -3716,8 +3716,12 @@ be saved in the server. Otherwise it will be saved in your .emacs.")
     (error-54 . "Invalid membership type")
 ))
 
+(lyskom-language-var lyskom-unread-mode-line en
+  (lyskom-make-lyskom-unread-mode-line))
 
-     
+(lyskom-language-var lyskom-unread-title-format en
+  (lyskom-make-lyskom-unread-title-format))
+
 (provide 'lyskom-strings)
 
 ;;; english-strings ends here
