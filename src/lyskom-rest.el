@@ -380,7 +380,8 @@ lyskom-mark-as-read."
   (read-list-delete-text text-no lyskom-reading-list)
   (read-list-delete-text text-no lyskom-to-do-list)
   (initiate-get-text-stat 'background 'lyskom-is-read-handler
-			  text-no))
+			  text-no)
+  (setq lyskom-normally-read-texts (cons text-no lyskom-normally-read-texts)))
 
 
 (defun lyskom-is-read-handler (text-stat)

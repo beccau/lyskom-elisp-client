@@ -414,6 +414,9 @@ message \"new text\" is received.")
 (defvar lyskom-previous-text nil
   "Text-no of previous text.  Nil means no text.")
 
+(defvar lyskom-normally-read-texts nil
+  "Stack of texts that are read normally. Used for kom-review-last-normally-read.")
+
 (defvar lyskom-current-subject ""
   "Current subject.")
 
