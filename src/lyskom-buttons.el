@@ -1356,17 +1356,18 @@ depending on the value of `kom-lynx-terminal'."
 (defun lyskom-highlight-function-get-conf-stat (arg)
   "Try to translate ARG to a conf-stat without making server calls.
 
-ARG may be a conf-stat, pers-stat, uconf-stat, integer or string."
-  (cond ((lyskom-pers-stat-p arg)
-         (cache-get-conf-stat (pers-stat->pers-no arg)))
-        ((lyskom-uconf-stat-p arg)
-         (cache-get-conf-stat (uconf-stat->conf-no arg)))
-        ((numberp arg)
-         (cache-get-conf-stat arg))
-        ((stringp arg)
-         (cache-get-conf-stat (string-to-int arg)))
-        ((lyskom-conf-stat-p arg) arg)
-        (t nil)))
+ARG may be a conf-stat, pers-stat, uconf-stat, conf-z-info, integer or string."
+  (if (lyskom-conf-stat-p arg)
+      arg
+    (let* ((conf-no (cond ((lyskom-pers-stat-p arg) (pers-stat->pers-no arg))
+                          ((lyskom-uconf-stat-p arg) (uconf-stat->conf-no arg))
+                          ((numberp arg) arg)
+                          ((lyskom-conf-z-info-p arg) (conf-z-info->conf-no arg))
+                          ((stringp arg) (string-to-int arg)))))
+      (when conf-no
+        (cond ((cache-get-conf-stat conf-no))
+              (conf-no (initiate-get-conf-stat 'background nil conf-no)
+                       nil))))))
 
 
 (defun lyskom-highlight-i-am-supervisor (arg)

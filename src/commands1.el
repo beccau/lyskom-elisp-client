@@ -1921,7 +1921,7 @@ See `kom-allow-incompleteness'."
                   '(all) 
                   nil
                   (if (cache-get-uconf-stat lyskom-pers-no)
-                      (cons (conf-stat->name (cache-get-uconf-stat lyskom-pers-no)) 0)1
+                      (cons (uconf-stat->name (cache-get-uconf-stat lyskom-pers-no)) 0)1
                       nil)
                   t)))
     (lyskom-format-insert 'listing-confs-created-by (conf-stat->conf-no pers))

@@ -119,3 +119,7 @@ load path, but I am unable to find this package. LysKOM cannot
 run with your version of read-kbd-macro.
 ")
                  (error "Unable to run or compile due to obsolete definition of read-kbd-macro.")))))))
+
+
+(eval-and-compile 
+  (defvar lyskom-debug-compile (getenv "LYSKOM_DEBUG_COMPILE")))
