@@ -790,6 +790,7 @@ Send a bug report.\n")
     (person-is-anonymous . "Anonymous user")
 
     (process-signal . "Signal from the process.")
+    (dead-session . "No active LysKOM session.")
     (closed-connection . "
 **************************************************
 LysKOM session killed abnormallly

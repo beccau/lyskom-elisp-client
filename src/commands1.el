@@ -895,9 +895,9 @@ Don't ask for confirmation."
     (set-process-sentinel lyskom-proc nil)
     (delete-process lyskom-proc)
     (setq lyskom-proc)
-    (lyskom-clear-vars)
     (lyskom-insert-string 'session-ended)
     (lyskom-scroll)
+    (setq mode-line-process (lyskom-get-string 'mode-line-down))
     (run-hooks 'kom-quit-hook))
   
 
