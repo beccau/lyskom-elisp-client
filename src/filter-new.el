@@ -168,6 +168,10 @@
 ;;; ================================================================
 ;;; Filter predicates
 ;;;
+;;; FIXME: Predicates to add:
+;;; FIXME:     Filter by who added a text to a conference
+;;; FIXME:     Filter mx-author, mx-from etc.
+;;; FIXME:     Filter on aux-items in general
 
 (defvar lyskom-filter-datatypes nil)
 (defvar lyskom-filter-predicates nil)

@@ -1284,7 +1284,8 @@ Returns a cons of (LOCAL . GLOBAL)"
                       (date (and text-stat
                                  (lyskom-traverse misc
                                      (text-stat->misc-info-list text-stat)
-                                   (when (memq (misc-info->type misc) lyskom-recpt-types-list)
+                                   (when (and (memq (misc-info->type misc) lyskom-recpt-types-list)
+					      (eq (misc-info->recipient-no misc) text-no))
                                      (lyskom-traverse-break 
                                       (if (misc-info->sent-at misc)
                                           (misc-info->sent-at misc)
@@ -1292,7 +1293,7 @@ Returns a cons of (LOCAL . GLOBAL)"
                  (when text-stat
                    (setq index local-no)
                    (if (lyskom-time-greater
-                        (text-stat->creation-time text-stat)
+			date
                         target-date)
                        (setq highest index)
                      (setq lowest index))
