@@ -676,6 +676,7 @@ Supported languages are 'sv, 'en and 'swascii.")
       lyskom-z-lookup-flag
       lyskom-server-supports
       lyskom-collate-table
+      lyskom-language
       )
     "Variables that all buffers associated with a LysKOM buffer inherit."))
 
