@@ -1257,6 +1257,7 @@ Text:
     (timestamp-popup-title . "Tidsstämpel %#1s")
     (recpt-type-popup-title . "Mottagartyp: %#1s")
     (add-recpt-button-text . "[Addera mottagare]")
+    (add-recpt-button-text-regex . "\\[Addera mottagare\\]")
     (generic-popup-title . "%#1s")
 
     (who-i-am-not-present . "%#1P är inte närvarande i något möte\n")

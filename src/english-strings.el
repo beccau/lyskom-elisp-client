@@ -1258,6 +1258,7 @@ Text:
     (timestamp-popup-title . "Timestamp %#1s")
     (recpt-type-popup-title . "Recipient type: %#1s")
     (add-recpt-button-text . "[Add recipient]")
+    (add-recpt-button-text-regex . "\\[Add recipient\\]")
     (generic-popup-title . "%#1s")
 
     (who-i-am-not-present . "%#1P (not in any conference) \n")

@@ -1563,7 +1563,7 @@ easy to use the result in a call to `lyskom-create-misc-list'."
                 (lyskom-looking-at-header 'carbon-copy-prefix 'empty)
                 (lyskom-looking-at-header 'recipient-prefix 'empty))
             nil)
-           ((lyskom-looking-at-header 'add-recipient nil) nil)
+           ((lyskom-looking-at-header 'add-recpt-button-text-regex nil) nil)
 
 	   (t (signal 'lyskom-unknown-header (list 'unknown-header (point))))))
 	(forward-line 1)))
