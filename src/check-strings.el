@@ -62,7 +62,7 @@
 (defun lcs-check-face-schemes ()
   "Check that all face schemes seem to be OK."
   (lyskom-traverse scheme lyskom-face-schemes
-    (let ((faces (mapcar 'car (cdr scheme)))
+    (let ((faces (delq 'property (mapcar 'car (cdr scheme))))
           (tmp nil))
       (lyskom-traverse expected-face lyskom-faces
         (if (setq tmp (memq expected-face faces))
