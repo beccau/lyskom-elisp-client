@@ -876,9 +876,6 @@ This variable is stored in the LysKOM server.")
     kom-set-motd
     kom-remove-motd
     kom-force-logout
-    kom-list-files
-    kom-put-file
-    kom-get-file
     kom-filter-author
     kom-filter-subject
     kom-filter-text
