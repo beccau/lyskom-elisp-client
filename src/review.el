@@ -668,4 +668,3 @@ text is shown and a REVIEW list is built to shown the other ones."
   (if (or (<= n 0) (not list))
       nil
     (cons (car list) (nfirst (1- n) (cdr list)))))
-			
