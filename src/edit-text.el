@@ -308,8 +308,8 @@ Entry to this mode runs lyskom-edit-mode-hook."
   (setq major-mode 'lyskom-edit-mode)
   (setq mode-name lyskom-edit-mode-name)
   ;; (setq buffer-offer-save t)
-  (use-local-map (overlay-map lyskom-edit-mode-mode-map
-			      lyskom-edit-mode-map))
+  (use-local-map (append lyskom-edit-mode-map
+			 (cdr lyskom-edit-mode-mode-map)))
   (auto-save-mode 1)
   (auto-fill-mode 1)
   (make-local-variable 'paragraph-start)
@@ -909,8 +909,8 @@ buffer and edit buffers."
                          (processp lyskom-proc)
                          lyskom-proc)
                     (signal 'lyskom-internal-error
-                            "lyskom-count-down-edits called from "
-                            (current-buffer)))))
+                            (list "lyskom-count-down-edits called from "
+				  (current-buffer))))))
       (set-buffer (process-buffer proc))
       (while (and lyskom-list-of-edit-buffers
                   (not (memq (car lyskom-list-of-edit-buffers) (buffer-list))))
