@@ -393,8 +393,8 @@ Returns t if it was possible, otherwise nil."
     (if (= (conf-stat->conf-no pers-conf-stat)
 	   lyskom-pers-no)
 	(progn				; Adding myself
-	  (setq lyskom-last-conf-received
-		(1+ lyskom-last-conf-received))
+	  ;;(setq lyskom-last-conf-received
+	  ;;      (1+ lyskom-last-conf-received))
 	  (lyskom-add-membership
 	   (blocking-do 'query-read-texts
 			lyskom-pers-no 

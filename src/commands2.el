@@ -552,7 +552,7 @@ means send the message to everybody."
 ;;; Rehacked: Inge Wallin
 
 
-(defun kom-list-news (num)
+(defun kom-list-news (&optional num)
   "Runs lyskom-start-of-command and then gets all conferences using 
 lyskom-prefetch-all-confs."
   (interactive "P")

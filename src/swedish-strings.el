@@ -702,7 +702,7 @@ Gruppmeddelande till %#3s fr\345n %#2s (%#4s):
     (go-to-next-conf-prompt . "G\345 till n\344sta m\366te")
     (go-to-your-mailbox-prompt . "G\345 till din brevl\345da")
     (the-command . "Kommandot:%#1s")
-    (error-in-do-when-starting . "Fel i din kom-do-when-starting. %#1s\n")
+    (error-in-login-hook . "Det fanns ett fel i din kom-login-hook: %#1s\n")
 
     (give-a-number . "Mata in ett tal: ")
 
