@@ -222,7 +222,9 @@ will be inserted before it."
        ;; should become more efficient.
        ((and (eq type 'CONF)
 	     (eq (read-info->type (car (cdr rlist))) 'CONF)
-	     (eq conf-stat (read-info->conf-stat (car (cdr rlist)))))
+	     (eq (conf-stat->conf-no conf-stat)
+                 (conf-stat->conf-no (read-info->conf-stat
+                                      (car (cdr rlist))))))
 	(read-info-append-text-list
 	 (car (cdr rlist))
 	 (text-list->texts (read-info->text-list read-info)))

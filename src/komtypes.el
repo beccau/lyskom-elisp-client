@@ -771,6 +771,11 @@ The MAPS must be consecutive. No gaps or overlaps are currently allowed."
     (set-text-list->tail text-list (last (text-list->texts text-list))))
   (set-text-list->length-internal text-list nil))
 
+;;; FIXME: It would be useful if text-list->append would only append
+;;; FIXME: unique numbers and not blindnly concatenate the two lists.
+;;; FIXME: That would probably take care of any remaining problems
+;;; FIXME: where some texts are listed twice in the to do list.
+
 (defsubst text-list->append (text-list texts)
   "Destructively append TEXTS to the end of TEXT-LIST."
   (if (text-list->texts text-list)

@@ -311,10 +311,10 @@ Then prefetch all info (texttree) of comments."
   (lyskom-stop-prefetch)
   (when membership
     (unless (lyskom-try-get-membership (membership->conf-no membership) t)
-      (lyskom-add-memberships-to-membership (list membership))
-      (when (and (lyskom-visible-membership membership)
-                 (lyskom-prefetch-map (membership->conf-no membership)
-                                      membership)))))
+      (lyskom-add-memberships-to-membership (list membership)))
+    (when (and (lyskom-visible-membership membership)
+               (lyskom-prefetch-map (membership->conf-no membership)
+                                    membership))))
   (lyskom-start-prefetch))
 
 
