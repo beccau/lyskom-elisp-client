@@ -789,13 +789,14 @@ send. If DONTSHOW is non-nil, don't display the sent message."
   "Set number of unread articles in current conference."
   (interactive "P")
   (setq conf-no (or conf-no lyskom-current-conf))
+  (when conf-no (cache-del-conf-stat conf-no))
   (if (or (null conf-no) (zerop conf-no))
       (progn
         (lyskom-insert-string 'not-present-anywhere)
         (lyskom-insert-string "\n"))
     (let ((conf-stat (blocking-do 'get-conf-stat conf-no)))
-      (if (null conf-stat)              ;+++ annan errorhantering
-          (lyskom-insert "Error!\n")	;+++ Hrrrmmmmffff????
+      (if (null conf-stat)
+          (lyskom-insert 'somebody-deleted-that-conf)
         (let* ((narg (prefix-numeric-value arg))
                (n (if (and arg
                            (<= 0 narg)
