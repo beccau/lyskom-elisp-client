@@ -609,7 +609,10 @@ The message you were sending to %#1M was:
     (you-have-unreads-special . "You have %#1d uncommented text%#1?d%[%]%[s%] in %#2M\n")
     (you-have-no-unreads . "You have read everything in %#1M\n")
     (you-have-read-everything . "No news (is bad news).\n")
-    (total-unreads . "\nYou have %#1d unread text%#1?d%[%]%[s%] texts in %#2M.\n")
+    (no-unreads-shown . "Found no conferences meeting that criterion.\n")
+    (total-unreads .
+     "You have %#1d unread text%#1?d%[%]%[s%] texts in %#2d conference%#2?d%[%]%[s%].\n")
+    (shown-unreads . "Showed %#1d unread text%#1?d%[%]%[s%] in %#2d conference%#2?d%[%]%[s%].\n")
     (list-unread-with-n-unread . "Listing conferences with at least %#1d unread.\n")
     (list-unread-with-at-most-n-unread . "Listing conferences with at most %#1d unread.\n")
     (waiting-for-anything .
