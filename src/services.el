@@ -1152,14 +1152,14 @@ or get-text-stat."
 	(lyskom-really-serious-bug))
 
     (let ((lyskom-blocking-return 'not-yet-gotten))
+      ;; This should not be necessary, but for robustness sake...
+      ;; There are occasions when it is needed.
+      (setq lyskom-ok-to-send-new-calls t)
+
       (apply (intern-soft (concat "initiate-"
 				  (symbol-name command)))
 	     'blocking 'blocking-return
 	     data)
-
-      ;; This should not be necessary, but for robustness sake...
-      ;; There are occasions when it is needed.
-      (setq lyskom-ok-to-send-new-calls t)
 
       (while (and (eq lyskom-blocking-return 'not-yet-gotten)
 		  (memq (process-status lyskom-proc) '(open run))
