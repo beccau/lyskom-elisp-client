@@ -967,6 +967,8 @@ Skicka en bugrapport.\n")
 		
     (mode-line-unread . " Olästa ")
     (mode-line-letters . "brev ")
+    (sessions-with-unreads . "Sessioner med olästa")
+    (unread-letters . "olästa brev")
 
     (bad-text-no-prefix . "Kan inte översätta prefix `%s' till inläggsnummer")
     (error-code . "Felkod %#2d: %#1s.\n")

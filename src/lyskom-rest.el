@@ -3334,14 +3334,28 @@ One parameter - the prompt string."
 	(format "LysKOM(%s)" server))))
 
 
+(defvar lyskom-modeline-keymap nil)
+(if lyskom-modeline-keymap
+    nil
+  (setq lyskom-modeline-keymap (make-sparse-keymap))
+  (define-key lyskom-modeline-keymap (kbd (lyskom-keys 'button2)) 'kom-modeline-next-unread-kom)
+  (define-key lyskom-modeline-keymap (kbd (lyskom-keys 'button3)) 'kom-modeline-select-unread-kom))
+
 
 (if lyskom-is-loaded
     nil
 
   (lyskom-set-language lyskom-language)
-  (or (memq 'lyskom-unread-mode-line global-mode-string)
-      (setq global-mode-string
-            (append '("" lyskom-unread-mode-line) global-mode-string)))
+  (unless (or (memq 'lyskom-unread-mode-line global-mode-string)
+              (rassq 'lyskom-unread-mode-line global-mode-string))
+    (lyskom-xemacs-or-gnu
+     (let ((extent (make-extent nil nil nil)))
+       (set-extent-keymap extent lyskom-modeline-keymap)
+       (setq global-mode-string
+             (append (list "" (cons extent lyskom-unread-mode-line))
+                     global-mode-string)))
+     (setq global-mode-string
+            (append '("" lyskom-unread-mode-line) global-mode-string))))
   (setq lyskom-unread-mode-line
         (list (list 'lyskom-sessions-with-unread 
                     (lyskom-get-string 'mode-line-unread))
