@@ -213,6 +213,8 @@ then this returns nil.  Otherwise, it returns an index into the buffer
 visible in the event's window."
   (car (cdr (event-start e))))
 
+(lyskom-provide-function event-glyph (e))
+
 (lyskom-provide-function popup-menu (menu-desc &optional event)
   (let* ((result (x-popup-menu (or event t)
                                (list menu-desc)))

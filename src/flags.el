@@ -127,34 +127,35 @@
     ;lets do it.
     ;lyskom-global-variables is a list of variables in the common block.
     ;lyskom-elisp-variables is a list of varibles in the elisp block.
-    (let ((buf lyskom-buffer)
-	  (optbuf (current-buffer))
-	  (common-block 
-	   (concat
-	    (mapconcat (function
-			(lambda (var)
-			  (lyskom-format-objects
-			   (substring (symbol-name var) 4) 
-			   (if (symbol-value var) "1" "0"))))
-		       lyskom-global-boolean-variables
-		       "\n")
-	    "\n"
-	    (mapconcat (function
-			(lambda (var)
-			  (lyskom-format-objects
-			   (substring (symbol-name var) 4) 
-			   (prin1-to-string (symbol-value var)))))
-		       lyskom-global-non-boolean-variables
-		       "\n")
-	    ))
-	  (elisp-block
-	   (mapconcat (function
-		       (lambda (var)
-			 (lyskom-format-objects (symbol-name var) 
-						(prin1-to-string
-						 (symbol-value var)))))
-		      lyskom-elisp-variables
-		      "\n")))
+    (let* ((buf lyskom-buffer)
+           (optbuf (current-buffer))
+           (print-readably t)
+           (common-block 
+            (concat
+             (mapconcat (function
+                         (lambda (var)
+                           (lyskom-format-objects
+                            (substring (symbol-name var) 4) 
+                            (if (symbol-value var) "1" "0"))))
+                        lyskom-global-boolean-variables
+                        "\n")
+             "\n"
+             (mapconcat (function
+                         (lambda (var)
+                           (lyskom-format-objects
+                            (substring (symbol-name var) 4) 
+                            (prin1-to-string (symbol-value var)))))
+                        lyskom-global-non-boolean-variables
+                        "\n")
+             ))
+           (elisp-block
+            (mapconcat (function
+                        (lambda (var)
+                          (lyskom-format-objects (symbol-name var) 
+                                                 (prin1-to-string
+                                                  (symbol-value var)))))
+                       lyskom-elisp-variables
+                       "\n")))
       (set-buffer buf)
       (lyskom-start-of-command (lyskom-get-string 'saving-settings) t)
       (lyskom-insert-string 'hang-on)
@@ -217,32 +218,33 @@ If successful then set the buffer not-modified. Else print a warning."
 ;;;  Messages are given in the minibuffer
 
 (defun lyskom-save-options (kombuf start-message done-message error-message)
-  (let ((common-block 
-         (concat
+  (let* ((print-readably t)
+         (common-block 
+          (concat
+           (mapconcat (function
+                       (lambda (var)
+                         (lyskom-format-objects
+                          (substring (symbol-name var) 4) 
+                          (if (symbol-value var) "1" "0"))))
+                      lyskom-global-boolean-variables
+                      "\n")
+           "\n"
+           (mapconcat (function
+                       (lambda (var)
+                         (lyskom-format-objects
+                          (substring (symbol-name var) 4) 
+                          (prin1-to-string (symbol-value var)))))
+                      lyskom-global-non-boolean-variables
+                      "\n")
+           ))
+         (elisp-block
           (mapconcat (function
                       (lambda (var)
-                        (lyskom-format-objects
-                         (substring (symbol-name var) 4) 
-                         (if (symbol-value var) "1" "0"))))
-                     lyskom-global-boolean-variables
-                     "\n")
-          "\n"
-          (mapconcat (function
-                      (lambda (var)
-                        (lyskom-format-objects
-                         (substring (symbol-name var) 4) 
-                         (prin1-to-string (symbol-value var)))))
-                     lyskom-global-non-boolean-variables
-                     "\n")
-          ))
-        (elisp-block
-         (mapconcat (function
-                     (lambda (var)
-                       (lyskom-format-objects (symbol-name var) 
-                                              (prin1-to-string
-                                               (symbol-value var)))))
-                    lyskom-elisp-variables
-                    "\n")))
+                        (lyskom-format-objects (symbol-name var) 
+                                               (prin1-to-string
+                                                (symbol-value var)))))
+                     lyskom-elisp-variables
+                     "\n")))
     (save-excursion
       (set-buffer kombuf)
       (lyskom-message "%s" start-message)

@@ -506,7 +506,7 @@ of point mark and window-start in all windows."
             (mapcar (function
                      (lambda (b)
                        (set-buffer b)
-                       (list b (point) (mark))))
+                       (list b (point) (mark t))))
                     (buffer-list)))
       (walk-windows (function
                      (lambda (w)

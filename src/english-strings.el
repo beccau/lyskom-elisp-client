@@ -2054,6 +2054,12 @@ On since %#8s%#9s")
 (lyskom-language-var kom-ansaphone-default-reply en 
   "I am not reading LysKOM right not. Please write a letter instead.")
         
+;;;; ============================================================
+;;;; Other language-dependent variables
+;;;;
+
+(lyskom-language-var kom-ispell-dictionary sv
+  "english")
 
 ;;;; ============================================================
 ;;;; Text buttom menuse go here. This will probably be moved back
