@@ -104,19 +104,10 @@
 
 
 (defun cache-get-text (text-no)
-  "Get text for textno TEXT-NO, or nil if nothing is cached.
-This is a special case:
-The entry could be a text or a textpointers"
+  "Get text for textno TEXT-NO, or nil if nothing is cached."
   (let ((tx (cache-assoc text-no lyskom-text-mass-cache)))
     (cond
-     ((lyskom-text-p tx) tx)
-     ((lyskom-textpointers-p tx)
-      (lyskom-create-text 
-       (textpointers->text-no tx)
-       (concat (buffer-substring (textpointers->start-subject tx)
-				 (textpointers->end-subject tx))
-	       (buffer-substring (textpointers->start-text tx)
-				 (textpointers->end-text tx))))))))
+     ((lyskom-text-p tx) tx))))
 
   
 (defun cache-add-text (text)
