@@ -2179,7 +2179,7 @@ the exception of the letterbox flag (which cannot be modified)."
 With a prefix argument, also make changes that would affect all 
 sessions, such as key bindings.
 
-The selected language is not svaed between sessions. To permanently
+The selected language is not saved between sessions. To permanently
 set and save language settings. use `kom-customize' instead.
 
 See `kom-default-language'.
