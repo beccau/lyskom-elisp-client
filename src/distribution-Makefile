@@ -52,13 +52,14 @@ SOURCES	 = 	$(LANGUAGE-EL) \
 		clienttypes.el \
 		deferred-insert.el \
 		utilities.el \
+		command.el \
 		buffers.el \
+		aux-items.el \
 		prefetch.el \
 		startup.el \
 		reading.el \
 		internal.el \
 		services.el \
-		command.el \
 		parse.el \
 		cache.el \
 		view-mode.el \
