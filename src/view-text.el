@@ -323,9 +323,10 @@ recipients to it that the user is a member in."
 
 (defun lyskom-return-date-and-time (time &optional fmt)
   "Return date and time as a string. Arg: TIME."
-  (let* ((diff (lyskom-calculate-day-diff time)))
+  (let* ((diff (and lyskom-print-complex-dates
+		    (lyskom-calculate-day-diff time))))
     (lyskom-format
-     (if (and diff lyskom-print-complex-dates)
+     (if diff
          (intern (concat (symbol-name diff) "-time-format-string"))
        (or fmt 'time-yyyy-mm-dd-hh-mm))
      (+ (time->year time) 1900)

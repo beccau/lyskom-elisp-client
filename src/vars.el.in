@@ -359,7 +359,8 @@ he gets a y-or-n-p question for all recipients.")
 (defvar kom-max-buffer-size nil
   "*If non-nil, ensure that buffers won't grow any larger than this")
 
-(defvar lyskom-print-complex-dates t
+(defvar lyskom-print-complex-dates (and (>= emacs-minor-version 28)
+					(>= emacs-major-version 19))
   "*If non-nil, print today and yesterday using a special format.")
 
 (defvar kom-server-aliases
