@@ -840,7 +840,7 @@ Point must be located on the line where the subject is."
 			      text-no)
       (lyskom-run 'background 'set 'lyskom-dont-change-prompt nil)
       (lyskom-run 'background 'lyskom-set-mode-line))
-     (t
+     (t					; Probably not necessary
       (setq lyskom-dont-change-prompt nil)))
     
     (set-buffer edit-buffer)		;Need local variables.
