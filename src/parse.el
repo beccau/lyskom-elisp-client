@@ -1255,8 +1255,8 @@ CALL-INFO is destructively changed to
 (defun lyskom-tr-call-to-parsed (call-info result)
   "Transform a CALL to a PARSED."
   (setcar call-info 'PARSED)
-  (setcar (cdr call-info) result)
-  (setcdr (cdr call-info) (cdr (cdr (cdr (cdr call-info))))))
+  (setcar (cdr (cdr call-info)) result)
+  (setcdr (cdr (cdr call-info)) (cdr (cdr (cdr (cdr call-info))))))
 
 
 (defun lyskom-parse-error (ref-no buffer)

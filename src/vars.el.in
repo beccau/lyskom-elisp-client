@@ -3835,6 +3835,10 @@ set to that text."
   "Current subject."
   local)
 
+(def-kom-var lyskom-current-user-area nil
+  "Text-no of user area that current settings come from."
+  local)
+
 (def-kom-var kom-saved-file-name (concat default-directory "kom-text")
   "**The default filename when saving a LysKOM text.
 

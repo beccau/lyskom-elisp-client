@@ -2003,6 +2003,7 @@ written a presentation.%]
     (mark-confs-as-known . "Mark these %#2d %#1s as known? ")
     (no-new-conferences . "No new %#2s%#1?b%[ since %#1s%]%[%].\n")
     (new-conferences-since . "New %#2s%#1?b%[ since %#1s%]%[%]:\n")
+    (list-confs-from-date . "List %#1s created since what date (empty for everything)? ")
 
     (privs-wheel . "wheel")
     (privs-admin . "administrator")
@@ -2044,6 +2045,8 @@ Change privileges for %#1P (%#1p)...")
     (set-flg14-priv-q . "Activate unknown privilege 14? ")
     (set-flg15-priv-q . "Activate unknown privilege 15? ")
     (set-flg16-priv-q . "Activate unknown privilege 16? ")
+
+    (canceling-command . "Canceling command...")
     ))
 
 

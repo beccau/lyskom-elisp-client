@@ -319,6 +319,21 @@ element will be the new first element."
   (car-safe (cdr (cdr queue))))
 
 
+(defun lyskom-queue-remove-matching (queue pred)
+  "Remove all elements from QUEUE that satisfy PRED."
+  (let ((prev nil)
+        (ptr (car (cdr queue))))
+    (while ptr
+      (if (funcall pred (car ptr))
+        (progn (if prev
+                   (setcdr prev (cdr ptr))
+                 (setcar (cdr queue) (cdr ptr)))
+               (unless (cdr ptr)
+                 (setcdr (cdr queue) prev)))
+        (setq prev ptr))
+      (setq ptr (cdr ptr)))))
+
+
 (defsubst lyskom-queue-make-empty (queue)
   "Make the queue QUEUE empty."
   (setcdr queue (cons nil nil)))

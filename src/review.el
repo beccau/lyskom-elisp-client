@@ -1710,8 +1710,7 @@ This command accepts text number prefix arguments \(see
 `lyskom-read-text-no-prefix-arg')."
   (interactive (list (lyskom-read-text-no-prefix-arg 'review-converted-q)))
   (if text-no
-      (let ((lyskom-format-special nil)
-            (kom-smileys t)
+      (let ((kom-smileys t)
             (kom-autowrap t)
             (kom-format-html-authors '((t . t))))
         (unless kom-review-uses-cache
