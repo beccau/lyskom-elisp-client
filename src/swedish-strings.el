@@ -821,8 +821,8 @@ Annat se \\[describe-mode] ---")
     (comment-in-text-by . "Kommentar i text %#1n av %#2P")
     (footnote-in-text-by . "Fotnot i text %#1n av %#2P")
 
-    (attachment-to-text . "Bilaga till text %#1n")
-    (attachment-in-text . "Bilaga i text %#1n")
+    (attachment-to-text . "Bilaga %#3still text %#1n")
+    (attachment-in-text . "Bilaga %#3si text %#1n")
     
     (envelope-sender . "Sänt av: %#1s\n")
     (attachment-filename . "Bilagans filnamn: \"%#1s\"\n")
