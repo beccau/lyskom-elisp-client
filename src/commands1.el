@@ -1962,7 +1962,7 @@ If no such existed either, nil is returned."
       (when (and used
 		 (< (length used) 256)
 		 (< (length list) 256))
-	(cdar used)))))
+	(cdr (car used))))))
 
 
 (defun lyskom-get-least-used-mark-types-alist ()

@@ -423,11 +423,11 @@ All other characters are unique."
 	    (setq cls-to-strings (cons (list cls str) cls-to-strings)))))
       (let ((res nil))
 	(while cls-to-strings
-	  (let ((lst (cdar cls-to-strings)))
+	  (let ((lst (cdr (car cls-to-strings))))
 	    (if (> (length lst) 1)
 		(while lst
 		  (setq res (cons (cons (string-to-char (car lst))
-					(cdar cls-to-strings))
+					(cdr (car cls-to-strings)))
 				  res))
 		  (setq lst (cdr lst)))))
 	  (setq cls-to-strings (cdr cls-to-strings)))
