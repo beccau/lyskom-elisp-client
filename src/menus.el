@@ -301,6 +301,7 @@
            (item kom-recover)
            (item kom-start-anew)
            (item kom-force-logout)
+	   (item kom-list-sessions)
            (item kom-quit))))
 
   "The menus used in LysKOM.")
