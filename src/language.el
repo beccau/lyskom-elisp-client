@@ -305,6 +305,32 @@ Returns non-nil on success and nil on failure."
           (lyskom-traverse-break el)))
       (car (car lyskom-languages))))
 
+(defun lyskom-language-from-environment (var)
+  "Return language name from value of environment variable VAR."
+  (let ((tmp (getenv var)))
+    (and tmp 
+         (string-match "^\\([a-z]+\\)" tmp)
+         (intern (match-string 1 tmp)))))
+
+(defun lyskom-default-language ()
+  "Return the default language for LysKOM"
+  (let ((languages (append
+                    (if (listp kom-default-language)
+                        kom-default-language
+                      (list kom-default-language))
+                    (list
+                     (lyskom-language-from-environment "KOMLANGUAGE")
+                     (lyskom-language-from-environment "LC_ALL")
+                     (lyskom-language-from-environment "LC_MESSAGES")
+                     (lyskom-language-from-environment "LANG")))))
+    (or (lyskom-traverse lang languages
+          (when (assq lang lyskom-languages)
+            (lyskom-traverse-break lang)))
+        (car (car (last lyskom-languages))))))
+
+
+
+
 (eval-and-compile (provide 'lyskom-language))
 
 ;;; language.el ends here

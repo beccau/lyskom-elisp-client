@@ -497,11 +497,11 @@ function work as a name-to-conf-stat translator."
                        (lyskom-wait-queue 'main)
                        (delq nil
                              (mapcar (lambda (conf-stat)
-                                       (when (lyskom-completing-match-string string (conf-stat->name conf-stat))
+                                       (when (lyskom-completing-match-string string (uconf-stat->name conf-stat))
                                          (lyskom-create-conf-z-info
-                                          (conf-stat->name conf-stat)
-                                          (conf-stat->conf-type conf-stat)
-                                          (conf-stat->conf-no conf-stat))))
+                                          (uconf-stat->name conf-stat)
+                                          (uconf-stat->conf-type conf-stat)
+                                          (uconf-stat->conf-no conf-stat))))
                                (collector->value result))))))
            (candidate-list 
             (append r-list

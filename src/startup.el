@@ -642,16 +642,15 @@ shown to other users."
           ;; If login succeeded, clear the caches and set the language
 
           (when login-successful
-            (progn (clear-all-caches)
-                   (when (lyskom-set-language kom-default-language 'local)
-                     (unless lyskom-have-one-login
-                       (lyskom-set-language kom-default-language 'global)
-                       (lyskom-maybe-setq-default kom-default-language kom-default-language)
-                       (setq-default lyskom-language (lyskom-first-available-language kom-default-language)))
-                     (lyskom-format-insert-before-prompt
-                      'language-set-to
-                      (lyskom-language-name (lyskom-first-available-language kom-default-language))))
-                   (setq lyskom-have-one-login t)))
+            (clear-all-caches)
+            (when (lyskom-set-language (lyskom-default-language) 'local)
+              (unless lyskom-have-one-login
+                (lyskom-set-language (lyskom-default-language) 'global)
+                (setq-default lyskom-language lyskom-language)
+                (setq-default kom-default-language (list lyskom-language)))
+              (lyskom-format-insert-before-prompt
+               'language-set-to (lyskom-language-name (lyskom-default-language))))
+            (setq lyskom-have-one-login t))
 
           (when ignored-user-area-vars
             (lyskom-format-insert-before-prompt
