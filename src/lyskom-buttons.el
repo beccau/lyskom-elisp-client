@@ -749,6 +749,12 @@ This is a LysKOM button action."
         (t (pop-to-buffer buf)
            (kom-send-message arg nil))))
 
+(defun lyskom-button-view-session-status (buf arg text)
+  "In the LysKOM buffer BUF, show session status for person ARG."
+  (cond ((not (integerp arg)) nil)
+        (t (pop-to-buffer buf)
+           (kom-status-session (lyskom-session-from-conf arg)))))
+
 (defun lyskom-button-copy-email (but arg text)
   "In the LysKOM buffer BUF, ignore ARG and copy TEXT to the kill ring.
 This is a LysKOM button action."
