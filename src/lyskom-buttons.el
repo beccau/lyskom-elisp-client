@@ -1359,17 +1359,8 @@ ARG interpreted by `lyskom-highlight-function-get-conf-stat'.
 This function never makes server calls, so if the information required
 to answer accurately is not cached, this function will return an incorrect
 result (nil instead of t)."
-  (let ((marshal nil)
-        (conf-stat (lyskom-highlight-function-get-conf-stat arg)))
-    (when conf-stat
-      (let ((conf (conf-stat->supervisor conf-stat))
-            (result nil))
-        (while (and (not (memq conf marshal)) conf (not result))
-          (setq marshal (cons conf marshal))
-          (if (lyskom-try-get-membership conf t)
-              (setq result t)
-            (setq conf (conf-stat->supervisor (cache-get-conf-stat conf)))))
-        result))))
+  (let ((conf-stat (lyskom-highlight-function-get-conf-stat arg)))
+    (lyskom-i-am-supervisor conf-stat nil)))
 
 (defun lyskom-highlight-has-no-presentation (arg)
   "Returns non-nil if lyskom-pers-no is the supervisor of CONF-STAT.
