@@ -1932,6 +1932,7 @@ environment to one that uses \"%#2s\" to encode text.
 
     (text-has-no-comments . "Text %#1n has no comments\n")
     (text-has-no-footnotes . "Text %#1n has no footnotes\n")
+    (set-message-flag-q . "Accept group messages to %#1M? ")
     ))
 
 

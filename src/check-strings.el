@@ -211,9 +211,9 @@ STRING is the string."
 		(setq result (cons 
 			      (concat
 			       (match-string 1 string)
-			       (match-string 3 string)
-			       (match-string 6 string)
-			       (match-string 8 string))
+			       (match-string 4 string)
+			       (match-string 7 string)
+			       (match-string 9 string))
 			      result))))
     result))
 

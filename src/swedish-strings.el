@@ -1966,6 +1966,7 @@ teckenkodning.
 
     (text-has-no-comments . "Inlägg %#1n har inga kommentarer\n")
     (text-has-no-footnotes . "Inlägg %#1n har inga fotnoter\n")
+    (set-message-flag-q . "Ta emot gruppmeddelanden till %#1M? ")
     ))
 
 (lyskom-language-var local lyskom-month-names sv
