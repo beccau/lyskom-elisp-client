@@ -358,8 +358,9 @@ Send calls from queues with higher priority first, and make sure that at
 most lyskom-max-pending-calls are sent to the server at the same time."
   (catch 'done
     (let ((i 9))
-      (while (< lyskom-number-of-pending-calls
-		lyskom-max-pending-calls)
+      (while (and lyskom-ok-to-send-new-calls
+		  (< lyskom-number-of-pending-calls
+		     lyskom-max-pending-calls))
 	(while (lyskom-queue-isempty (aref lyskom-output-queues i))
 	  (-- i)
 	  (if (< i 0) (throw 'done nil)))
