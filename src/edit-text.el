@@ -251,8 +251,10 @@ nil             -> Ingenting."
 				  (lyskom-get-string 'header-separator))
 				 body 
 				 (lyskom-get-string 'header-subject)
-                                 `(read-only t)
-                                 `(read-only t rear-nonsticky t end-open t))
+                                 '(read-only t)
+                                 '(read-only t front-sticky nil start-open t rear-nonsticky nil end-open nil)
+                                 '(read-only t rear-nonsticky t end-open t front-sticky t start-open nil)
+                                 )
 		  where-put-misc)
     (set-buffer edit-buffer)
     (goto-char where-put-misc)

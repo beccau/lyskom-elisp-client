@@ -957,7 +957,7 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
 Skicka in=\\[kom-edit-send], \
 Avbryt=\\[kom-edit-quit], \
 Annat se \\[describe-mode] ---")
-    (text-mass . "%#4s%#1s\n%[%#5@%#2s%]%[%#6@\n%]%#3s")
+    (text-mass . "%#4s%#1s%[%#6@\n%]%[%#5@%#2s%]%[%#7@\n%]%#3s")
     (comment-to-by . "%#1s till text %#2n%#3s.\n")
     (already-sent . "Du har redan skickat denna text en gång. Sänd ändå? ")
     (subject . "Ärende: ")
@@ -1970,8 +1970,10 @@ teckenkodning.
     (confusion-what-to-mark-unread . "Jag förstår inte vilken text du vill markera oläst.\n")
     (no-comment-to-to-unread . "Det finns inget kommenterat inlägg att markera som oläst.\n")
 
+    (mx-refuse-import-html . "HTML")
     (mx-refuse-import-spam . "Spam")
     (mx-refuse-import-all . "Alla texter")
+    (abc-html . "hHTML")
     (abc-spam . "sSpam")
     (abc-everything . "aAlla texter")
     (limit-import-to-conf . "Begränsa import till vilket möte? ")

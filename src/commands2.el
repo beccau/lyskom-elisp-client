@@ -3478,9 +3478,10 @@ are advisory; clients may ignore them."
                                             '(conf pers) nil nil t)))
   (when conf-stat
     (let* ((what (lyskom-a-or-b-or-c-p 'limit-import-of-what
-                                       '(abc-spam abc-everything)
+                                       '(abc-spam abc-html abc-everything)
                                        'abc-spam))
            (data (cond ((eq what 'abc-spam) "spam")
+                       ((eq what 'abc-html) "html")
                        ((eq what 'abc-everything) "all"))))
       (when (or (lyskom-is-supervisor (conf-stat->conf-no conf-stat)
                                       lyskom-pers-no)
