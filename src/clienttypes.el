@@ -55,6 +55,7 @@
 ;;;		    commands: kom-find-root-review, kom-review-tree
 ;;;   REVIEW-MARK - List of texts created by the review-mark command
 ;;;   REVIEW-FAQ  - List of texts created by kom-review-faq or similar
+;;;   REVIEW-FAQ-TREE  - Like REVIEW-TREE but for FAQs
 ;;;   COMM-IN     - Type containing the list of comments to a text
 ;;;   FOOTN-IN    - Type containing the list of footnotes to a text
 ;;;   CONF        - Basic type of unread in a conf.

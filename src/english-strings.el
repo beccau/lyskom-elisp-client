@@ -883,6 +883,7 @@ Mark the envelope with \"LysKOM bug report\"\n\n")
     (review-cant-read-letterbox . "You can't review texts to somebody else's mailbox.\n")
     (review-cant-read-empty . "The conference is empty.\n")
     (cant-review-everything . "You cannot review every text in LysKOM.\n")
+    (cant-unread-everything . "You cannot unread every text in LysKOM.\n")
 
     (more-than-one-root . "Text %#1n has more than one root.\n")
     (more-than-one-root-review . "\

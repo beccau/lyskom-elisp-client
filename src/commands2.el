@@ -1076,7 +1076,7 @@ the text on one line."
                                  (read-list->nth read-list r)))))
               (and (null conf-no)
                    (memq (read-info->type (read-list->nth read-list r))
-                         '(CONF REVIEW-MARK REVIEW REVIEW-FAQ))))
+                         '(CONF REVIEW-MARK REVIEW REVIEW-TREE REVIEW-FAQ REVIEW-FAQ-TREE))))
           (setq len 0)
         (setq r (1+ r))))
     (setq read-info (read-list->nth read-list r))

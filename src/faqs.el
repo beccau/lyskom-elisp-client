@@ -258,9 +258,9 @@ do this. To add a FAQ, use `kom-add-server-faq'."
       (lyskom-do-review-faq faq-list)
       ))))
 
-(defun lyskom-do-review-faq (faq-list)
+(defun lyskom-do-review-faq (faq-list &optional review-tree)
   (read-list-enter-read-info
-   (lyskom-create-read-info 'REVIEW-FAQ
+   (lyskom-create-read-info (if review-tree 'REVIEW-FAQ-TREE 'REVIEW-FAQ)
                             nil
                             (lyskom-review-get-priority)
                             (lyskom-create-text-list faq-list)
@@ -463,5 +463,5 @@ create a new FAQ."
       (lyskom-do-list-summary faq-list))
 
     (when kom-auto-review-faqs
-      (lyskom-do-review-faq faq-list))))
+      (lyskom-do-review-faq faq-list t))))
 

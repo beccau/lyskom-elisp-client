@@ -915,6 +915,7 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
     (review-cant-read-letterbox . "Du kan inte återse inlägg till någon annans brevlåda.\n")
     (review-cant-read-empty . "Mötet är tomt.\n")
     (cant-review-everything . "Du kan inte återse alla texter i LysKOM.\n")
+    (cant-unread-everything . "Du kan inte oläsmarkera alla texter i LysKOM.\n")
 
     (more-than-one-root . "Inlägg %#1n har mer än ett urinlägg.\n")
     (more-than-one-root-review . 
