@@ -1195,11 +1195,12 @@ Returns the time structure if successful, otherwise nil."
              (year (string-to-number (match-string 1 (aux-item->data mx-date))))
              (tzhr (match-string 7 (aux-item->data mx-date)))
              (tzmin (or (match-string 8 (aux-item->data mx-date)) ""))
-             (wday (elt 
-                    (calendar-iso-from-absolute
-                     (calendar-absolute-from-gregorian
-                      (list mon mday year)))
-                    1)))
+             (wday (abs
+                    (elt 
+                     (calendar-iso-from-absolute
+                      (calendar-absolute-from-gregorian
+                       (list mon mday year)))
+                     1))))
         (lyskom-create-time secs mins hour mday mon year wday 0 nil tzhr tzmin))))
 
 ;;; Local Variables: 

@@ -722,9 +722,9 @@ The order of the list a is kept."
 (defun lyskom-run-hook-with-args (hook &rest args)
   "Run HOOK with the specified arguments ARGS in the LysKOM buffer.
 See run-hook-with-args for detailed information."
-  (save-excursion (set-buffer (or (and (boundp 'lyskom-buffer)
-                                       lyskom-buffer)
-                                  (current-buffer)))
+  (lyskom-save-excursion (set-buffer (or (and (boundp 'lyskom-buffer)
+                                              lyskom-buffer)
+                                         (current-buffer)))
                   (apply 'run-hook-with-args hook args)))
 
 
