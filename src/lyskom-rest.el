@@ -2433,6 +2433,14 @@ Set lyskom-current-prompt accordingly. Tell server what I am doing."
                    ;; read might be in another conference.
                    ((= lyskom-current-conf lyskom-pers-no)
                     'read-next-letter-prompt)
+                   ((lyskom-get-aux-item (text-stat->aux-items
+                                          (cache-get-text-stat
+                                           (car-safe
+                                            (text-list->texts
+                                             (read-info->text-list
+                                              read-info)))))
+                                         10100)
+                    'read-next-attachment-prompt)
                    ((eq 'FOOTN-IN (read-info->type read-info))
                     'read-next-footnote-prompt)
                    ((eq 'COMM-IN (read-info->type read-info))
