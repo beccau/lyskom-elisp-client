@@ -954,6 +954,9 @@ upptagna. Logga ut och kom tillbaks senare om du väntar nu.
     (no-longer-member-n . "Du är inte längre medlem i möte %#1m (finns inte).\n")
 
     (have-become-member . "Du har blivit medlem i %#1M.\n")
+    (have-become-invited-member . "Du har bjudits in till %#1M.
+Gå till mötet för att acceptera eller tacka nej till inbjudan. Du kan även
+använda kommandot 'Bli medlem i möte' för att acceptera inbjudan.\n")
     (have-become-passive-member . "Du har blivit passiv medlem i %#1M.\n")
 
     (message-broadcast . "\

@@ -589,8 +589,9 @@ If CONF is nil, check the first conf on the to-do list."
                                             (membership->type mship))
               (setq continue t))
           (progn
-            (lyskom-sub-member (blocking-do 'get-pers-stat lyskom-pers-no)
-                               conf-stat)
+            (let ((kom-unsubscribe-makes-passive nil))
+              (lyskom-sub-member (blocking-do 'get-pers-stat lyskom-pers-no)
+                                 conf-stat))
             (setq continue nil)
             )))
 

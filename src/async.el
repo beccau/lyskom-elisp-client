@@ -307,12 +307,15 @@ this function shall be with current-buffer the BUFFER."
   ;; Are we already members?
 
   (when membership
-    (let ((cur-mship (lyskom-try-get-membership conf-no t)))
+    (let ((cur-mship (lyskom-try-get-membership conf-no t))
+          (mship-type (membership->type membership)))
       (unless cur-mship
         (lyskom-format-insert-before-prompt 
-         (if (membership-type->passive (membership->type membership))
-             'have-become-passive-member
-           'have-become-member)
+         (cond ((membership-type->invitation mship-type)
+                'have-become-invited-member)
+               ((membership-type->passive mship-type)
+                'have-become-passive-member)
+               (t 'have-become-member))
          conf-conf-stat))
 
     (cond ((membership-type->passive (membership->type membership))
