@@ -240,7 +240,8 @@ This function checks if lyskom-doing-default-command and
 lyskom-first-time-around are bound. The text entered in the buffer is
 chosen according to this"
 
-  (if (not lyskom-proc)
+  (if (or (not lyskom-proc)
+          (memq (process-status lyskom-proc) '(closed signal exited nil)))
       (lyskom-error "%s" (lyskom-get-string 'dead-session)))
 
   (if (and lyskom-is-waiting
@@ -317,7 +318,7 @@ chosen according to this"
        (lyskom-set-last-viewed))
    (lyskom-prefetch-and-print-prompt)
    (run-hooks 'lyskom-after-command-hook)
-   (if lyskom-idle-time-flag
+   (if (lyskom-have-feature idle-time)
        (save-excursion (set-buffer lyskom-buffer)
                        (initiate-user-active 'background nil)))
    (if kom-inhibit-typeahead

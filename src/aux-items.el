@@ -241,7 +241,7 @@
        (match-string 1)))
 
 (defun lyskom-print-fast-reply (item &optional obj)
-  (concat (lyskom-format 'fast-reply
+  (concat (lyskom-format 'fast-reply-aux
                          (aux-item->data item)
                          (aux-item->creator item))
           (lyskom-aux-item-terminating-button item obj)))
@@ -254,8 +254,8 @@
       (and (looking-at (lyskom-get-string 'cross-reference-pers-regexp))
            (concat "P" (match-string 1)))))
 
-(defun lyskom-edit-insert-cross-reference (item)
-  (lyskom-print-cross-reference item nil lyskom-pers-no))
+(defun lyskom-edit-insert-cross-reference (item pers)
+  (lyskom-print-cross-reference item nil pers))
 
 (defun lyskom-print-cross-reference (item &optional obj pers)
   (let ((pers (if (and (zerop (aux-item->creator item))

@@ -145,6 +145,10 @@
       (setq n (* 2 n)))
     (apply '+ l)))
 
+;; Set lyskom-maxint correctly
+
+(setq lyskom-max-int (lyskom-maxint))
+
 
 (defun lyskom-try-require (feature &optional message &rest args)
   "Load the feature FEATURE using require. 

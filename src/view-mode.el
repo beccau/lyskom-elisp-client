@@ -62,8 +62,8 @@
   (define-key lyskom-view-mode-map "+" 'kom-menu-button-press)
   (define-key lyskom-view-mode-map "\t" 'kom-next-link)
   (define-key lyskom-view-mode-map [(meta tab)] 'kom-previous-link)
-  (define-key lyskom-view-mode-map (lyskom-keys [mouse-2]) 'kom-button-click)
-  (define-key lyskom-view-mode-map (lyskom-keys [down-mouse-3]) 'kom-popup-menu)
+  (define-key lyskom-view-mode-map (kbd (lyskom-keys 'button2up)) 'kom-button-click)
+  (define-key lyskom-view-mode-map (kbd (lyskom-keys 'button3)) 'kom-popup-menu)
   (define-key lyskom-view-mode-map "q" 'lyskom-view-mode-quit))
 
 (defun lyskom-view-mode-quit ()

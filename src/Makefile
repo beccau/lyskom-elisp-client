@@ -90,6 +90,7 @@ SOURCES	 = 	$(LANGUAGE-EL) \
 		lyskom-rest.el
 
 HEADER = 	defvar.el \
+		feature.el \
 		vars.el \
 		macros.el \
 		compatibility.el \

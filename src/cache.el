@@ -46,7 +46,8 @@
 If full conf-stat is cached, construct an uconf-stat from that data and
 cache it."
   (or (cache-assoc conf-no lyskom-uconf-cache)
-      (cache-construct-uconf-stat (cache-get-conf-stat conf-no))))
+      (and (lyskom-have-feature long-conf-types)
+           (cache-construct-uconf-stat (cache-get-conf-stat conf-no)))))
 
 (defun cache-construct-uconf-stat (conf)
   "If conf is non-nil, create an uconf-stat from conf and cache it.
