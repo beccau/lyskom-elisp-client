@@ -464,7 +464,8 @@
 
 (defun lyskom-define-menu-xemacs (menus &optional specials)
   (let ((specials (or specials
-                      (lyskom-menu-guess-shortcuts (current-local-map)))))
+		      (when (current-local-map)
+			(lyskom-menu-guess-shortcuts (current-local-map))))))
     (cond ((null (car menus)))
           ((listp (car menus))          ; Menu bar
            (mapcar (lambda (x) (lyskom-define-menu-xemacs x specials)) menus))
