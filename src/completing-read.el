@@ -306,7 +306,11 @@ A string:    A name that matched nothing in the database."
                                   before-change-functions)
                             pre-command-hook (cons 'lyskom-read-from-minibuffer-pre-command pre-command-hook)
                             post-command-hook (cons 'lyskom-read-from-minibuffer-post-command post-command-hook)))
-                    minibuffer-setup-hook)))
+                    minibuffer-setup-hook))
+             (minibuffer-exit-hook
+              (cons 'lyskom-read-from-minibuffer-cancel-magic
+                    minibuffer-exit-hook)))
+
          (setq read-string (completing-read (cond ((stringp prompt) prompt)
                                                   ((symbolp prompt) (lyskom-get-string prompt))
                                                   (t (lyskom-get-string 'conf-prompt)))
