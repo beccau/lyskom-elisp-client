@@ -524,6 +524,8 @@ blocking-do."
            end-dash
            format-flag-string))
 
+      ;; User-specified format. Do all kinds of weird stuff
+
       (while (string-match "%\\(=?-?[0-9]+\\)?\\([-nPpf% ]\\)" format start)
         (setq result (concat result (substring format start 
                                                (match-beginning 0))))
@@ -657,10 +659,10 @@ Args: TEXT-STAT TEXT MARK-AS-READ TEXT-NO FLAT-REVIEW."
           ;; (setq t2 (point-max))
 	  )
          (t                             ;No \n found. Don't print header.
-          (if kom-dashed-lines
-              (lyskom-insert 
-               "------------------------------------------------------------\n")
-            (lyskom-insert "\n"))
+          (when kom-dashed-lines
+            (lyskom-insert 
+             (make-string kom-text-header-dash-length ?-)))
+          (lyskom-insert "\n")
           (lyskom-format-insert "%#1t" (cons text-stat str))
           (setq lyskom-current-subject "")))
         (if (lyskom-text-p (cache-get-text (text->text-no text)))

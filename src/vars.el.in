@@ -880,11 +880,11 @@ at random and used. This element may be a string, function or list."
 
 (def-kom-var kom-default-language nil
   "*Which language to use for new sessions."
-  server inherited protected)
+  server 
+  inherited
+  protected)
 
-(def-kom-var lyskom-language nil
-  ;; One might extend this into a list of languages, sorted in
-  ;; preference order.
+(def-kom-var lyskom-language kom-default-language
   "The language currently in use."
   local
   inherited
