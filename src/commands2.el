@@ -429,6 +429,11 @@ Args: MEMBERSHIP-LIST CONF-STAT."
     (setq lyskom-count-var 0)
     (lyskom-traverse
      membership membership-list
+     (let ((cs (cache-get-conf-stat (membership->conf-no membership))))
+       (and cs
+	    (lyskom-time-greater (membership->last-time-read membership)
+				 (conf-stat->last-written conf-stat))
+	    (cache-del-conf-stat (membership->conf-no membership))))
      (initiate-get-conf-stat 'main 'lyskom-status-pers-5 
 			     (membership->conf-no membership)
 			     membership conf-stat)))

@@ -106,7 +106,7 @@ Optional arguments: HOST, USERNAME and PASSWORD."
 		(goto-char (point-max))
 		(insert "\n" (format "%s" proc) "-----> " output)))
 	  (cond
-	   ((string= output "LysKOM\n")
+	   ((string-match "^LysKOM\n" output)
 	    (lyskom-init-parse)
 	    (set-process-filter proc 'lyskom-filter)
 	    (set-process-sentinel proc 'lyskom-sentinel)
