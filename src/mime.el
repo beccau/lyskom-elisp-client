@@ -67,8 +67,8 @@
 (defun lyskom-mime-string-charset (data)
   (let ((cs (find-charset-string data))
         (tmp lyskom-charset-alist)
-        (system 'us-ascii))
-    (while tmp
+        (system lyskom-server-coding-system))
+    (while (and tmp cs)
       (if (lyskom-subset-p cs (car (car tmp)))
           (setq system (cdr (car tmp)) tmp nil)
         (setq tmp (cdr tmp))))
