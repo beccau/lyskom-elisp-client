@@ -41,5 +41,5 @@ clean:
 	( cd doc; ${MAKE} clean )
 	( cd misc; ${MAKE} clean )
 
-debian-package:
-	( cd src; $(MAKE) debian-package )
+debian-packages:
+	( cd src; $(MAKE) debian-packages )
