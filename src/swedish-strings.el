@@ -1529,7 +1529,7 @@ Du måste bli aktiv medlem för att gå till mötet.\n")
 
     (lyskom-button-view-text-action . "Återse texten")
     (lyskom-button-review-noconversion-action . "Återse omodifierat")
-    (lyskom-button-review-tree-action . "Återse träd")
+    (lyskom-button-find-root-review-action . "Återse träd")
     (lyskom-button-find-root-action . "Återse urinlägget")
     (lyskom-button-comment-text-action . "Kommentera texten")
     (lyskom-button-private-comment-text-action . "Personligt svar")

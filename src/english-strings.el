@@ -1530,7 +1530,7 @@ You must become an active member of the conference to enter it.\n")
 
     (lyskom-button-view-text-action . "View text")
     (lyskom-button-review-noconversion-action . "Review unconverted")
-    (lyskom-button-review-tree-action . "Review tree")
+    (lyskom-button-find-root-review-action . "Review tree")
     (lyskom-button-find-root-action . "Review root text")
     (lyskom-button-comment-text-action . "Write commend")
     (lyskom-button-private-comment-text-action . "Write personal reply")

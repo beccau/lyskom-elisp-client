@@ -567,13 +567,13 @@ Last argument TEXT is ignored. This is a LysKOM button action."
            (goto-char (point-max))
            (kom-review-noconversion arg))))
 
-(defun lyskom-button-review-tree (buf arg text)
+(defun lyskom-button-find-root-review (buf arg text)
   "In the LysKOM buffer BUF, view the text ARG. Last argument TEXT is ignored.
 This is a LysKOM button action."
   (cond ((not (integerp arg)) nil)
 	(t (pop-to-buffer buf)
            (goto-char (point-max))
-	   (kom-review-tree arg))))
+	   (kom-find-root-review arg))))
 
 (defun lyskom-button-find-root (buf arg text)
   "In the LysKOM buffer BUF, view the text ARG. Last argument TEXT is ignored.

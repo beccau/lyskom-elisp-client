@@ -1155,7 +1155,7 @@ each time ."
      lyskom-button-view-text
      ((lyskom-button-view-text-action . lyskom-button-view-text)
       (lyskom-button-review-noconversion-action . lyskom-button-review-noconversion)
-      (lyskom-button-review-tree-action . lyskom-button-review-tree)
+      (lyskom-button-find-root-review-action . lyskom-button-find-root-review)
       (lyskom-button-find-root-action . lyskom-button-find-root)
       (lyskom-button-comment-text-action . lyskom-button-comment-text)
       (lyskom-button-private-comment-text-action . lyskom-button-private-comment-text)
