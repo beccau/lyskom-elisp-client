@@ -328,7 +328,8 @@ is non-nil."
   (cond (enable-multibyte-characters table)
 	(copy (mapcar (lambda (el)
 			(cons (lyskom-maybe-recode-string (car el))
-			      (cdr el)))))
+			      (cdr el)))
+                      table))
 	(t (lyskom-traverse el table
 		(setcar el (lyskom-maybe-recode-string (car el))))
 	   table)))
