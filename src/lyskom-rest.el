@@ -4218,12 +4218,16 @@ One parameter - the prompt string."
     nil
 
   ;; Set up default language
-  (let ((languages (list kom-default-language
+  (let ((languages (append
+                    (if (listp kom-default-language)
+                        kom-default-language
+                      (list kom-default-language))
+                    (list
                          (lyskom-language-from-environment "KOMLANGUAGE")
                          (lyskom-language-from-environment "LC_ALL")
                          (lyskom-language-from-environment "LC_MESSAGES")
                          (lyskom-language-from-environment "LANG")
-                         (car (car (last lyskom-languages))))))
+                         (car (car (last lyskom-languages)))))))
     (lyskom-traverse lang languages
       (when (assq lang lyskom-languages)
         (setq kom-default-language lang
