@@ -137,6 +137,8 @@ See lyskom-read-conf for a description of the parameters."
     (cond ((null conf-z-info) nil)
           ((stringp conf-z-info) nil)
 	  ((lyskom-conf-stat-p conf-z-info) conf-z-info)
+          ((lyskom-uconf-stat-p conf-z-info) 
+           (blocking-do 'get-conf-stat (uconf-stat->conf-no conf-z-info)))
           (t (blocking-do 'get-conf-stat 
                           (conf-z-info->conf-no conf-z-info))))))
 
