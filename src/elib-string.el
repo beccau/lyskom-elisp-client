@@ -1,4 +1,4 @@
-;;;;; -*-coding: raw-text;-*-
+;;;;; -*-coding: iso-8859-1;-*-
 ;;;; $Id$
 ;;;; This file contains some miscellaneous string functions
 

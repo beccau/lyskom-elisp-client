@@ -1,4 +1,4 @@
-;;;;; -*-coding: raw-text;-*-
+;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
 ;;;;; $Id$
 ;;;;; Copyright (C) 1991, 1996  Lysator Academic Computer Association.
@@ -65,7 +65,7 @@
 
 
 (defun lyskom-mime-string-charset (data)
-  (let ((cs (charsets-in-string data))
+  (let ((cs (find-charset-string data))
         (tmp lyskom-charset-alist)
         (system 'us-ascii))
     (while tmp
@@ -76,7 +76,7 @@
 
 (defun lyskom-mime-charset-coding-system (charset)
   (condition-case nil
-      (get-coding-system charset)
+      (check-coding-system charset)
     (error 'raw-text)))
 
 (defun lyskom-mime-encode-string (data)

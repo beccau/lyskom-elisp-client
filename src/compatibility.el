@@ -1,4 +1,4 @@
-;;;;; -*-coding: raw-text;-*-
+;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
 ;;;;; $Id$
 ;;;;; Copyright (C) 1996  Lysator Academic Computer Association.
@@ -285,6 +285,10 @@ string to search in."
 (lyskom-provide-function encode-coding-string (str coding-system) str)
 (lyskom-provide-function decode-coding-string (str coding-system) str)
 (lyskom-provide-function string-bytes (str) (length str))
+(lyskom-provide-function check-coding-system (name) nil)
+(lyskom-provide-function string-width (str) (length str))
+(lyskom-provide-function char-width (c) 1)
+(lyskom-provide-function find-charset-string (str) '(ascii))
 
 (lyskom-provide-function last (x &optional n)
   "Returns the last link in the list LIST.

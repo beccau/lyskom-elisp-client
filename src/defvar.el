@@ -1,4 +1,4 @@
-;;;;; -*-coding: raw-text;-*-
+;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
 ;;;;; $Id$
 ;;;;; Copyright (C) 1991, 1996  Lysator Academic Computer Association.
@@ -119,8 +119,7 @@ is saved before executing FORMS and restored when FORMS have finished."
       (make-local-variable (car syms))
       (set (car syms) (car vals))
       (setq syms (cdr syms)
-            vals (cdr vals)))
-    (set-buffer-multibyte nil)))
+            vals (cdr vals)))))
 
          
 
