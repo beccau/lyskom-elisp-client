@@ -745,6 +745,7 @@ send. If DONTSHOW is non-nil, don't display the sent message."
                                          lyskom-membership))))
          (nconfs 0))
     (cond
+     ((not num-arg))
      ((> num-arg 0)
       (lyskom-format-insert 'list-unread-with-n-unread num-arg))
      ((< num-arg 0)
