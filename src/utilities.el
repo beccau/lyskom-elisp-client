@@ -1392,3 +1392,21 @@ in the 20th century")
 
     (list year month day)
     ))
+
+
+;;; ================================================================
+;;; Read membership types
+
+(defun lyskom-read-membership-type ()
+  "Interactively read a membership type"
+  (let ((invitation (lyskom-j-or-n-p 'mship-type-invitation-q))
+        (passive (lyskom-j-or-n-p 'mship-type-passive-q))
+        (secret (lyskom-j-or-n-p 'mship-type-secret-q)))
+    (lyskom-create-membership-type invitation
+                                   passive
+                                   secret
+                                   nil
+                                   nil
+                                   nil
+                                   nil
+                                   nil)))

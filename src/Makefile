@@ -102,6 +102,7 @@ SOURCES	 = 	komtypes.el \
 		elib-string.el \
 		option-edit.el \
 		talkback.el \
+		faqs.el \
 		lyskom-rest.el
                 # lyskom-rest.el should be the last file!
 

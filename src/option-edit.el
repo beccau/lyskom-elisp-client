@@ -62,11 +62,13 @@
     section
     "\n"
     [kom-default-language]
-    [kom-auto-review-faqs]
     [kom-show-namedays]
     [kom-show-week-number]
     [kom-print-relative-dates]
     [kom-print-seconds-in-time-strings]
+    "\n"
+    [kom-auto-list-faqs]
+    [kom-auto-review-faqs]
     "\n"
     [kom-idle-hide]
     [kom-show-where-and-what]
@@ -516,6 +518,7 @@ customize buffer but do not save them to the server."
     (kom-autowrap (choice ((const (on t))
                            (const (off nil))
                            (number nil :tag max-text-length))))
+    (kom-auto-list-faqs (toggle on off))
     (kom-auto-review-faqs (toggle on off))
     (kom-dashed-lines (toggle (on off)))
     (kom-show-author-at-end (toggle (on off)))
