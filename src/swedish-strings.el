@@ -1505,7 +1505,7 @@ Uppkopplad sedan %#8s%#9s")
     (other-fast-reply-aux . "  \"%#1t\" /%#2P/")
     (fast-reply-too-long . "Kan inte skapa anmärkningar som består av mer än en rad.\n")
     
-    (conf-to-faq . "Lista FAQ för vilket möte: ")
+    (conf-to-list-faqs . "Lista FAQ för vilket möte: ")
     (faq-for-conf-aux . "Texten är FAQ för %#1M <%#1m>")
     (faq-for-server-aux . "Texten är FAQ för LysKOM-servern") 
     (faq-in-text-aux . "FAQ i inlägg:                   %10#1n %#2D")

@@ -458,7 +458,7 @@ create a new FAQ."
 (def-kom-command kom-list-faqs (conf-stat)
   "List all FAQs for a conference."
   (interactive (list (lyskom-read-conf-stat (lyskom-get-string
-                                             'conf-to-faq)
+                                             'conf-to-list-faqs)
                                             '(conf) nil nil t)))
   (lyskom-do-list-faqs conf-stat
                        (lyskom-get-aux-item 
