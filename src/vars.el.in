@@ -1782,6 +1782,10 @@ an unknown person.")
   "Name of target for last group message received"
   local)
 
+(def-kom-var lyskom-last-message-recipient nil
+  "Number of last async message recipient sent to."
+  local)
+
 (def-kom-var lyskom-is-new-user nil
   "An internal variable used in kom-start-anew")
 

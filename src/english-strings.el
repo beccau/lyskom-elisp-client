@@ -2118,9 +2118,10 @@ Select whether to execute command or keyboard macro.")
     (discard-messages .          "Nowhere - discard them")
     (in-named-buffer .           "In a named buffer     ")
 
-    (everybody-rcpt . "Everybody                              ")
-    (group-rcpt .     "The recipient of the last group message")
-    (sender-rcpt .    "The sender of the most recent message  ")
+    (everybody-rcpt . "Everybody                                ")
+    (group-rcpt .     "The recipient of the last group message  ")
+    (sender-rcpt .    "The sender of the most recent message    ")
+    (last-recipient-recpt . "The last person I send a message to")
 
     (viewer-program . "Web browser")
     (no-viewer            . "(ingenting valt)")

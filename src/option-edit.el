@@ -552,7 +552,8 @@ customize buffer but do not save them to the server."
     (kom-default-message-recipient 
      (choice ((const (everybody-rcpt everybody))
               (const (group-rcpt group))
-              (const (sender-rcpt sender)))))
+              (const (sender-rcpt sender))
+              (const (last-recipient-recpt last-recipient)))))
     (lyskom-filter-outgoing-messages (noggle (yes no)))
     (kom-friends (repeat (person nil :tag name) :indent 4))
     (kom-url-viewer-preferences (repeat (url-viewer nil :tag viewer-program)

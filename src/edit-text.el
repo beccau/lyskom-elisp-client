@@ -1059,11 +1059,10 @@ Cannot be called from a callback."
          (no
           (goto-char p)
           (set-buffer lyskom-buffer)
-          (lyskom-collect 'edit)
-          (initiate-get-text 'edit thendo no)
-          (initiate-get-text-stat 'edit nil no)
-          (lyskom-use 'edit thendo buffer window)
-          (set-buffer buffer))
+          (blocking-do-multiple ((text (get-text no))
+                                 (text-stat (get-text-stat no)))
+            (set-buffer buffer)
+            (funcall thendo text text-stat buffer window)))
          (t
           (lyskom-message "%s" (lyskom-get-string 'no-such-text-m))))))
     (sit-for 0)))

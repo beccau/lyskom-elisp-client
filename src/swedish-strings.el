@@ -2169,9 +2169,10 @@ Du måste bli aktiv medlem för att gå till mötet.\n")
     (discard-messages .          "Ingenstans         ")
     (in-named-buffer .           "I namngiven buffert")
 
-    (everybody-rcpt . "Alla")
-    (group-rcpt .     "Senaste gruppmeddelandes mottagare")
-    (sender-rcpt .    "Senaste meddelandes avsändare")
+    (everybody-rcpt .       "Alla                              ")
+    (group-rcpt .           "Senaste gruppmeddelandes mottagare")
+    (sender-rcpt .          "Senaste meddelandes avsändare     ")
+    (last-recipient-recpt . "Senaste mottagaren                ")
 
     (viewer-program . "WWW-läsare")
     (no-viewer            . "(ingenting valt)")
