@@ -1044,7 +1044,7 @@ BCCREP is a list of all recipient that are going to be bcc-recipients."
 		 (not (and (= (length data) 2)
 			   (or (= lyskom-pers-no (conf-stat->conf-no
 						  (car data)))
-x			       (= lyskom-pers-no (conf-stat->conf-no
+			       (= lyskom-pers-no (conf-stat->conf-no
 						  (car (cdr data))))))))
 	    (let ((new-data nil))
 	      (while data
