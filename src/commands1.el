@@ -1205,7 +1205,8 @@ If you are not member in the conference it will be flagged with an asterisk."
 
 (def-kom-command kom-list-re (regexp)
   "List all persons and conferences whose name matches REGEXP."
-  (interactive "sSearch regexp: ")
+  (interactive (list (lyskom-read-string
+		      (lyskom-get-string 'search-re))))
   (lyskom-format-insert 'matching-regexp regexp)
   (let ((conf-list (blocking-do 're-z-lookup regexp 1 1)))
     (mapcar

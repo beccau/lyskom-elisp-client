@@ -64,7 +64,8 @@
       lyskom-completing-who-info-cache
     (setq lyskom-completing-who-info-cache
           (listify-vector
-	   (if use-dynamic-info
+	   (if (or (and (lyskom-is-in-minibuffer) use-dynamic-info)
+		   lyskom-dynamic-session-info-flag)
 	       (blocking-do 'who-is-on-dynamic t t 0)
 	     (blocking-do 'who-is-on))))))
 

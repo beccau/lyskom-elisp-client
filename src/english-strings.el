@@ -281,6 +281,7 @@ and you have finished reading. Please come back later.
 
     (search-for-pers . "Enter search key (RETURN for all users) ")
     (search-for-conf . "Enter search key (RETURN for all conferences) ")
+    (search-re . "Enter search regexp: ")
     (name-to-be-changed . "Name to change: ")
     (no-such-conf-or-pers . "The conference or user doesn't exist.\n")
     (new-name . "New name: ")
