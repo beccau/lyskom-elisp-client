@@ -163,6 +163,7 @@ See lyskom-mode for details."
   (interactive)
   (lyskom-start-of-command 'kom-start-anew)
   (lyskom-completing-clear-cache)
+  (clear-all-caches)
   (let ((old-me lyskom-pers-no))
     (unwind-protect
         (progn
