@@ -1438,7 +1438,7 @@ On since %#8s%#9s")
   (define-key lyskom-customize-map "\C-c\C-a" 'lyskom-customize-apply)
 )
 
-(lyskom-language-strings lyskom-custom-strings sv
+(lyskom-language-strings lyskom-custom-strings en
   '(
     ;;
     ;; Widget strings
