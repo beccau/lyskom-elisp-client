@@ -973,7 +973,9 @@ Format is 23:29 if the text is written today. Otherwise 04-01."
                          (lambda (arg)
                            (format "%s - %s" 
                                    (if (fboundp 'key-description)
-                                       (key-description (car arg))
+				       (if (not (vectorp (car arg)))
+					   (key-description (vector (car arg)))
+					 (key-description (car arg)))
                                      (cond ((symbolp (car arg))
                                             (format "%s" (car arg)))
                                            ((characterp (car arg))

@@ -938,7 +938,6 @@ customize buffer but do not save them to the server."
   ':args '(lyskom-name))
 
 
-
 ;;;
 ;;; The Command Widget
 ;;;
@@ -1002,6 +1001,7 @@ customize buffer but do not save them to the server."
   "A list of LysKOM commands"
   ':entry-format "%i %d %v"
   ':args '(lyskom-command))
+
 
 
 ;;;

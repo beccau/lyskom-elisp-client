@@ -1628,7 +1628,6 @@ On since %#8s%#9s")
 (if lyskom-en-customize-map
     nil
   (setq lyskom-en-customize-map (make-sparse-keymap))
-  (set-keymap-parent lyskom-en-customize-map global-map)
   (define-key lyskom-en-customize-map "\t" 'widget-forward)
   (define-key lyskom-en-customize-map "\M-\t" 'widget-backward)
   (define-key lyskom-en-customize-map "\C-m" 'widget-button-press)
