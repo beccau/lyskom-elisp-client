@@ -264,8 +264,8 @@ Check that all server-stored variables are customizeable."
                            lyskom-customize-buffer-format)))
         (cust-vars-widgets (mapcar 'car lyskom-custom-variables))
         (cust-vars-all (append lyskom-elisp-variables 
-                               lyskom-global-boolean-variables 
-                               lyskom-global-non-boolean-variables)))
+                               (mapcar (lambda (x) (elt x 1))
+                                       lyskom-global-variables))))
 
     ;; Check that variables have widget definitions and are in the
     ;; customize buffer, or are declared missing and really *are*

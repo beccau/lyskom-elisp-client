@@ -644,10 +644,10 @@ shown to other users."
                      (unless lyskom-have-one-login
                        (lyskom-set-language kom-default-language 'global)
                        (lyskom-maybe-setq-default kom-default-language kom-default-language)
-                       (setq-default lyskom-language kom-default-language))
+                       (setq-default lyskom-language (lyskom-first-available-language kom-default-language)))
                      (lyskom-format-insert-before-prompt
                       'language-set-to
-                      (lyskom-language-name kom-default-language)))
+                      (lyskom-language-name (lyskom-first-available-language kom-default-language))))
                    (setq lyskom-have-one-login t)))
 
           (when ignored-user-area-vars
