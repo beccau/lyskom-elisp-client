@@ -24,7 +24,10 @@
 #
 # $Id$
 # $Log$
-# Revision 35.12  1991/12/18 04:13:37  linus
+# Revision 35.13  1991/12/19 12:03:51  linus
+# .elc-files require macros.elc.
+#
+# Revision 35.12  1991/12/18  04:13:37  linus
 # $(MAKE)
 #
 # Revision 35.11  1991/10/08  17:11:18  linus
@@ -116,6 +119,7 @@ lyskom.el: $(HEADER-EL) $(SWEDISH-EL) $(PARTS-EL)
 makealfa: makealfa.c
 	$(CC) -o makealfa $(CFLAGS) makealfa.c -ll
 
+$(SRC-ELC) $(SWEDISH-ELC) $(ENGLISH-ELC): macros.elc
 
 elc-files: $(HEADER-ELC) $(PARTS-ELC) 
 

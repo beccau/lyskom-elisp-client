@@ -69,6 +69,8 @@ lyskom.el: $(HEADER-EL) $(SWEDISH-EL) $(PARTS-EL)
 
 elc-files: $(HEADER-ELC) $(PARTS-ELC) 
 
+$(SRC-ELC) $(SWEDISH-ELC) $(ENGLISH-ELC): macros.elc
+
 tags:
 	-etags $(HEADER-EL) $(PARTS-EL)
 
