@@ -228,6 +228,7 @@ return non-nil if the item is to be included in the list."
 
 (def-aux-item faq-text 14
   (info . lyskom-aux-item-info)
+  (text-header-line . (faq-in-text faq-in-text-by))
   (status-print . lyskom-status-print-faq-text))
 
 (def-aux-item creating-software 15

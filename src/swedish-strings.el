@@ -1024,7 +1024,7 @@ Skicka en bugrapport.\n")
     (unread-letters . "olästa brev")
 
     (bad-text-no-prefix . "Kan inte översätta prefix `%s' till inläggsnummer")
-    (error-code . "Felkod %#2d: %#1s.\n")
+    (error-code . "Felkod %#2d/%#3S: %#1s.\n")
     (error-in-kom-do-when-done . "Variabeln kom-do-when-done har ett felaktigt värde.
 Du bör sätta den till ett bättre värde.\n")
     (extended-command . "LysKOM: ")
@@ -1331,6 +1331,9 @@ Uppkopplad sedan %#8s%#9s")
     (changed-faq-for-conf-failed . "Kunde inte ändra FAQ för %#1M till text %#3n.
 %#2?b%[Text %#2n är fortfarande FAQ.
 %]%[%]%#4s")
+    (faq-in-text . "FAQ i text %#1n %#3s%#4s")
+    (faq-in-text-by . "FAQ i text %#1n %#3sav %#2P %#4s")
+
     (too-many-languages . "För många teckenuppsättningar för att koda. Skicka in okodat? ")
     (too-many-content-types . "Kan inte avgöra innehållstyp. Förenkla inlägget.")
 

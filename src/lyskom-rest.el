@@ -138,7 +138,8 @@
     (lyskom-insert-string 'nope)
     (lyskom-format-insert 'error-code
 			  (lyskom-get-error-text (or errno lyskom-errno))
-			  (or errno lyskom-errno)))
+			  (or errno lyskom-errno)
+                          (if errno "" lyskom-err-stat)))
   answer)
 
 (defun lyskom-current-error ()
