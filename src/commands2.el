@@ -799,12 +799,15 @@ send. If DONTSHOW is non-nil, don't display the sent message."
 				    (nth 5 s2))))))
 
     (lyskom-traverse session session-list
-      (lyskom-format-insert 'session-list-unreads-in-confs
-			    (nth 0 session)
-			    (nth 3 session)
-			    (nth 2 session)
-			    (nth 4 session)
-			    ))))
+      (if (zerop (nth 2 session))
+	(lyskom-format-insert 'session-list-no-unread-in 
+			      (nth 0 session))
+	(lyskom-format-insert 'session-list-unreads-in-confs
+			      (nth 0 session)
+			      (nth 3 session)
+			      (nth 2 session)
+			      (nth 4 session))))))
+
 
 ;;; ================================================================
 ;;;                 Lista Nyheter - List News
