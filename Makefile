@@ -1,12 +1,12 @@
 #
 # $Id$
-# Copyright (C) 1991  Lysator Academic Computer Association.
+# Copyright (C) 1991, 1996  Lysator Academic Computer Association.
 #
 # This file is part of the LysKOM server.
 # 
 # LysKOM is free software; you can redistribute it and/or modify it
 # under the terms of the GNU General Public License as published by 
-# the Free Software Foundation; either version 1, or (at your option) 
+# the Free Software Foundation; either version 2, or (at your option) 
 # any later version.
 # 
 # LysKOM is distributed in the hope that it will be useful, but WITHOUT
@@ -22,24 +22,28 @@
 #
 # Please mail bug reports to bug-lyskom@lysator.liu.se. 
 #
-all: binaries
 
-binaries:
-	(cd src; ${MAKE})
+all: lisp doc
 
-includes:;
-libraries:;
+lisp:
+	( cd src; ${MAKE} )
+
+doc:
+	( cd doc; $(MAKE) )
 
 install:
-	echo elisp-client not installed (do that manually)
+	( cd src; $(MAKE) install )
+	( cd doc; $(MAKE) install )
+
+release:
+	( cd src; $(MAKE) release )
+	( cd doc; $(MAKE) release )
 
 clean:
-	rm -vf misc/*~ *~
-	(cd src; ${MAKE} clean)
+	rm -vf *~
+	( cd src; ${MAKE} clean )
+	( cd doc; ${MAKE} clean )
+	( cd misc; ${MAKE} clean )
 
 distclean: clean
-	rm -vf Topdir.make
-	(cd src; ${MAKE} distclean)
-	rm -vf */Topdir.make
-
-depend:;
+	( cd src; ${MAKE} distclean )

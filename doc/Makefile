@@ -23,6 +23,9 @@
 # Please mail bug reports to bug-lyskom@lysator.liu.se.
 #
 # $Log$
+# Revision 43.1  1996/08/07 20:00:46  davidk
+# Ny ansvarsfördelning mellan Makefilerna.
+#
 # Revision 43.0  1996/08/07 16:36:24  davidk
 # Nytt revisionsnummer.
 #
@@ -55,7 +58,10 @@
 #
 # If you edit this, make sure it works afterwards also. /Linus
 
-RM = rm -f
+CLIENTVERSION = 0.42
+
+SHELL = /bin/sh
+RM = rm -vf
 
 INFODIR = /usr/gnu/info
 FTPDIR = /usr/ftp/pub/lyskom/elisp-client
@@ -99,6 +105,7 @@ install: elisp-client elisp-client.txt
 	cp elisp-client elisp-client-? $(INFODIR)
 
 release: elisp-client elisp-client.txt
+	cp NEWS-$(CLIENTVERSION) $(FTPDIR)
 	(VER=`grep "^Dokumentationen uppdaterad till klient version " elisp-client.texinfo | \
 	sed -n 's/^.* version \(.*\)$$/\1/p'` ; \
 	tar cf elisp-client.info-$${VER}.tar elisp-client elisp-client-? ; \
