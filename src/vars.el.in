@@ -727,7 +727,7 @@ conference and person buttons are not expected.")
 
     ;; Email
 
-    ("[^()<>@,;:\"\\\\\000- ]+@[^\000- <>;,.'\"!:?) \t\012\014]+\\(\\.[^\000- <>;,.'\"!:?)]+\\)+"
+    ("\\(\\b\\|^\\)[^()<>@,;:\"\\\\\000- ]+@[^\000- <>;,.'\"!:?) \t\012\014]+\\(\\.[^\000- <>;,.'\"!:?)]+\\)+"
      email 0 0 kom-url-face)
 
     ;; URLs
@@ -1136,7 +1136,7 @@ at random and used. This element may be a string, function or list."
      ((lyskom-button-goto-info-node-action . lyskom-button-goto-info-node))
      nil)
     (email
-     generig-popup-title
+     generic-popup-title
      lyskom-button-open-email
      ((lyskom-button-open-email-action . lyskom-button-open-email)
       (lyskom-button-copy-email-action . lyskom-button-copy-email))
