@@ -216,9 +216,9 @@ otherwise: the conference is read with lyskom-completing-read."
 				  "")
 				 ((lyskom-conf-stat-p permitted-submitters)
 				  (if (> (length 
-					 (conf-stat->name 
-					  permitted-submitters))
-					 (- (lyskom-window-width 46)))
+					  (conf-stat->name 
+					   permitted-submitters))
+					 (- (lyskom-window-width) 46))
 				      "\n"
 				    ""))
 				 (t permitted-submitters))))
