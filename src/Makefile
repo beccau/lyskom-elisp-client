@@ -185,7 +185,7 @@ fast: $(HEADER-ELC) $(LANGUAGE-ELC) $(SOURCES-ELC)
 
 
 check: $(TARGET-EL)
-	$(EMACS-BATCH) -l lpath.el -l $< -l check-strings.el \
+	$(EMACS-BATCH) -l lpath.el  -l help-compile.el -l $< -l check-strings.el \
 			-f lyskom-check-strings
 
 TAGS: $(HEADER) $(LANGUAGE-EL) $(SOURCES)
