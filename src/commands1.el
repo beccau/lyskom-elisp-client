@@ -620,8 +620,8 @@ If optional arg TEXT-NO is present write a comment to that text instead."
 		 (t
 		  (signal 'lyskom-internal-error '(kom-write-comment))))))
   (lyskom-start-of-command (concat 
-			    (car (cdr (assoc 'kom-write-comment
-					     lyskom-commands)))
+			    (lyskom-get-string 'kom-write-comment
+					       lyskom-commands)
 			    (if text-no 
 				(format " (%d)" text-no)
 			      "")))

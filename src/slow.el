@@ -70,7 +70,8 @@ If the completion was not exact it returns nil."
   (interactive)
   (let* ((text (lyskom-get-entered-slow-command))
 	 (completion-ignore-case t)
-	 (alternatives (mapcar 'reverse
+	 (alternatives (mapcar (function (lambda (pair)
+					   (list (cdr pair) (car pair))))
 			       (if kom-emacs-knows-iso-8859-1
 				   lyskom-commands
 				 lyskom-swascii-commands)))
@@ -83,10 +84,10 @@ If the completion was not exact it returns nil."
       (lyskom-insert-before-prompt (lyskom-get-string 'no-such-command))
       (lyskom-beep t))
      ((= (length completes) 1)
-      (setq command (cons (car (reverse-assoc (car completes)
-					      (if kom-emacs-knows-iso-8859-1
-						  lyskom-commands
-						lyskom-swascii-commands)))
+      (setq command (cons (car (rassq (car completes)
+				      (if kom-emacs-knows-iso-8859-1
+					  lyskom-commands
+					lyskom-swascii-commands)))
 			  (point)))
       (delete-region (point) (point-max))
       (insert (car completes)))
