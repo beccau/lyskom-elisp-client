@@ -177,6 +177,7 @@ below:\n")
     (wrong-password-email . "* %#1t\n")
     (are-logged-in . "You have entered LysKOM. Please wait...\n")
     (you-have-motd . "\nYou have a notice on your mailbox:\n\n")
+    (server-has-motd . "There is a notice on the server:\n")
     (lyskom-motd-was-garbed . "\nThe login message does not exist!
 The message that was supposed to be shown after login has disappeared.
 Please contact the LysKOM administrator.\n")
