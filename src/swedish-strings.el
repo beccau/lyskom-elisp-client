@@ -279,7 +279,7 @@ för att radera det.")
     (who-letter-to . "Vem vill du skicka brev till? ")
     (who-send-text-to . "Vart vill du skicka inlägget? ")
     (has-motd . "%#1P har en lapp på dörren:\n\n")
-    (motd-persist-q . "Vill du fortfarande skicka brevet? ")
+    (motd-persist-q . "Vill du fortfarande skriva texten? ")
 
     (who-to-add . "Vem vill du addera? ")
     (where-to-add . "Vilket möte skall han/hon adderas till? ")
