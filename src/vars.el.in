@@ -78,6 +78,11 @@ Dont change these. These are defined by the protocol.")
   (mapcar 'make-local-variable lyskom-local-variables)
   (mapcar 'make-local-hook lyskom-local-hooks))
 
+(def-kom-var kom-dont-read-saved-variables nil
+  "*Non nil means don't read some variables from the server.
+t means don't read any variables. A list means don't read variables that
+are in the list.")
+
 
 ;;;;;; ================================================================
 ;;;;;;                    Emacs dependant variables
@@ -295,6 +300,11 @@ signal suggess and nil to prevent the text from being sent.")
 
 (def-kom-var lyskom-after-load-hook nil
   "*Hook to run once after lyskom is loaded.")
+
+(def-kom-var lyskom-change-conf-hook nil
+  "*Hook to run when changing conferences.
+The functions in this list are run with two arguments. The first is the 
+current conf-no and the second is the conf-no being changed to.")
 
 (def-kom-var lyskom-login-hook nil
   "*What to do when logged in.

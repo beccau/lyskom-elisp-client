@@ -490,6 +490,7 @@ text is a member of some recipient of this text."
     
 
     (set-collector->value collector nil)
+
     (if (and (lyskom-default-value 'kom-confirm-multiple-recipients)
              (not (eq (lyskom-default-value 'kom-confirm-multiple-recipients)
                       'before))

@@ -540,7 +540,7 @@ the same as the entry above it, but to not move it."
                             'priority-prompt))
                           (prioritize-entry->conf-stat entry))
                          t))))
-    (setq selected (or selected entry))
+    (setq selected (or selected (list entry)))
     (while selected
       (lyskom-prioritize-set-priority (car selected) priority)
       (setq selected (cdr selected)))

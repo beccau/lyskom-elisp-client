@@ -474,6 +474,9 @@ reading list then the conf is inserted last in the to do list."
 Prints the name and amount of unread in the conference we just went to 
 according to the value of kom-print-number-of-unread-on-entrance.
 Args: CONF-STAT READ-INFO"
+  (lyskom-run-hook-with-args 'lyskom-change-conf-hook
+                             lyskom-current-conf
+                             (conf-stat->conf-no conf-stat))
   (initiate-pepsi 'main nil (conf-stat->conf-no conf-stat))
   (setq lyskom-current-conf (conf-stat->conf-no conf-stat))
   (let ((num-unread (text-list->length (read-info->text-list read-info))))

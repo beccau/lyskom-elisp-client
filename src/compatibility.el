@@ -209,6 +209,11 @@ of the lyskom-provide-* functions instead."
 (lyskom-provide-function map-extents (&rest args))
 
 
+;;; ============================================================
+;;; Character stuff
+
+(lyskom-provide-subst char-to-int (c) c)
+
 ;;; ======================================================================
 ;;; Event stuff
 
