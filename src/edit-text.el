@@ -518,7 +518,8 @@ so it's not as clean as it ought to be."
 	      (save-excursion
                 (let ((full-message
                        (cond ((and lyskom-allow-missing-subject
-                                   (null subject)
+                                   (or (null subject)
+                                       (string= subject ""))
                                    (not (string-match ".*\n" message)))
                               message)
                              (t (concat (or subject "") "\n" message)))))
