@@ -342,7 +342,15 @@ Lyskom-sessionen är avslutad.
     (does-not-exist . "Detta kommando finns inte.")
 
     ; Only people fixing bugs or recieving bugg-reports should change these:
-    (buggreport-description . "Detta gjorde jag:\n(Fyll i dina kommenarer)\n\n\n\n\n")
+    (buggreport-description . "Detta gjorde jag:
+(Fyll i dina kommenarer)\n\n\n
+N{r du skrivit klart skall du skicka in din buggrapport till
+LysKOM-utvecklarna. Det sker antingen med email till 
+bug-lyskom@lysator.liu.se eller i Lysators LysKOM till m|tet
+\"LysKOM; Elispklientens buggrapporter\" eller om inget annat
+fungerar med vanligt brev till:
+Lysator, c/o ISY, Linkoping University, S-581 83 Linkoping, SWEDEN.
+M{rk kuvertet LysKOM buggrapport.\n\n")
     (buggreport-internals . "LysKOMs interna information:\n\n")
     (buggreport-version . "lyskom-version:")
     (buggreport-pending-calls . "lyskom-pending-calls:")

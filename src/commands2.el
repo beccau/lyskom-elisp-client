@@ -950,14 +950,7 @@ Format is 23:29 if the text is written today. Otherwise 04-01."
       (set-buffer repname)
       (goto-char (point-min))
       (replace-regexp "byte-code(\".*\""
-		      (lyskom-get-string 'buggreport-instead-of-byte-comp)))
-    (lyskom-edit-text lyskom-proc
-		      (lyskom-create-misc-list 'recpt 79 'cc-recpt lyskom-pers-no)
-		      (lyskom-format 'buggreport-subject
-			      lyskom-clientversion)
-		      (save-excursion
-			(set-buffer repname)
-			(buffer-string)))))
+		      (lyskom-get-string 'buggreport-instead-of-byte-comp)))))
 
 
 ; ;;; ================================================================
