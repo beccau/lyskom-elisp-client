@@ -1379,7 +1379,7 @@ membership info."
 	(if (lyskom-buffer-p (car lyskom-buffer-list))
 	    (switch-to-buffer (car lyskom-buffer-list))
 	  (kom-next-kom)))
-    (error "No active LysKOM buffers"))))
+    (error "No active LysKOM buffers")))
 
 
 (defun kom-previous-kom ()
