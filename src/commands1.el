@@ -3746,11 +3746,13 @@ recipient to remove and target the recipient to add to text-stat."
                 (lyskom-traverse text (append (list (cons text-no text-stat))
                                               (and move-footnotes footnotes)
                                               (and move-attachments attachments))
-                  (lyskom-format-insert 'moving-name source target (cdr text))
-                  (if (memq (conf-stat->conf-no source) (lyskom-text-recipients (cdr text)))
-                      (lyskom-move-recipient (car text) source target 'RECPT)
-                    (lyskom-insert 'move-text-not-recipient))
-                  )))))))))
+                  (if (null (cdr text))
+                      (lyskom-format-insert 'moving-cant-read (car text))
+                    (lyskom-format-insert 'moving-name source target (cdr text))
+                    (if (memq (conf-stat->conf-no source) (lyskom-text-recipients (cdr text)))
+                        (lyskom-move-recipient (car text) source target 'RECPT)
+                      (lyskom-insert 'move-text-not-recipient))
+                    ))))))))))
 
 
 (def-kom-command kom-move-text-tree (text-no)

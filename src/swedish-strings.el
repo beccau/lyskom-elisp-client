@@ -572,6 +572,7 @@ i svensk datorhistoria. Läs mer på http://www.lysator.liu.se/history/")
     (error-not-recipient . "%#2M är inte mottagare till inlägg %#1n.\n")
 
     (moving-tree-what-action-q . "Vad vill du göra? (flytta) ")
+    (moving-cant-read . "Det gick inte att inte flytta text %#1n (kan inte läsa texten).\n")
     (moving-name . "Flyttar text %#3n från %#1M till %#2M...")
     (moving-already-moved . "Inlägg %#1n har inte %#2M som mottagare.\nFlyttar inte inlägget eller dess kommentarsträd.\n")
     (text-to-add-q . "Vilket inlägg vill du addera som kommentar till %#1n? ")
