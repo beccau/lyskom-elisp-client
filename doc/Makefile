@@ -23,6 +23,9 @@
 # Please mail bug reports to bug-lyskom@lysator.liu.se.
 #
 # $Log$
+# Revision 43.0  1996/08/07 16:36:24  davidk
+# Nytt revisionsnummer.
+#
 # Revision 41.1  1996/08/07 16:22:53  davidk
 # Uppdaterade copyright.
 # Separerade install och release.
