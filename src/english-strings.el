@@ -973,6 +973,8 @@ Send a bug report.\n")
 
     (mode-line-unread . " Unread ")
     (mode-line-letters . "letters ")
+    (frame-title-unread . "Unread")
+    (frame-title-letters . " letters")
     (sessions-with-unreads . "Sessions with unread texts")
     (unread-letters . "unread letters")
 

@@ -1071,10 +1071,7 @@ If optional argument is non-nil then dont ask for confirmation."
   "Quit a session. Kill process and buffer-local variables.
 Don't ask for confirmation."
     (initiate-logout 'main nil)
-    (setq lyskom-sessions-with-unread
-	  (delq lyskom-buffer lyskom-sessions-with-unread))
-    (setq lyskom-sessions-with-unread-letters
-	  (delq lyskom-buffer lyskom-sessions-with-unread-letters))
+    (lyskom-remove-unread-buffer lyskom-buffer)
     (set-process-sentinel lyskom-proc nil)
     (delete-process lyskom-proc)
     (lyskom-insert-string (lyskom-get-string-sol 'session-ended))

@@ -979,6 +979,8 @@ Skicka en bugrapport.\n")
 		
     (mode-line-unread . " Olästa ")
     (mode-line-letters . "brev ")
+    (frame-title-unread . "Olästa")
+    (frame-title-letters . " brev")
     (sessions-with-unreads . "Sessioner med olästa")
     (unread-letters . "olästa brev")
 

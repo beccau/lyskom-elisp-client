@@ -302,6 +302,11 @@ used."
 entering a conference."
   server)
 
+(def-kom-var kom-show-unread-in-frame-title t
+  "*If non-nil, then show an unread indicator in the frame title of each
+LysKOM session."
+  server)
+
 (def-kom-var kom-presence-messages t
   "*If non-nil, lyskom prints continuous info about what other people are doing.
 Info is printed on the message line and never in the buffer. If minibuffer is
@@ -1367,6 +1372,18 @@ This is not buffer-local.")
 (def-kom-var lyskom-sessions-with-unread-letters nil
   "List of lyskom-sessions with unread letters.
 This is not buffer-local.")
+
+(def-kom-var lyskom-session-has-unread-letters nil
+  "Non-nil if this session has unread letters."
+  local
+  protected
+  inherited)
+
+(def-kom-var lyskom-session-has-unreads nil
+  "Non-nil if this session has unread texts."
+  local
+  protected
+  inherited)
 
 (def-kom-var lyskom-buffer nil
   "What is the lyskom-buffer we are connected to."
