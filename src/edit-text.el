@@ -809,7 +809,7 @@ Cannot be called from a callback."
       (save-excursion
         (set-buffer lyskom-buffer)
         (set-collector->value collector nil)
-	
+
         (mapcar (function (lambda (text-stat)
                             (cache-del-text-stat text-stat)
                             (initiate-get-text-stat 'sending 
@@ -818,7 +818,7 @@ Cannot be called from a callback."
                                                     collector)))
                 comm-to-list)
         (lyskom-wait-queue 'sending)
-                                             
+
 	(lyskom-traverse
             text-stat (collector->value collector)
           (when text-stat

@@ -251,7 +251,7 @@ other than t or nil are reserved for future use."
   server
 )
 
-(def-kom-var kom-extended-status-information t
+(def-kom-var kom-extended-status-information nil
   "*If t, list extended status information for all objects in LysKOM.
 Extended status information include such information as read FAQs.
 Values other than t or nil are reserved for future extensions."
@@ -2908,7 +2908,7 @@ the value of  kom-tell-phrases for fun.")
      (kom-presence-face italic "grey" nil)
      (kom-mark-face default "gold" "black")
      (kom-warning-face bold "red" nil)
-     (kom-first-line-face nil nil "black")
+     (kom-first-line-face bold nil nil)
      (kom-dim-face default "gray" nil)
      (kom-dashed-lines-face nil nil "#101010")
      (kom-text-body-face nil nil "#080808")

@@ -1988,7 +1988,7 @@ Return-value: 'no-session if there is no suitable session to switch to
                             (and ori (lyskom-get-string 'no-comments))
                             (and pro (lyskom-get-string 'closed))
                             (and ano (lyskom-get-string 'allow-anon))
-                            (and ope (lyskom-get-string 'allow-secret))))
+                            (and (not ope) (lyskom-get-string 'allow-secret))))
                 ", "))
     (let* ((open (lyskom-j-or-n-p (lyskom-get-string 'anyone-member)))
            (secret (if (not open)
