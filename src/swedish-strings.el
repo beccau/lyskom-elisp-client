@@ -828,6 +828,7 @@ Skicka en bugrapport.\n")
 **************************************************
 Lyskom-sessionen onormalt st\344ngd.
 Felmeddelande: %#1s**************************************************")
+    (dead-session . "LysKOM-sessionen \344r inte aktiv.")
     (error-not-found . "Fel nummer %#1d. Ingen klartextf\366rklaring finns.")
 
     ; Useful in more place than one:
