@@ -959,11 +959,11 @@ Fall back on Netscape if not running in Microsoft Windows."
 
       (condition-case nil
           (progn
+            (lyskom-url-manager-starting manager)
             (start-process "Browser"
                            nil
                            kom-windows-browser-command
-                           url)
-            (lyskom-url-manager-starting manager))
+                           url))
         (error (error (concat "Failed starting browser using"
                               " kom-windows-browser-command"
                               " (%s)")
@@ -983,11 +983,11 @@ Fall back on Netscape if not running in Microsoft Windows."
           (while programs
             (condition-case nil
                 (progn
+                  (lyskom-url-manager-starting manager)
                   (start-process (car programs)
                                  nil
                                  (car programs)
                                  url)
-                  (lyskom-url-manager-starting manager)
                   (setq programs nil))
               (error (setq programs (cdr programs)))))))))
    (t (lyskom-view-url-netscape url manager))))

@@ -316,9 +316,11 @@ only encode when multibyte strings are not supported."
   "Encode S with CODING for use in frame titles.
 Attempts to encode the string only in Emacs versions that do not require
 MULE coding for frame titles"
-  (if (> emacs-major-version 20)
-      s
-    (lyskom-maybe-recode-string s coding t)))
+  (cond
+   ((memq window-system '(win32 mswindows w32))
+    (lyskom-maybe-recode-string s coding t))
+   ((> emacs-major-version 20) s)
+   (t (lyskom-maybe-recode-string s coding t))))
 
 (defun lyskom-maybe-frob-completion-table (table &optional copy)
   "Recode the cars of alist TABLE to default coding system unless multibyte
