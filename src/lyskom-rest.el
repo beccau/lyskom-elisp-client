@@ -2016,13 +2016,36 @@ lyskom-fetched-texts are not fetched."
     (if (memq (car list) lyskom-fetched-texts)
 	nil				;already fetched (but maybe not yet
 					;received).
-      (initiate-get-text-stat 'background nil (car list))
+      (initiate-get-text-stat 'background 'lyskom-prefetch-comment-stats
+			      (car list))
       (initiate-get-text 'background nil (car list))
       (setq lyskom-fetched-texts (cons (car list) lyskom-fetched-texts)))
     (setq list (cdr list))
     (-- n-texts))
   n-texts)
 
+(defun lyskom-prefetch-comment-stats (text-stat)
+  "Prefetch the text-stats of the comments to this text."
+  (let ((misc (text-stat->misc-info-list text-stat)))
+    (while misc
+      (cond ((eq 'COMM-IN (misc-info->type (car misc)))
+	     (initiate-get-text-stat 'background nil
+				     (misc-info->comm-in (car misc))))
+	    ((eq 'FOOTN-IN (misc-info->type (car misc)))
+	     (initiate-get-text-stat 'background nil
+				     (misc-info->footn-in (car misc))))
+	    ((eq 'COMM-TO (misc-info->type (car misc)))
+	     (initiate-get-text-stat 'background nil
+				     (misc-info->comm-to (car misc))))
+	    ((eq 'FOOTN-TO (misc-info->type (car misc)))
+	     (initiate-get-text-stat 'background nil
+				     (misc-info->footn-to (car misc))))
+	    ((or (eq 'RCPT (misc-info->type (car misc)))
+		 (eq 'CC-RCPT (misc-info->type (car misc))))
+	     (initiate-get-conf-stat 'background nil
+				     (misc-info->recipient-no (car misc))))
+	    (t nil))
+      (setq misc (cdr misc)))))
 
 ;;;; ================================================================
 
