@@ -1495,7 +1495,7 @@ membership info."
 
 
 
-(defun kom-next-kom ()
+(def-kom-command kom-next-kom ()
   "Pop up the next lyskom-session."
   (interactive)
   (if (lyskom-buffer-p (current-buffer))
@@ -1531,7 +1531,7 @@ membership info."
     (error "No active LysKOM buffers")))
 
 
-(defun kom-previous-kom ()
+(def-kom-command kom-previous-kom ()
   "Pop up the previous lyskom-session."
   (interactive)
   (if (lyskom-buffer-p (current-buffer))

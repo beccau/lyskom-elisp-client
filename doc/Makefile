@@ -23,9 +23,12 @@
 # Please mail bug reports to bug-lyskom@lysator.liu.se.
 #
 # $Log$
+# Revision 44.3  1997/09/16 15:07:36  byers
+# SmÃ¥fixar
+#
 # Revision 44.2  1997/08/11 19:54:02  davidk
-# Ã„ndrade versionsnumret till 0.45
-# Ladda ../src/widget.el manuellt nÃ¤r man bygger lyskom-variables.data
+# Ändrade versionsnumret till 0.45
+# Ladda ../src/widget.el manuellt när man bygger lyskom-variables.data
 #
 # Revision 44.1  1996/09/03 16:05:34  byers
 # Remainders for 0.44.1
@@ -80,7 +83,7 @@
 #
 # If you edit this, make sure it works afterwards also. /Linus
 
-CLIENTVERSION = 0.45
+CLIENTVERSION = 0.45.1
 
 SHELL = /bin/sh
 RM = rm -vf

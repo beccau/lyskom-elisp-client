@@ -1022,6 +1022,9 @@ Users are encouraged to use their best sense of humor."
     kom-customize
     kom-change-language
     kom-calculate
+
+    kom-next-kom
+    kom-previous-kom
     ))
 
 ;(defconst lyskom-elisp-variables

@@ -1161,6 +1161,8 @@ On since %#8s%#9s")
     (kom-remote-quit          . "Remote control quit")
 
     (kom-status-session . "Status (of a) session")
+    (kom-next-kom             . "Next LysKOM")
+    (kom-previous-kom         . "Previous LysKOM")
     (kom-customize      . "Customize LysKOM")
     (kom-change-language . "Change language")
     (kom-calculate            . "Calculate")

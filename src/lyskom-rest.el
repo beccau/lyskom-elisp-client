@@ -1081,8 +1081,8 @@ Note that it is not allowed to use deferred insertions in the text."
                                      (append arg nil) " "))
                          ((and arg (symbolp arg))
                           (if (memq arg lyskom-commands)
-			      (lyskom-get-string arg)
-			    (princ arg)))
+			      (lyskom-command-name arg)
+			    (prin1-to-string arg t)))
                          (t (format "(%S)" arg)))))
 
      ;;
