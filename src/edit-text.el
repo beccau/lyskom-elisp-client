@@ -221,7 +221,7 @@ NUMBER is the number of the person. Used if the conf-stat is nil."
                                  ""))
                 stream))
 
-			  
+
 
 
 (defun lyskom-create-misc-list (&rest misc-pairs)
