@@ -1210,23 +1210,20 @@ depending on the value of `kom-lynx-terminal'."
                (setq items (cdr items))))))
               
     (if aux
-        (progn
+        (let ((header (cond ((eq 'text (car arg)) 
+                             (lyskom-format 'text-no (elt arg 1)))
+                            ((eq 'conf (car arg))
+                             (lyskom-format 'conference-no
+                                            (blocking-do 'get-conf-stat
+                                                         (elt arg 1))))
+                            (t "????"))))
           (lyskom-start-of-command nil)
           (unwind-protect
-              (let ((data (lyskom-aux-item-call 
-                           aux
-                           'info 
-                           aux
-                           (cond ((eq 'text (car arg)) 
-                                  (lyskom-format 'text-no (elt arg 1)))
-                                 ((eq 'conf (car arg))
-                                  (lyskom-format 'conference-no
-                                                 (blocking-do 'get-conf-stat
-                                                              (elt arg 1))))
-                                 (t "????")))))
-                (if data
-                    (lyskom-insert data)
-                  (lyskom-format-insert 'aux-item-no-info)))
+              (lyskom-insert (or (lyskom-aux-item-call aux
+                                                       'info 
+                                                       aux
+                                                       header)
+                                 (lyskom-aux-item-info aux header)))
             (lyskom-end-of-command)))
       (lyskom-format-insert 'cant-get-aux-item))))
            
