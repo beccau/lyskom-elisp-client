@@ -1552,6 +1552,33 @@ The MAPS must be consecutive. No gaps or overlaps are currently allowed."
   (eq (car-safe object) 'TEXT-LIST))
 
 
+;;; ================================================================
+;;;                         version-info
+
+
+;;; Constructor:
+
+(defsubst lyskom-create-version-info (protocol-version
+                                      server-software
+                                      software-version)
+  "Create a version-info from all parameters."
+  (cons 'VERSION-INFO
+        (vector protocol-version server-software software-version)))
+
+;;; Selectors:
+
+(defsubst version-info->protocol-version (version-info)
+  "Get protocol version from version-info."
+  (elt (cdr version-info) 0))
+
+(defsubst version-info->server-software (version-info)
+  "Get server software name from version-info."
+  (elt (cdr version-info) 1))
+
+(defsubst version-info->software-version (version-info)
+  "Get server software version from version-info."
+  (elt (cdr version-info) 2))
+
 				   
 ;;; ================================================================
 ;;;                          server-info

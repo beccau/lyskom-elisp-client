@@ -1715,10 +1715,14 @@ WHO-INFOS that are potential sessions."
                         (if (not (eq (who-info->working-conf info) 0))
                             (who-info->working-conf info)
                           (lyskom-get-string 'not-present-anywhere))
-                        (if (string-match "^\\(.*[^.]\\)\\.*$"
-                                          (who-info->doing-what info))
-                            (match-string 1 (who-info->doing-what info))
-                          (who-info->doing-what info))
+                        (let ((string 
+                               (if (string-match "^\\(.*[^.]\\)\\.*$"
+                                                 (who-info->doing-what info))
+                                   (match-string 1 (who-info->doing-what info))
+                                 (who-info->doing-what info))))
+                          (if (string= string "")
+                              (lyskom-get-string 'unknown-doing-what)
+                            string))
                         client
                         (if (not (eq (who-info->working-conf info) 0))
                             (lyskom-get-string 'doing-where-conn)

@@ -228,7 +228,7 @@ variable documentation for lyskom-server-feautres"
                      lyskom-default-user-name)
                 ;; This is nil if we can't find a unique match.
                 (setq lyskom-pers-no
-                      (conf-stat->conf-no
+                      (conf-z-info->conf-no
                        (lyskom-lookup-conf-by-name lyskom-default-user-name
                                                    '(pers)))))
             (if lyskom-pers-no
@@ -237,7 +237,7 @@ variable documentation for lyskom-server-feautres"
                            (lyskom-get-string 'what-is-your-name)
                            '(pers none) t "" t)))
                 (setq lyskom-pers-no
-                      (or (conf-stat->conf-no 
+                      (or (conf-z-info->conf-no 
                            (lyskom-lookup-conf-by-name name '(pers)))
                           (lyskom-create-new-person name)))))
             ;; Now lyskom-pers-no contains a number of a person.

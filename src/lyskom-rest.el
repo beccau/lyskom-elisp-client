@@ -2207,7 +2207,11 @@ If MEMBERSHIPs prioriy is 0, it always returns nil."
 	      (setq lyskom-quit-flag nil)
 
 	      (if lyskom-debug-communications-to-buffer
-		  (lyskom-debug-insert proc "-----> " output))
+                  (if (not lyskom-debug-what-i-am-doing)
+                      (if (not (and (eq ?: (elt output 0))
+                                    (eq ?5 (elt output 1))))
+                          (lyskom-debug-insert proc "-----> " output))
+                    (lyskom-debug-insert proc "-----> " output)))
 	      
 	      (set-buffer (process-buffer proc))
 	      (princ output lyskom-unparsed-marker) ;+++lyskom-string-skip-whitespace
@@ -2311,6 +2315,7 @@ Other objects are converted correctly."
 	  (cond
 	   ((stringp object) (lyskom-format-string object))
 	   ((integerp object) (int-to-string object))
+           ((null object) "0")
 	   ((listp object)
 	    (cond
 	     ((eq (car object) 'MISC-LIST)
@@ -2326,6 +2331,7 @@ Other objects are converted correctly."
 		      (list 'lyskom-format-object
 			    ": no support for object "
 			    object)))))
+           ((eq object t) "1")
 	   (t (signal 'lyskom-internal-error
 		      (list 'lyskom-format-object
 			    ": no support for object "

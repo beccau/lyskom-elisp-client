@@ -515,6 +515,13 @@ than 0. Args: ITEMS-TO-PARSE PRE-FETCHED. Returns -1 if ITEMS-TO-PARSE is
     (lyskom-parse-num) 'lyskom-parse-num)))		
 
 
+(defun lyskom-parse-version-info ()
+  "Parse info about the server and protocol."
+  (lyskom-create-version-info
+   (lyskom-parse-num)
+   (lyskom-parse-string)
+   (lyskom-parse-string)))
+
 (defun lyskom-parse-server-info ()
   "Parse info about the server."
   (lyskom-create-server-info

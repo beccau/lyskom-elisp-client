@@ -952,6 +952,7 @@ Text:
 %#5s %#7s %#4M
 K\366r %#6D fr\345n %#3s\n")
     (status-for-session . "Sessionsstatus f\366r vilken person? ")
+    (unknown-doing-what . "Existerar")
     (doing-where-conn . "i")
     (doing-nowhere-conn . "men är")
     )

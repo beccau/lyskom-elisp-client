@@ -915,6 +915,7 @@ Text:
 %#5s %#7s %#4M
 Using %#6D from %#3s\n")
     (status-for-session . "Session status for whom? ")
+    (unknown-doing-what . "Exists")
     (doing-where-conn . "in")
     (doing-nowhere-conn . "but is")
     )

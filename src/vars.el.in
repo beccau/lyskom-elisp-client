@@ -1093,6 +1093,9 @@ This variable is not saved in the LysKOM server.")
   "Non-nil means all communications with the server is stored in a buffer.
 The name is stored in lyskom-debug-communications-to-buffer-buffer.")
   
+(defvar lyskom-debug-what-i-am-doing t
+  "Non-nil means asynchronous message 5 will be logged to the debug buffer. ")
+
 (defvar lyskom-debug-communications-to-buffer-buffer "*kom*-debugs"
   "Name of the buffer to insert the communications with the server into if
 lyskom-debug-communications-to-buffer is non-nil.")
