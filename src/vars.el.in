@@ -1323,6 +1323,7 @@ Users are encouraged to use their best sense of humor."
     kom-move-text
     kom-add-comment
     kom-sub-comment
+    kom-add-cross-reference
     kom-add-member
     kom-sub-member
     kom-change-conf-motd
@@ -1905,6 +1906,7 @@ set to that text."
     kom-move-text
     kom-add-comment
     kom-sub-comment
+    kom-add-cross-reference
     kom-save-text-body
     kom-add-footnote
     kom-sub-footnote
