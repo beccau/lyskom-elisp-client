@@ -1404,7 +1404,7 @@ Uppkopplad sedan %#8s%#9s")
 %]%[%]%#4s")
     (faq-in-text . "FAQ i text %#1n %#3s%#4s")
     (faq-in-text-by . "FAQ i text %#1n %#5s %#3sav %#2P %#4s")
-    (there-are-faqs . "Du har %#1d olästa%#1?d%[%]%[%] FAQ%#1?d%[%]%[er%] till %#2?b%[%#1M%]%[servern%]:\n")
+    (there-are-faqs . "Du har %#1d olästa%#1?d%[%]%[%] FAQ%#1?d%[%]%[er%] till %#2?b%[%#2M%]%[servern%]:\n")
 
     (too-many-languages . "För många teckenuppsättningar för att koda. Skicka in okodat? ")
     (too-many-content-types . "Kan inte avgöra innehållstyp. Förenkla inlägget.")
