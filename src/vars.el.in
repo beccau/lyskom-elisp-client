@@ -4238,15 +4238,15 @@ Values other than those listed are reserved for future use."
   server)
 
 (def-kom-var lyskom-format-special 
-  '(("html"               . lyskom-format-html)
+  '(("html"               . (lyskom-format-html-w3m lyskom-format-html-w3 lyskom-format-html-plaintext))
     ("enriched"           . lyskom-format-enriched)
-    ("text/html"          . lyskom-format-html)
-    ("text/enriched"      . lyskom-format-enriched)
+    ("^text/html"          . (lyskom-format-html-w3m lyskom-format-html-w3 lyskom-format-html-plaintext))
+    ("^text/enriched"      . lyskom-format-enriched)
     ("^text/"             . lyskom-format-plaintext)
-    ("x-kom/text"         . lyskom-format-plaintext)  ;Archaic alias for text/x-kom-basic.
-    ("x-kom/basic"        . lyskom-format-plaintext)  ;Archaic alias for text/x-kom-basic.
-    ("x-kom/user-area"    . lyskom-format-x-kom/user-area)
-    ("x-kom/ö\\."         . lyskom-format-ö))
+    ("^x-kom/text"         . lyskom-format-plaintext)  ;Archaic alias for text/x-kom-basic.
+    ("^x-kom/basic"        . lyskom-format-plaintext)  ;Archaic alias for text/x-kom-basic.
+    ("^x-kom/user-area"    . lyskom-format-x-kom/user-area)
+    ("^x-kom/ö\\."         . lyskom-format-ö))
   "AList of (FORMAT . FUNCTION) specifying functions that format texts
 of that type. FORMAT is a symbol and FUNCTION is a function taking one
 argument and returning a formatted string.")

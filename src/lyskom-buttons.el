@@ -43,6 +43,7 @@
 (lyskom-external-function w3-popup-menu)
 (lyskom-external-function Info-goto-node)
 (lyskom-external-function term-char-mode)
+(lyskom-external-function w3m)
 
 
 (defun lyskom-add-button-action (type text func)
@@ -124,6 +125,7 @@ this-command-keys."
                    (and parent (widget-get parent ':href))
                    (and widget (widget-get widget 'href))
                    (and parent (widget-get parent 'href))))
+         (w3m-url (and pos (get-text-property pos 'w3m-href-anchor)))
          (type  (and pos (get-text-property pos 'lyskom-button-type)))
          (data  (and type (assq type lyskom-button-actions)))
          (hint (and pos (get-text-property pos 'lyskom-button-hint)))
@@ -131,6 +133,8 @@ this-command-keys."
                    (and data (elt data 2)))))
     (cond (href (require 'w3)
                 (w3-widget-button-click event))
+          (w3m-url (require 'w3m)
+               (w3m w3m-url))
           ((and do-default
                 (or (null pos)
                     (null (get-text-property pos 'lyskom-button-type))))
