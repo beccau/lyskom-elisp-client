@@ -85,8 +85,10 @@ See lyskom-mode for details."
 	   (proc nil))
       (if (and buffer
 	       (lyskom-buffer-p buffer)
-	       (not (j-or-n-p (lyskom-get-string
-			       'start-new-session-same-server))))
+	       (not (prog1
+			(j-or-n-p (lyskom-get-string
+				   'start-new-session-same-server))
+		      (message ""))))
 	  (switch-to-buffer buffer)
 	(unwind-protect
 	    (progn
