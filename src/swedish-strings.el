@@ -3959,7 +3959,6 @@ i servern. Annars sparas det i din .emacs.")
 (lyskom-language-var global lyskom-unread-title-format sv
   (lyskom-make-lyskom-unread-title-format))
 
-(defvar lyskom-sv-help-data (lyskom-help-compile sv))
 (lyskom-language-var local lyskom-help-data sv lyskom-sv-help-data)
 
 (provide 'lyskom-language-sv)

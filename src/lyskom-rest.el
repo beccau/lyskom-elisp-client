@@ -1434,9 +1434,9 @@ Deferred insertions are not supported."
                           (format (format "%%%c" format-letter) arg))
                          ((and (floatp arg) (= format-letter ?d))
                           (format "%0.0f" arg))
-                     (signal 'lyskom-internal-error
-                             (list 'lyskom-format
-                                   ": argument error (expected int)")))))
+                         (t (signal 'lyskom-internal-error
+                                    (list 'lyskom-format
+                                          ": argument error (expected int)"))))))
      ;;
      ;;  Format a character by converting it to a string and inserting
      ;;  it into the result list
