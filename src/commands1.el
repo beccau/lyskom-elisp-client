@@ -890,7 +890,7 @@ Don't ask for confirmation."
     (initiate-logout 'main nil)
     (setq lyskom-sessions-with-unread
 	  (delq lyskom-proc lyskom-sessions-with-unread))
-    (setq lyskom-sessions-with-unread
+    (setq lyskom-sessions-with-unread-letters
 	  (delq lyskom-proc lyskom-sessions-with-unread-letters))
     (set-process-sentinel lyskom-proc nil)
     (delete-process lyskom-proc)

@@ -770,8 +770,8 @@ Skicka en bugrapport.\n")
 
     ; From lyskom-rest.el:
 
-    (mode-line-unread . " Ol\344sta")
-    (mode-line-letters . " brev")
+    (mode-line-unread . " Ol\344sta ")
+    (mode-line-letters . "brev ")
 
     (error-code . "Felkod %#2d: %#1s.\n")
     (extended-command . "LysKOM: ")

@@ -737,8 +737,8 @@ Send a bug report.\n")
 
     ; From lyskom-rest.el:
 
-    (mode-line-unread . " Unread")
-    (mode-line-letters . " letters")
+    (mode-line-unread . " Unread ")
+    (mode-line-letters . "letters ")
 
     (error-code . "Error code %#2d: %#1s.\n")
     (extended-command . "LysKOM: ")
