@@ -740,14 +740,10 @@ the LysKOM rules of string matching."
                     (append (cons ? (make-list (1- backup) 2))
                             unread-command-events)))
           (setq main-accumulator (delq 'HERE main-accumulator))))
+    
+    (concat (mapcar (lambda (el) (if (eq el 'SPC) ?\  el))
+		    main-accumulator))))
 
-    (let ((tmp (make-string (length main-accumulator) 0))
-          (index 0))
-      (lyskom-traverse
-       el main-accumulator
-       (aset tmp index (if (eq el 'SPC) ?\  el))
-       (setq index (1+ index)))
-      tmp)))
 
 (defun lyskom-complete-string-accumulate (accumulator char)
   (set accumulator (cons char (symbol-value accumulator))))

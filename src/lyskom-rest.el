@@ -841,7 +841,7 @@ The position lyskom-last-viewed will always remain visible."
             (setq start next)
             (setq bounds (next-text-property-bounds 1 start
                                                     'special-insert))))
-      (error nil))))
+      (error (lyskom-ignore var)))))
 
 
 
@@ -1701,7 +1701,7 @@ in lyskom-messages."
           (w3-region start end)
           (w3-finish-drawing)
           (add-text-properties (point-min) (point-max) '(end-closed nil))))
-      (error nil))))
+      (error (lyskom-ignore var)))))
 
 
 (defun lyskom-format-html (text)

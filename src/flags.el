@@ -99,6 +99,7 @@
 			    (val (condition-case nil
 				     (encode-coding-string data coding)
 				   (error nil))))
+                       (lyskom-ignore val)
 		       (if (and val nil)
 			   (format "%dC%s%dH%s"
 				   (string-bytes (symbol-name coding))

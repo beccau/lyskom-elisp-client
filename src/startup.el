@@ -257,6 +257,9 @@ See lyskom-mode for details."
 	      (lyskom-format-insert 
 	       'connection-done
 	       (version-info->software-version lyskom-server-version-info))
+
+	      ;; FIXME: Only do this if we have the required features!
+	      (setq lyskom-collate-table (blocking-do 'get-collate-table))
 	      (if (not (zerop (server-info->motd-of-lyskom
 			       lyskom-server-info)))
 		  (blocking-do-multiple ((text (get-text 
@@ -815,7 +818,8 @@ to see, set of call."
     (lyskom-setup-local-variables)
     (setq lyskom-do-when-done (cons kom-do-when-done kom-do-when-done))
     (setq lyskom-output-queues (make-vector 10 nil))
-    (setq lyskom-collate-table lyskom-default-collate-table)    (let ((i 0))
+    (setq lyskom-collate-table lyskom-default-collate-table)
+    (let ((i 0))
       (while (< i 10)
         (aset lyskom-output-queues i (lyskom-queue-create))
         (setq i (1+ i))))

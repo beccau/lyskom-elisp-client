@@ -320,6 +320,16 @@ string to search in."
 
 (eval-and-compile
   (lyskom-xemacs-or-gnu
+   (defmacro lyskom-encode-coding-char (c system) c)
+   (defun lyskom-encode-coding-char (c system)
+     (condition-case nil
+         (let ((s (encode-coding-char c system)))
+           (if (and s (= (length s) 1))
+               (elt s 0)))
+       (error c)))))
+
+(eval-and-compile
+  (lyskom-xemacs-or-gnu
    (fset 'lyskom-string-width (symbol-function 'string-width))
    (defun lyskom-string-width (str)
      (cond ((and (multibyte-string-p str)
