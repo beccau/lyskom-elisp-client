@@ -1466,6 +1466,10 @@ The MAPS must be consecutive. No gaps or overlaps are currently allowed."
   "Return t if OBJECT is a mark."
   (eq (car-safe object) 'MARK))
 
+;;; Utilities
+
+(defun mark->symbolic-mark-type (mark)
+  (lyskom-symbolic-mark-type-string (mark->mark-type mark)))
 
 ;;; ================================================================
 ;;;                           who-info

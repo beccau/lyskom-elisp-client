@@ -209,6 +209,10 @@ The value of this variable is the file name on which to save new texts."
   "*If non-nil (must be an integer), the user is not asked for type of mark."
   server)
 
+(def-kom-var kom-symbolic-marks-alist '(("Standard" . 100))
+  "*Assoc list which maps symbolic mark strings to mark numbers."
+  server)
+
 (def-kom-var kom-reading-puts-comments-in-pointers-last t
   "*If non-nil, the texts are shown with comment references at the end."
   server

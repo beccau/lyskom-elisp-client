@@ -278,11 +278,11 @@ Note that this function must not be called asynchronously."
 			 (if is-marked-by-me
 			     (if (= num-marks 1)
 				 (lyskom-format-insert 'marked-by-you
-						       (mark->mark-type
+						       (mark->symbolic-mark-type
 							is-marked-by-me))
 			       (lyskom-format-insert 'marked-by-you-and-others
 						     (1- num-marks)
-						     (mark->mark-type
+						     (mark->symbolic-mark-type
 						      is-marked-by-me)))
 			   (lyskom-format-insert 'marked-by-several num-marks))))
 
