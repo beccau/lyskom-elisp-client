@@ -3546,8 +3546,11 @@ One parameter - the prompt string."
 (if lyskom-modeline-keymap
     nil
   (setq lyskom-modeline-keymap (make-sparse-keymap))
-  (define-key lyskom-modeline-keymap (kbd (lyskom-keys 'button2up)) 'kom-modeline-next-unread-kom)
-  (define-key lyskom-modeline-keymap (kbd (lyskom-keys 'button3)) 'kom-modeline-select-unread-kom))
+  (lyskom-xemacs-or-gnu
+   (progn (define-key lyskom-modeline-keymap (kbd (lyskom-keys 'button2up)) 'kom-modeline-next-unread-kom)
+          (define-key lyskom-modeline-keymap (kbd (lyskom-keys 'button3)) 'kom-modeline-select-unread-kom))
+  (progn (define-key lyskom-modeline-keymap [mode-line mouse-2] 'kom-modeline-next-unread-kom)
+         (define-key lyskom-modeline-keymap [mode-line mouse-3] 'kom-modeline-select-unread-kom))))
 
 
 (defvar frame-icon-title-format)
@@ -3582,12 +3585,24 @@ One parameter - the prompt string."
                                           frame-icon-title-format
                                           'lyskom-unread-title-format)))
 
-  (setq lyskom-unread-mode-line
-        (list (list 'lyskom-sessions-with-unread 
-                    (lyskom-get-string 'mode-line-unread))
-              (list 'lyskom-sessions-with-unread-letters
-                    (lyskom-get-string 'mode-line-letters))
-              " "))
+  (lyskom-xemacs-or-gnu
+   (setq lyskom-unread-mode-line
+         (list (list 'lyskom-sessions-with-unread 
+                     (lyskom-get-string 'mode-line-unread))
+               (list 'lyskom-sessions-with-unread-letters
+                     (lyskom-get-string 'mode-line-letters))
+               " "))
+   (setq lyskom-unread-mode-line
+         (list (list 'lyskom-sessions-with-unread 
+                     (let ((tmp (lyskom-get-string 'mode-line-unread)))
+                       (add-text-properties 0 (length tmp) (list 'local-map lyskom-modeline-keymap) tmp)
+                       tmp))
+               (list 'lyskom-sessions-with-unread-letters
+                     (let ((tmp (lyskom-get-string 'mode-line-letters)))
+                       (add-text-properties 0 (length tmp) (list 'local-map lyskom-modeline-keymap) tmp)
+                       tmp))
+               " ")))
+
   (setq lyskom-unread-title-format
         `(kom-show-unread-in-frame-title
           (lyskom-session-has-unreads 
