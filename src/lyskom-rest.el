@@ -1564,6 +1564,7 @@ chosen according to this"
         (beginning-of-line 0)           ;about to happen.
         (sit-for 0)))
                                         ;  (lyskom-scroll)
+  (run-hooks 'lyskom-before-command-hook)
   (if kom-page-before-command           ;Nice with dumb terminals.
       (if (or (not (listp kom-page-before-command))
               (memq function kom-page-before-command))

@@ -231,7 +231,7 @@ Args: BY TO NUM"
 ;;; written a long time ago, we'll be scanning the user's map
 ;;; uselessly for a long time. The same is true if the user's map is
 ;;; small and the conference gets lots of traffic. In some cases it
-;;; maight actually be faster to look at and filter the text-stats in
+;;; might actually be faster to look at and filter the text-stats in
 ;;; the smaller map. The fact that the user's map _is_ sorted in
 ;;; ascending order might also be a source for some sort of
 ;;; optimization.
