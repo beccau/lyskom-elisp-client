@@ -144,6 +144,10 @@ fast: $(HEADER-ELC) $(SOURCES-ELC)
 	cat $(HEADER-ELC) $(SOURCES-ELC) > $(TARGET)
 
 $(TARGET-EL): $(HEADER) $(SOURCES)
+	if test -d CVS -a x$(DO_RELEASE) = x; then \
+		rm -f vars.el ; \
+		$(MAKE) vars.el ; \
+	fi
 	cat $(HEADER) $(SOURCES) > $(TARGET-EL)
 
 $(TARGET): $(TARGET-EL)
