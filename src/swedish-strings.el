@@ -1576,7 +1576,7 @@ Du måste bli aktiv medlem för att gå till mötet.\n")
     (kom-keep-alive           . "Håll förbindelsen aktiv")
     (kom-stop-keep-alive      . "Avbryt håll förbindelsen aktiv")
 
-    (kom-is-person-member-of-conference . "Kontrollera (om Person är) medlem (i Möte)")
+    (kom-is-person-member-of-conference . "Kontrollera (om person är) medlem (i möte)")
     ))
 
 (lyskom-language-var lyskom-language-codes sv

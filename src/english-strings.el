@@ -1568,7 +1568,7 @@ You must become an active member of the conference to enter it.\n")
     (kom-keep-alive           . "Keep connection alive")
     (kom-stop-keep-alive      . "Stop keeping connection alive")
 
-    (kom-is-person-member-of-conference . "Check (if Person is a) member (of Conference)")
+    (kom-is-person-member-of-conference . "Check (if person is a) member (of conference)")
     ))
 
 (lyskom-language-var lyskom-language-codes en
