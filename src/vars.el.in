@@ -2366,7 +2366,8 @@ See lyskom-compute-char-classes."
     ("text/html"          . lyskom-format-html)
     ("text/enriched"      . lyskom-format-enriched)
     ("text/plain"         . nil)
-    ("x-kom/basic"        . nil)
+    ("text/x-kom-basic"   . nil)
+    ("x-kom/basic"        . nil)  ;Archaic alias for text/x-kom-basic.
     ("x-kom/ö\\."         . lyskom-format-ö))
   "AList of (FORMAT . FUNCTION) specifying functions that format texts
 of that type. FORMAT is a symbol and FUNCTION is a function taking one
