@@ -148,6 +148,7 @@ The insertion will be at (point)."
 		  'person-does-not-exist)
 	      'conference-does-not-exist))
 	(defer-info->call-par defer-info))
-     conf-stat)))
+     conf-stat)
+   (text-properties-at (defer-info->pos defer-info))))
 
 

@@ -1142,7 +1142,7 @@ The string is inserted at point."
               (let ((tmp (cache-get-conf-stat arg)))
                 (if (null tmp)
                     (let* ((format-element
-			    (concat "%"
+			    (concat "%#2@%"
 				    (if equals-flag "=" "")
 				    (if pad-length (int-to-string pad-length))
 				    "#1"
