@@ -172,6 +172,7 @@ See lyskom-mode for details."
                        (setq proc (open-network-stream name buffer
                                                        proxy-host
                                                        proxy-port))
+                       ;; We do explicit coding
                        (set-process-coding-system proc 'no-conversion 'no-conversion)
 
 		       ;; Install our filter.
@@ -207,6 +208,7 @@ See lyskom-mode for details."
 		       )
                       (t (setq proc (open-network-stream name buffer
                                                          host port))
+                         ;; We do explicit coding
                          (set-process-coding-system proc 'no-conversion 'no-conversion))))
 	      (switch-to-buffer buffer)
 	      (lyskom-mode)		;Clearing lyskom-default...

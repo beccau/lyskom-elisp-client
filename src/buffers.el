@@ -343,14 +343,6 @@ categories")
 (add-hook 'kill-buffer-query-functions 'lyskom-quit-query)
 (add-hook 'kill-emacs-query-functions 'lyskom-quit-query)
 
-(defun lyskom-fix-buffer-name (name)
-  "Encode NAME according to the language coding system if we have
-no multibyte character support"
-  (if enable-multibyte-characters 
-      name
-    (encode-coding-string name (or (lyskom-language-coding lyskom-language)
-                                   'raw-text))))
-
 (defun lyskom-generate-new-buffer (name)
   (setq name (lyskom-maybe-recode-string name))
   (let ((buf (generate-new-buffer name)))

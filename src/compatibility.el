@@ -318,13 +318,8 @@ string to search in."
 (lyskom-provide-function string-make-multibyte (str) str)
 (lyskom-provide-function multibyte-string-p (str) nil)
 
-(lyskom-xemacs-or-gnu nil
-                      (and (null enable-multibyte-characters)
-                           (setq-default lyskom-server-coding-system 'raw-text)
-                           (setq lyskom-server-coding-system 'raw-text)))
 
-
-;;; Decode buggy versions of encode-coding-string and decode-coding-string
+;;; Detect buggy versions of encode-coding-string and decode-coding-string
 ;;; such as those provided by APEL (part of TM and often included in XEmacs)
 
 (defun lyskom-buggy-encode-coding-string (str coding-system) str)

@@ -1237,20 +1237,7 @@ functions and variables that are connected with the lyskom-buffer."
                          (format " Current string: ")
                          (buffer-substring lyskom-parse-pos (point-max))))
 
-  (lyskom-message "Saving debugging information...")
-  (setq lyskom-backtrace-list (cons (list (current-time-string)
-                                          (let* ((buffer (generate-new-buffer " *Backtrace*"))
-                                                 (standard-output buffer))
-                                            (backtrace)
-                                            (prog1 (save-excursion
-                                                     (set-buffer buffer)
-                                                     (buffer-string))
-                                              (kill-buffer buffer)))
-                                          (lyskom-string-to-parse))
-                                    lyskom-backtrace-list))
-  (lyskom-message "Saving debugging information...done")
-
-
+  (lyskom-save-backtrace (lyskom-string-to-parse))
   (signal 'lyskom-protocol-error
           (format "Protocol error in %S: %s"
                   function
