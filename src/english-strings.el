@@ -1948,7 +1948,11 @@ about who you are, and this contributes to the sense of community in
 written a presentation.%]
 ========================================================================
 
-")    ))
+")
+
+    (status-server-stats . "Server statistics:\n\n")
+    (current-average . "current")
+    ))
 
 
 (lyskom-language-var local lyskom-month-names en

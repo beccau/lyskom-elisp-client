@@ -3097,6 +3097,34 @@ properly in the client."
           ))
 
       ;; ----------------------------------------
+      ;; Print statistics
+
+      (let* ((stats (lyskom-get-server-stats))
+             (what (server-stats->what stats))
+             (maxlen (and stats (apply 'max (mapcar 'length what))))
+             (fmt (and maxlen (format "%%=%d#1s " maxlen))))
+        (when stats
+          (lyskom-format-insert 'status-server-stats)
+          (lyskom-insert (lyskom-format fmt ""))
+          (lyskom-traverse period (server-stats->when stats)
+            (lyskom-format-insert "  %=8#1s" 
+                                  (if (eq 0 period)
+                                      (lyskom-get-string 'current-average)
+                                    (lyskom-format-units period 
+                                                         '((604800 . "w")
+                                                           (86400 . "d")
+                                                           (3600 . "h")
+                                                           (60 . "m"))
+                                                         "s"))))
+          (lyskom-insert "\n")
+          (lyskom-traverse item (server-stats->values stats)
+            (lyskom-format-insert fmt (car item))
+            (lyskom-traverse val (cdr item)
+              (lyskom-format-insert "  %=8.2.7#1f" (stats->average val)))
+            (lyskom-format-insert "\n"))))
+
+
+      ;; ----------------------------------------
       ;; Print MOTD (if there is one)
       (when (not (zerop (server-info->motd-of-lyskom server-info)))
         (lyskom-insert 'server-status-has-motd)

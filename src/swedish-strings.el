@@ -1979,6 +1979,9 @@ att upprepas då och då tills du har skrivit en presentation.%]
 ========================================================================
 
 ")
+
+    (status-server-stats . "Statistik om servern:\n\n")
+    (current-average . "nu")
 ))
 
 (lyskom-language-var local lyskom-month-names sv
