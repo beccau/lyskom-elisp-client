@@ -193,6 +193,12 @@ STRING is the string."
              (cond ((memq nil result) nil)
                    (t t))))))
     
+(defun lcs-delete-format-arg (el flist)
+  (let ((result nil))
+    (while (and flist (not (equal el (car flist))))
+      (setq result (cons (car flist) result)
+            flist (cdr flist)))
+    (setq result (nconc (nreverse result) (cdr flist)))))
 
 (defun lcs-check-format-string (template flist)
   "Match the formatters in TEMPLATE to those in FLIST."
@@ -201,8 +207,8 @@ STRING is the string."
     (while flist
       (if (not (member (car flist) template))
 	  (setq result nil flist nil)
-	(setq template (delete (car flist) template))
-	(setq flist (delete (car flist) flist))))
+	(setq template (lcs-delete-format-arg (car flist) template))
+	(setq flist (lcs-delete-format-arg (car flist) flist))))
     (and result (null template))))
 
 (defun lcs-check-customize-variables ()
