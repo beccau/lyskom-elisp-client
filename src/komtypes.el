@@ -731,15 +731,16 @@ Both vectors should be of the same length."
 
 (defun text->decoded-text-mass (text text-stat)
   "Get the text mass of a text after decoding according to its content type"
-  (let* ((str (text->text-mass text))
-         (item (lyskom-get-aux-item
-                (text-stat->aux-items text-stat) 1))
-         (content-type (and (car item)
-                            (lyskom-mime-decode-content-type
-                             (aux-item->data (car item))))))
-    (if (cdr content-type)
-        (lyskom-mime-decode-string str (cdr content-type))
-      str)))
+  (save-match-data 
+    (let* ((str (text->text-mass text))
+           (item (lyskom-get-aux-item
+                  (text-stat->aux-items text-stat) 1))
+           (content-type (and (car item)
+                              (lyskom-mime-decode-content-type
+                               (aux-item->data (car item))))))
+      (if (cdr content-type)
+          (lyskom-mime-decode-string str (cdr content-type))
+        str))))
 
 				   
 

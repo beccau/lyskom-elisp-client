@@ -525,6 +525,23 @@ Otherwise return nil."
                     (list (cons 'action action)
                           (cons 'expire (not permanent))))))))
 
+(def-kom-command kom-filter-recipient ()
+  "Interactively filter a recipient."
+  (interactive)
+  (let ((conf-no (lyskom-read-conf-no 'filter-recipient
+                                      '(all)
+                                      nil
+                                      nil
+                                      t))
+        (action (lyskom-filter-read-action))
+        (permanent (lyskom-filter-read-permanent)))
+    (cond ((and conf-no (not (zerop conf-no)))
+           (lyskom-add-filter
+            (make-filter (list (cons 'recipient-no conf-no))
+                         (list (cons 'action action)
+                               (cons 'expire (not permanent)))))
+           ))))
+
 
 
 
