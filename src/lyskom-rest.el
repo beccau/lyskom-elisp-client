@@ -947,7 +947,9 @@ lyskom-is-waiting nil.
 	(sit-for 0)))
 ;  (lyskom-scroll)
   (if kom-page-before-command		;Nice with dumb terminals.
-      (recenter 0)))
+      (if (or (not (listp kom-page-before-command))
+	      (memq function kom-page-before-command))
+	  (recenter 0))))
 
 
 (defun lyskom-end-of-command ()

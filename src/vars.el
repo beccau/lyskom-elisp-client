@@ -126,8 +126,32 @@ command			\"Kommandot:\" name of function or definition of
 			lambda expression
 keyboard macro		\"Kommandot:\" keyboard macro definition.")
 
-(defvar kom-page-before-command nil
-  "*Non-nil means always clear screen before executing any command.")
+(defvar kom-page-before-command '(
+				  kom-list-conferences 
+				  kom-list-persons	
+				  kom-list-news             
+				  kom-membership	
+				  kom-status-person	
+				  kom-status-conf	
+				  kom-list-summary	
+				  kom-view		
+				  kom-find-root-review
+				  kom-review-comments
+				  kom-review-tree	
+				  kom-review-next           
+				  kom-find-root	
+				  kom-review-by-to          
+				  kom-view-commented-text   
+				  kom-review-stack          
+				  kom-review-presentation   
+				  kom-view-next-text	
+				  kom-who-is-on	
+				  kom-get-appreciation      
+				  kom-get-abuse             
+				  kom-review-marked-texts   
+				  kom-review-all-marked-texts
+				  kom-busy-wait)
+  "*This is a list of all functions before which the screen is cleared.")
 
 (defvar kom-membership-default-priority 100
   "*Default priority when joining a new conference.
