@@ -222,7 +222,14 @@ chosen according to this"
   (if lyskom-idle-time-flag
       (initiate-user-active 'background nil))
   (if kom-inhibit-typeahead
-      (discard-input)))
+      (discard-input))
+  ;; lyskom-pending-commands should probably be a queue or a stack.
+  (when lyskom-pending-commands
+    (let ((command (car lyskom-pending-commands)))
+      (setq lyskom-pending-commands (cdr lyskom-pending-commands))
+      (if (symbolp command)
+	  (call-interactively command)
+	(eval command)))))
 
 (provide 'lyskom-command)
 
