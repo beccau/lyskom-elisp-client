@@ -182,6 +182,10 @@ enabled mode."
   "*Format of the LysKOM prompt when executing a command anonymously."
   server)
 
+(def-kom-var kom-show-week-number t
+  "*If non-nil show the ISO week number when displaying the time."
+  server)
+
 
 (def-kom-var kom-cite-string ">"
   "*String to insert before each line of a commented text."

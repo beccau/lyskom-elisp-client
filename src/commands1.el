@@ -1697,21 +1697,39 @@ If MARK-NO is nil, review all marked texts."
 		 (elt (lyskom-get-string 'weekdays)
 		      (time->wday time))))
 
+(lyskom-external-function calendar-iso-from-absolute)
+(lyskom-external-function calendar-absolute-from-gregorian)
+
 (def-kom-command kom-display-time ()
   "Ask server about time and date."
   (interactive)
   (let ((time (blocking-do 'get-time))
-        (lyskom-last-text-format-flags nil))
-    (lyskom-format-insert 'time-is
-			  (lyskom-format-time time)
-			  ;; Kult:
-			  (if (and (= (time->hour time)
-				      (+ (/ (time->sec time) 10)
-					 (* (% (time->sec time) 10) 10)))
-				   (= (/ (time->min time) 10)
-				      (% (time->min time) 10)))
-			      (lyskom-get-string 'palindrome)
-			    ""))
+        (lyskom-last-text-format-flags nil)
+        (weekno nil))
+    (lyskom-format-insert
+     (if kom-show-week-number
+         (condition-case nil
+             (progn (require 'calendar)
+                    (require 'cal-iso)
+                    (setq weekno
+                          (car (calendar-iso-from-absolute
+                                (calendar-absolute-from-gregorian 
+                                 (list (1+ (time->mon time))
+                                       (time->mday time)
+                                       (+ 1900 (time->year time)))))))
+                    'time-is-week)
+           (error 'time-is))
+       'time-is)
+     (lyskom-format-time time)
+     ;; Kult:
+     (if (and (= (time->hour time)
+                 (+ (/ (time->sec time) 10)
+                    (* (% (time->sec time) 10) 10)))
+              (= (/ (time->min time) 10)
+                 (% (time->min time) 10)))
+         (lyskom-get-string 'palindrome)
+       "")
+     weekno)
     ;; Mera kult
     (mapcar (function 
              (lambda (el)
