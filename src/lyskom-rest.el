@@ -1468,6 +1468,9 @@ The name of the file is read using the minibuffer and the default is kom-text."
 		 (file-name-directory lyskom-saved-file-name)
 		 lyskom-saved-file-name
 		 nil)))
+      (if (file-directory-p name)
+	  (setq name (concat (file-name-as-directory name)
+			     (file-name-nondirectory lyskom-saved-file-name))))
       (append-to-file p1 p2
 		      (expand-file-name name))
       (setq lyskom-saved-file-name name))))
