@@ -1796,6 +1796,7 @@ Du måste bli aktiv medlem för att gå till mötet.\n")
     ;; Button actions
 
     (lyskom-button-view-text-action . "Återse texten")
+    (lyskom-button-unread-text-action . "Oläsmarkera texten")
     (lyskom-button-copy-text-no-action . "Kopiera inläggsnumret")
     (lyskom-button-review-converted-action . "Återse konverterat")
     (lyskom-button-review-noconversion-action . "Återse omodifierat")

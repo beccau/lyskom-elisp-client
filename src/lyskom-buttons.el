@@ -677,6 +677,13 @@ This is a LysKOM button action."
            (goto-char (point-max))
            (kom-view arg))))
 
+(defun lyskom-button-unread-text (buf arg text)
+  "In the LysKOM buffer BUF, unread the text ARG. 
+Last argument TEXT is ignored. This is a LysKOM button action."
+  (cond ((not (integerp arg)) nil)
+        (t (pop-to-buffer buf)
+           (kom-mark-unread arg))))
+
 (defun lyskom-button-copy-text-no (but arg text)
   "In the LysKOM buffer BUF, ignore ARG and copy TEXT to the kill ring.
 This is a LysKOM button action."

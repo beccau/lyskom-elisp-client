@@ -1762,6 +1762,7 @@ You must become an active member of the conference to enter it.\n")
     ;; Button actions
 
     (lyskom-button-view-text-action . "View text")
+    (lyskom-button-unread-text-action . "Unread text")
     (lyskom-button-copy-text-no-action . "Copy text number")
     (lyskom-button-review-converted-action . "Review converted")
     (lyskom-button-review-noconversion-action . "Review unconverted")

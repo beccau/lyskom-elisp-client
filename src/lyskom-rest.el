@@ -2918,12 +2918,13 @@ See `kom-save-text-body' for an alternative to this command."
 
 (defun lyskom-save-text (text-stat text filename)
   "Save text in TEXT-STAT and TEXT to FILENAME."
-  (let ((buf (lyskom-get-buffer-create 'temp "*kom*-text" t))
-        (kom-print-relative-dates nil)
-        (kom-deferred-printing nil))
+  (let* ((kom-print-relative-dates nil)
+         (kom-deferred-printing nil)
+
+         ;; This has to come last
+         (buf (lyskom-get-buffer-create 'temp "*kom*-text" t)))
     (save-excursion
       (set-buffer buf)
-      (setq kom-deferred-printing nil)
       (erase-buffer)
       (lyskom-view-text (text-stat->text-no text-stat))
       (append-to-file (point-min) (point-max) filename))))
