@@ -1350,7 +1350,7 @@ with the unparsed bytes. This variable is used to prevent reparsing before
 the string is complete.
 This variable is buffer-local in the unparsed-buffer.")
 
-(def-kom-var lyskom-last-viewed 0
+(def-kom-var lyskom-last-viewed 0       ;
   "Postition of the first char of the last line that the user has had
 time to view. This is normally the pos of the first char of the prompt."
   local)
@@ -1467,6 +1467,10 @@ This is used by the command kom-busy-wait."
 
 (def-kom-var lyskom-current-text nil
   "Text-no of current text. nil means no text is current."
+  local)
+
+(def-kom-var lyskom-last-written nil
+  "Text-no of last text written. nil means no text written."
   local)
 
 (def-kom-var lyskom-previous-text nil
