@@ -175,7 +175,7 @@ Does lyskom-end-of-command."
   "Insert MISC-LIST into header of text.
 recpt		-> Mottagare: <%d> %s.
 cc-recpt	-> Extra kopia: <%d> %s.
-bcc-recpt       -> För kännedom: <%d> %s.
+bcc-recpt       -> Blind kopia: <%d> %s.
 comm-to		-> Kommentar till text %d.
 footn-to	-> Fotnot till text %d."
   (let ((edit-buffer (current-buffer))
