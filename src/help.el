@@ -111,7 +111,8 @@
                           el)))))))
 
 (defun lyskom-help-format-text-properties (data props)
-  (let ((start (point-marker)))
+  (let ((start (point-max-marker)))
+    (set-marker-insertion-type start nil)
     (lyskom-traverse el (lyskom-help-data-get-data data)
       (lyskom-do-help-format el))
     (add-text-properties start (point-max) props)
@@ -202,7 +203,8 @@
           (t (lyskom-insert (format "[%S]" id))))))
 
 (defun lyskom-help-format-p (data)
-  (let ((start (point-marker)))
+  (let ((start (point-max-marker)))
+    (set-marker-insertion-type start nil)
     (lyskom-traverse el (lyskom-help-data-get-data data)
       (lyskom-do-help-format el))
       (save-excursion

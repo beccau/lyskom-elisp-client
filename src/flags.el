@@ -131,7 +131,8 @@
       (set-buffer kombuf)
       (lyskom-message "%s" start-message)
       (initiate-create-text
-       'options 'lyskom-save-options-2
+       'options 
+       'lyskom-save-options-2
        (cons 'raw-text
 	     (apply 'lyskom-format-objects
 		    (apply 'lyskom-format-objects
@@ -147,7 +148,12 @@
 			     (cons 'STRING (cons 'raw-text (cdr el))))
 			    lyskom-other-clients-user-areas)))
                             (lyskom-create-misc-list) 
-                            nil
+                            (list
+                             (lyskom-create-aux-item 
+                              0 1 nil nil
+                              (lyskom-create-aux-item-flags nil nil nil nil nil nil nil nil)
+                              0
+                              "x-kom/user-area"))
                             kombuf
                             done-message
                             error-message))))

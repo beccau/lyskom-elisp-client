@@ -1444,6 +1444,14 @@ in the 20th century")
 
 
 ;;; ================================================================
+;;; Check noconversion
+
+(defun lyskom-viewing-noconversion ()
+  "Return non-nil if we are reviewing in noconversion mode."
+  (eq 'kom-review-noconversion lyskom-current-command))
+
+
+;;; ================================================================
 ;;; Read membership types
 
 (defun lyskom-read-membership-type ()

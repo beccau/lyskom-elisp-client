@@ -575,7 +575,7 @@ customize buffer but do not save them to the server."
                                          (const (after-conf-server-break after-conf))
                                          (const (after-conf-letters-server-break after-conf-letters))
                                          (const (when-done-server-break when-done))
-                                         (const (no-break nil)))))
+                                         (const (no-server-break nil)))))
     (kom-login-hook (repeat (command nil :tag command)
                             :indent 4))
     (kom-do-when-done (repeat (choice ((command nil :tag command)

@@ -86,7 +86,7 @@ Value returned is always nil."
            (setq (, atom) (car (, seq)))
            (if (not (aux-item-flags->deleted
                      (aux-item->flags (, atom))))
-               (,@ body))
+               (progn (,@ body)))
            (setq (, seq) (cdr (, seq))))))))
 
 

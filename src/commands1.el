@@ -3648,7 +3648,7 @@ footnotes) to it as read in the server."
 
 (def-kom-command kom-add-bcc (text-no)
   "Add a recipient to a text."
-  (interactive (list (lyskom-read-text-no-prefix-arg 'text-to-add-copy)))
+  (interactive (list (lyskom-read-text-no-prefix-arg 'text-to-add-bcc)))
   (lyskom-add-helper text-no 
                      'lyskom-last-added-bccrcpt
                      'who-to-add-bcc-q
