@@ -1441,7 +1441,7 @@ On since %#8s%#9s")
     (which-language . "Change language to: ")
     (send-formatted . "Send as formatted text? ")
     (changing-language-to . "Changing to %#1s.\n")
-    (language-set-to . "Language set to %#1s.\n")
+    (language-set-to . "Language set to %#1s%#2?b%[ %#3@[%#2s]%]%[%].\n")
     (language-not-loaded . "%#1s is unavailable.\n")
 
     (reformat-html . "HTML")

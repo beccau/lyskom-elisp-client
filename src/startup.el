@@ -649,7 +649,19 @@ shown to other users."
                 (setq-default lyskom-language lyskom-language)
                 (setq-default kom-default-language (list lyskom-language)))
               (lyskom-format-insert-before-prompt
-               'language-set-to (lyskom-language-name (lyskom-default-language))))
+               'language-set-to
+               (lyskom-language-name (lyskom-default-language))
+               "Help on changing languages" 
+                `(face underline
+                       mouse-face highlight
+                       lyskom-button t
+                       lyskom-button-text ""
+                       lyskom-button-type func
+                       lyskom-buffer ,(current-buffer)
+                       lyskom-button-arg 
+                       (kom-help ("Changing Languages" . language-help))))
+
+              )
             (setq lyskom-have-one-login t))
 
           (when ignored-user-area-vars

@@ -1474,7 +1474,7 @@ Uppkopplad sedan %#8s%#9s")
     (which-language . "Ändra språk till: ")
     (send-formatted . "Skicka in som formatterad text? ")
     (changing-language-to . "Byter till %#1_s.\n")
-    (language-set-to . "Språket är %#1_s.\n")
+    (language-set-to . "Språket är %#1_s%#2?b%[ %#3@[%#2s]%]%[%].\n")
     (language-not-loaded . "%#1s finns inte tillgängligt.\n")
 
     (reformat-html . "HTML")

@@ -1546,6 +1546,7 @@ Deferred insertions are not supported."
                           ((< pad-length 0) (- 0 pad-length))
                           (t pad-length))))
     (if (and arg-no 
+             (not (eq format-letter ?\?))
              (< (format-state->length format-state) arg-no))
         (signal 'lyskom-format-error (list 'lyskom-format
                                              ": too few arguments")))
