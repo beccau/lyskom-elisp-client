@@ -709,7 +709,7 @@ converted, before insertion."
 		      "Unexpected misc-info in new text "
 		      type))))))
 
-  (lyskom-prefetch-text-stat-all text-stat)
+;  (lyskom-prefetch-text-stat-all text-stat)
 
   ;; Give a message if the user is waiting. Update the prompt.
   (lyskom-run 'async 'lyskom-default-new-text-hook text-stat)
@@ -811,7 +811,7 @@ In that case, just discard this call."
 		       (lyskom-create-text-list (list text-no)))))
 	    (read-list-enter-read-info info lyskom-to-do-list)
 	    (if (= lyskom-current-conf (conf-stat->conf-no recipient))
-		(read-list-enter-first info lyskom-reading-list)))
+		(read-list-enter-read-info info lyskom-reading-list)))
 
         ;; We don't have the membership yet. Treat it as an unread conf
         ;; and prefetch it. This might result in two prefetches of the
