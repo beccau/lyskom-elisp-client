@@ -202,6 +202,13 @@ of the lyskom-provide-* functions instead."
       sym))
 
 
+;;; ============================================================
+;;; Text property and extents stuff
+;;;
+
+(lyskom-provide-function map-extents (&rest args))
+
+
 ;;; ======================================================================
 ;;; Event stuff
 
