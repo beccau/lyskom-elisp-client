@@ -537,7 +537,7 @@ shown to other users."
     (unwind-protect
         (progn
           (if lyskom-first-time-around
-              nil
+              (lyskom-init-membership)
             (lyskom-tell-internat 'kom-tell-login))
           ;; We can't allow the prefetch to go on after the new user
           ;; is logged in, but to shut down the prefetch would be too

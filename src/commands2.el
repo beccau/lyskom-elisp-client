@@ -1073,7 +1073,7 @@ the text on one line."
     (setq read-info (read-list->nth read-list r))
     (when read-info
       (lyskom-list-text-summary 
-        (text-list->texts (read-info->text-list read-info))
+        (copy-sequence (text-list->texts (read-info->text-list read-info)))
         '(text-no " " written " " lines " " comments " " author " " subject)
         (if unique :unique :comment-order)))))
 
