@@ -1009,7 +1009,7 @@ back on lyskom-to-do-list."
   (interactive)
   (lyskom-start-of-command 'kom-go-to-conf)
   (lyskom-completing-read 'main 'lyskom-go-to-conf-handler
-			  (lyskom-get-string 'go-to-conf) nil nil ""))
+			  (lyskom-get-string 'go-to-conf-p) nil nil ""))
 
 
 (defun lyskom-go-to-conf-handler (conf &optional pers-conf-stat)

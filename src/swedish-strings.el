@@ -225,7 +225,7 @@ Lyskom-sessionen är avslutad.
     (who-to-put-motd-for . "Vilket möte/person vill du sätta lapp på dörr för (dig själv): ")
 
     (cant-get-conf-stat . "Kan ej hämta mötesstatus för mötet.")
-    (go-to-conf . "Gå till möte: ")
+    (go-to-conf-p . "Gå till möte: ")
     (want-become-member . "Vill du bli medlem? ")
     (no-ok . "Nehej.\n")
 

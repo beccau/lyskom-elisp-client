@@ -219,7 +219,7 @@ Email-address:\n\nOther:\t")
     (who-to-put-motd-for . "Post note on the door of who/what (yourself): ")
 
     (cant-get-conf-stat . "Cannot get the status for that conference.")
-    (go-to-conf . "Go to conference: ")
+    (go-to-conf-p . "Go to conference: ")
     (want-become-member . "Subscribe? ")
     (no-ok . "Okiedokie, whatever you say.\n")
 
