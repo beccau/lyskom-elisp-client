@@ -23,6 +23,9 @@
 # Please mail bug reports to bug-lyskom@lysator.liu.se.
 #
 # $Log$
+# Revision 41.0  1996/05/02 19:20:35  davidk
+# Nytt revisionsnummer: 41.0
+#
 # Revision 40.0  1996/03/26 08:28:01  byers
 # New version number for release of 0.40
 # Added NEWS file for 0.40
