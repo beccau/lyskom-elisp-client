@@ -158,7 +158,7 @@
 
 (defun lyskom-help-format-cref (data)
   (let* ((command (intern (lyskom-help-data-get-attr 'id data)))
-         (command-name (lyskom-command-name command))
+         (command-name (lyskom-get-string command 'lyskom-command))
          (keys (delq nil
                      (mapcar (lambda (x)
                                (if (and (arrayp x)

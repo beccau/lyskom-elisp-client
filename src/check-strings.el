@@ -103,7 +103,11 @@
             tmp)))
 
 (defun lcs-check-help ()
-  "Check the help files"
+  "Check the help files."
+  (lcs-check-help-sections))
+
+(defun lcs-check-help-sections ()
+  "Check that all sections exist in all languages."
   (let* ((help (mapcar (lambda (x) (cons (car x)
                                          (mapcar 'car (eval (cdr x)))))
                        (get 'lyskom-help-data 'lyskom-language-var)))
@@ -227,8 +231,8 @@ STRING is the string."
 			      (concat
 			       (match-string 1 string)
 			       (match-string 3 string)
-			       (match-string 5 string)
-			       (match-string 6 string))
+			       (match-string 6 string)
+			       (match-string 8 string))
 			      result))))
     result))
 

@@ -59,7 +59,7 @@
     nil
   (setq lyskom-view-mode-map (make-sparse-keymap))
   (define-key lyskom-view-mode-map "*" 'kom-button-press)
-  (define-key lyskom-view-mode-map "+" 'kom-menu-button-press)
+  (define-key lyskom-view-mode-map "=" 'kom-menu-button-press)
   (define-key lyskom-view-mode-map "\t" 'kom-next-link)
   (define-key lyskom-view-mode-map [(meta tab)] 'kom-previous-link)
   (define-key lyskom-view-mode-map (kbd (lyskom-keys 'button2up)) 'kom-button-click)
