@@ -3313,7 +3313,7 @@ The value of RECIPIENTS should be the result of a call to
                                                  '(all)
                                                  nil
                                                  (cons (if default-to
-                                                           (conf-stat->name default-from)
+                                                           (conf-stat->name default-to)
                                                          "") 0)
                                                  t)))
               (when (and source target)
