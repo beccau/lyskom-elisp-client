@@ -739,7 +739,7 @@ the LysKOM rules of string matching."
           (index 0))
       (lyskom-traverse
        el main-accumulator
-       (aset tmp index (if (eq el 'SPC) 32 el))
+       (aset tmp index (if (eq el 'SPC) ?\  el))
        (setq index (1+ index)))
       tmp)))
 
@@ -804,9 +804,9 @@ the LysKOM rules of string matching."
     (while (> depth 0)
       (cond ((>= pos (length string)) 
              (setq depth 0))
-            ((= (aref string pos) ?\))
+            ((eq (aref string pos) ?\))
              (setq depth (1- depth)))
-            ((= (aref string pos) ?\()
+            ((eq (aref string pos) ?\))
              (setq depth (1+ depth))))
       (setq pos (1+ pos)))
     (aset el 0 pos)))

@@ -201,13 +201,6 @@
                      (concat prefix-text (lyskom-get-string 'extended-command))
                    (lyskom-get-string 'extended-command))))
 
-    ;; (add-hook 'minibuffer-setup-hook
-    ;; 		 (function
-    ;; 		  (lambda ()
-    ;; 		    (let ((table (make-char-table 'case-table)))
-    ;; 		      (set-char-table-parent table (current-case-table))
-    ;; 		      (aset table ?\} 345)
-    ;; 		      (set-case-table table)))))
     (lyskom-with-lyskom-minibuffer
      (setq name (completing-read prompt
                                  alternatives 
