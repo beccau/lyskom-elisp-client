@@ -39,7 +39,7 @@
 ;;;     `lyskom-defer-indicator' as a placeholder.
 ;;; 
 ;;;  2. Create a defer-info-structure by calling
-;;;     `lyskom-create-defe-info' with the following parameters
+;;;     `lyskom-create-defer-info' with the following parameters
 ;;;
 ;;;        SERVER-CALL - the call to get the data (initate-get-*)
 ;;;        CALL-ARG    - the argument for the server call. This is

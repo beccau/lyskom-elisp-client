@@ -842,7 +842,14 @@ The string is inserted at point."
 	(setq deferred (cdr deferred))))))
 
 (defun lyskom-format-insert-before-prompt (format-string &rest argl)
-  (lyskom-insert-before-prompt (format-state->result (lyskom-do-format format-string argl))))
+  "Format and insert a string according to FORMAT-STRING.
+The string is inserted just before the prompt, and if the prompt is not
+currently visible the text is queued to be inserted when the prompt
+reappears.
+
+Note that it is not allowed to use deferred insertions in the text."
+  (lyskom-insert-before-prompt
+   (format-state->result (lyskom-do-format format-string argl))))
 
 
 (defun lyskom-do-format (format-string &optional argl allow-defer)
