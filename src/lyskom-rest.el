@@ -615,7 +615,7 @@ CONF can be a a conf-stat or a string."
 	       ((lyskom-conf-stat-p conf)
 		(conf-stat->name conf))
 	       (t "")))
-        (conf-no (if (null conf) 0 (conf-stat->conf-no conf)))
+        (conf-no (if (lyskom-conf-stat-p conf) (conf-stat->conf-no conf) 0))
 	(unread -1)
 	(total-unread 0)
 	(letters 0)
