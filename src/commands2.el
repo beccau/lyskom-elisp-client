@@ -1738,9 +1738,8 @@ You can log out any sessions logged on as users you are the
 supervisor of. With administrative rights you can log out any
 user."
   (interactive)
-  (let ((session (car-safe (lyskom-read-session-no
-                            (lyskom-get-string 'who-to-throw-out)
-                            nil nil t))))
+  (let ((session (car-safe (lyskom-read-session-no 'who-to-throw-out
+                                                   nil nil t))))
     (cond ((> session 0)
            (lyskom-format-insert 'throwing-out session)
            (lyskom-report-command-answer

@@ -74,7 +74,7 @@ affect remote control."
   (interactive)
   (setq session-no (or session-no
                        (car (lyskom-read-session-no
-                             (lyskom-get-string 'remote-control-who)
+                             'remote-control-who
                              nil nil t))))
   (setq state (or state
                   (cdr-safe (assoc
@@ -110,7 +110,7 @@ affect remote control."
   (interactive)
   (setq session-no (or session-no
                        (car (lyskom-read-session-no
-                             (lyskom-get-string 'remote-control-who)
+                             'remote-control-who
                              nil nil t))))
   (setq message (or message
                     (lyskom-read-string
@@ -137,7 +137,7 @@ affect remote control."
   (interactive)
   (setq session-no (or session-no
                        (car (lyskom-read-session-no
-                             (lyskom-get-string 'remote-control-who)
+                             'remote-control-who
                              nil nil t))))
   (let ((info (blocking-do 'get-session-info session-no)))
     (lyskom-send-message (session-info->pers-no info)
@@ -162,7 +162,7 @@ affect remote control."
   (interactive)
   (setq session-no (or session-no
                        (car (lyskom-read-session-no
-                             (lyskom-get-string 'remote-control-who)
+                             'remote-control-who
                              nil nil t))))
   (let ((info (blocking-do 'get-session-info session-no)))
     (lyskom-send-message (session-info->pers-no info)
@@ -188,7 +188,7 @@ affect remote control."
   (interactive)
   (setq session-no (or session-no
                        (car (lyskom-read-session-no
-                             (lyskom-get-string 'remote-control-who)
+                             'remote-control-who
                              nil nil t))))
   (let ((info (blocking-do 'get-session-info session-no)))
     (lyskom-send-message (session-info->pers-no info)

@@ -3285,8 +3285,7 @@ argument is used to find a text whose author's status is shown."
 		      (cond
 		       ((listp text-or-session-no) text-or-session-no)
 		       ((numberp text-or-session-no) (list text-or-session-no)))
-                      (lyskom-read-session-no 
-                       (lyskom-get-string 'status-for-session))))
+                      (lyskom-read-session-no 'status-for-session)))
 	who-info)
     (cond ((null sessions)
            (lyskom-insert-string 'no-such-session-r))
