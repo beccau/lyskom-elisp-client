@@ -355,7 +355,7 @@ Lyskom-sessionen är avslutad.
     (first-n . "första %#1d")
     (info-by-whom . "%#1s av vem: ")
     (info-to-conf . "%#1s till möte: ")
-    (info-by-to . " %#1s av %#2s till %#3s framåt.")
+    (info-by-to . "%#1s av %#2s till %#3s framåt.")
     (all-confs . "alla möten")
     (no-get-conf . "Du får inte hämta mötet.\n")
     (no-get-pers . "Du får inte hämta personen.\n")
