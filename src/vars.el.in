@@ -79,7 +79,7 @@ Inheritance only works with the LysKOM buffer handling functions."
 (defun lyskom-setup-local-variables ()
   "Set up all globally defined local variables in the current buffer."
   (mapcar 'make-local-variable lyskom-local-variables)
-  (mapcar 'make-local-hook lyskom-local-hooks))
+  (mapcar 'lyskom-make-local-hook lyskom-local-hooks))
 
 (defvar lyskom-is-loaded nil
   "Non-nil when lyskom has been loaded.")

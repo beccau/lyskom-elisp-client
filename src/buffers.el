@@ -576,7 +576,7 @@ Returns the window displaying BUFFER."
             (make-local-variable 'lyskom-saved-window-configuration)
             (setq lyskom-saved-window-configuration
                   saved-window-configuration)
-            (make-local-hook 'kill-buffer-hook)
+            (lyskom-make-local-hook 'kill-buffer-hook)
             (add-hook 'kill-buffer-hook
                       'lyskom-undisplay-buffer-hook nil t)
             (put 'kill-buffer-hook 'permanent-local t)

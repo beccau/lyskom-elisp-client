@@ -498,7 +498,7 @@
                               " "))))
                  (if shortcut
                      (progn (when (memq window-system '(win32 mswindows w32))
-                              (setq shortcut (encode-coding-string shortcut 'iso-8859-1)))
+                              (setq shortcut (lyskom-encode-coding-string shortcut 'iso-8859-1)))
                             (define-key map (vector symbol)
                               `(menu-item ,(lyskom-get-menu-string symbol) ,symbol
                                           :keys ,shortcut)))

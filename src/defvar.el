@@ -33,7 +33,7 @@
 ;;;;
 
 
-(defconst lyskom-clientversion-long 
+(defvar lyskom-clientversion-long 
   "$Id$\n"
   "Version for every file in the client.")
 

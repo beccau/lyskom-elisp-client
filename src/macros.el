@@ -75,7 +75,7 @@ Value returned is always nil."
 Variable VAR is bound to each membership, in turn, and FORMS are evaluated."
   `(catch 'lyskom-traverse
      (lyskom-avltree-traverse
-      (lambda (,var) ,@forms) (lyskom-mship-cache-data))))
+      (lambda (,var) ,@forms) (lyskom-with-lyskom-buffer (lyskom-mship-cache-data)))))
 
 (defmacro lyskom-traverse-aux (atom sequence &rest body)
   "Bind ATOM to each element in SEQUENCE and execute BODY.
