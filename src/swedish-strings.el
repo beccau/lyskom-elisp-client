@@ -830,7 +830,7 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
     (Unknown-number . "Okänt antal")
     (text-to-check-will-read-for . "...för medlemskap i mottagare till inlägg: ")
     (pers-to-check-will-read-for . "Vilken person vill du kontrollera: ")
-    (pers-is-member-of-rcpt . "Ja, %#1P är medlem i minst en mottagare till inlågg %#2n.\n")
+    (pers-is-member-of-rcpt . "Ja, %#1P är medlem i minst en mottagare till inlägg %#2n.\n")
     (pers-is-passive-member-of-rcpt . "Nja, %#1P är bara passiv medlem någon mottagare till %#2n.\n")
     (pers-is-not-member-of-rcpt . "Nej, %#1P är inte medlem i någon mottagare till %#2n.\n")
 
