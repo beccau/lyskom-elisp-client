@@ -600,6 +600,8 @@ Read all about it at http://www.lysator.liu.se/history/")
     (pers-is-member-of-conf . "Yes, %#1P is a member of the conference %#2M.\n")
     (pers-is-passive-member-of-conf . "Well, %#1P is only a passive member of the conference %#2M.\n")
     (pers-is-not-member-of-conf . "No, %#1P is not a member of the conference %#2M.\n")
+    (pers-is-member-of-conf-2 . "Number of unread: %#2D (last access %#1s)\n")
+    (Unknown-number . "Unknown number")
 
     ; From commands2.el:
 

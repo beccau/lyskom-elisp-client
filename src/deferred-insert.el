@@ -103,13 +103,21 @@
 The insertion will be at (point)."
   (set-defer-info->last-viewed defer-info lyskom-last-viewed)
   ;; (goto-char (defer-info->pos defer-info))
-  (funcall (intern-soft (concat "initiate-"
+  (if (and (defer-info->call-par defer-info)
+           (listp (defer-info->call-par defer-info)))
+      (apply (intern-soft (concat "initiate-"
 				(symbol-name (defer-info->server-call
-					       defer-info)))) 
+					       defer-info))))
 	   'deferred
 	   (defer-info->handler defer-info)
-	   (defer-info->call-par defer-info)
-	   defer-info))
+           (append (defer-info->call-par defer-info) (list defer-info)))
+    (funcall (intern-soft (concat "initiate-"
+                                  (symbol-name (defer-info->server-call
+                                                 defer-info))))
+             'deferred
+             (defer-info->handler defer-info)
+             (defer-info->call-par defer-info)
+             defer-info)))
 
 (defun lyskom-replace-deferred (defer-info &rest replacement-data)
   "Replace some defered text."
