@@ -263,7 +263,10 @@ Signal lyskom-parse-incomplete if there is no nonwhite char to parse."
   "Parse a vector with LEN elements.
 Each element is parsed by PARSER, a function that takes no arguments."
   (cond
-   ((zerop len) (lyskom-expect-char ?*))
+   ((zerop len) (if (lyskom-char-p ?*)
+                    (lyskom-expect-char ?*)
+                  (lyskom-expect-char ?\{)
+                  (lyskom-expect-char ?\})))
    ((lyskom-char-p ?*) (lyskom-expect-char ?*))
    (t (lyskom-expect-char ?{)
       (prog1
