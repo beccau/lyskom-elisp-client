@@ -956,7 +956,9 @@ CONF can be a a conf-stat or a string."
       (if (zerop letters)
           (lyskom-remove-unread-buffer lyskom-buffer t)
         (lyskom-add-unread-buffer lyskom-buffer t))
-    (force-mode-line-update)))
+
+      (lyskom-mode-name-from-host)
+      (force-mode-line-update)))
 
 
 
@@ -4208,16 +4210,23 @@ One parameter - the prompt string."
     (message "")
     input-string))
 
+
+(defun lyskom-session-nickname ()
+  "Return the nickname to use for this LysKOM session."
+  (if kom-session-nickname
+      kom-session-nickname
+    (let ((server (process-name (get-buffer-process (current-buffer)))))
+      (or (cdr (assoc server
+		      (append kom-server-aliases
+			      kom-builtin-server-aliases)))
+	  (format "LysKOM(%s)" server)))))
+   
 ;;; This really is a strange thing to do but...
 ;;
 (defun lyskom-mode-name-from-host ()
   "Calculate what to identify the buffer with."
-  (let ((server  (process-name (get-buffer-process (current-buffer)))))
-    (or (cdr (assoc server
-                    (append kom-server-aliases
-                            kom-builtin-server-aliases)))
-	(format "LysKOM(%s)" server))))
-
+  (setq mode-line-server-name 
+	(lyskom-session-nickname)))
 
 (defvar lyskom-modeline-keymap nil)
 (if lyskom-modeline-keymap

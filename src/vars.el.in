@@ -1601,6 +1601,16 @@ See `kom-server-priority' for information on setting the server
 priority."
   server)
 
+
+(def-kom-var kom-session-nickname nil
+  "**Nickname for the current LysKOM session.
+
+This variable contains the name of the current LysKOM session (a string)
+or `nil'. If set, it will be used as the nickname for this LysKOM session.
+
+See also `kom-server-aliases' and `kom-builtin-server-aliases'."
+  server)
+
 (def-kom-var kom-view-text-hook nil
   "**Hook that is called before a text is shown. 
 
@@ -4537,6 +4547,10 @@ environment variable for this, but it shouldn't be used if there is."
 
 (def-kom-var mode-line-conf-name nil
   "Conf name that is present on the mode-line."
+  local)
+
+(def-kom-var mode-line-server-name nil
+  "Server name that is present on the mode-line."
   local)
 
 
