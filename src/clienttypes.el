@@ -233,7 +233,7 @@ RLIST is a list of read-info.
 Entries of the type REVIEW, REVIEW-TREE or REVIEW-MARK are not changed
 except if they were empty in which case they are removed.
 Returns the modified RLIST.
-TEXT-NO may be nil, in which case only read-infos on RLIST are removed."
+TEXT-NO may be nil, in which case only empty read-infos on RLIST are removed."
   (let* ((prev rlist)			;"Previous" cons-celll
 	 (curr (cdr rlist)))		;Current cons-cell
     (while curr
