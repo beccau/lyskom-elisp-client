@@ -65,6 +65,13 @@ uses the same window.
 
 This variable is stored in the LysKOM server.")
 
+(defvar kom-prompt-format "%s"
+  "*Basic format for LysKOM prompts. Needs to be a valid format
+string. The only format specifier should be a single \"%s\", which
+will be replaced by the real prompt.
+
+This variable is stored in the LysKOM server")
+
 (defvar kom-cite-string ">"
   "*String to insert before each line of a commented text.
 
@@ -578,6 +585,7 @@ This variable is not saved in the LysKOM server.")
     kom-ding-on-wait-done
     kom-show-personal-messages-in-buffer
     kom-pop-personal-messages
+    kom-prompt-format
     kom-do-when-done
     kom-higher-priority-breaks
     kom-login-hook
