@@ -135,13 +135,17 @@
     [kom-permissive-completion]
     [kom-continuous-scrolling]
     [kom-inhibit-typeahead]
-    [kom-created-texts-are-read]
+    "\n"
     [kom-higher-priority-breaks]
     [kom-review-priority]
+    [kom-server-priority]
+    [kom-server-priority-breaks]
+    "\n"
     [kom-read-depth-first]
     [kom-reading-puts-comments-in-pointers-last]
     [kom-show-footnotes-immediately]
     [kom-follow-comments-outside-membership]
+    [kom-created-texts-are-read]
     "\n"
     [kom-default-mark]
     [kom-membership-default-priority]
@@ -509,6 +513,7 @@ customize buffer but do not save them to the server."
     (kom-higher-priority-breaks (choice ((const (express-break express))
                                          (const (break t))
                                          (const (no-break nil)))))
+    (kom-server-priority (number))
     (kom-server-priority-breaks (choice ((const (express-server-break express))
                                          (const (express-server-letters-break express-letters))
                                          (const (server-break t))
