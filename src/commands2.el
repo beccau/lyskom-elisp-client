@@ -764,7 +764,7 @@ Format is 23:29 if the text is written today. Otherwise 04-01."
 	   ;; We split the rest between author and subject
 	   (namelen (/ (- (lyskom-window-width) 22) 3))
 	   (subjlen (/ (* (- (lyskom-window-width) 22) 2) 3))
-	   (author-name (lyskom-format "%#1:M" (text-stat->author text-stat))))
+	   (author-name (lyskom-format "%#1:P" (text-stat->author text-stat))))
       (lyskom-format-insert 'summary-line
 			    text-no
 			    time
