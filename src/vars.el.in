@@ -174,7 +174,7 @@ kom-show-personal-messages-in-buffer decides which buffer to pop.")
 (defvar kom-ding-on-priority-break 1
   "*Non-nil means ding if a higher priority text or conference breaks in.
 A number means the number of times to ding. A string is an argument for the
-program named by kom-audio-player."
+program named by kom-audio-player.")
 
 (defvar kom-ding-on-common-messages 0
   "*Non-nil means ding as common messages arrive. A number means the number of
