@@ -691,6 +691,7 @@ In that buffer you can use various commands to chande ordering and priorities
 of conferences you are a member of."
   (interactive)
   (lyskom-start-of-command 'kom-prioritize)
+  (lyskom-wait-for-membership)
   (let* ((buffer (current-buffer))
          (tmp-buffer (lyskom-get-buffer-create 'prioritize
                                                (concat (buffer-name buffer)
