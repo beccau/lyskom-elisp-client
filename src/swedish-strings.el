@@ -401,7 +401,7 @@ du har läst klart allting. Kom tillbaks senare.
     (creating-symbolic-mark-type . "Skapar markeringstypen \"%#1s\" (%#2d).\n")
     (no-mark-types-left . "Ledsen, det finns inga lediga markeringstyper. Rensa bland de gamla först.")
     (unmarking-textno . "Avmarkering av text %#1n...")
-    (marking-textno . "Markering av text %#1n...")
+    (marking-textno . "Markering av text %#1n med markering %#2?b%[\"%#2s\" (%#3d)%]%[%#3d%]...")
     (list-which-mark . "Lista vilken markeringstyp (namn eller 0-255, RET för alla)? ")
 
     (new-passwd-again . "Mata in det nya lösenordet igen för kontroll: ")

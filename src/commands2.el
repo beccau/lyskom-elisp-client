@@ -1346,10 +1346,12 @@ YYYY-MM-DD."
                             subject
                             (mark->symbolic-mark-type mark)))))
 
-(defun lyskom-symbolic-mark-type-string (mark-no)
-  "Return a symbolic name string for the mark-type of MARK."
+(defun lyskom-symbolic-mark-type-string (mark-no &optional strict)
+  "Return a symbolic name string for the mark-type of MARK.
+If optional argument STRICT is non-nil, return nil if there is no symbolic
+ name for the mark type."
   (or (car-safe (rassoc mark-no kom-symbolic-marks-alist))
-      (int-to-string mark-no)))
+      (and (not strict) (int-to-string mark-no))))
 
 (defun lyskom-max-mark-width ()
   "Return the maximum width of the user's symbolic mark strings."

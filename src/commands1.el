@@ -2272,7 +2272,9 @@ the user for what mark to use."
 	 (or mark
 	     kom-default-mark
 	     (lyskom-read-mark-type (lyskom-get-string 'what-mark) nil t))))
-    (lyskom-format-insert 'marking-textno text-no)
+    (lyskom-format-insert 'marking-textno text-no 
+                          (lyskom-symbolic-mark-type-string mark t)
+                          mark)
 
     (if (blocking-do 'mark-text text-no mark)
         (progn
