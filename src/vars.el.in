@@ -1066,6 +1066,15 @@ TCP/IP connection. This should be unlimited, but in practise there
 are systems that limits this. This variable is automatically adjusted
 if any problems are detected.")
 
+(defvar lyskom-pending-commands nil
+  "Commands pending to be executed.
+When a command finishes, it checks this variable to see if another command
+should be run.
+
+It should be a lest where each element should be either a symbol or an
+expression. If it is a symbol it is invoked with `call-interactively', and
+an expression is evaluated with `eval'.")
+
 (defvar lyskom-do-when-done nil
   "Internal of kom-do-when-done.")
 
