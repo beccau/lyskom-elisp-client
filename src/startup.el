@@ -533,12 +533,17 @@ This is called at login and after prioritize and set-unread."
 
   (setq lyskom-membership nil)
 
-  (lyskom-reset-prefetch)
-  (lyskom-start-prefetch)
-  (lyskom-prefetch-membership lyskom-pers-no)
-
   (setq lyskom-to-do-list (lyskom-create-read-list))
-  (setq lyskom-reading-list (lyskom-create-read-list)))
+  (setq lyskom-reading-list (lyskom-create-read-list))
+
+
+  (lyskom-reset-prefetch)
+  (let ((unreads (blocking-do 'get-unread-confs lyskom-pers-no)))
+    (lyskom-traverse conf-no (conf-no-list->conf-nos unreads)
+      (lyskom-prefetch-one-membership conf-no lyskom-pers-no)))
+  (lyskom-prefetch-membership lyskom-pers-no)
+  (lyskom-start-prefetch)
+)
 
 
 (defun lyskom-set-membership (membership)

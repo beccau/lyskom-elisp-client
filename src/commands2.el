@@ -725,7 +725,12 @@ send. If DONTSHOW is non-nil, don't display the sent message."
          (sum 0)
          (mship-confs (and (numberp num-arg)
                            (< num-arg 1)
-                           (mapcar 'membership->conf-no lyskom-membership)))
+                           (delq nil 
+                                 (mapcar (lambda (el)
+                                           (when (not (membership-type->passive
+                                                       (membership->type el)))
+                                             (membership->conf-no el)))
+                                         lyskom-membership))))
          (nconfs 0))
     (when num-arg
       (lyskom-format-insert 'list-unread-with-n-unread num-arg))

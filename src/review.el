@@ -1174,7 +1174,7 @@ end."
        (read-list->all-entries lyskom-reading-list))
     (cond (lyskom-current-conf 
            (lyskom-format-insert 'you-have-no-unreads lyskom-current-conf))
-          (lyskom-insert 'not-reading-anywhere))))
+          (t (lyskom-insert 'not-reading-anywhere)))))
 
 
 

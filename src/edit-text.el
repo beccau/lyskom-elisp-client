@@ -708,7 +708,7 @@ Based on ispell-message."
         ((eq lyskom-pers-no (conf-stat->conf-no conf-stat)) t)
         ((eq lyskom-pers-no (conf-stat->supervisor conf-stat)) t)
         ((eq 0 (conf-stat->supervisor conf-stat)) nil)
-        ((lyskom-get-membership (conf-stat->conf-no conf-stat)) t)
+        ((lyskom-get-membership (conf-stat->conf-no conf-stat) t) t)
         ((lyskom-is-supervisor
           (blocking-do 'get-conf-stat (conf-stat->supervisor conf-stat))
           (cons (conf-stat->conf-no conf-stat) memo)))))

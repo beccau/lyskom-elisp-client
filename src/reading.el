@@ -62,6 +62,7 @@ If an item of the membership is already read and entered in the
 lyskom-membership list then this item is not entered."
   (let ((list (listify-vector memberships)))
     (while list
+      ;; If membership is already added or passive, don't add it
       (if (memq (membership->conf-no (car list))
 		(mapcar (function membership->conf-no) lyskom-membership))
 	  nil

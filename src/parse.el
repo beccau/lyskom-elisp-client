@@ -704,9 +704,9 @@ than 0. Args: ITEMS-TO-PARSE PRE-FETCHED. Returns -1 if ITEMS-TO-PARSE is
 
 (defun lyskom-parse-conf-no-list ()
   "Parse result from functions that return conf-no-list"
-  (apply 'lyskom-create-conf-no-list
-         (lyskom-parse-vector (lyskom-parse-num)
-                              'lyskom-parse-num)))
+  (lyskom-create-conf-no-list
+   (lyskom-parse-vector (lyskom-parse-num)
+                        'lyskom-parse-num)))
 
 
 (defun lyskom-parse-conf-list ()

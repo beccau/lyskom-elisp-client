@@ -47,7 +47,10 @@
   "Create a conf-no-list from all parameters."
   (cons
    'CONF-NO-LIST
-   (apply 'vector conf-nos)))
+   (vector
+    (cond ((vectorp conf-nos) (append conf-nos nil))
+          (t conf-nos)))))
+
 
 
 ;;; Selector:
