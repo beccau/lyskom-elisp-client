@@ -452,7 +452,7 @@ Args: TEXT-STAT of the text being read."
   "Get author of TEXT-NO and print a header line."
   ;;+++ error kommer att se annorlunda ut.
   (save-excursion
-    (goto-char (+ marker chars-to-delete))
+    (goto-char marker)
     (if text-stat
 	(let ((author (text-stat->author text-stat))
 	      (type (misc-info->type misc)))
@@ -486,9 +486,10 @@ Args: TEXT-STAT of the text being read."
       ;; We are writing the line about what comments exists and
       ;; the reference text does not exist anymore. Strange.
       nil)
-    (goto-char marker)
+    ;; (goto-char marker)
+    (delete-char chars-to-delete)
     (set-marker marker nil)
-    (delete-char chars-to-delete)))
+))
 
 
 

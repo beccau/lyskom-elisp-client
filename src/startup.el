@@ -105,6 +105,10 @@ See lyskom-mode for details."
 	    (save-excursion
 	      (lyskom-init-parse buffer))
 
+	    ;; Tell the server who we are
+	    (initiate-set-client-version 'background nil
+					 "lyskom.el" lyskom-clientversion)
+
 	    (setq lyskom-server-info (blocking-do 'get-server-info))
 	    (lyskom-format-insert 
 	     'connection-done
@@ -161,6 +165,10 @@ See lyskom-mode for details."
   (let ((old-me lyskom-pers-no))
     (unwind-protect
         (progn
+	  ;; Clera this cache, so lyskom-read-conf-name-internal won't
+	  ;; be confused later
+	  (lyskom-completing-clear-cache)
+	  
           (if lyskom-first-time-around
               nil
             (lyskom-tell-internat 'kom-tell-login))
@@ -204,7 +212,8 @@ See lyskom-mode for details."
                                      ;; the person when loggin in new
                                      ;; users
                                      (or lyskom-is-new-user
-                                         (silent-read (lyskom-get-string 'password)))))
+                                         (silent-read
+					  (lyskom-get-string 'password)))))
                       (if lyskom-is-new-user
                           (blocking-do 'add-member
                                        (server-info->conf-pres-conf lyskom-server-info)

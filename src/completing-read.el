@@ -38,8 +38,9 @@
 
 
 (setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
+      (concat
+       lyskom-clientversion-long
+       "$Id$\n"))
 
 
 ;;; Author: Linus Tolke
