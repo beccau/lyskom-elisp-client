@@ -2952,6 +2952,7 @@ command argument."
 			  (lyskom-get-string
 			   (cond ((eq action 'add-rcpt) 'who-to-add-q)
 				 ((eq action 'add-copy) 'who-to-add-copy-q)
+                                 ((eq action 'add-bcc)  'who-to-add-bcc-q)
 				 ((eq action 'sub) 'who-to-sub-q)
 				 ((eq action 'move) 'who-to-move-to-q)
 				 (t (lyskom-error "internal error"))))
