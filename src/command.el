@@ -303,6 +303,7 @@ chosen according to this"
   "Print prompt, maybe scroll, prefetch info."
   (lyskom-save-excursion
    (message "")
+   (lyskom-clean-all-buffer-lists)
    (while (and lyskom-to-be-printed-before-prompt
                (lyskom-queue->first lyskom-to-be-printed-before-prompt))
      (if (not (bolp)) (lyskom-insert "\n"))

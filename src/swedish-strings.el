@@ -243,6 +243,7 @@ Guran vill helst sätta en giftpil i dig.\n\n")
     (done . "klart.\n")
     (cancelled . "avbrutet.\n")
     (nope . "Det gick inte.\n")
+    (add-already-member . "%#1P är redan medlem i %#2M.\n")
 
     (cant-find-supervisor . "Hittar inte organisatören för %#1M.\n")
     (is-read-protected-contact-supervisor . "%#1M är slutet.

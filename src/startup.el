@@ -160,7 +160,7 @@ See lyskom-mode for details."
                        (setq proc (open-network-stream name buffer
                                                        proxy-host
                                                        proxy-port))
-                       (set-process-coding-system proc 'no-conversion 'no-conversion)
+                       (set-process-coding-system proc 'iso-latin-1 'iso-latin-1)
 
 		       ;; Install our filter.
 		       ;; Do this before we send the CONNECT command to
@@ -190,7 +190,7 @@ CONNECT %s:%d HTTP/1.0\r\n\
 		       )
                       (t (setq proc (open-network-stream name buffer
                                                          host port))
-                         (set-process-coding-system proc 'no-conversion 'no-conversion))))
+                         (set-process-coding-system proc 'iso-latin-1 'iso-latin-1))))
 	      (switch-to-buffer buffer)
 	      (lyskom-mode)		;Clearing lyskom-default...
 	      (setq lyskom-buffer buffer)

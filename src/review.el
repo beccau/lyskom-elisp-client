@@ -385,7 +385,9 @@ going from where we were before."
 ;;;
 
 (defun lyskom-get-letters-to (persno recipient num &optional again pstart)
-  "Get NUM texts written by PERSNO. Args: persno num"
+  "Get NUM texts written by PERSNO. Args: persno num
+
+Cannot be called from a callback."
   (let ((persstat (blocking-do 'get-pers-stat persno)))
     (lyskom-check-review-access t persstat)
 
@@ -783,7 +785,9 @@ Args: persno confno num &optional again pstart cstart"
 
 (defun lyskom-get-texts-by-generic (persno num pred args 
                                            &optional again pstart)
-  "Get NUM texts written by PERSNO. Args: persno num"
+  "Get NUM texts written by PERSNO. Args: persno num
+
+Cannot be called from a callback."
   (let* ((persstat (blocking-do 'get-pers-stat persno))
          (user-area (pers-stat->user-area persstat)))
 

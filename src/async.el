@@ -724,7 +724,9 @@ This call is used in response to a deleted text message"
       (when (and membership
                  (lyskom-visible-membership membership))
         (read-list-delete-text (text-stat->text-no text-stat) 
-                               lyskom-to-do-list)))
+                               lyskom-to-do-list)
+        (read-list-delete-text (text-stat->text-no text-stat) 
+                               lyskom-reading-list)))
 
     (lyskom-set-mode-line)))
                  
