@@ -23,8 +23,11 @@
 # Please mail bug reports to bug-lyskom@lysator.liu.se.
 #
 # $Log$
+# Revision 43.2  1996/08/14 04:15:14  davidk
+# Bytte versionsnummer till 0.43.
+#
 # Revision 43.1  1996/08/07 20:00:46  davidk
-# Ny ansvarsfÃ¶rdelning mellan Makefilerna.
+# Ny ansvarsfördelning mellan Makefilerna.
 #
 # Revision 43.0  1996/08/07 16:36:24  davidk
 # Nytt revisionsnummer.
@@ -58,7 +61,7 @@
 #
 # If you edit this, make sure it works afterwards also. /Linus
 
-CLIENTVERSION = 0.42
+CLIENTVERSION = 0.43
 
 SHELL = /bin/sh
 RM = rm -vf
