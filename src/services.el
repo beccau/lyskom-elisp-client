@@ -608,3 +608,40 @@ Args: KOM-QUEUE HANDLER &rest DATA."
 
 
 ;;; ================================================================
+
+
+;; Blocking reading from server:
+
+(defun blocking-return (retval)
+  "Sets blocking variable."
+  (setq lyskom-blocking-return retval))
+
+(defun blocking-do (command &rest data)
+  "Does the COMMAND agains the lyskom-server and returns the result.
+COMMAND is one lyskom-command (like the initiate-* but the initiate- is 
+stripped.
+The cache is consulted when command is get-conf-stat, get-pers-stat
+or get-text-stat."
+  (save-excursion
+    (set-buffer (process-buffer (or lyskom-proc
+				    current-lyskom-process)))
+    (cond
+     ((and (eq command 'get-conf-stat)
+	   (cache-get-conf-stat (car data))))	 
+     ((and (eq command 'get-pers-stat)
+	   (cache-get-pers-stat (car data))))
+     ((and (eq command 'get-text-stat)
+	   (cache-get-text-stat (car data))))
+     ((and (eq command 'get-text)
+	   (cache-get-text (car data))))
+     (t
+      (let ((lyskom-blocking-return 'not-yet-gotten))
+	(apply (intern-soft (concat "initiate-"
+				    (symbol-name command)))
+	       'blocking 'blocking-return
+	       data)
+	(while (eq lyskom-blocking-return 'not-yet-gotten)
+	  (accept-process-output lyskom-proc))
+	lyskom-blocking-return)))))
+
+

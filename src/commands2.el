@@ -479,15 +479,22 @@ Args: MEMBERSHIP-LIST CONF-STAT."
 ;;;              Skicka meddelande - Send message
 
 ;;; Author: Inge Wallin
+;;; Rewritten to use lyskom-read-conf-no by Linus Tolke
 
 
 (defun kom-send-message ()
-  "Send a message to one or all users in KOM right now."
+  "Send a message to one of the users in KOM right now."
   (interactive)
   (lyskom-start-of-command 'kom-send-message)
-  (lyskom-completing-read 'main 'lyskom-send-message
-			  (lyskom-get-string 'who-to-send-message-to)
-			  'person 'empty ""))
+  (lyskom-send-message 
+   (lyskom-read-conf-no (lyskom-get-string 'who-to-send-message-to)
+			'logins t)))
+
+(defun kom-send-alarm ()
+  "Send a message to all of the users in KOM right now."
+  (interactive)
+  (lyskom-start-of-command 'kom-send-alarm)
+  (lyskom-send-message 0))
 
 
 (defun lyskom-send-message (pers-no)

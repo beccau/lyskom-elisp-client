@@ -376,14 +376,7 @@ WANT-PERSONS is t for persons, nil for confs."
    (t
     (initiate-login 'main 'lyskom-start-anew-login-2
 		    pers-no password pers-no lyskom-pers-no)
-    (lyskom-run 'main 'lyskom-edit-text lyskom-proc
-		       (lyskom-create-misc-list
-		       'recpt
-		       (server-info->pers-pres-conf lyskom-server-info))
-		      (lyskom-format 'presentation-subject name)
-		      (lyskom-format 'presentation-form name)
-		      'lyskom-set-presentation pers-no)
-    (lyskom-run 'main 'lyskom-tell-internat 'kom-tell-1st-pres))))
+    )))
 
 
 ;;; ================================================================
