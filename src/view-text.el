@@ -58,7 +58,12 @@ lyskom-reading-list to read the comments to this."
 	   'next-text)
 	  ((eq filter 'skip-tree)
 	   (lyskom-filter-prompt text-no 'filter-tree)
-	   (initiate-get-text-stat 'main 'lyskom-jump text-no t)
+
+	   ;;(initiate-get-text-stat 'main 'lyskom-jump text-no t)
+	   ;; Let's try something else:
+	   (lyskom-jump (blocking-do 'get-text-stat text-no) t)
+	   (lyskom-wait-queue 'main)
+
 	   (setq todo 'next-text)
 	   'next-text)
 	  (t

@@ -126,9 +126,9 @@ See lyskom-mode for details."
 	  ;;; B|rja
 	    (kom-start-anew t)
 	    (setq init-done t))
-	;; Something went wrong. Lets cleanup everything. :->
 	(if init-done
 	    nil
+	  ;; Something went wrong. Lets cleanup everything. :->
 	  (if proc (delete-process proc))
 	  (kill-buffer buffer))))))
 

@@ -160,7 +160,7 @@ Email-address:\n\nOther:\t")
     ; No entries.
 
     ; From services.el:
-    (interrupted . "Interrupted")
+    (interrupted . "Interrupted\n")
 
     ; From cache.el:
     ; No entries.

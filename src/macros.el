@@ -56,6 +56,10 @@ Value returned is always nil."
 		      (list '(setq __i__ (1+ __i__)))))))
 
 
+(put 'lyskom-traverse 'edebug-form-spec
+     '(sexp form body))
+
+
 ;;;; lyskom-save-excursion Does not save point and mark.
 
 (defmacro lyskom-save-excursion (&rest forms)
@@ -177,6 +181,8 @@ All the forms in BIND-LIST are evaluated before and symbols are bound."
 			   bind-list)))
 	   (,@ body))))))
 
+(put 'blocking-do-multiple 'edebug-form-spec
+     '(sexp body))
 
 ;;; Local Variables: 
 ;;; eval: (put 'lyskom-traverse 'lisp-indent-hook 2)
