@@ -72,8 +72,8 @@ this function shall be with current-buffer the BUFFER."
 ;	      (initiate-get-conf-stat 'follow 
 ;				      'lyskom-show-logged-out-person
 ;				      pno))
-;	  (if (not (zerop lyskom-pers-no))
-;	      (initiate-who-is-on 'who-buffer 'cache-set-who-info-list))))
+;nej:	  (if (not (zerop lyskom-pers-no))
+;nej:	      (initiate-who-is-on 'who-buffer 'cache-set-who-info-list))))
       )
 
      ((eq msg-no 2)			; Login, obsolete.
@@ -148,8 +148,6 @@ this function shall be with current-buffer the BUFFER."
 	      (initiate-get-conf-stat 'follow
 				      'lyskom-show-logged-in-person
 				      pers-no))
-;	  (if (not (zerop lyskom-pers-no))
-;	      (initiate-who-is-on 'who-buffer 'cache-set-who-info-list))
 	  (if (and (not (zerop lyskom-pers-no))
 		   lyskom-who-info-buffer-is-on)
 	      (initiate-get-session-info 'who-buffer 'cache-add-session-info

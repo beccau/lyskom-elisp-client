@@ -185,7 +185,7 @@ otherwise return nil"
 ;;;                         who-info cache
 
 
-(defun cache-set-who-info-list (who-info-arr)
+(defun cache-initiate-who-info-buffer (who-info-arr)
   "Sets the cache of who-info items."
   (setq lyskom-who-info-cache (list 'WHO-INFO-LIST))
   (lyskom-save-excursion

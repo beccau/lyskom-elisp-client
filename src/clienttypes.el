@@ -278,21 +278,6 @@ will be inserted before it."
        (t 
 	(setq rlist (cdr rlist)))))))
 
-;; This is the old recursive version.  It can be removed once it is
-;; established that the iterative version is correct.  /Inge
-;;  (cond
-;;   ((null rlist)
-;;    (cons read-info nil))
-;;   ((or (atom (car rlist))		;The dummy element.
-;;	(<= (read-info->priority read-info)
-;;	    (+ (if before -1 0)
-;;	       (read-info->priority (car rlist)))))
-;;    (setcdr rlist (read-list-enter-read-info read-info (cdr rlist) before))
-;;    rlist)
-;;   (t
-;;    (cons read-info rlist))))
-
-
 (defun read-list-delete-read-info (conf-no rlist)
   "Destructively removes all the entries for the conf CONF-NO in RLIST.
 RLIST is a list of read-info."
