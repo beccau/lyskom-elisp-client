@@ -1064,7 +1064,7 @@ the value of  kom-tell-phrases  for fun.")
      (kom-text-face default nil nil)
      (kom-subject-face default "Khaki" nil)
      (kom-text-no-face kom-active-face nil nil)
-     (kom-friends-face default nil "cornsilk")
+     (kom-friends-face default "red" nil)
      (kom-presence-face italic "grey" nil)
      (kom-first-line-face default nil nil))
     (monochrome
