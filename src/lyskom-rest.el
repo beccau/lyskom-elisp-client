@@ -2302,13 +2302,16 @@ positions are counted from 0, as they are."
 ;;;                             To-do
 
 
+(defvar lyskom-recursive-prompt-update nil)
 (defun lyskom-update-all-prompts (&optional force-prompt-update)
   "Update the prompts in all buffers"
-  (save-excursion
-    (lyskom-traverse buffer lyskom-buffer-list
-      (set-buffer buffer)
-      (lyskom-update-prompt force-prompt-update))
-    (lyskom-set-default 'lyskom-need-prompt-update nil)))
+  (unless lyskom-recursive-prompt-update
+    (let ((lyskom-recursive-prompt-update t))
+      (save-excursion
+        (lyskom-traverse buffer lyskom-buffer-list
+          (set-buffer buffer)
+          (lyskom-update-prompt force-prompt-update))
+        (lyskom-set-default 'lyskom-need-prompt-update nil)))))
 
 (defun lyskom-update-prompt (&optional force-prompt-update)
   "Print prompt if the client knows which command will be default.
