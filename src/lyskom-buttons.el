@@ -363,6 +363,12 @@ lyskom-text-buttons. Returns the modified string."
  					(lyskom-button-get-arg el text)
  					(lyskom-button-get-text el text)
  					(lyskom-button-get-face el)))
+
+ 	       ((eq (elt el 1) 'bugzilla)
+ 		(lyskom-generate-button 'bugzilla
+ 					(lyskom-button-get-arg el text)
+ 					(lyskom-button-get-text el text)
+ 					(lyskom-button-get-face el)))
                
                ((eq (elt el 1) 'email)
                 (lyskom-generate-button 'email
@@ -792,6 +798,20 @@ This is a LysKOM button action."
   (if (fboundp 'compose-mail)
       (compose-mail text)
     (mail nil text)))
+
+(defun lyskom-button-show-bugzilla-bug (buf arg text)
+  (let ((case-fold-search t)
+        (url ""))
+    (unless (string-match "^http" kom-my-bugzilla)
+      (setq url "http://"))
+    (setq url (concat url kom-my-bugzilla))
+    (unless (string-match "/$" url)
+      (setq url (concat url "/")))
+    (setq url (concat url "show_bug.cgi?id=" arg))
+    (lyskom-button-open-url buf
+                            nil
+                            url)))
+
 
 (defun lyskom-button-copy-url (but arg text)
   "In the LysKOM buffer BUF, ignore ARG and copy TEXT to the kill ring.
