@@ -1744,6 +1744,13 @@ Antal sessioner:     %21#1d (totalt)
     (kom-redirect-comments-e48 . "Omdirigering av kommentarer stöds inte av servern")
 
     (external-program-missing . "Hittar inte det externa programmet \"%#1s\" som krävs för att genomföra kommandot.")
+    (ignored-user-area-var . "\
+
+Ignorerar variabeln %#1s i dina inställningar.
+Variabeln är inte en registrerad LysKOM-variabel och kan därför inte
+läsas från servern. Om variabeln motsvarar en inställning som har
+tagits bort så kan du åtgärda genom att ge kommandot \"Spara 
+variabler\".\n\n")
 ))
 
 (lyskom-language-var local lyskom-month-names sv

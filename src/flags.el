@@ -302,6 +302,10 @@
 if the variable is in kom-dont-read-saved-variables."
   (cond ((eq kom-dont-read-saved-variables t) nil)
         ((memq (intern var) kom-dont-read-saved-variables) nil)
+        ((not (or (memq (intern var) lyskom-elisp-variables)
+;                  (memq (intern var) lyskom-global-non-boolean-variables)
+                  (memq (intern var) lyskom-global-boolean-variables)))
+         (lyskom-format-insert-before-prompt 'ignored-user-area-var var))
         (t (lyskom-set-var-from-string var string))))
 
 (defun lyskom-set-var-from-string (var string)

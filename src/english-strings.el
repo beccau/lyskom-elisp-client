@@ -1731,6 +1731,13 @@ Number of sessions:  %21#1d (total)
     (kom-redirect-comments-e48 . "Comment redirection is not supported by the server")
 
     (external-program-missing . "Can't find the external program \"%#1s\", that was required for this command.")
+    (ignored-user-area-var . "\
+
+Ignoring variable %#1s i in your settings.
+The variable is not a registered LysKOM variable and cannot be read
+from the server. If the variable corresponds to a setting that has
+been removed, you can fix the problem by giving the command \"Save
+variables\".\n\n")
     ))
 
 
