@@ -1230,8 +1230,11 @@ Don't ask for confirmation."
         (put lyskom-ssh-proxy 'num-connected numleft)
         (when (and (<= numleft 0) proc)
           (string-match "^ssh<\\([^:]*\\)" procname)
-          (message "Closing ssh connection to %s"
-                   (or (match-string 1 procname) "unknown host"))
+          (lyskom-message 
+           "%s"
+           (lyskom-format 'ssh-closing
+                          (or (match-string 1 procname) 
+                              (lyskom-get-string 'ssh-unknown-host))))
           (delete-process proc)
           (when (get-buffer bufname)
             (save-excursion

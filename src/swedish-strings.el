@@ -1797,6 +1797,12 @@ kommandot \"Spara variabler\".\n\n")
 
     (review-marking-as-read . "Återse läsmarkerar")
     (review-not-marking-as-read . "Återse läsmarkerar inte")
+
+    (using-ssh-connection . "Använder ssh-uppkoppling till %#1s...")
+    (opening-ssh-connection . "Öppnar ssh-uppkoppling till %#1s...")
+    (ssh-cant-connect . "Kan inte göra ssh-uppkopplingen: %s")
+    (ssh-closnig . "Stänger ssh-uppkopplingen till %#1s")
+    (ssh-unknown-host . "okänd värd")
     ))
 
 (lyskom-language-var local lyskom-month-names sv

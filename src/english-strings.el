@@ -1785,6 +1785,12 @@ have been removed, you can fix the problem by giving the command
 
     (review-marking-as-read . "Review marks as read")
     (review-not-marking-as-read . "Review does not mark as read")
+
+    (using-ssh-connection . "Using ssh connection to %#1s...")
+    (opening-ssh-connection . "Opening ssh connection to %#1s...")
+    (ssh-cant-connect . "Unable to open ssh connection: %s")
+    (ssh-closnig . "Closing ssh connection to %#1s")
+    (ssh-unknown-host . "unknown host")
     ))
 
 
