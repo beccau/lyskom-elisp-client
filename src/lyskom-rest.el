@@ -2864,7 +2864,15 @@ See `kom-save-text' for an alternative command."
                                  (set-buffer buf)
                                  (erase-buffer)
                                  (insert str)
-                                 (write-region (point-min) (point-max) filename))
+				 (let* ((cti (lyskom-get-aux-item (text-stat->aux-items text-stat) 1))
+					(content-type (and cti (aux-item->data (car cti))))
+					(charset (cdr (assoc 'charset 
+							     (cdr (lyskom-mime-decode-content-type 
+								   content-type)))))
+					(coding-system-for-write (or charset
+								     lyskom-server-coding-system)))
+                                 (write-region (point-min) (point-max) filename)))
+
                                (lyskom-insert (lyskom-get-string 'done)))
                            (quit (lyskom-insert (lyskom-get-string 'cancelled)))
                            (error (lyskom-insert (lyskom-get-string 'nope))))))))))))
