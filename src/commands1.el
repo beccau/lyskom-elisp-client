@@ -3099,7 +3099,7 @@ Uses Protocol A version 9 calls"
 (defun lyskom-select-friends-from-who-list (who-list)
   "Returns a list of friends in WHO-LIST"
   (let ((result nil))
-    (while (not (endp who-list))
+    (while (not (null who-list))
       (when (memq (dynamic-session-info->person (car who-list))
 		  kom-friends)
 	(setq result (cons (car who-list) result)))
