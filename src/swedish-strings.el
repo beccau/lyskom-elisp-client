@@ -70,8 +70,7 @@ namn och organisation, t ex \"Eskil Block, FOA\".  Om du stavat ditt namn
 fel, eller vill ändra ditt namn, svara nej på frågan nedan.
 
 Observera att all information än så länge sparas så att vem som helst
-kan läsa den. Till exempel så kan vem som helst se vilket lösenord
-du använder.
+kan läsa den. Dock är lösenordet krypterat.
 
 Om du är osäker på hur man använder LysKOM kan du hämta en manual via
 anonym ftp från ftp.lysator.liu.se. Fråga din systemadministratör om
