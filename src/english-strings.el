@@ -3832,7 +3832,8 @@ be saved in the server. Otherwise it will be saved in your .emacs.")
 (lyskom-language-var global lyskom-unread-title-format en
   (lyskom-make-lyskom-unread-title-format))
 
-(lyskom-language-var local lyskom-help-data en nil)
+(defvar lyskom-en-help-data (lyskom-help-compile en))
+(lyskom-language-var local lyskom-help-data en lyskom-en-help-data)
 
 
 (provide 'lyskom-strings)
