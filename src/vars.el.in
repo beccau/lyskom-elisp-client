@@ -1132,7 +1132,8 @@ at random and used. This element may be a string, function or list."
   server)
 
 (def-kom-var kom-default-language nil
-  "*Which language to use for messages in new sessions."
+  "*Which language to use for messages in new sessions.
+All choices are listed in `lyskom-languages'"
   server 
   inherited
   protected)
