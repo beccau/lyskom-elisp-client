@@ -361,8 +361,8 @@ by design."
   (call-interactively 'kom-mark-unread nil))
 
 (def-kom-command kom-mark-unread (text-no)
-  "MAke a single text unread. This command is functional only on servers
-that support making text unread."
+  "Make a single text unread. This command is functional only on servers
+that support making texts unread."
   (interactive (list (lyskom-read-text-no-prefix-arg 'unread-text-q)))
   (lyskom-format-insert 'marking-text-unread text-no)
   (lyskom-report-command-answer (lyskom-mark-unread text-no)))
