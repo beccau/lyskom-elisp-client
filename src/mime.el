@@ -79,9 +79,11 @@
      (lyskom-xemacs-or-gnu
       lyskom-server-coding-system
       (let ((coding (find-coding-systems-for-charsets cs)))
-        (while (null (coding-system-get (car coding) 'mime-charset))
+        (while (and (car coding)
+                    (null (coding-system-get (car coding) 'mime-charset)))
           (setq coding (cdr coding)))
-        (coding-system-get (car coding) 'mime-charset)))
+        (and (car coding)
+             (coding-system-get (car coding) 'mime-charset))))
     lyskom-server-coding-system)))
 
 (defun lyskom-mime-charset-coding-system (charset)
