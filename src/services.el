@@ -750,6 +750,11 @@ Args: KOM-QUEUE HANDLER CONF-NO TEXT-NO &rest DATA"
                                  
 
 
+(defun initiate-user-active (kom-queue handler &rest data)
+  "Notify the server that the user is active
+Args: KOM-QUEUE HANDLER &rest DATA."
+  (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-void)
+  (lyskom-send-packet kom-queue (lyskom-format-objects 82)))
 
 
 ;;; ================================================================
