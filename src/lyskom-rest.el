@@ -1149,7 +1149,7 @@ The string is inserted at point."
 				    (if colon-flag ":" "")
 				    (char-to-string format-letter)))
 			   (defer-info (lyskom-create-defer-info
-					'initiate-get-conf-stat
+					'get-conf-stat
 					arg
 					'lyskom-deferred-insert-conf
 					oldpos
@@ -2477,7 +2477,7 @@ from the value of kom-tell-phrases-internal."
 
 
 ;;; This should be the very last lines of lyskom.el Everything should
-;;; be loaded now, so it's time to run the lyskom-load-hook.
+;;; be loaded now, so it's time to run the lyskom-after-load-hook.
 
 (run-hooks 'lyskom-after-load-hook)
 
