@@ -259,7 +259,8 @@ See lyskom-mode for details."
 	       (version-info->software-version lyskom-server-version-info))
 
 	      ;; FIXME: Only do this if we have the required features!
-	      (setq lyskom-collate-table (blocking-do 'get-collate-table))
+              (when (lyskom-have-call 85)
+                (setq lyskom-collate-table (blocking-do 'get-collate-table)))
 	      (if (not (zerop (server-info->motd-of-lyskom
 			       lyskom-server-info)))
 		  (blocking-do-multiple ((text (get-text 
