@@ -44,7 +44,7 @@ PARTS-EL = komtypes.el clienttypes.el utilities.el startup.el \
 	filter.el filter-edit.el lyskom-buttons.el \
 	view-text.el async.el completing-read.el \
 	prioritize.el flags.el messages.el ansaphone.el remote-control.el \
-	elib-string.el \
+	elib-string.el deferred-insert.el \
 	lyskom-rest.el
 HEADER-EL = vars.el macros.el
 HEADER-ELC = vars.elc macros.elc

@@ -150,11 +150,13 @@ This variable is stored in the LysKOM server.")
 
 ;; Should this be set to nil if baud-rate is low?
 ;; This is set to nil until we are sure that it works OK.
-(defvar kom-delayed-printing nil
+(defvar kom-deferred-printing nil
   "*Non-nil means delay printing of some information not in the cache.
 You might want to turn this off to have the old, linear behaviour.
 
 This variable is not stored in the LysKOM server.")
+
+(defvar lyskom-defer-indicator "[...]")
 
 (defvar kom-higher-priority-breaks nil
   "*Non-nil means allow texts from conferences with highter priority to break in.
@@ -1005,6 +1007,12 @@ completing.")
 (defvar lyskom-count-var 0
   "This variable is used for counting things in the client, such as
 unread texts in list-unread.")
+
+(defvar lyskom-default-conf-string nil
+  "The default string to use for an unknown conference.
+Set this locally when inserting a conference name using
+lyskom-format-insert if you want to replace the usual description of
+an unknown conference.")
 
 
 (defvar lyskom-is-administrator nil
