@@ -148,6 +148,8 @@ vars.el-release: vars.el.in Makefile
 
 $(TARGET-EL) lyskom-all-$(CLIENTVERSION).el: \
 		$(HEADER) $(LANGUAGE-EL) $(SOURCES)
+	rm -f $(VARS-EL)
+	$(MAKE) $(VARS-EL)
 	cat $^ >$@
 
 lyskom-%-$(CLIENTVERSION).el: $(HEADER) %-strings.el $(SOURCES)
