@@ -943,7 +943,15 @@ The strings buffered are printed before the prompt by lyskom-update-prompt."
       (goto-char (point-max))
       (beginning-of-line)
       (let ((inhibit-read-only t))
-	(lyskom-do-insert string))
+        ;; Some (all?) xemacsen adds the text-properties on the prompt
+        ;; to text inserted before it. We don't want this, so insert a
+        ;; blank and remove all text-properties from it, insert the
+        ;; text before the blank and finally remove the blank.
+        (insert " ")
+        (backward-char)
+        (remove-text-properties (point) (+ (point) 1) (text-properties-at (point)))
+	(lyskom-do-insert string)
+        (delete-char 1))
       (goto-char oldpoint))
     (let ((window (get-buffer-window (current-buffer))))
       (if (and window
