@@ -600,10 +600,10 @@ upptagna. Logga ut och kom tillbaks senare om du väntar nu.
     (yes-or-no-nag . "Svara bara ja eller nej.")
     (yes-or-no . "(ja eller nej) ")
 
-    (y-or-n-instring . "jJnN ")
+    (y-or-n-instring . "jJnN")
     (j-or-n-nag . "Svara bara j eller n. ")
     (j-or-n . "(j eller n) ")
-    (y-instring . "jJ ")
+    (y-instring . "jJ")
 
     (person-does-not-exist . "Person %#1d (finns inte).")
     (conf-does-not-exist . "Möte %#1d (finns inte).")
