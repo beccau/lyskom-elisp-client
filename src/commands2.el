@@ -2051,7 +2051,7 @@ Return-value: 'no-session if there is no suitable session to switch to
 
 
 (def-kom-command kom-fast-reply (text-no)
-  "Add a fast reply to a text."
+  "Add a remark (fast reply) to a text."
   (interactive (list (lyskom-read-text-no-prefix-arg 'what-fast-reply-no)))
   (if text-no
       (progn (lyskom-format-insert 'fast-replying text-no)
