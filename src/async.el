@@ -254,6 +254,8 @@ Args: SENDER: conf-stat for the person issuing the broadcast message or a
                  of the user.
       MESSAGE: A string containing the message."
   (lyskom-insert-personal-message sender recipient message)
+  (setq lyskom-last-personal-message-sender (if (stringp sender) sender
+					      (conf-stat->name sender)))
   (run-hooks 'lyskom-personal-message-hook))
 
 
