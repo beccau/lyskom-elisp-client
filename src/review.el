@@ -989,7 +989,7 @@ all review-related functions."
 		 '(REVIEW REVIEW-MARK)))
     (let* ((info (read-list->first lyskom-reading-list))
 	   (list (read-info->text-list info))
-	   (texts (cdr list))
+	   (texts (text-list->texts list))
 	   (forward (read-info->forward info)))
       (set-text-list->texts list (nreverse texts))
       (set-read-info->forward info (not forward))
