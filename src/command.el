@@ -255,24 +255,28 @@ transformed for matching."
   "Look up the command that corresponds to a certain string."
   (lyskom-complete-command string predicate 'lyskom-lookup))
 
+(defsubst lyskom-command-match-string-regexp (string)
+  (concat "^"
+          (replace-in-string (regexp-quote (lyskom-unicase (lyskom-completing-strip-name string t)))
+                             "\\s-+" "\\\\S-*\\\\s-+")
+          "\\s-*"))
+
 (defun lyskom-complete-command (string predicate all)
   "Completion function for LysKOM commands."
   (let ((alternatives nil)
-        (m-string (lyskom-completing-match-string-regexp string))
+        (m-string (lyskom-command-match-string-regexp string))
         (exact nil))
     (lyskom-traverse el lyskom-command-alternatives
       (when (and (string-match m-string (elt el 2))
                  (or (null predicate) (funcall predicate el)))
         (setq alternatives (cons (if (eq all 'lyskom-lookup) el (elt el 0)) alternatives))
-        (if (eq (match-end 0) (length (elt el 2))) (setq exact t))))
+        (if (eq (match-end 0) (length (elt el 2))) (setq exact el))))
     (cond 
-     ((eq all 'lyskom-lookup) (elt (car alternatives) 1))
-     ((eq all 'lambda) (or (= (length alternatives) 1) exact))
+     ((eq all 'lyskom-lookup) (and exact (elt exact 1)))
+     ((eq all 'lambda) exact)
      (all alternatives)
      ((null alternatives) nil)
-     ((= (length alternatives) 1) 
-      (if (string-equal string (lyskom-maybe-recode-string (car alternatives)))
-	  t (lyskom-maybe-recode-string (car alternatives))))
+     ((and (= (length alternatives) 1) exact) t)
      (t (lyskom-maybe-recode-string
 	 (lyskom-complete-string alternatives))))))
 

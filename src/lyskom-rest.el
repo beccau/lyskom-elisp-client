@@ -3606,7 +3606,7 @@ One parameter - the prompt string."
            (function
             (lambda (x)
               (aset tmp (char-to-int x) t)))
-           (lyskom-maybe-recode-string lyskom-line-start-chars-string 'iso-8859-1))
+           (lyskom-maybe-recode-string lyskom-line-start-chars-string 'iso-8859-1 t))
           tmp))
 
 

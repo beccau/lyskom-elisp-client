@@ -17,8 +17,8 @@ EMACS=emacs
 # INFODIR is where documentation goes (if there is any)
 # ======================================================================
 
-LISPDIR=/usr/gnu/share/emacs/site-lisp
-INFODIR=/usr/gnu/info
+LISPDIR=/usr/local/share/emacs/site-lisp
+INFODIR=/usr/local/info
 
 
 # ======================================================================
