@@ -2585,7 +2585,7 @@ should be dynamically bound whenever it needs to be used.")
   "List of FAQs that have been read."
   inherited)
 
-(def-kom-var lyskom-rejected-invitations nil
+(def-kom-var lyskom-rejected-recommendations nil
   "List of invitations that have been rejected."
   inherited)
 

@@ -665,17 +665,15 @@ return non-nil if the item is to be included in the list."
   (when (string-match "^\\([0-9]+\\) \\([0-9]+\\)" (aux-item->data item))
     (let ((conf-no (string-to-int (match-string 1 (aux-item->data item))))
           (text-no (string-to-int (match-string 2 (aux-item->data item)))))
-      (lyskom-format-insert 'status-rejected-invitation-aux-item 
+      (lyskom-format-insert 'status-read-faq-aux-item 
                             conf-no 
                             text-no
                             (lyskom-aux-item-terminating-button item obj)))))
 
 (defun lyskom-print-elisp-client-rejected-invitation (item &optional obj)
-  (when (string-match "^\\([0-9]+\\) \\([0-9]+\\)" (aux-item->data item))
-    (let ((conf-no (string-to-int (match-string 1 (aux-item->data item))))
-          (pers-no (string-to-int (match-string 2 (aux-item->data item)))))
-      (lyskom-format-insert 'status-read-faq-aux-item 
-                            pers-no
+  (when (string-match "^\\([0-9]+\\)" (aux-item->data item))
+    (let ((conf-no (string-to-int (match-string 1 (aux-item->data item)))))
+      (lyskom-format-insert 'status-rejected-recommendation-aux-item
                             conf-no 
                             (lyskom-aux-item-terminating-button item obj)))))
 

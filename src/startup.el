@@ -579,10 +579,11 @@ shown to other users."
       ;; Do some FAQ handling
       (condition-case err
           (progn (lyskom-update-read-faqs)
-                 (lyskom-update-rejected-invitations)
+                 (lyskom-update-rejected-recommendations)
                  (lyskom-startup-check-faqs)
                  (lyskom-startup-check-recommended-memberships))
-        (error nil))
+        (error nil)
+        (quit nil))
 
       (lyskom-end-of-command)))
 
