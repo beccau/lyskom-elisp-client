@@ -4538,6 +4538,7 @@ ta fram menyer.")
     (error-58 . "Otillåten prioritet")
     (error-59 . "Otillåten viktning")
     (error-60 . "Viktning noll ej giltig")
+    (error-61 . "Ogiltigt sanningsvärde")
 
     (error--1 . "Du är inte medlem i något mottagarmöte")
 ))

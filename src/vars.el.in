@@ -4309,6 +4309,7 @@ the value of  kom-tell-phrases for fun.")
     (undefined-measurement . 57)
     (priority-denied . 59)
     (weight-zero . 60)
+    (bad-bool . 61)
     )
   )
 

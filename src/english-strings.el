@@ -4420,6 +4420,7 @@ up menus.")
     (error-58 . "Priority denied")
     (error-59 . "Weight denied")
     (error-60 . "Zero weight")
+    (error-61 . "Invalid boolean value")
 
     (error--1 . "You are not a member of any recipient")
 ))
