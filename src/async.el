@@ -145,9 +145,7 @@ this function shall be with current-buffer the BUFFER."
 		   (/= pers-no lyskom-pers-no))
 					; Don't show myself.
 	      (initiate-get-conf-stat 'follow
-				      (if kom-presence-messages
-					  'lyskom-show-logged-in-person
-					nil)
+				      'lyskom-show-logged-in-person
 				      pers-no))
 ;	  (if (not (zerop lyskom-pers-no))
 ;	      (initiate-who-is-on 'who-buffer 'cache-set-who-info-list))
