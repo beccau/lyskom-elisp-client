@@ -1955,6 +1955,10 @@ version, minor version and revision."
   "The default coding system used by the server for all strings."
   inherited)
 
+(def-kom-var lyskom-current-user-area 0
+  "Text-no of the user area last saved or read for lyskom-pers-no."
+  local)
+
 (def-kom-var lyskom-max-packet-size lyskom-max-int
   "The largest possible packet size that can be transmitted to a
 TCP/IP connection. This should be unlimited, but in practise there

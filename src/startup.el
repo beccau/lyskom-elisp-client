@@ -356,10 +356,10 @@ clients of the event. See lyskom-mode for details on lyskom."
 
 
 (defun lyskom-accept-async ()
-  (blocking-do 'accept-async '(5 7 8 9 11 12 13 14 15 16 17 18))
+  (blocking-do 'accept-async '(5 7 8 9 11 12 13 14 15 16 17 18 19))
   (let* ((ans (blocking-do 'query-async)))
     (unless (memq 15 (listify-vector ans))
-      (blocking-do 'accept-async '(0 5 7 8 9 11 12 13 14 16 17 18)))))
+      (blocking-do 'accept-async '(0 5 7 8 9 11 12 13 14 16 17 18 19)))))
 
 
 (defun lyskom-www-proxy-connect-filter (proc output)

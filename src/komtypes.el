@@ -239,7 +239,7 @@ Automatically created with def-komtype" type)
    (privileges              :read-only t)
    (flags                   :read-only t)
    (last-login              :read-only t)
-   (user-area               :read-only t)
+   user-area
    (total-time-present      :read-only t)
    (sessions                :read-only t)
    (created-lines           :read-only t)

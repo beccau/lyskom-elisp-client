@@ -90,6 +90,8 @@
        'lyskom-update-membership-when-changed))))
 
 
+;; This code uses get-map, but I don't think it's worth spending
+;; time on fixing it. Go fix kom-handle-membership instead.
 
 (defun lyskom-memb-received-1 (conf-stat membership buffer)
   "Part of kom-membership.
