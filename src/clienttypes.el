@@ -388,6 +388,10 @@ element will be the new first element."
   "Make the queue QUEUE empty."
   (setcdr queue (cons nil nil)))
 
+(defsubst lyskom-queue-set-data (queue data)
+  (lyskom-queue-make-empty queue)
+  (setcdr queue (cons data (last data))))
+
 
 (defsubst lyskom-queue-delete-first (queue)
   "Delete the first element of QUEUE and return it. If QUEUE is empty
