@@ -167,7 +167,9 @@ create. ALIST is a mapping from symbols to strings."
 (defsubst lyskom-tell-string (key)
   "Retrieve the phrase indexed by the key from the kom-tell-phrases
 assoc list."
-  (lyskom-get-string key 'kom-tell-phrases))
+  (condition-case nil
+      (lyskom-get-string key 'kom-tell-phrases)
+    (lyskom-internal-error (message "Bad kom-tell-phrases") "")))
 
 (defsubst lyskom-get-string-internal (symbol category)
     (cdr (assq lyskom-language (get symbol category))))

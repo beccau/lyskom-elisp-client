@@ -40,9 +40,11 @@
 	      "$Id$\n"))
 
 
-(defun lyskom-is-ignoring-async (message &rest args)
-  (let ((tmp (assq message lyskom-ignoring-async-list)))
-    (and tmp (equal args (cdr tmp)))))
+(defun lyskom-is-ignoring-async (buffer message &rest args)
+  (save-excursion 
+    (set-buffer buffer)
+    (let ((tmp (assq message lyskom-ignoring-async-list)))
+      (and tmp (equal args (cdr tmp))))))
 
 (defun lyskom-parse-async (tokens buffer)
   "Parse an asynchronous message from the server.
@@ -139,7 +141,7 @@ this function shall be with current-buffer the BUFFER."
      
      ((eq msg-no 8)			; Forced leave conference
       (let ((conf-no (lyskom-parse-num)))
-        (unless (lyskom-is-ignoring-async 8 conf-no)
+        (unless (lyskom-is-ignoring-async buffer 8 conf-no)
           (lyskom-save-excursion
               (set-buffer buffer)
               (initiate-get-conf-stat 'follow
@@ -254,7 +256,7 @@ this function shall be with current-buffer the BUFFER."
      ((eq msg-no 18)                    ; New membership
       (let ((pers-no (lyskom-parse-num))
             (conf-no (lyskom-parse-num)))
-        (unless (lyskom-is-ignoring-async 18 pers-no conf-no)
+        (unless (lyskom-is-ignoring-async buffer 18 pers-no conf-no)
           (lyskom-save-excursion
               (set-buffer buffer)
               (cache-del-pers-stat pers-no)

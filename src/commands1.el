@@ -581,12 +581,8 @@ of the person."
                                      conf)
              (lyskom-insert-string 'done)
              (lyskom-format-insert 'passivate-done conf)
-             (if (= (conf-stat->conf-no conf) lyskom-current-conf)
-		 (progn 
-		   (set-read-list-empty lyskom-reading-list)
-                   (lyskom-run-hook-with-args 'lyskom-change-conf-hook
-                                              lyskom-current-conf 0)
-		   (setq lyskom-current-conf 0)))
+             (when (= (conf-stat->conf-no conf) lyskom-current-conf)
+               (lyskom-leave-current-conf))
 	     (read-list-delete-read-info (conf-stat->conf-no conf)
 					 lyskom-to-do-list)))
 	  (t
@@ -611,14 +607,9 @@ of the person."
 				       (conf-stat->name pers))
 				     conf)
 	     (lyskom-insert-string 'done)
-	     (if (and self
-		      (= (conf-stat->conf-no conf)
-			 lyskom-current-conf))
-		 (progn 
-		   (set-read-list-empty lyskom-reading-list)
-                   (lyskom-run-hook-with-args 'lyskom-change-conf-hook
-                                              lyskom-current-conf 0)
-		   (setq lyskom-current-conf 0)))
+	     (when (and self (= (conf-stat->conf-no conf)
+                              lyskom-current-conf))
+               (lyskom-leave-current-conf))
 	     (read-list-delete-read-info (conf-stat->conf-no conf)
 					 lyskom-to-do-list))))))
 	   
