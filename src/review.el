@@ -1404,6 +1404,28 @@ This command accepts text number prefix arguments \(see
         (lyskom-view-text text-no))
     (lyskom-insert 'confusion-what-to-view)))
 
+;;; ============================================================
+;;;        Återse konverterat - Review a text converted
+
+(def-kom-command kom-review-converted (text-no)
+  "Displays the selected text with all conversions enabled, even if
+some or all of them have are disabled by current settings.
+
+This command accepts text number prefix arguments \(see
+`lyskom-read-text-no-prefix-arg')."
+  (interactive (list (lyskom-read-text-no-prefix-arg 'review-converted-q)))
+  (if text-no
+      (let ((lyskom-format-special nil)
+            (kom-smileys t)
+            (kom-autowrap t)
+            (kom-format-html-authors '((t . t))))
+        (unless kom-review-uses-cache
+          (cache-del-text-stat text-no))
+        (lyskom-view-text text-no))
+    (lyskom-insert 'confusion-what-to-view)))
+
+
+
 
 
 (defun lyskom-review-get-priority ()

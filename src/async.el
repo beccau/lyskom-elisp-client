@@ -127,7 +127,8 @@ this function shall be with current-buffer the BUFFER."
       (lyskom-save-excursion
        (set-buffer buffer)
        ;; I removed the test for kom-presence-messages /david
-       (if (not (lyskom-is-in-minibuffer))
+       (if (and (not (lyskom-is-in-minibuffer))
+                kom-show-sync-messages)
 	   (lyskom-message "%s" (lyskom-get-string 'database-sync)))
        (setq mode-line-process (lyskom-get-string 'mode-line-saving))
        (setq lyskom-is-saving t)

@@ -1786,8 +1786,10 @@ For more flexible searching, use `kom-list-re'."
   (let ((result (blocking-do 'lookup-z-name match 0 1)))
     (if result 
         (if (conf-z-info-list->conf-z-infos result)
-            (lyskom-traverse info (conf-z-info-list->conf-z-infos result)
-              (lyskom-list-conf-print info))
+            (progn 
+              (lyskom-traverse info (conf-z-info-list->conf-z-infos result)
+                (lyskom-list-conf-print info))
+              (lyskom-insert 'conf-list-legend))
           (lyskom-format-insert 'no-matching-confs match))
       (lyskom-insert (lyskom-current-error)))))
 
