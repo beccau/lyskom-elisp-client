@@ -270,7 +270,7 @@
             (apply (car (car result))
                    (cdr (car result))))
            ((commandp (car result))
-            (call-interactively (car (nreverse result))))
+            (call-interactively (car result)))
            ((functionp (car result))
             (funcall (car result)))
            (t nil)))))

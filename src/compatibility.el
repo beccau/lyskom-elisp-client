@@ -132,6 +132,7 @@ of the lyskom-provide-* functions instead."
          (, xemacs-form)
        (, gnu-form))))
 
+(put 'lyskom-xemacs-or-gnu 'edebug-form-spec '(form form))
 
 ;;; ======================================================================
 ;;; ======================================================================
