@@ -606,16 +606,16 @@ CONF can be a a conf-stat or a string."
       
       (if (zerop total-unread)
 	  (setq lyskom-sessions-with-unread
-		(delq lyskom-proc lyskom-sessions-with-unread))
-	(or (memq lyskom-proc lyskom-sessions-with-unread)
+		(delq lyskom-buffer lyskom-sessions-with-unread))
+	(or (memq lyskom-buffer lyskom-sessions-with-unread)
 	    (setq lyskom-sessions-with-unread
-		  (cons lyskom-proc lyskom-sessions-with-unread))))
+		  (cons lyskom-buffer lyskom-sessions-with-unread))))
       (if (zerop letters)
 	  (setq lyskom-sessions-with-unread-letters
-		(delq lyskom-proc lyskom-sessions-with-unread-letters))
-	(or (memq lyskom-proc lyskom-sessions-with-unread-letters)
+		(delq lyskom-buffer lyskom-sessions-with-unread-letters))
+	(or (memq lyskom-buffer lyskom-sessions-with-unread-letters)
 	    (setq lyskom-sessions-with-unread-letters
-		  (cons lyskom-proc lyskom-sessions-with-unread-letters)))))
+		  (cons lyskom-buffer lyskom-sessions-with-unread-letters)))))
     (force-mode-line-update)))
 
 
