@@ -2891,13 +2891,15 @@ will honor this redirection."
 (defun kom-obsolete-extended-command-binding ()
   "Temporary function for when we moved kom-extended-command from a"
   (interactive)
-  (lyskom-insert-before-prompt "\
-----------------------------------------------------------------
+  (lyskom-format-insert-before-prompt "\
+%#1@----------------------------------------------------------------
 Tangenten för inmatning av kommandon har flyttat från a till x.
 
 Använd x istället för a om du vill ange LysKOM-kommandon vid
 namn. För att undvika att du kör oönskade LysKOM-kommandon så
 måste du trycka på enter för att fortsätta.
 ----------------------------------------------------------------
-")
-  (read-from-minibuffer "Tryck return eller enter för att gå vidare: "))
+"
+                                      '(face kom-warning-face))
+  (read-from-minibuffer 
+   (lyskom-format "%#1@Tryck return eller enter för att gå vidare: " '(face kom-warning-face))))
