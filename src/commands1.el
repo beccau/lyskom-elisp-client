@@ -1976,7 +1976,9 @@ increasing number of marks per mark type (and, when equal, by mark type)."
 	     (type (mark->mark-type mark))
 	     (tcnt (assq type cnt-alist)))
 	(when tcnt (setq tcnt (cdr tcnt)))
-	(lyskom-set-alist cnt-alist type (if (null tcnt) 1 (1+ tcnt))))
+	(setq cnt-alist
+	      (lyskom-set-alist
+	       cnt-alist type (if (null tcnt) 1 (1+ tcnt)))))
       (setq mark-list (cdr mark-list)))
 
     ;; Sort the list, least-used, lowest number of mark type first:

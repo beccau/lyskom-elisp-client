@@ -266,7 +266,8 @@ of \(current-time\)."
     time))
 
 (defun lyskom-set-alist (alist item value)
-  "Modify an alist ALIST to set item ITEM to the value VALUE."
+  "Modifies (non-destructively) an alist ALIST to set item
+ITEM to the value VALUE."
   (let ((pair (assq item alist)))
      (if pair
          (progn (setcdr pair value) alist)
