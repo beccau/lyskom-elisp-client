@@ -4121,6 +4121,11 @@ texts that is to be sent to the server.")
   "Saved value of buffer-read-only when in slow mode."
   local)
 
+(def-kom-var lyskom-read-conf-saved-inputs nil
+  "Saved inputs from lyskom-read-conf."
+  local)
+
+
 (defvar lyskom-line-start-chars-string
   "\"$&'()*+-./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]_`abcdefghijklmnopqrstuvwxyz¡£¤¥§©ª«­®±²³µ¶¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏĞÑÒÓÔÕÖØÙÚÛÜİŞßàáâãäåæçèéêëìíîïğñòóôõöøùúûüışÿ"
   "Characters that may start a line in a paragraph to be broken.")
