@@ -2519,7 +2519,9 @@ A list of pairs means OPTARG will be used as a key to look up the real
         ((and (listp arg)
               (or (assq optarg arg)
                   (assq t arg)))
-         (lyskom-beep (cdr (assq optarg arg)) optarg))
+         (lyskom-beep (cdr (or (assq optarg arg)
+                               (assq t arg)))
+                      optarg))
         (t (beep))))
 
 (defun lyskom-face-default-p (f1)
