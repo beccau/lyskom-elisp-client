@@ -539,6 +539,16 @@ unread texts in list-unread.")
 the value of  kom-tell-phrases  for fun.")
 
 ;;; ================================================================
+;;; Commands lists that are removed from extended command depending on
+;;; administrator status.
+
+(defconst lyskom-admin-removed-commands
+  '(kom-enable-adm-caps))
+(defconst lyskom-noadmin-removed-commands
+  '(kom-disable-adm-caps kom-remove-motd kom-set-motd kom-shutdown-server))
+
+
+;;; ================================================================
 ;;;          Externally defined variables (environment)
 
 
