@@ -1728,8 +1728,8 @@ Point must be located on the line where the subject is."
           (goto-char (point-min))
           (lyskom-format-insert-at-point 'text-no-comment 
                                          text-no
-                                         (lyskom-return-date-and-time
-                                          (lyskom-client-date))
+                                         (let ((kom-print-relative-dates nil))
+                                           (lyskom-format-time 'date-and-time))
                                          (count-lines start end)
                                          conf-stat
                                          is-anonymous)

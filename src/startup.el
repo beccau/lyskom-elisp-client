@@ -127,12 +127,11 @@ See lyskom-mode for details."
 		     (set-buffer buffer)
                      (setq reused-buffer t)
 		     (goto-char (point-max))
-		     (let ((time (lyskom-current-time)))
-		       (lyskom-insert
-			(format (lyskom-get-string 'new-session-in-buffer)
-				(lyskom-format-time
-				 (apply 'lyskom-create-time time))))
-		       (setq name (buffer-name buffer))))
+                     (lyskom-insert
+                      (format (lyskom-get-string 'new-session-in-buffer)
+                              (lyskom-format-time
+                               'timeformat-day-yyyy-mm-dd-hh-mm-ss)))
+                     (setq name (buffer-name buffer)))
 		    (t
 		     (setq buffer (lyskom-generate-new-buffer host))
 		     (setq name (buffer-name buffer))))

@@ -195,7 +195,7 @@ Handler to implement remote control of the ansaphone."
            (lyskom-ansaphone-send-message
             lyskom-pers-no
             (lyskom-format (lyskom-get-string 'illegal-remote)
-                           (lyskom-client-date-string)
+                           (lyskom-format-time 'timeformat-yyyy-mm-dd-hh-mm)
                            sender
                            recipient
                            text))
@@ -232,7 +232,8 @@ Handler to implement remote control of the ansaphone."
   (if arg
       (let ((lyskom-last-text-format-flags nil))
         (setq kom-ansaphone-default-reply arg)
-        (setq lyskom-ansaphone-when-set (lyskom-client-date-string))
+        (setq lyskom-ansaphone-when-set (lyskom-format-time
+                                         'timeformat-yyyy-mm-dd-hh-mm))
         (lyskom-ansaphone-send-message sender
                                        (concat 
                                         (lyskom-get-string
@@ -241,7 +242,7 @@ Handler to implement remote control of the ansaphone."
         (lyskom-insert-before-prompt
          (lyskom-format (lyskom-get-string-sol 'remote-set-message)
                         sender
-                        (lyskom-client-date-string)
+                        (lyskom-format-time 'timeformat-yyyy-mm-dd-hh-mm)
                         arg))
         nil)
     'remote-bad-command))
@@ -266,7 +267,7 @@ Handler to implement remote control of the ansaphone."
   (lyskom-insert-before-prompt
    (lyskom-format (lyskom-get-string 'remote-set-ansaphone)
                   sender
-                  (lyskom-client-date-string)
+                  (lyskom-format-time 'timeformat-yyyy-mm-dd-hh-mm)
                   (lyskom-get-string (if kom-ansaphone-on 
                                          'state-on 'state-off))))
   nil)
@@ -308,7 +309,7 @@ Handler to implement remote control of the ansaphone."
   (lyskom-insert-before-prompt
    (lyskom-format (lyskom-get-string 'remote-list-messages)
 		  sender
-                  (lyskom-client-date-string)))))
+                  (lyskom-format-time 'timeformat-yyyy-mm-dd-hh-mm)))))
 
 
 
@@ -319,7 +320,7 @@ Handler to implement remote control of the ansaphone."
   (lyskom-format-insert-before-prompt
     (lyskom-get-string 'remote-erase-messages)
     sender
-    (lyskom-client-date-string))
+    (lyskom-format-time 'timeformat-yyyy-mm-dd-hh-mm))
   nil)
 
 
@@ -327,7 +328,7 @@ Handler to implement remote control of the ansaphone."
   (lyskom-insert-before-prompt
    (lyskom-format (lyskom-get-string 'remote-quit)
                   sender
-                  (lyskom-client-date-string)))
+                  (lyskom-format-time 'timeformat-yyyy-mm-dd-hh-mm)))
    (lyskom-quit))
 
 

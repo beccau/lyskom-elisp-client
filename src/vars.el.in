@@ -902,8 +902,16 @@ executing. "
   "*If non-nil, ensure that buffers won't grow any larger than this."
   server)
 
-(def-kom-var lyskom-print-complex-dates t
-  "If non-nil, print today and yesterday using a special format.")
+(def-kom-var kom-print-relative-dates t
+  "*If non-nil, print today's and yesterday's date as \"today\" and
+\"yesterday\" (respectively) in some places instead of the default,
+numeric format."
+  server)
+
+(def-kom-var kom-print-seconds-in-time-strings nil
+  "*If non-nil, include seconds, minutes and hours when printing
+time in some places. If nil, only include minutes and hours."
+  server)
 
 (def-kom-var kom-show-namedays nil
   "*Non-nil means display namedays when running in Swedish.

@@ -881,7 +881,10 @@ FOOTN-TO or FOOTN-IN."
 			   yday
 			   isdst
                            &optional tzhr tzmin)
-  "Create a time from all parameters."
+  "Create a time from all parameters.
+
+Note: YEAR is the actual year, *not* years since 1900.  MON is month
+starting with *one* for January."
   (cons
    'TIME
    (vector sec min hour mday mon year wday yday isdst tzhr tzmin)))

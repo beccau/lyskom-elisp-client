@@ -317,7 +317,7 @@ return non-nil if the item is to be included in the list."
           (lyskom-aux-item-definition->name def)
         "unknown")
       (aux-item->creator item)
-      (lyskom-return-date-and-time (aux-item->sent-at item))
+      (lyskom-format-time 'date-and-time (aux-item->sent-at item))
       (if (aux-item-flags->deleted (aux-item->flags item))
           (format "(%s)" (lyskom-get-string 'deleted))
         "")
@@ -484,7 +484,7 @@ return non-nil if the item is to be included in the list."
   (concat 
    (lyskom-format 'read-confirm-aux
                   (aux-item->creator item)
-                  (lyskom-return-date-and-time (aux-item->sent-at item)))
+                  (lyskom-format-time 'date-and-time (aux-item->sent-at item)))
    (lyskom-aux-item-terminating-button item obj)))
 
 

@@ -2337,7 +2337,7 @@ calls use the most recently specified file name."
 (defun lyskom-save-text (text-stat text filename)
   "Save text in TEXT-STAT and TEXT to FILENAME."
   (let ((buf (lyskom-get-buffer-create 'temp "*kom*-text" t))
-        (lyskom-print-complex-dates nil)
+        (kom-print-relative-dates nil)
         (kom-deferred-printing nil))
     (save-excursion
       (set-buffer buf)
@@ -3261,8 +3261,10 @@ If MEMBERSHIPs prioriy is 0, it always returns nil."
   (lyskom-remove-unread-buffer proc)
   (set-buffer (process-buffer proc))
   (lyskom-start-of-command (lyskom-get-string 'process-signal) t t)
-  (lyskom-format-insert 'closed-connection sentinel 
-                        (lyskom-client-date-string 'time-format-exact))
+  (lyskom-format-insert 'closed-connection
+                        sentinel 
+                        (lyskom-format-time
+                         'timeformat-day-yyyy-mm-dd-hh-mm-ss))
   (setq mode-line-process (lyskom-get-string 'mode-line-down))
   (beep)
   (lyskom-scroll))
