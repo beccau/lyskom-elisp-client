@@ -434,6 +434,7 @@ otherwise: the conference is read with lyskom-completing-read."
 
 ;;; Author: Inge Wallin
 ;;; Rewritten to use lyskom-read-conf-no by Linus Tolke
+;;; Modified to use default recipient by David Byers
 
 
 (defun kom-send-message ()
@@ -442,8 +443,21 @@ otherwise: the conference is read with lyskom-completing-read."
   (lyskom-start-of-command 'kom-send-message)
   (unwind-protect
       (lyskom-send-message 
-       (lyskom-read-conf-no (lyskom-get-string 'who-to-send-message-to)
-			    'pers t))
+       (cond ((null kom-send-message-to-last-sender)
+	      (lyskom-read-conf-no
+	       (format (lyskom-get-string 'who-to-send-message-to)
+		       (lyskom-get-string 'everybody))
+	       'pers t))
+	     (t
+	      (lyskom-read-conf-no
+	       (format (lyskom-get-string 'who-to-send-message-to)
+		       (lyskom-get-string 'everybody))
+	       'all t
+	       (if lyskom-last-personal-message-sender
+		   (if (string-match "^19" emacs-version)
+		       (cons lyskom-last-personal-message-sender 0)
+		     lyskom-last-personal-message-sender)
+		 "")))))
     (lyskom-end-of-command)))
   
 
