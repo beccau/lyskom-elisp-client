@@ -804,8 +804,11 @@ Each element on the list has the format
 REF-NO	   unique number assigned by lyskom-send-packet.
 KOM-QUEUE is a kom-queue. (See lyskom-call-data).")
 
-(defvar lyskom-output-queue nil
+(defvar lyskom-output-queues nil
   "Pending output to the server.
+This is a vector of ten elements, each of which is a kom-queue. calls from
+queues with a higher index (priority) are always sent first.
+
 At most lyskom-max-pending-calls calls are sent at once.")
 
 (defvar lyskom-max-pending-calls 20

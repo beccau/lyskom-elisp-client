@@ -539,6 +539,7 @@ text is a member of some recipient of this text."
                                                       (mapcar 'not x)))))))
                        (lyskom-wait-queue 'sending)
                        (if (and (null author-is-member)
+				(not (zerop author-number))
                                 (lyskom-j-or-n-p
                                  (let ((kom-deferred-printing nil))
                                    (lyskom-format
