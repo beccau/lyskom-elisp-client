@@ -671,7 +671,7 @@ Meddelandet du försökte sända till %#1M var:
     (have-to-be-in-conf-with-unread . "Du måste gå till ett icketomt möte först.\n")
     (Texts . "Inlägg")
     (Written . "Skrivet")
-    (Lines . "Rad.")
+    (Lines . "Rader")
     (Author . "Författare")
     (Subject . "Ärende")
     (mark-type . "Typ")
