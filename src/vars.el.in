@@ -1053,6 +1053,7 @@ Users are encouraged to use their best sense of humor."
     kom-write-text
     kom-send-letter
     kom-change-name
+    kom-change-parenthesis
     kom-change-password
     kom-change-supervisor
     kom-change-presentation
