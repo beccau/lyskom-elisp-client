@@ -282,7 +282,12 @@ ARG: session-info"
 	     (narrow-to-region (point-min) (1- (point-max))))
 	   (setq min (point-max-marker))
 	   (lyskom-print-who-info pers-conf-stat conf-conf-stat who-info sesno
-				  'insert)
+				  (function
+				   (lambda (string)
+				     (insert
+				      (if kom-emacs-knows-iso-8859-1
+					  string
+					(iso-8859-1-to-swascii string))))))
 	   (setq max (point-max-marker))
 	   (goto-char (point-max)))
 	 (delete-char 1))
