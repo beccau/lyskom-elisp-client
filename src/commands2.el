@@ -2051,7 +2051,7 @@ is alive."
         (current-faqs nil))
     (if (null text)
         (lyskom-format-insert 'no-such-text-no text-no)
-      (lyskom-format-insert 'adding-faq conf-no text-no)
+      (lyskom-format-insert 'adding-faq text-no conf-no)
       (cache-del-text-stat text-no)
       (cache-del-conf-stat conf-no)
       (lyskom-report-command-answer
