@@ -359,6 +359,10 @@ If this variable is nil, texts with no recipient you are a member of
 will not be shown."
   server)
 
+(def-kom-var kom-follow-attachments t
+  "*Follow attachments as if they are regular comments."
+  server)
+
 ;;(def-kom-var kom-who-buffer-size-when-displaying 10
 ;;  "Size of window to display the who-buffer.
 ;;This is used when executing the kom-display-who-buffer command."
@@ -1951,12 +1955,6 @@ an unknown person.")
 
 (def-kom-var lyskom-allow-missing-subject nil
              "If non-nil allow texts without subjects.")
-
-(def-kom-var lyskom-show-comments t
-  "This should always be set to t.")    ;+++SOJGE
-
-(def-kom-var kom-no-comments-to-motd nil
-  "This should always be set to nil unless you are Klaus Zeuge.") ;+++SOJGE
 
 (def-kom-var kom-w3-simplify-body t
   "*Strip color information from body tag."

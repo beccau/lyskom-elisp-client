@@ -526,9 +526,7 @@ See lyskom-mode for details."
                  (/= (conf-stat->msg-of-day conf-stat) 0))
             (progn
               (lyskom-insert-string 'you-have-motd)
-              (let ((lyskom-show-comments ; +++SOJGE
-                     (not kom-no-comments-to-motd)))
-                (lyskom-view-text (conf-stat->msg-of-day conf-stat)))))
+              (lyskom-view-text (conf-stat->msg-of-day conf-stat))))
         (if (and conf-stat
                  (zerop (conf-stat->presentation conf-stat))
                  (not (zerop (conf-stat->no-of-texts conf-stat))))

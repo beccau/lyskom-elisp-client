@@ -525,7 +525,7 @@ last-written means use the text most recently written. The symbol
 last-seen-written means use the text in lyskom-last-seen-written. 
 A number means use that text as the default."
   (let ((default (cond ((or (null default) 
-                            (zerop default))
+                            (eq 0 default))
                         (lyskom-default-value 'lyskom-current-text))
                        ((numberp default) default)
                        ((eq default 'last-written)

@@ -1199,12 +1199,12 @@ end."
   "View the comments to this text.
 If the current text has comments in (footnotes in) some texts then the first
 text is shown and a REVIEW list is built to shown the other ones."
-  (interactive (list (lyskom-read-text-no-prefix-arg 'review-comments-q))
+  (interactive (list (lyskom-read-text-no-prefix-arg 'review-comments-q)))
   (lyskom-tell-internat 'kom-tell-review)
   (cond (text-no
          (lyskom-review-comments
           (blocking-do 'get-text-stat text-no)))
-        (t lyskom-insert-string 'read-text-first))))
+        (t lyskom-insert-string 'read-text-first)))
 
 
 (defun lyskom-review-comments (text-stat)
