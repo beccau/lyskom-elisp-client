@@ -1091,8 +1091,7 @@ included."
                                   (/ author-and-subject-fields-width 3)))
          (subject-field-width (- author-and-subject-fields-width
                                  author-field-width
-                                 1))
-         format)
+                                 1)))
     (if header
         (concat (if include-mark-field
                     (concat "%-" (int-to-string mark-field-width) "#6s"
