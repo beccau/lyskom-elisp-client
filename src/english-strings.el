@@ -441,6 +441,8 @@ Read all about it at http://www.lysator.liu.se/history/")
     (total-active-users . "    A total of %#1d active user%#1?d%[%]%[s%] (%#2s.)\n")
     (total-visible-active-users
      . "    A total of %#1d visible active user%#1?d%[%]%[s%] (%#2s.)\n")
+    (client-statistics . "    Distribution of clients:\n")
+    (client-statistics-line . "    %=-25#1s: %#2d")
     (who-to-add-q . "Add who/what as a recipient? ")
     (who-to-add-copy-q . "Add which conference/user as carbon copy recipient? ")
     (who-to-add-bcc-q . "Add which conference/user as blind carbon copy recipient? ")
@@ -887,6 +889,7 @@ for a text.
     (has-entered-r . "%#2@%#1P has entered %#3s.\n")
     (has-left . "%#1:P has left %#2s.")
     (has-left-r . "%#2@%#1P has left %#3s.\n")
+    (Unknown . "Unknown")
     (unknown . "unknown")
 
     (no-longer-member . "You are no longer a member of %#1M.\n")
