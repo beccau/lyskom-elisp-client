@@ -91,12 +91,15 @@ this function shall be with current-buffer the BUFFER."
 	    (new-name (lyskom-parse-string)))
 	(lyskom-save-excursion
 	  (set-buffer buffer)
+	  (if (= conf-no lyskom-pers-no)
+	      (lyskom-insert-before-prompt 
+	       (lyskom-format 'you-changed-name-to new-name)))
 	  (cache-del-conf-stat conf-no) ;+++Borde {ndra i cachen i st{llet.
 	  (cond
 	   ((lyskom-is-in-minibuffer))
 	   (kom-presence-messages
-	    (lyskom-message (lyskom-format 'name-has-changed-to-name
-					   old-name new-name))))
+	    (lyskom-message "%s" (lyskom-format 'name-has-changed-to-name
+						old-name new-name))))
 	  (cond
 	   (kom-presence-messages-in-buffer
 	    (lyskom-insert-before-prompt
@@ -167,10 +170,16 @@ this function shall be with current-buffer the BUFFER."
 	    (message (lyskom-parse-string)))
 	(lyskom-save-excursion
 	 (set-buffer buffer)
-	 (initiate-get-conf-stat 'async
-				 'lyskom-show-personal-message sender
-				 recipient
-				 message))))
+	 (cond
+	  ((string= message "	")
+	   (initiate-send-message 'follow nil sender
+				  (format "emacs-version: %s\nclient-version: %s"
+					  (emacs-version)
+					  lyskom-clientversion)))
+	  (t (initiate-get-conf-stat 'async
+				     'lyskom-show-personal-message sender
+				     recipient
+				     message))))))
 
      ((eq msg-no 13)			; New logout
       (let ((pers-no (lyskom-parse-num))

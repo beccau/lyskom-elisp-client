@@ -706,8 +706,8 @@ Args: FORMAT-STRING &rest ARGS"
 Args: FORMAT-STRING &rest ARGS"
   (let ((str (apply 'format format-string args)))
     (if kom-emacs-knows-iso-8859-1
-	(error str)
-      (error (iso-8859-1-to-swascii str)))))
+	(error "%s" str)
+      (error "%s" (iso-8859-1-to-swascii str)))))
 
 
 (defun lyskom-set-last-viewed ()
@@ -1177,20 +1177,20 @@ If optional argument NOCHANGE is non-nil then the list wont be altered."
 ;;
 ;; Called from among others kom-list-news.
 ;;
-(defun lyskom-prefetch-all-confs (continuation)
+(defun lyskom-prefetch-all-confs (num-arg continuation)
   "Gets all conferences using prefetch. Calls itself recursively.
 When all confs are fetched then the function in the argument
 CONTINUATION is called."
   ;; If all conf-stats are fetched, run the continuation function
   (if (>= lyskom-last-conf-fetched
 	  (1- (length lyskom-membership)))
-      (lyskom-run 'main 'lyskom-run 'prefetch continuation)
+      (lyskom-run 'main 'lyskom-run 'prefetch continuation num-arg)
 
     ;; ...otherwise fetch next conf-stat.
     (let ((lyskom-prefetch-conf-tresh lyskom-max-int)
 	  (lyskom-prefetch-confs lyskom-max-int))
       (lyskom-prefetch-conf))
-    (lyskom-run 'main 'lyskom-prefetch-all-confs continuation)))
+    (lyskom-run 'main 'lyskom-prefetch-all-confs num-arg continuation)))
 
 
 ;; ---------------------------------------------------------
