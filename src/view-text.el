@@ -329,7 +329,7 @@ Args: TEXT-STAT TEXT MARK-AS-READ TEXT-NO."
 	    (setq t2 (point-max)))
 	 (t				;No \n found. Don't print header.
 	  (setq s1 (point-max))
-	  (lyskom-format-insert "%#1t" body)
+	  (lyskom-format-insert "%#1t" str)
 	  (setq s2 (point-max))
 	  (setq t1 (point-max)
 		t2 (point-max))
