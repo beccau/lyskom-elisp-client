@@ -1122,6 +1122,11 @@ Args: TEXT-NO. Value: text-stat."
       (set-buffer lyskom-buffer)
       (setq lyskom-static-server-info tmp))))
 
+(defun lyskom-parse-scheduling-info ()
+  "Parse a scheduling-info"
+  (lyskom-create-scheduling-info (lyskom-parse-num)
+                                 (lyskom-parse-num)))
+
 
 ;;; ================================================================
 ;;;          Parsing of complex datatypes without cache.

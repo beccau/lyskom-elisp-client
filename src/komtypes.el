@@ -852,6 +852,11 @@ Do nothing if the TLIST is less than N elements long."
    (highest-conf-no :read-only t))
   :nil-safe)
 
+(def-komtype scheduling-info
+  ((priority        :read-only t)
+   (weight          :read-only t))
+  :nil-safe)
+
 
 ;;; ================================================================
 

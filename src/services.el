@@ -1346,6 +1346,21 @@ Args: KOM-QUEUE HANDLER SESSION-NO &rest DATA"
     (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-num)
     (lyskom-send-packet kom-queue (lyskom-format-objects 117 conf-no))))
 
+(defun initiate-get-scheduling (kom-queue handler session-no &rest data)
+  (lyskom-server-call
+    (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-scheduling-info)
+    (lyskom-send-packet kom-queue (lyskom-format-objects 118 (or session-no 0)))))
+
+(defun initiate-set-scheduling (kom-queue handler session-no priority weight &rest data)
+  (lyskom-server-call
+    (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-void)
+    (lyskom-send-packet kom-queue (lyskom-format-objects 119 (or session-no 0) priority weight))))
+
+(defun initiate-set-connection-time-format (kom-queue handler use-utc &rest data)
+  (lyskom-server-call
+    (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-void)
+    (lyskom-send-packet kom-queue (lyskom-format-objects 120 use-utc))))
+
 
 ;;; ================================================================
 
