@@ -795,7 +795,7 @@ If none of the elements match, KOM-ANSAPHONE-DEFAULT-REPLY is sent."
   server)
 
 (def-kom-var kom-default-language nil
-  "*Which lagnuage to use for new sessions."
+  "*Which language to use for new sessions."
   server inherited protected)
 
 (def-kom-var lyskom-language nil
