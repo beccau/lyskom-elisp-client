@@ -203,10 +203,10 @@ See lyskom-read-conf for a description of the parameters."
 PROMPT is the prompt type type.
 TYPE   is the type of conferences to return. It is a list of one or
 more of the following:
-    all     Return any conference,
-    conf    Return conferences (not letterboxes),
-    pers    Return persons (letterboxes),
-    login   Return persons who are also logged-in, and
+    all     Return any conference.
+    conf    Return conferences (not letterboxes).
+    pers    Return persons (letterboxes).
+    login   Return persons who are also logged-in.
     membership Return only conferences and letterboxes lyskom-pers-no
             is a member of.
     none    Return names that do not match anything in the database.
