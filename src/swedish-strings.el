@@ -1224,7 +1224,7 @@ Innehåll:    \"%#9s\"
     (kom-view-next-text	      . "Läsa nästa inlägg")
     (kom-who-is-on	      . "Vilka är inloggade") 
     (kom-who-is-on-in-conference
-     			      . "Vilka (är inloggade) i möte") 
+     			      . "Vilka är inloggade i möte") 
     (kom-who-am-i             . "Var (är) jag")
 ;    (kom-display-who-buffer	"Visa vilkalistan")
     (kom-list-clients	      . "Lista klienter")

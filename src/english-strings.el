@@ -1207,7 +1207,7 @@ Contents:     \"%#9s\"
     (kom-view-next-text       . "(Read) next article")
     (kom-who-is-on            . "Who is on") 
     (kom-who-is-on-in-conference
-                              . "Who (is on) in conference") 
+                              . "Who is on in conference") 
     (kom-who-am-i             . "Where (am) i")
 ;    (kom-display-who-buffer   .  "Display who (list)")
     (kom-list-clients	      . "List clients")

@@ -921,6 +921,27 @@ Users are encouraged to use their best sense of humor."
   server)
 
 
+;;; =================================================================
+;;;
+;;; Email import variables
+;;; 
+
+(def-kom-var kom-mail-importer-persons nil
+  "*List of persons (numbers) which are mail importers.
+Texts by these persons are formatted as email texts, rather than
+ordinary LysKOM texts."
+  server)
+
+(def-kom-var kom-mail-address
+  (concat user-full-name " <" user-mail-address ">")
+  "*Email address to use in From:-header."
+  server)
+
+(def-kom-var kom-mail-visible-headers
+  '("to" "cc" "reply-to")
+  "*List of headers to show when displaying an email text."
+  server)
+
 
 ;;; =================================================================
 ;;;
@@ -1010,7 +1031,8 @@ Users are encouraged to use their best sense of humor."
     kom-review-presentation
     kom-review-backward
     kom-view-next-text
-    kom-who-is-on 
+    kom-who-is-on
+    kom-who-is-on-in-conference
     kom-who-am-i
     ;;   kom-display-who-buffer
     kom-list-clients
