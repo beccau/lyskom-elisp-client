@@ -595,7 +595,7 @@ i svensk datorhistoria. Läs mer på http://www.lysator.liu.se/history/")
     (created-chars . "Antal skapade tecken:%20#1d\n")
     (no-of-sessions . "Antal sessioner:%25#1d\n")
     (present-time-d-h-m-s . "Närvarotid:%19#1d d %02#2d:%02#3d:%02#4d\n")
-    (last-log-in . "Senast inne:%29#1s\n")
+    (last-log-in . "Senaste in-/utloggning:%18#1s\n")
     (user-name . "Användare: %30#1s\n")
 
     (read-texts . "Lästa texter:%28#1d\n")
