@@ -516,7 +516,8 @@ means send the message to everybody. MESSAGE is the message to
 send. If DONTSHOW is non-nil, don't display the sent message."
   (let* ((lyskom-message-string nil)
          (reply nil)
-         (lyskom-message-recipient nil))
+         (lyskom-message-recipient nil)
+         (lyskom-last-text-format-flags nil))
 
     (add-hook 'minibuffer-setup-hook
               'lyskom-send-message-minibuffer-setup-hook)

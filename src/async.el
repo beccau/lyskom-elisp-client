@@ -343,7 +343,7 @@ MESSAGE is a string containing the message.
 WHEN, if given, is the time when the message arrived. It must be of the same 
 format at (current-time-string)
 Non-nil NOBEEP means don't beep."
-  (progn
+  (let ((lyskom-last-text-format-flags nil))
     (if (null when)
         (setq when (current-time-string)))
     (if (not (string= (substring when 0 10)

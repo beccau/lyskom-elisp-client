@@ -1493,7 +1493,8 @@ If MARK-NO == 0, review all marked texts."
 (def-kom-command kom-display-time ()
   "Ask server about time and date."
   (interactive)
-  (let ((time (blocking-do 'get-time)))
+  (let ((time (blocking-do 'get-time))
+        (lyskom-last-text-format-flags nil))
     (lyskom-format-insert 'time-is
 			  (lyskom-format-time time)
 			  ;; Kult:

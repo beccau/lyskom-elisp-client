@@ -650,6 +650,8 @@ This is a LysKOM button action."
 				 (elt manager 2))))
 
 
+(eval-when-compile (defvar browse-url-browser-function nil))
+
 (defun lyskom-view-url-browse-url (url manager)
   (require 'browse-url)
   (funcall browse-url-browser-function url))

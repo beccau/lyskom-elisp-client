@@ -1013,6 +1013,10 @@ On since %#8s%#9s")
     (send-formatted . "Send as formatted text? ")
     (changing-language-to . "Changing to %#1s.\n")
     (language-not-loaded . "%#1s is unavailable.\n")
+
+    (reformat-html . "(HTML)")
+    (reformat-enriched . "(Enriched)")
+    (reformat-filled . "(Filled)")
     ))
 
 
@@ -1938,6 +1942,11 @@ Lists etc.   :  [INS] Add a line   [DEL] Remove a line   [*] Modify")
 
   Most people have this turned on.")
 
+    (kom-autowrap-doc . "\
+  With this setting turned on, LysKOM will attempt to fill any paragraphs
+  containing lines that are wider than the screen. Paragraphs that appear
+  to have been preformatted by the author are exempt from this treatment.")
+
     (kom-show-author-at-end-doc . "\
   When this is turned on the name of the author will be shown at the end
   of the article text. The name is also shown before the text as usual.
@@ -2228,6 +2237,8 @@ Lists etc.   :  [INS] Add a line   [DEL] Remove a line   [*] Modify")
 "Default priority for new memberships:            ")
     (kom-dashed-lines-tag . 
 "Dashed lines around the article body:            ")
+    (kom-autowrap-tag . 
+"Fill wide paragraphs before displaying:          ")
     (kom-show-author-at-end-tag .
 "Show the name of the author after the body:      ")
 

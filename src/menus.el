@@ -227,6 +227,8 @@
       (setq lyskom-current-menu-category (list menu-category))
     (add-to-list 'lyskom-current-menu-category menu-category)))
 
+(eval-when-compile (defvar default-menubar nil))
+
 (defun lyskom-set-menus-xemacs (menu-category)
   "Update the menus"
   (make-local-variable 'current-menubar)

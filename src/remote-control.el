@@ -223,7 +223,7 @@ Handler to implement remote control of the ansaphone."
 
 (defun lyskom-remote-set-message (arg sender recipient text)
   (if arg
-      (progn
+      (let ((lyskom-last-text-format-flags nil))
         (setq kom-ansaphone-default-reply arg)
         (setq lyskom-ansaphone-when-set (current-time-string))
         (lyskom-ansaphone-send-message sender

@@ -58,7 +58,8 @@
   (interactive)
   (let ((message (or message
                     (read-from-minibuffer 
-                     (lyskom-get-string 'ansaphone-new-message)))))
+                     (lyskom-get-string 'ansaphone-new-message))))
+        (lyskom-last-text-format-flags nil))
     (setq kom-ansaphone-default-reply message)
     (lyskom-format-insert (lyskom-get-string 'ansaphone-message)
                           kom-ansaphone-default-reply)))
