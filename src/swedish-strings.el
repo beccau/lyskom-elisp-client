@@ -436,8 +436,8 @@ upptagna. Logga ut och kom tillbaks senare om du väntar nu.
     (broadcast-from . "Allmänt meddelande från %#1s:\n\n%#2s\n")
     (unknown . "okänd")
 
-    (message-broadcast . "Allmänt meddelande från %#1s:\n\n%#2s\n")
-    (message-from . "Personligt meddelande från %#1s:\n\n%#2s\n")
+    (message-broadcast . "Allmänt meddelande från %#1s (%#3s):\n\n%#2s\n")
+    (message-from . "Personligt meddelande från %#1s (%#3s):\n\n%#2s\n")
     (text-is-created . "Text %#1d är skapad!")
 
 

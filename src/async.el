@@ -286,13 +286,15 @@ Args: SENDER: conf-stat for the person issuing the broadcast message or a
 		       ((stringp sender) sender)
 		       (sender (conf-stat->name sender))
 		       (t (lyskom-get-string 'unknown)))
-		      message)
+		      message
+		      (substring (current-time-string) 11 19))
      (lyskom-format 'message-from
 		      (cond
 		       ((stringp sender) sender)
 		       (sender (conf-stat->name sender))
 		       (t (lyskom-get-string 'unknown)))
-		      message)))
+		      message
+		      (substring (current-time-string) 11 19))))
   (lyskom-insert-before-prompt
    "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n")
   (beep))
