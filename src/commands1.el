@@ -3777,6 +3777,7 @@ Arguments:
         (aux-item (lyskom-read-cross-reference-and-get-aux-item)))
     (when (and text-no aux-item)
       (cache-del-text-stat text-no)
+      (lyskom-insert 'adding-cross-reference)
       (lyskom-report-command-answer
        (blocking-do 'modify-text-info
                     text-no

@@ -480,6 +480,7 @@ Read all about it at http://www.lysator.liu.se/history/")
     (adding-name-as-copy . "%#1M will receive a carbon copy of text %#2n...")
     (remove-name-as-recipient .
      "Removing %#1M as recipient of text %#2n...")
+    (adding-cross-reference . "Adding cross reference...")
 
     (error-recipient-limit . "Text %#1n has too many recipients.\n")
     (error-already-recipient . "%#2M is already a recipient of text %#1n.\n")
