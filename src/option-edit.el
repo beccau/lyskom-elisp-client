@@ -220,6 +220,7 @@
     [kom-smileys]
     [kom-w3-simplify-body]
     [kom-format-html-authors]
+    [kom-format-show-images]
     "\n"
     [kom-max-overlays]
     [kom-highlight-first-line]
@@ -836,6 +837,7 @@ All key bindings:
                                                      (const (all-others t) :format "%t\n"))
                                                     :format "%[%v%]")
                                             (toggle (yes no) :tag format-html)))))
+    (kom-format-show-images (toggle (on off)))
     (kom-bury-buffers (toggle (on off)))
     (kom-ansaphone-replies (ansaphone))
     (kom-complete-numbers-before-names (toggle (on off)))
