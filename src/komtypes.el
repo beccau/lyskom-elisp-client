@@ -1450,9 +1450,8 @@ The MAPS must be consecutive. No gaps or overlaps are currently allowed."
          (mapcar 'cdr (text-mapping->block map)))
         ((eq (text-mapping->type map) 'dense)
          (let ((result nil))
-           (mapc (lambda (el)
-                   (unless (zerop el) (setq result (cons el result))))
-                 (map->text-nos (text-mapping->block map)))
+           (lyskom-traverse el (map->text-nos (text-mapping->block map))
+             (unless (zerop el) (setq result (cons el result))))
            (nreverse result)))))
 
 (defun text-mapping->global-to-local (map global)

@@ -2902,7 +2902,9 @@ Tangenten för inmatning av kommandon har flyttat från a till x.
 
 Använd x istället för a om du vill ange LysKOM-kommandon vid
 namn. För att undvika att du kör oönskade LysKOM-kommandon så
-måste du trycka på enter för att fortsätta.
+ignoreras all inmatning tills du trycker enter nästa gång. 
+
+Tryck på enter för att fortsätta.
 ----------------------------------------------------------------
 "
                                       '(face kom-warning-face))

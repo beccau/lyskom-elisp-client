@@ -560,7 +560,8 @@ shown to other users."
                        (lyskom-set-language kom-default-language 'global))
                      (lyskom-format-insert-before-prompt 
                       'language-set-to
-                      (lyskom-language-name kom-default-language)))))
+                      (lyskom-language-name kom-default-language))))
+                 (setq lyskom-have-one-login t))
 	(setq lyskom-pers-no old-me))
 
       ;; Show motd and encourage writing a presentation

@@ -1258,6 +1258,16 @@ car of each element is the recipient number and the cdr is the type."
                              result)))))
     (nreverse result)))
 
+(defun lyskom-text-comments (text-stat)
+  "Return the list of comments to TEXT-STAT"
+  (let ((result nil))
+    (lyskom-traverse misc (text-stat->misc-info-list text-stat)
+      (cond ((eq (misc-info->type misc) 'FOOTN-IN)
+             (setq result (cons (misc-info->footn-in misc) result)))
+            ((eq (misc-info->type misc) 'COMM-IN)
+             (setq result (cons (misc-info->comm-in misc) result)))))
+    (nreverse result)))
+
 
 (defun lyskom-find-text-by-date (conf-stat target-date)
   "Search texts in CONF-STAT for a text added on or about TARGET-DATE.

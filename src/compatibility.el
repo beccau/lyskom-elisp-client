@@ -594,6 +594,22 @@ Otherwise treat \\ in NEWTEXT string as special:
   (and (bufferp object)
        (buffer-name object)))
 
+;;; ================================================================
+;;; Color stuff
+
+(defun lyskom-color-values (color &optional frame)
+  nil)
+
+(eval-and-compile
+  (cond ((fboundp 'color-values) (fset 'lyskom-color-values 'color-values))
+        ((fboundp 'x-color-values) (fset 'lyskom-color-values 'x-color-values))
+        ((fboundp 'make-specifier)
+         (defun lyskom-color-values (color &optional frame)
+           (let ((spec (make-specifier 'color)))
+             (set-specifier spec color)
+             (color-rgb-components spec))))))
+
+
 ;;; ======================================================================
 ;;; Platform-specific stuff
 
