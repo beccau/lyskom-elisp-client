@@ -51,6 +51,26 @@
    proxy-agents and other things. They all seem to end with an empty line,
    so in this phase we wait for an empty line.")
 
+
+(eval-and-compile
+  (defun lyskom-compilation-in-progress ()
+    "Returns non-nil if the client currently is being compiled, else nil."
+
+    ;; This horrid code is inspired from how cl-compiling-file in the
+    ;; cl package works.
+    (let ((outbuffersym (lyskom-xemacs-or-gnu 'byte-compile-outbuffer
+                                              'outbuffer)))
+      (and (boundp outbuffersym)
+           (bufferp (symbol-value outbuffersym))
+           (equal (buffer-name (symbol-value outbuffersym))
+                  " *Compiler Output*")))))
+
+
+(defconst lyskom-is-running-compiled
+  (eval-when-compile (lyskom-compilation-in-progress))
+  "Non-nil if the client is running compiled, else nil.")
+
+
 ;;;###autoload
 (defun lyskom (&optional host username password session-priority invisiblep)
   "Start a LysKOM session.
@@ -506,6 +526,9 @@ shown to other users."
 	    ;; Now we are logged in.
 	    (lyskom-insert-string 'are-logged-in)
 	    
+            (unless lyskom-is-running-compiled
+              (lyskom-insert-string 'warning-about-uncompiled-client))
+
 	    (if (not lyskom-dont-read-user-area)
 		(lyskom-read-options))
             (when (or session-priority kom-default-session-priority)

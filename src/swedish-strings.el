@@ -187,7 +187,11 @@ Email-adress:\nWWW:\t\n\nAnnat:\t")
     (start-new-session-same-server
      . "Du kör redan mot den servern. Vill du starta en ny session? ")
     (new-session-in-buffer . "\n\n---- Ny session startad %s ----\n\n")
-
+    (warning-about-uncompiled-client . "
+OBS: LysKOM-klienten är inte kompilerad. För att öka prestanda bör du köra en
+kompilerad version av klienten. Läs i den medföljande README-filen hur man
+gör det.
+")
 
     ;; From internal.el:
     (shaky-tcp . "Nu når jag inte servern. TCP/IP-förbindelsen är skakig%#1s")

@@ -57,11 +57,11 @@
 
 (defmacro lyskom-have-feature (name)
   "Return non-nil if feature NAME is non-nil"
-  ,(lyskom-feature-variable name))
+  (lyskom-feature-variable name))
 
 (defmacro lyskom-feature-value (name)
   "Return the value of feature NAME"
-  ,(lyskom-feature-variable name))
+  (lyskom-feature-variable name))
 
 (defun lyskom-clear-features ()
   "Set the feature variables to their defaults"

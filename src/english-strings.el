@@ -209,8 +209,11 @@ Email address:\t\nWWW:\t\n\nOther:\t")
     (start-new-session-same-server
      . "You are already connected to that server. Do you want a new session? ")
     (new-session-in-buffer . "\n\n---- New session at %s ----\n\n")
-
-
+    (warning-about-uncompiled-client . "
+NOTE: The LysKOM client is not compiled. It is recommended to run a compiled
+client for performance reasons. Read the accompanying README to learn how to
+do that.
+")
 
     ; From internal.el:
     (shaky-tcp . "At the moment I can't reach the server. The TCP/IP connection is shaky%#1s")
