@@ -656,6 +656,7 @@ to see, set of call."
     (make-local-variable 'lyskom-other-clients-user-areas)
     (make-local-variable 'lyskom-output-queues)
     (make-local-variable 'lyskom-pending-calls)
+    (make-local-variable 'lyskom-pending-prefetch)
     (make-local-variable 'lyskom-pers-cache)
     (make-local-variable 'lyskom-pers-no)
     (make-local-variable 'lyskom-prefetch-conf-tresh)

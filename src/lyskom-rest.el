@@ -657,7 +657,8 @@ The value is actually the membership for the conference."
   (save-excursion
     (if (and kom-max-buffer-size
 	     (> (buffer-size) kom-max-buffer-size))
-	(let ((delchars (- (buffer-size) kom-max-buffer-size)))
+	(let ((delchars (- (buffer-size) kom-max-buffer-size))
+	      (inhibit-read-only t))
 	  (goto-char (point-min))
 	  (while (< (point) delchars)
 	    (forward-line 1))
