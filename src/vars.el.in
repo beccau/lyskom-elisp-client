@@ -1032,22 +1032,27 @@ If this variable is non-nil, no asynchronous messages will appear.")
 (defvar lyskom-prefetch-texts 3
   "*Number of texts to prefetch.
 
+This is currently not used.
+
 This variable is stored in the LysKOM server.")
 
 (defvar lyskom-prefetch-conf-tresh 50
   "*If fewer than lyskom-prefetch-conf-tresh texts are known, ask for more
 conf-stats from server.
 
+This is currently not used.
+
 This variable is stored in the LysKOM server.")
 
 (defvar lyskom-prefetch-confs 10
   "*Number of confs to ask about at once when checking for unread texts.
 
+This is currently not used.
+
 This variable is stored in the LysKOM server.")
 
 (defvar lyskom-fetch-map-nos 50
   "*Number of text-nos lyskom will fetch when fetching maps.
-+++ This is not yet used everywhere.
 
 This variable is stored in the LysKOM server.")
 
@@ -1061,17 +1066,12 @@ article in one of the first lyskom-fetch-membership-length conferences.
 
 This variable is not saved in the LysKOM server.")
 
-(defvar lyskom-last-conf-fetched -1
-  "Last conf asked about. Number on the list lyskom-membership.")
+(defvar lyskom-prefetch-limit 1
+  "Number of prefetch requests the client will try to keep going
+at a time.")
 
-(defvar lyskom-last-conf-received -1
-  "Last conf known about. See lyskom-last-conf-fetched.")
 
-(defvar lyskom-last-conf-done -1
-  "This variable has obscure uses. I'm not even sure it is necessary.")
-;; See lyskom-rest.el for its use. I believe it almost duplicates
-;; lyskom-last-conf-received in practical use.
-
+;;;
 
 (defvar lyskom-membership nil
   "Sorted membership-list of the logged in person.")
