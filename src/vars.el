@@ -204,6 +204,7 @@ These are the flags that are saved in the elisp-client part of the server.")
   kom-print-number-of-unread-on-entrance
   kom-read-depth-first
   kom-reading-puts-comments-in-pointers-last
+  kom-confirm-multiple-recipients
 )
   "List of flags that are to be saved as booleans in the common block.
 
