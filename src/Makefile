@@ -36,7 +36,7 @@
 # Version of the client.
 #
 # Also remember to change version number in ../doc/Makefile!
-CLIENTVERSION = 0.47.1
+CLIENTVERSION = 0.48
 
 ######################################################################
 
@@ -47,7 +47,7 @@ EMACS = xemacs
 LANGUAGES = swedish english
 
 # These files are included in all distribution archives.
-DOCFILES = ../doc/NEWS-0.47 ../doc/NEWS-0.47.1
+DOCFILES = ../doc/NEWS-$(CLIENTVERSION)
 
 # Default target.
 TARGET = lyskom.elc
