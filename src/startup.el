@@ -590,7 +590,7 @@ to see, set of call."
   (lyskom-count-down-edits)
   (run-hooks 'lyskom-mode-hook)
   (lyskom-tell-phrases-validate)
-  (buffer-disable-undo)
+  (buffer-disable-undo (current-buffer))
   (setq buffer-read-only t))
 
 (defun lyskom-clear-vars ()

@@ -541,7 +541,6 @@ the LysKOM rules of string matching."
         (tmp-accumulator nil)
         (current-accumulator 'main-accumulator)
         (done nil)
-        (next-char-start nil)
         (paren-depth 0)
         (have-here nil)
         (last-event-worth-noting nil)

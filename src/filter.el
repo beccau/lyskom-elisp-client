@@ -170,7 +170,7 @@ invalid-value until a filter action has been selected.")
   (if (or (null text)
 	  (null author))
       (setq lyskom-filter-hack nil)
-    (let (subject recipient-list text-stat)
+    (let (subject text-stat)
       
       ;;
       ;; Extract the subject
@@ -211,7 +211,7 @@ invalid-value until a filter action has been selected.")
                                  filter-list)
   (let (tmp)
     (while filter-list
-      (condition-case err
+      (condition-case nil
           (if (functionp (filter->function (car filter-list)))
               (setq tmp (funcall (filter->function (car filter-list))
                                  (car filter-list)
@@ -256,7 +256,7 @@ invalid-value until a filter action has been selected.")
        (, (cons 'and (lyskom-create-filter-function-body pattern))))))
 
 (defun lyskom-create-filter-function-body (pattern)
-  (let (inverse tmp)
+  (let (inverse)
     (cond
      ;;
      ;; End of pattern
@@ -623,8 +623,7 @@ the current text"
 (def-kom-command kom-list-filters ()
   "Display all filters"
   (interactive)
-  (let ((filters lyskom-filter-list)
-        (filter nil))
+  (let ((filters lyskom-filter-list))
     (goto-char (point-max))
     (if (null filters)
         (lyskom-insert (lyskom-get-string 'no-filters))

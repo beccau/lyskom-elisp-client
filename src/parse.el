@@ -117,7 +117,7 @@ Signal lyskom-parse-incomplete if the number is not followed by whitespace.
 Signal lyskom-protocol-error if the next token is not a number."
   (goto-char lyskom-parse-pos)
   (let* ((max (point-max))
-	 (result (condition-case read-error
+	 (result (condition-case nil
 		     ;; Eval it to prevent malfunction when
 		     ;; edebug-all-defs or edebug-all-forms is non-nil.
 		     (read (current-buffer))

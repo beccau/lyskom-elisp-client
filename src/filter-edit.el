@@ -153,7 +153,7 @@
 
 (defun lyskom-filter-verify-regexp (re)
   "Return t if RE is a valid regexp."
-  (condition-case error
+  (condition-case nil
       (progn
         (string-match re "teststring")
         t)
@@ -481,7 +481,7 @@ If NEWLINE is non-nil, insert a newline after the header."
          (lyskom-reverse-pairs (if kom-emacs-knows-iso-8859-1
                                    lyskom-filter-actions
                                  lyskom-swascii-filter-actions)))
-        action permanent filter tmp start end entry)
+        action permanent filter start end entry)
     (if filter-edit-currently-edited-filter-entry-list
         (progn
           (goto-char (filter-entry->end (elt filter-edit-currently-edited-filter-entry-list
