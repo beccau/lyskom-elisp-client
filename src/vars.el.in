@@ -1235,8 +1235,6 @@ in lyskom-face-schemes."
                   (lyskom-set-face-background (elt spec 0) (elt spec 3)))))
 	   (cdr tmp))))))
 
-(lyskom-set-face-scheme kom-default-face-scheme)
-
 
 ;;; Look for X resources specifying faces.
 
