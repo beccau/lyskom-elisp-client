@@ -627,6 +627,14 @@ This is a LysKOM button action."
         (t (unwind-protect
                (progn (pop-to-buffer buf)
                       (kom-save-text nil (list arg)))))))
+
+(defun lyskom-button-save-text-body (buf arg text)
+  "In the LysKOM buffer BUF, save the text ARG. Last argument TEXT is ignored.
+This is a LysKOM button action."
+  (cond ((not (integerp arg)) nil)
+        (t (unwind-protect
+               (progn (pop-to-buffer buf)
+                      (kom-save-text-body arg))))))
   
 
 (defun lyskom-button-view-conf-presentation (buf arg text)
