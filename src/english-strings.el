@@ -412,6 +412,7 @@ formed, and it was a great day in the history of computing in Sweden.
 Read all about it at http://www.lysator.liu.se/history/")
 
     (total-users . "    A total of %#1d users (%#2s.)\n")
+    (total-users-sans-date . "    A total of %#1d users\n")
     (total-visible-users . "    A total of %#1d visible user%#1?d%[%]%[s%] (%#2s.)\n")
     (total-active-users . "    A total of %#1d active user%#1?d%[%]%[s%] (%#2s.)\n")
     (total-visible-active-users

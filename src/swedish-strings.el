@@ -410,6 +410,7 @@ i svensk datorhistoria. Läs mer på http://www.lysator.liu.se/history/")
 
 
     (total-users . "    Sammanlagt %#1d användare (%#2s.)\n")
+    (total-users-sans-date . "    Sammanlagt %#1d användare\n")
     (total-visible-users . "    Sammanlagt %#1d synlig%#1?d%[%]%[a%] användare (%#2s.)\n")
     (total-active-users . "    Sammanlagt %#1d aktiv%#1?d%[%]%[a%] användare (%#2s.)\n")
     (total-visible-active-users

@@ -969,7 +969,7 @@ the LysKOM rules of string matching."
 		   (sort sessions '<))))
       (lyskom-insert (concat (make-string (- (lyskom-window-width) 2) ?-)
 			     "\n"))
-      (lyskom-insert (lyskom-format 'total-users (length who-info)))
+      (lyskom-insert (lyskom-format 'total-users-sans-date (length who-info)))
       (lyskom-scroll)
       (while (string= ""
                       (lyskom-with-lyskom-minibuffer
