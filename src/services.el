@@ -683,9 +683,14 @@ The cache is consulted when command is get-conf-stat, get-pers-stat
 or get-text-stat."
   ;; Here we could check if lyskom-blocking-return is non-nil, in
   ;; which case there is a bug in the code
+
   (save-excursion
     (set-buffer (process-buffer (or lyskom-proc
 				    lyskom-blocking-process)))
+    ;; If this happens, we're in trouble
+    (if lyskom-is-parsing
+	(lyskom-really-serious-bug))
+
     (let ((lyskom-blocking-return 'not-yet-gotten))
       (apply (intern-soft (concat "initiate-"
 				  (symbol-name command)))

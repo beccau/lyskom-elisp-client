@@ -922,7 +922,7 @@ Format is 23:29 if the text is written today. Otherwise 04-01."
   (interactive)
   (let* ((curbuf (current-buffer))
 	 (old-buf (condition-case ()
-			    debugger-old-buffer
+			    (or debugger-old-buffer (current-buffer))
 			  (void-variable (current-buffer))))
 	 (repname "*lyskom-bugreport*"))
     (lyskom-message "%s" (lyskom-get-string 'buggreport-compilestart))
