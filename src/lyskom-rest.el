@@ -1324,7 +1324,8 @@ The string is inserted at point."
 	  (lyskom-insert-at-point s)
 	  (if prevface
 	      (put-text-property (cdr place) (point) 'face prevface)))))
-    (delete-region (car place) (cdr place))
+    (let ((inhibit-read-only t))
+      (delete-region (car place) (cdr place)))
     (set-marker (car place) nil)
     (set-marker (cdr place) nil)
     (while (not (pos-visible-in-window-p))

@@ -491,7 +491,8 @@ Args: TEXT-STAT of the text being read."
       ;; the reference text does not exist anymore. Strange.
       nil)
     ;; (goto-char marker)
-    (delete-char chars-to-delete)
+    (let ((inhibit-read-only t))
+      (delete-char chars-to-delete))
     (set-marker marker nil)
 ))
 
