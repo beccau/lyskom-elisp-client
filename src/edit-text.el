@@ -256,7 +256,7 @@ Entry to this mode runs lyskom-edit-mode-hook."
   (setq paragraph-start (concat "^" (regexp-quote lyskom-header-separator)
 				"$\\|" paragraph-start))
   (setq paragraph-separate (concat "^" (regexp-quote lyskom-header-separator)
-				   "$\\|" paragraph-start))
+				   "$\\|" paragraph-separate))
   (run-hooks 'lyskom-edit-mode-hook))
 
 
