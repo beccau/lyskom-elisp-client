@@ -292,7 +292,7 @@ When C-G is pressed then lyskom-end-of-command is evaled."
 	(and completion-buffer
 	     (get-buffer-window completion-buffer)))
   (use-local-map lyskom-completing-map)
-  (if (fboundp 'map-keymap)		;Special for lucid-emacs.
+  (if (boundp 'unread-command-event)		;Special for lucid-emacs.
       (setq unread-command-event last-command-event)
     (setq unread-command-char last-command-char)))
 
@@ -417,7 +417,7 @@ parst matching ([^)]) in string and alist are disgarded."
    ((fboundp 'map-keymap)		;lucid-emacs' way of doing things.
     (map-keymap 
      (function (lambda (keydesc binding)
-		 (define-key lyskom-initial-completing-map keydesc 
+		 (define-key lyskom-initial-completing-map (vector keydesc)
 		   'lyskom-hack-minibuf)))
      global-map))
    ((string-match "^19" emacs-version)

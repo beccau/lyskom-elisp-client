@@ -273,7 +273,7 @@ Related variables are kom-tell-phrases and lyskom-commands.")
 
 (defun kom-initial-digit-view ()
   (interactive)
-  (if (fboundp 'map-keymap)
+  (if (boundp 'unread-command-event)
       (setq unread-command-event last-command-event)
     (setq unread-command-char last-command-char))
   (call-interactively 'kom-view nil))

@@ -340,7 +340,7 @@ Entry to this mode runs lyskom-edit-mode-hook."
 
 (defun kom-edit-insert-digit-text ()
   (interactive)
-  (if (fboundp 'map-keymap)		;Special for lucid-emacs
+  (if (boundp 'unread-command-event)	;Special for lucid-emacs
       (setq unread-command-event last-command-event)
     (setq unread-command-char last-command-char))
   (call-interactively 'kom-edit-insert-text nil))
@@ -744,7 +744,7 @@ BUG: does not descend in the maps."
 	(map-keymap
 	 (function
 	  (lambda (event function)
-	    (define-key map event function)))
+	    (define-key map (vector event) function)))
 	 newmap))
        ((and (string-match "^19" emacs-version)
 	     (arrayp (car (cdr newmap))))
