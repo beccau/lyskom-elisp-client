@@ -1,3 +1,4 @@
+;;;;; -*-coding: raw-text;-*-
 ;;;; $Id$
 ;;;; This file contains some miscellaneous string functions
 

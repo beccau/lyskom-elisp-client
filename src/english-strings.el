@@ -1,3 +1,4 @@
+;;;;; -*-coding: raw-text;-*-
 ;;;;;
 ;;;;; $Id$
 ;;;;; Copyright (C) 1991, 1996  Lysator Academic Computer Association.
@@ -326,8 +327,8 @@ and you have finished reading. Please come back later.
     (new-passwd-again . "Repeat the new password for confirmation: ")
     (what-mark-to-view . "Review which mark? ")
     (whos-passwd . "Change password for whom? (yourself) ")
-    (old-passwd . "Your old password: ")
-    (new-passwd . "Your new password: ")
+    (old-passwd . "Your current password: ")
+    (new-passwd . "The new password: ")
     (changing-passwd . "Changing password...")
     (retype-dont-match . "You didn't reenter the same passwrod. Try again.\n")
     (palindrome . "(a palindrome!) ")

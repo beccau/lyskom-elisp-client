@@ -1,3 +1,4 @@
+;;;;; -*-coding: raw-text;-*-
 ;;;;;
 ;;;; $Id$
 ;;;;; Copyright (C) 1991, 1996  Lysator Academic Computer Association.

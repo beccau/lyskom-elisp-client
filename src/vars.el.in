@@ -1,3 +1,4 @@
+;;;;; -*-coding: raw-text;-*-
 ;;;;; -*- emacs-lisp -*-
 ;;;;; $Id$
 ;;;;; Copyright (C) 1991, 1996  Lysator Academic Computer Association.
@@ -933,7 +934,7 @@ ordinary LysKOM texts."
   server)
 
 (def-kom-var kom-mail-address
-  (concat user-full-name " <" user-mail-address ">")
+  (concat (user-full-name) " <" user-mail-address ">")
   "*Email address to use in From:-header."
   server)
 
@@ -1357,6 +1358,17 @@ This variable is not saved in the LysKOM server.")
 (def-kom-var lyskom-number-of-pending-calls 0
   "Number of pending calls that are transmitted to the server."
   local)
+
+;; This variable is used to prevent "starvation" of the blocking-do call.
+;; When there are heavy prefetch going on in the background and a
+;; blocking-do call is made there is a good chance that the
+;; accept-process-output call will not return within a reasonable
+;; time, because there will always be data to read from the server,
+;; which means that Emacs will call lyskom-filter instead of returning
+;; from accept-process-output.
+(defvar lyskom-ok-to-send-new-calls t
+  "This variable controls whether calls are passed to the server.
+If it is nil, all outgoing calls are inhibited.")
 
 (def-kom-var lyskom-ref-no 0
   "Next ref-no to use. These ref-nos are used to keep track of the
@@ -1992,12 +2004,6 @@ to be bold with yellow text on a red background."
 (defvar lyskom-expression-history nil)
 (defvar lyskom-message-history nil)
 (defvar lyskom-language-history nil)
-
-
-;;; ============================================================
-;;; MULE workaround
-
-(put 'enable-multibyte-characters 'permanent-local t)
 
 
 

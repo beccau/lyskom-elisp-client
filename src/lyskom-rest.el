@@ -1,3 +1,4 @@
+;;;;; -*-coding: raw-text;-*-
 ;;;;;
 ;;;;; $Id$
 ;;;;; Copyright (C) 1991, 1996  Lysator Academic Computer Association.
@@ -2948,8 +2949,7 @@ One parameter - the prompt string."
   (lyskom-message "%s" prompt-str)
   (let ((input-string "")
 	(input-char)
-	(cursor-in-echo-area t)
-        (enable-multibyte-characters nil))
+	(cursor-in-echo-area t))
     (while (not (or (eq (setq input-char 
 			      (condition-case err
 				  (read-char)

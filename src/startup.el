@@ -1,3 +1,4 @@
+;;;;; -*-coding: raw-text;-*-
 ;;;;;
 ;;;;; $Id$
 ;;;;; Copyright (C) 1991, 1996  Lysator Academic Computer Association.
@@ -91,7 +92,7 @@ See lyskom-mode for details."
     (let* ((duplicate-buffers
             (delq nil
                   (mapcar (lambda (buffer)
-                            (and (lyskom-buffer-p buffer)
+                            (and (lyskom-buffer-p buffer t)
                                  (buffer-name buffer)
                                  (string-match (regexp-quote host)
                                                (buffer-name buffer))
@@ -107,7 +108,7 @@ See lyskom-mode for details."
            (reused-buffer nil))
       
 
-      (if (and duplicate-buffers
+      (if (and (lyskom-buffer-p buffer nil)
 	       (not (prog1
 			(j-or-n-p (lyskom-get-string
 				   'start-new-session-same-server)

@@ -1,3 +1,4 @@
+;;;;; -*-coding: raw-text;-*-
 ;;;;;
 ;;;;; $Id$
 ;;;;; Copyright (C) 1991, 1996  Lysator Academic Computer Association.
@@ -1519,16 +1520,18 @@ membership info."
       (bury-buffer))))
 
 
-(defun lyskom-buffer-p (buf)
+(defun lyskom-buffer-p (buf &optional may-be-dead)
   ;; Returns non-nil if BUF is an active LysKOM buffer
-  (if (and buf (bufferp buf) (buffer-name buf))
-      (save-excursion
-	(set-buffer buf)
-	(and (eq major-mode 'lyskom-mode)
-	     (boundp 'lyskom-proc)
-	     lyskom-proc
-	     (processp lyskom-proc)
-	     (memq (process-status lyskom-proc) '(run open))))))
+  (when (buffer-live-p buf)
+    (save-excursion
+      (set-buffer buf)
+      (and (eq major-mode 'lyskom-mode)
+           (boundp 'lyskom-proc)
+           lyskom-proc
+           (processp lyskom-proc)
+           (or (and may-be-dead
+                    (memq (process-status lyskom-proc) '(run open closed)))
+               (memq (process-status lyskom-proc) '(run open)))))))
 
 ;;;(defun lyskom-update-lyskom-buffer-list ()
 ;;;  (mapcar (function

@@ -1,4 +1,5 @@
-;;;;; -*- emacs-lisp -*-
+;;;;; -*-coding: raw-text;-*-
+;;;;;
 ;;;;; $Id$
 ;;;;; Copyright (C) 1996  Lysator Academic Computer Association.
 ;;;;;
@@ -264,6 +265,12 @@ string to search in."
 ;;; Character stuff
 
 (lyskom-provide-function char-to-int (c) c)
+
+(defvar enable-multibyte-characters nil)
+(lyskom-provide-function set-buffer-multibyte (arg)
+  (put 'enable-multibyte-characters 'permanent-local t)
+  (make-local-variable 'enable-multibyte-characters)
+  (setq enable-multibyte-characters arg))
 
 ;;; ======================================================================
 ;;; Event stuff

@@ -1,3 +1,4 @@
+;;;;; -*-coding: raw-text;-*-
 ;;;;;
 ;;;;; $Id$
 ;;;;; Copyright (C) 1991, 1996  Lysator Academic Computer Association.
@@ -40,7 +41,6 @@
 (provide 'lyskom)
 
 ;; Just to get rid of a compiler warning
-(defvar enable-multibyte-characters)
 (defvar kom-dont-read-saved-variables)
 
 (defvar lyskom-local-variables nil
@@ -120,8 +120,7 @@ is saved before executing FORMS and restored when FORMS have finished."
       (set (car syms) (car vals))
       (setq syms (cdr syms)
             vals (cdr vals)))
-    (make-local-variable 'enable-multibyte-characters)
-    (setq enable-multibyte-characters nil)))
+    (set-buffer-multibyte nil)))
 
          
 
