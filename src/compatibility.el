@@ -495,7 +495,8 @@ Otherwise treat \\ in NEWTEXT string as special:
     (setq val (make-vector len 0))
     (while (< i len)
       (aset val i (aref string i))
-      (setq i (1+ i)))))
+      (setq i (1+ i)))
+    val))
 
 (lyskom-provide-function copy-tree (l)
   "Recursively copy the list L"
