@@ -1247,6 +1247,34 @@ return nil."
 ;;; ============================================================
 ;;; Database stuff
 
+(defun lyskom-get-send-comments-to (conf-no &optional want-type)
+  "Get the send-comments-to value for conference CONF-NO.
+Returns nil if there is no send-comments-to set.
+
+Ïf WANT-TYPE is set, return as a conf (RECPT . TYPE), wher RECPT
+is the conference to use and TYPE is the type of recipient (numeric)."
+  (let* ((conf-stat (if (lyskom-conf-stat-p conf-no)
+                        conf-no
+                      (blocking-do 'get-conf-stat conf-no)))
+         (send-comments-to
+          (and conf-stat 
+               (car (lyskom-get-aux-item (conf-stat->aux-items conf-stat) 33))))
+         (result (when send-comments-to
+                   (cond ((string-match "^\\([0-9]+\\)\\s-+\\([0-9]+\\)" (aux-item->data send-comments-to))
+                          (cons (string-to-number
+                                 (match-string 1 (aux-item->data send-comments-to)))
+                                (string-to-number
+                                 (match-string 2 (aux-item->data send-comments-to)))))
+                         ((string-match "^\\([0-9]+\\)"
+                                        (aux-item->data send-comments-to))
+                          (cons (string-to-number
+                                 (match-string 1 (aux-item->data send-comments-to)))
+                                0))
+                         (t nil)))))
+    (if want-type result (car result))))
+    
+
+
 (defun lyskom-is-supervisor (conf-no viewer-no)
   "Return non-nil if the supervisor of CONF-NO is VIEWER-NO."
   (or (eq viewer-no conf-no)
