@@ -1602,7 +1602,7 @@ Use OLD-MOTD-TEXT as the default text if non-nil."
            (lyskom-report-command-answer
             (blocking-do 'disconnect session)))
           ((< session 0)
-           (lyskom-format-insert 'person-not-logged-in-r (- session)))
+           (lyskom-format-insert 'person-not-logged-in-r (- session) nil))
           (t nil))))
 
 ;;; ================================================================
