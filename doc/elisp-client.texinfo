@@ -101,6 +101,7 @@ LysKOM-Projektet
 
 En klient skriven i GNU-emacs-lisp.
 
+@c F|ljande rads utseende f}r inte utan vidare {ndras. Kolla install i Makefile
 Dokumentationen uppdaterad till klient version 0.38
 @end ifinfo
 
