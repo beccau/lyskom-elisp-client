@@ -24,7 +24,10 @@
 #
 # $Id$
 # $Log$
-# Revision 35.7  1991/09/16 19:59:28  linus
+# Revision 35.8  1991/09/16 20:33:44  linus
+# rätt namn på todo filen i wc.
+#
+# Revision 35.7  1991/09/16  19:59:28  linus
 # Makefile now works with clientversion-long.
 #
 # Revision 35.6  1991/09/16  19:31:37  linus
@@ -107,8 +110,8 @@ elc-files: $(HEADER-ELC) $(PARTS-ELC)
 
 
 wc:
-	wc $(HEADER-EL) $(PARTS-EL)
-	wc ../doc/elisp-client.latexinfo ChangeLog ../misc/To-do
+	@wc $(HEADER-EL) $(PARTS-EL)
+	@wc ../doc/elisp-client.latexinfo ChangeLog ../misc/todo
 
 tags:
 	etags $(HEADER-EL) $(PARTS-EL)
