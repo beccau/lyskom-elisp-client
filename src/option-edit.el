@@ -161,6 +161,7 @@
     [kom-show-footnotes-immediately]
     [kom-follow-comments-outside-membership]
     [kom-follow-attachments]
+    [kom-mark-read-texts-as-read-in-new-recipient]
     [kom-created-texts-are-read]
     [kom-created-texts-are-saved]
     [kom-review-uses-cache]
@@ -520,6 +521,7 @@ customize buffer but do not save them to the server."
     (kom-enabled-prompt-format-executing (string))
     (kom-cite-string (string))
     (kom-created-texts-are-read (toggle (yes no)))
+    (kom-mark-read-texts-as-read-in-new-recipient (toggle (yes no)))
     (kom-review-uses-cache (toggle (yes no)))
     (kom-review-marks-texts-as-read (toggle (yes no)))
     (kom-created-texts-are-saved (choice ((const (no nil))

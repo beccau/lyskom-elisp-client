@@ -240,6 +240,7 @@ clients of the event. See lyskom-mode for details on lyskom."
 	      (setq lyskom-server-port port)
 	      (setq lyskom-proc proc)
 	      (lyskom-setup-faces)
+              (lyskom-check-configuration)
 	      (lyskom-insert
 	       (lyskom-format 'try-connect lyskom-clientversion host))
 	      (set-process-filter proc 'lyskom-connect-filter)

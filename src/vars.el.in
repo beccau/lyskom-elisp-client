@@ -194,6 +194,9 @@ The cdrs on the list may be either of:
   (funcall my-get-text-no (abs prefix-arg) prompt default nil 17 4711)."
   )
 
+(def-kom-var kom-check-configuration-on-startup t
+  "*When non-nil, check Emacs configuration on client startup.")
+
 
 (def-kom-var kom-keyboard-menu-immediate-selection nil
   "*When non-nil, typing a keyboard shortcut in a keyboard menu selects
@@ -366,8 +369,15 @@ The value of this variable is the file name on which to save new texts."
   server
   inherited)
 
-(def-kom-var kom-created-texts-are-read t
+(def-kom-var kom-created-texts-are-read nil
   "*Non-nil means automatically mark texts that you create as read."
+  server)
+
+(def-kom-var kom-mark-read-texts-as-read-in-new-recipient t
+  "*When t, silently mark texts as read when they are added to a new
+recipient, if they have been read in any conference. When nil, do not
+mark as read. Values other than t or nil are reserved for future
+extensions."
   server)
 
 (def-kom-var kom-customize-in-window nil

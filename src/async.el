@@ -620,7 +620,8 @@ converted, before insertion."
 
   ;; If the text is read in another conference, mark it as read here too
   ;; unless the new recipient is the mailbox
-  (if (and (lyskom-text-read-at-least-once-p text-stat t)
+  (if (and kom-mark-read-texts-as-read-in-new-recipient
+           (lyskom-text-read-at-least-once-p text-stat t)
            (not (eq conf-no lyskom-pers-no)))
       (initiate-mark-as-read 'follow
                              nil
