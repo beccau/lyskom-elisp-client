@@ -1086,7 +1086,7 @@ Args: KOM-QUEUE HANDLER CONF-NO &rest DATA."
   "Set server info."
   (lyskom-server-call
     (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-void)
-    (lyskom-send-packed kom-queue (lyskom-format-objects 79
+    (lyskom-send-packet kom-queue (lyskom-format-objects 79
                                                          0
                                                          conf-pres-conf
                                                          pers-pres-conf

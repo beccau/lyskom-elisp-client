@@ -1531,7 +1531,7 @@ Contents:     \"%#9s\"
 
   (define-key lyskom-en-mode-map (kbd (lyskom-keys 'button2up)) 'kom-button-click)
   (define-key lyskom-en-mode-map (kbd (lyskom-keys 'button3)) 'kom-popup-menu)
-  (define-key lyskom-en-mode-map (kbd (lyskom-keyd 'button3up)) 'kom-mouse-null)
+  (define-key lyskom-en-mode-map (kbd (lyskom-keys 'button3up)) 'kom-mouse-null)
   (define-key lyskom-en-mode-map "*" 'kom-button-press)
   (define-key lyskom-en-mode-map "+" 'kom-menu-button-press)
   (define-key lyskom-en-mode-map "\C-i" 'kom-next-link)

@@ -50,7 +50,7 @@
 ;;; Defining keys
 ;;;
 
-(or (fbound 'kbd)
+(or (fboundp 'kbd)
     (defmacro kbd (keys)
       "Convert KEYS to the internal Emacs key representation.
 KEYS should be a string in the format used for saving keyboard macros
