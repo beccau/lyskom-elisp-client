@@ -469,7 +469,7 @@ to the text in BUFFER."
   (goto-char (point-min))
   (let ((result (cons 'MISC-LIST nil)))
     (while (and (< (point) (point-max))
-		(not (equal (elt lyskom-header-subject 0)
+		(not (equal (char-to-string (elt lyskom-header-subject 0))
 			    (buffer-substring (point) (1+ (point))))))
       (let ((char (string-to-char
 		   (upcase (buffer-substring (point) (1+ (point)))))))
