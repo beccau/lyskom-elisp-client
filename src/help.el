@@ -60,6 +60,7 @@
 
 ;;; Note that these are duplicated in help-compile.el. Change one and change both!
 
+;;UNUSED: lyskom-help-create-data
 (defsubst lyskom-help-create-data (tag attr data)
   (list tag attr data))
 
@@ -69,6 +70,7 @@
 (defsubst lyskom-help-data-get-attr (attr data)
   (cdr (assq attr (elt data 1))))
 
+;;UNUSED: lyskom-help-data-get-attrs
 (defsubst lyskom-help-data-get-attrs (data)
   (elt data 1))
 

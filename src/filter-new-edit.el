@@ -49,16 +49,15 @@
 ;;; Datatypes
 
 (def-komtype filter-edit-entry
-  name
-  permanent
-  action
-  start
-  end
-  header-end
-  collapsed
-  pattern
-  tree
-  )
+  (name
+   permanent
+   action
+   start
+   end
+   header-end
+   collapsed
+   pattern
+   tree))
 
 (defun lyskom-filter-edit-entry-from-filter (filter)
   )

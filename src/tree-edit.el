@@ -202,16 +202,17 @@ or nil (in which case nothing is printed).
 ;;;
 
 (def-komtype tree-node 
-  text                                  ; Text of node
-  data                                  ; Data of node
-  start                                 ; Start marker for node
-  text-end                              ; Marker for end of node text
-  text-start                            ; Marker for start of node text
-  end                                   ; End marker for entire subtree
-  parent                                ; Parent of node
-  properties                            ; General properties (plist)
-  children                              ; Children of node
-)
+  (
+   text                                 ; Text of node
+   data                                 ; Data of node
+   start                                ; Start marker for node
+   text-end                             ; Marker for end of node text
+   text-start                           ; Marker for start of node text
+   end                                  ; End marker for entire subtree
+   parent                               ; Parent of node
+   properties                           ; General properties (plist)
+   children                             ; Children of node
+   ))
 
 (defun tree-node-root (node)
   "Return the root of the tree that includes NODE."

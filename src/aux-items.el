@@ -36,12 +36,6 @@
       (concat lyskom-clientversion-long
 	      "$Id$\n"))
 
-;;; (eval-when-compile
-;;;   (require 'lyskom-defvar "defvar.el")
-;;;   (require 'lyskom-vars "vars.el")
-;;;   (require 'lyskom-types "komtypes.el"))
-
-
 (def-kom-var lyskom-aux-item-definitions nil
   "List of aux item definitions.")
 
@@ -57,16 +51,6 @@
 
 (defun lyskom-aux-item-definition->number (def)
   (car def))
-
-(defun lyskom-map-aux-items (fn text-stat)
-  "Apply FN to every aux item in TEXT-STAT."
-  (let ((items (text-stat->aux-items text-stat)))
-    (while items
-      (when (and (car items) 
-                 (not (aux-item-flags->deleted (aux-item->flags items))))
-        (funcall fn (car items)))
-      (setq items (cdr items)))))
-
 
 
 (defun lyskom-aux-item-try-call (item method default &rest args)

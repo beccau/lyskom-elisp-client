@@ -69,6 +69,7 @@
             (set (lyskom-feature-variable (car feature)) (cdr feature)))
           lyskom-feature-defaults))
 
+;;UNUSED: lyskom-list-features
 (defun lyskom-list-features ()
   "List all feature values. mapcar ROCKS!"
   (mapcar 'lyskom-insert-before-prompt

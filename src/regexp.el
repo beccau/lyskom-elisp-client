@@ -67,7 +67,7 @@ regexp is in the cache."
   "Non-nil if Emacs regexps support back references")
 
 
-(def-komtype regex-parse re pos stack result)
+(def-komtype regex-parse (re pos stack result))
 
 (defun lyskom-re-parse-posix-limit (parse)
   (cond

@@ -45,9 +45,6 @@
 (lyskom-external-function term-char-mode)
 
 
-(defun lyskom-menu-selection nil
-  "Variable used to work around the handling of menus in XEmacs.")
-
 (defun lyskom-add-button-action (type text func)
   "Add a new action to the popup menu for a class of objects.
 Arguments are TYPE, the type of object to adjust, TEXT the menu text
@@ -67,16 +64,6 @@ For more information on button types and arguments, see the
 documentation for the variable lyskom-text-buttons."
   (nconc (nth 3 (assq type lyskom-button-actions))
 	 (list (cons text func))))
-
-(defun lyskom-set-default-button-action (type func)
-  "Set the default action for buttons of the type TYPE to FUNC. 
-
-FUNC must be a valid button action function. For more information
-on such functions see the documentation for lyskom-add-button-action."
-  (let ((el (assq type lyskom-button-actions)))
-    (setcdr (nthcdr 1 el)
-	    (cons func (nthcdr 3 el)))))
-      
 
 
 (defun kom-previous-link (num)
@@ -344,7 +331,7 @@ LINKS is a list of lyskom-text-link objects."
   "Add text properties to the string TEXT according to the definition of
 lyskom-text-buttons. Returns the modified string."
   (let ((blist lyskom-text-buttons)
-        (rcpts (reverse (lyskom-text-recipients text-stat)))
+        (rcpts (reverse (and text-stat (lyskom-text-recipients text-stat))))
         (start 0)
         (el nil))
 

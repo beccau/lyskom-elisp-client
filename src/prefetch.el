@@ -790,7 +790,7 @@ Maps are `cached' in lyskom-to-do-list."
 (defun lyskom-prefetch-whobuffer-handler (who-is-on queue)
   "Handle the who-is-on info. The goal here is to get an updated who-buffer."
   ;+++ should be done later
-  (cache-initiate-who-info-buffer who-is-on lyskom-buffer)
+  ;(cache-initiate-who-info-buffer who-is-on lyskom-buffer)
   (-- lyskom-pending-prefetch)
   )
 

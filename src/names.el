@@ -35,7 +35,11 @@
       (concat lyskom-clientversion-long
 	      "$Id$\n"))
 
-(def-komtype nameday-data code name description data)
+(def-komtype nameday-data
+  ((code            :read-only t)
+   (name            :read-only t)
+   (description     :read-only t)
+   (data            :read-only t)))
 
 (defvar lyskom-namedays nil)
 

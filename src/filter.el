@@ -565,10 +565,7 @@ the current text"
           (recipients-nonmember nil)
           (cc-recipients-nonmember nil)
           (bcc-recipients-nonmember nil)
-          (filter-recipient nil)
-          (conf-stat (if (and lyskom-current-conf
-                              (not (zerop lyskom-current-conf)))
-                         (blocking-do 'get-conf-stat lyskom-current-conf))))
+          (filter-recipient nil))
 
       ;; Extract recipients into different lists
       (lyskom-traverse misc

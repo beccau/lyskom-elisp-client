@@ -87,9 +87,6 @@
 	   (item kom-write-comment)
 	   (item kom-private-answer)
 	   (item kom-write-footnote)
-	   ;; Mostly confusing for menu users:
-	   ;; (item kom-comment-previous)
-	   ;; (item kom-private-answer-previous)
 	   ;; Sort of logical to have commands for affecting
 	   ;; already written texts here
 	   (hline change-separator)

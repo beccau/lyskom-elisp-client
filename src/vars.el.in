@@ -2171,19 +2171,6 @@ will be shown."
   "Cache of marks of all texts the current user has marked. "
   local)
 
-(def-kom-var lyskom-who-info-cache nil
-  "Cache of people presently logged in in LysKOM."
-  local)
-
-(def-kom-var lyskom-who-info-buffer nil
-  "Buffer for the who info presentation."
-  local)
-
-(def-kom-var lyskom-who-info-buffer-is-on nil
-  "Says whether we are collecting who-information or not."
-  local)
-
-
 (def-kom-var lyskom-is-parsing t
   "True when parsing a result.
 This is used to prevent parallel parsing since the parser is not reentrant."

@@ -237,6 +237,7 @@ Signal lyskom-protocol-error if the next token is not a string."
             (lyskom-setq-default lyskom-string-bytes-missing 0)
 	    (setq lyskom-parse-pos (+ lyskom-parse-pos len))))))))))
 
+;;UNUSED: lyskom-parse-coded-string
 (defun lyskom-parse-coded-string ()
   "Parse a string with explicit coding."
   (let ((coding (intern (lyskom-parse-coding)))

@@ -177,22 +177,20 @@
 (defvar lyskom-filter-predicates nil)
 
 (def-komtype filter-datatype 
-  name
+  (name
   compile-function
   read-function
   print-function
   data-predicate
-  is-function
-  )
+  is-function))
 
 (def-komtype filter-predicate
-  name
+  (name
   datatype
   prerequisite-data
   compile-args
   read-function-args
-  print-function
-  )
+  print-function))
 
 (defmacro define-lyskom-filter-datatype (name &rest args)
   `(setq lyskom-filter-datatypes
@@ -435,10 +433,9 @@
 
 
 (def-komtype lyskom-filter 
-  pattern
+  (pattern
   attributes
-  compiled
-  )
+  compiled))
 
 
 (defun set-lyskom-filter-attribute (filter attribute value)

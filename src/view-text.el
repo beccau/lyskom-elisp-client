@@ -555,35 +555,6 @@ lyskom-reading-list."
           (lyskom-is-read-handler text-stat))))))
 
 
-(defun lyskom-fetch-text-for-cache (text-stat)
-  "Fetches the author and other things of a text and does nothing with it."
-  (cond
-   (text-stat
-    (lyskom-fetch-author-for-cache text-stat)
-    (initiate-get-text 'fill-cache nil (text-stat->text-no text-stat))
-    (lyskom-traverse misc (text-stat->misc-info-list text-stat)
-      (cond
-       ((eq (misc-info->type misc) 'FOOTN-IN)
-	(initiate-get-text-stat 'fill-cache 'lyskom-fetch-author-for-cache
-				(misc-info->footn-in misc)))
-       ((eq (misc-info->type misc) 'FOOTN-TO)
-	(initiate-get-text-stat 'fill-cache 'lyskom-fetch-author-for-cache
-				(misc-info->footn-to misc)))
-       ((eq (misc-info->type misc) 'COMM-IN)
-	(initiate-get-text-stat 'fill-cache 'lyskom-fetch-author-for-cache
-				(misc-info->comm-in misc)))
-       ((eq (misc-info->type misc) 'COMM-TO)
-	(initiate-get-text-stat 'fill-cache 'lyskom-fetch-author-for-cache
-				(misc-info->comm-to misc))))))))
-
-
-
-(defun lyskom-fetch-author-for-cache (text-stat)
-  "Fetches the author of a text and does nothing with it."
-  (if text-stat				;Error check.
-      (initiate-get-conf-stat 'fill-cache nil (text-stat->author text-stat))))
-
-
 
 (defun lyskom-text-read-p (text-stat)
   "Return t if TEXT-STAT has been marked as read in all

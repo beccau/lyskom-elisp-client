@@ -972,7 +972,7 @@ If reading forward then starts reading backward and the other way round."
 	   (list (read-info->text-list info))
 	   (texts (cdr list))
 	   (forward (read-info->forward info)))
-      (setcdr list (nreverse texts))
+      (set-text-list->texts list (nreverse texts))
       (set-read-info->forward info (not forward))
       (lyskom-format-insert 'you-review 
 			    (lyskom-get-string (if (not forward)
@@ -1173,7 +1173,7 @@ end."
       (mapcar
        (function
         (lambda (info)
-          (let ((un (length (cdr (read-info->text-list info))))
+          (let ((un (text-list->length (read-info->text-list info)))
                 (type (read-info->type info))
                 (cto (read-info->comm-to info))
                 (conf (read-info->conf-stat info)))
