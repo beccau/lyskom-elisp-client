@@ -130,23 +130,17 @@
         ((eq 'not (car (car filter)))
          (lyskom-verify-filter-pattern
           (cons (cdr (car filter)) (cdr filter))))
-        ((or (eq 'author-re (car (car filter)))
-             (eq 'recipient-re (car (car filter)))
-             (eq 'subject-re (car (car filter)))
-             (eq 'text-re (car (car filter))))
+        ((member (car (car filter))
+		 '(author-re recipient-re subject-re text-re))
          (and
           (lyskom-filter-verify-regexp (cdr (car filter)))
           (lyskom-verify-filter-pattern (cdr filter))))
          
-        ((or (eq 'author (car (car filter)))
-             (eq 'subject (car (car filter)))
-             (eq 'recipient (car (car filter)))
-             (eq 'text (car (car filter))))
+        ((member (car (car filter)) '(author subject recipient text))
          (and
           (stringp (cdr (car filter)))
           (lyskom-verify-filter-pattern (cdr filter))))
-        ((or (eq 'author-no (car (car filter)))
-             (eq 'recipient-no (car (car filter))))
+        ((member (car (car filter)) '(author-no recipient-no))
          (and
           (integerp (cdr (car filter)))
           (lyskom-verify-filter-pattern (cdr filter))))
@@ -281,8 +275,7 @@ If NEG is non-nil, format the negation."
 		 " != "
 	       " = ")
 	     (cdr (car pat))))
-    (cond ((or (eq (car (car pat)) 'recipient-no)
-	       (eq (car (car pat)) 'author-no))
+    (cond ((member (car (car pat)) '(recipient-no author-no))
 	   (save-excursion
 	     (if (boundp 'lyskom-buffer)
 		 (set-buffer lyskom-buffer))
@@ -534,17 +527,11 @@ If NEWLINE is non-nil, insert a newline after the header."
     (setq what (cdr (assoc what rev-what)))
 
     (if (not
-         (cond ((or (eq what 'author)
-                    (eq what 'subject)
-                    (eq what 'text)
-                    (eq what 'recipient)) (setq arg argstring))
-               ((or (eq what 'author-no)
-                    (eq what 'recipient-no)) (setq arg
-                                                   (string-to-int argstring)))
-               ((or (eq what 'author-re) 
-                    (eq what 'subject-re)
-                    (eq what 'text-re)
-                    (eq what 'recipient-re)) 
+         (cond ((member what '(author subject text recipient))
+		(setq arg argstring))
+               ((member what '(author-no recipient-no))
+		(setq arg (string-to-int argstring)))
+               ((member what '(author-re subject-re text-re recipient-re))
                 (setq arg argstring)
                 (lyskom-filter-verify-regexp arg))))
         (lyskom-error (lyskom-get-string 'filter-edit-bad-argument)

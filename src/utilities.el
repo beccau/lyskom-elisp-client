@@ -1178,9 +1178,7 @@ If WANT-TYPES is non-nil then the result is an assoc list where the
 car of each element is the recipient number and the cdr is the type."
   (let ((result nil))
     (lyskom-traverse misc (text-stat->misc-info-list text-stat)
-      (when (or (eq (misc-info->type misc) 'RECPT)
-                (eq (misc-info->type misc) 'CC-RECPT)
-                (eq (misc-info->type misc) 'BCC-RECPT))
+      (when (member (misc-info->type misc) '(RECPT CC-RECPT BCC-RECPT))
         (if want-types
             (setq result (cons (cons (misc-info->recipient-no misc)
                                      (misc-info->type misc))

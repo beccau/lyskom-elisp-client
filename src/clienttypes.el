@@ -253,9 +253,8 @@ TEXT-NO may be nil, in which case only empty read-infos on RLIST are removed."
       (if text-no
 	  (cond
 	   ((let ((type (read-info->type (car curr)))) 
-	      (or (eq type 'REVIEW)	; Don't change REVIEW et c.
-		  (eq type 'REVIEW-TREE)
-		  (eq type 'REVIEW-MARK))))
+					; Don't change REVIEW et c.
+	      (member type '(REVIEW REVIEW-TREE REVIEW-MARK))))
 	   (t				; Do change all other entries.
 	    (let ((tl  (read-info->text-list (car curr))))
 	      (text-list->delq tl text-no)))))

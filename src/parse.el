@@ -284,8 +284,7 @@ Signal lyskom-parse-incomplete if there is no nonwhite char to parse."
             (t (lyskom-protocol-error 'lyskom-parse-bitstring
                                       "Expected bool or space, got %S"
                                       char))))
-    (if (not (or (eq char ?\ )
-                 (eq char ?\n)))
+    (if (not (member char '(?\  ?\n)))
 	;; This occurs when the received string is longer than
 	;; expected.
         (progn
