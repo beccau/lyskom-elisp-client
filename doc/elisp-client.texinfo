@@ -112,7 +112,7 @@ En klient skriven i GNU-emacs-lisp.
 
 @c Don't change this line. Check install in Makefile.
 @c davidk: Why not? This seems to be the place to change it.
-Dokumentationen uppdaterad till klient version 0.38
+Dokumentationen uppdaterad till klient version 0.39
 @end ifinfo
 
 @menu
