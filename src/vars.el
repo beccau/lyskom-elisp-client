@@ -372,6 +372,8 @@ message \"new text\" is received.")
 (defvar lyskom-current-subject ""
   "Current subject.")
 
+(defvar lyskom-saved-file-name (concat default-directory "kom-text")
+  "The default file name when saving a lyskom-text.")
 
 (defvar lyskom-mode-hook nil
   "Hook to run when lyskom-mode is entered.")

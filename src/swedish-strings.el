@@ -484,7 +484,7 @@ upptagna. Logga ut och kom tillbaks senare om du väntar nu.
     (one-unread . " - 1 oläst\n")
     (several-unread . " - %#1d olästa\n")
 
-    (save-on-file-q . "Spara inlägg på fil: ")
+    (save-on-file-q . "Spara inlägg på fil: (%#1s) ")
     (wait-for-prompt . "Vänta på prompten!")
     (go-to-pri-conf-prompt . "Gå till nästa prioriterade möte")
     (read-pri-text-conf . "Läsa nästa prioriterade text")
