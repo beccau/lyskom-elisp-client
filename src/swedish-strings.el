@@ -352,6 +352,7 @@ du har läst klart allting. Kom tillbaks senare.
     (text-to-delete-comment-from . "Vilket inlägg vill du subtrahera en kommentar från:")
     (text-to-add-footnote-to . "Vilket inlägg vill du addera en fotnot till:")
     (text-to-delete-footnote-from . "Vilket inlägg vill du subtrahera en fotnot från:")
+    (text-has-no-recipients-r . "Inlägg %#1n har inga mottagare\n")
 
     (where-on-list-q . "Placering på listan? (0-%#1d) ")
     (member-in-conf . "Bli medlem i %#1M...")
