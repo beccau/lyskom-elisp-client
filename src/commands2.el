@@ -1024,6 +1024,7 @@ the text on one line."
 The summary contains the date, number of lines, author and subject of the text
 on one line."
   (let ((time (lyskom-current-server-time))
+        (texts (copy-sequence texts))
         (indent 0)
         (unique-subjects nil))
 
