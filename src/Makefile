@@ -24,7 +24,10 @@
 #
 # $Id$
 # $Log$
-# Revision 36.3  1993/05/27 15:22:43  linus
+# Revision 36.4  1993/07/26 19:07:12  linus
+# Buggfixes, bug-report, quit-ding
+#
+# Revision 36.3  1993/05/27  15:22:43  linus
 # install in local/var/elisp
 #
 # Revision 36.2  1993/05/27  13:21:12  linus
@@ -109,6 +112,8 @@ MKDIR = /bin/mkdir
 
 RM = /usr/gnu/bin/rm -vf
 EMACS-BATCH = emacs -batch -l /usr/local/var/elisp/bytecomp
+# for compiling using emacs 19!
+EMACS-BATCH = emacs -batch -l ./compatibility.el
 
 # NOTE: lyskom-rest.el must be the last file in PARTS-EL and SRC-ELC.
 PARTS-EL = komtypes.el clienttypes.el startup.el \

@@ -618,7 +618,8 @@ This does lyskom-end-of-command"
 		     (server-info->conf-pres-conf lyskom-server-info))
 		    conf-name ""
 		    'lyskom-set-presentation conf-no)
-  (lyskom-end-of-command))
+  ;; lyskom-end-of-command is done by lyskom-edit-text
+  )
 
 
 (defun lyskom-set-presentation (text-no conf-no)
@@ -823,7 +824,7 @@ CCREP is a list of all recipients that are going to be cc-recipients."
 			    subject "")))
 
     (quit (lyskom-end-of-command)
-	  (ding))))
+	  (signal 'quit "quit in lyskom-comment-recipients"))))
 
 
 ;;; ================================================================

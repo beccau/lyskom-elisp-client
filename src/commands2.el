@@ -936,7 +936,7 @@ Format is 23:29 if the text is written today. Otherwise 04-01."
 ;;; Author: Linus Tolke
 
 
-(defun kom-compile-bug-report ()
+(defun kom-bug-report ()
   "This command should make it easier to include the correct info in a buggreport"
   (interactive)
   (let* ((curbuf (current-buffer))
@@ -959,6 +959,10 @@ Format is 23:29 if the text is written today. Otherwise 04-01."
     (with-output-to-temp-buffer repname
       (princ (lyskom-get-string 'buggreport-description))
       (princ (lyskom-get-string 'buggreport-internals))
+      (princ (lyskom-get-string 'buggreport-command-keys))
+      (terpri)
+      (princ (key-description (recent-keys)))
+      (terpri)
       (princ (lyskom-get-string 'buggreport-version))
       (print lyskom-clientversion)
       (princ (lyskom-get-string 'buggreport-emacs-version))
@@ -976,9 +980,6 @@ Format is 23:29 if the text is written today. Otherwise 04-01."
 	       (goto-char (point-min))
 	       (forward-line 10)
 	       (buffer-substring (point-min) (point))))
-      (princ (lyskom-get-string 'buggreport-command-keys))
-      (terpri)
-      (princ (key-description (recent-keys)))
       (if (condition-case ()
 	      debugger-old-buffer
 	    (void-variable nil))
@@ -1014,6 +1015,8 @@ Format is 23:29 if the text is written today. Otherwise 04-01."
       (replace-regexp "byte-code(\".*\""
 		      (lyskom-get-string 'buggreport-instead-of-byte-comp)))
     (lyskom-message "%s" (lyskom-get-string 'buggreport-compileend))))
+
+(fset 'kom-compile-bug-report (symbol-function 'kom-bug-report))
 
 
 ; ;;; ================================================================

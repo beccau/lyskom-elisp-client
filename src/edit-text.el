@@ -88,7 +88,8 @@ Does lyskom-end-of-command."
     (setq lyskom-edit-return-to-configuration config)
     (lyskom-edit-insert-miscs misc-list subject body)
     (lyskom-message "%s" (lyskom-get-string 'press-C-c-C-c)))
-  (set-buffer (process-buffer lyskom-proc)))
+  (set-buffer (process-buffer lyskom-proc))
+  )
 
 
 (defun lyskom-edit-insert-miscs (misc-list subject body)
