@@ -72,6 +72,7 @@
     [kom-friends]
     [kom-morons]
     "\n"
+    [kom-show-unread-in-frame-title]
     [kom-presence-messages]
     [kom-presence-messages-in-buffer]
     "\n"
@@ -149,6 +150,7 @@
     [kom-reading-puts-comments-in-pointers-last]
     [kom-show-footnotes-immediately]
     [kom-follow-comments-outside-membership]
+    [kom-follow-attachments]
     [kom-created-texts-are-read]
     "\n"
     [kom-saved-file-name]
@@ -650,6 +652,8 @@ customize buffer but do not save them to the server."
     (kom-keep-alive-interval (number))
     (kom-prompt-for-text-no (repeat (command nil :tag command)))
     (kom-saved-file-name (file))
+    (kom-follow-attachments (toggle (yes no)))
+    (kom-show-unread-in-frame-title (toggle (yes no)))
 ))
 
 (defvar lyskom-widget-functions 
