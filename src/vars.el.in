@@ -189,7 +189,7 @@ program named by kom-audio-player.")
 (defvar kom-ding-on-personal-messages 2
   "*Non-nil means ding as personal messages arrive. A number means the number
 A number means the number of times to ding. A string is an argument for the
-program named by kom-audio-player."
+program named by kom-audio-player.")
 
 (defvar kom-audio-player "audioplay"
   "*Program to play audio files.")
