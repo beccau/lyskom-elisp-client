@@ -252,7 +252,8 @@ Signal lyskom-parse-incomplete if there is no nonwhite char to parse."
 (defun lyskom-skip-array ()
   (let ((to-parse (lyskom-string-to-parse)))
     (cond
-     ((string-match "\\`}" to-parse))
+     ((string-match "\\`}" to-parse)
+      (lyskom-parse-nonwhite-char))
      (t (lyskom-skip-one-token)
 	(lyskom-skip-array)))))
   
