@@ -104,36 +104,6 @@ first non-white character was not equal to CHAR."
 
 			  
 (defun lyskom-parse-num ()
-  "Parse next token as a number.
-Signal lyskom-parse-incomplete if the number is not followed by whitespace.
-Signal lyskom-protocol-error if the next token is not a number."
-  (let ((max (point-max))
-	(pos lyskom-parse-pos)
-	(result 0))
-    ;; skip whitespace
-    (while (and (< pos max)
-		(or (= (char-after pos) 32)
-		    (= (char-after pos) 13)
-		    (= (char-after pos) 10)))
-      (setq pos (1+ pos)))
-    ;; read the number
-    (while (and (< pos max) (>= (char-after pos) ?0)
-		(<= (char-after pos) ?9))
-      (setq result (+ (* 10 result) (char-after pos) (- ?0)))
-      (setq pos (1+ pos)))
-
-    (cond
-     ((= max pos)
-      (signal 'lyskom-parse-incomplete nil))
-     ((or (= pos 1) (< (char-after (1- pos)) ?0)
-	  (> (char-after (1- pos)) ?9))
-      (signal 'lyskom-protocol-error
-	      (list "Expected number, got " (lyskom-string-to-parse)))))
-    (setq lyskom-parse-pos pos)
-    result))
-
-
-(defun lyskom-parse-num ()
   "Parse the next token as a number.
 Signal lyskom-parse-incomplete if the number is not followed by whitespace.
 Signal lyskom-protocol-error if the next token is not a number."

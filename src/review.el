@@ -151,7 +151,7 @@ Checks for errors then gets maps and calls next function."
 	  (lyskom-insert-string 'no-get-conf)
 	  t)
 	 ((not (eq (not pers-no) (not pers-stat)))
-	  (lyskom-insert-string 'no'get'pers)
+	  (lyskom-insert-string 'no-get-pers)
 	  t)
 	 ((and (not conf-stat)
 	       (not pers-stat))
@@ -499,13 +499,15 @@ of the root text as argument."
 (defun lyskom-review-tree (text)
   "Takes a TEXT as an arg, shows the text and the tree of all comments.
 Does a lyskom-end-of-command.
-Text is a text-no or a text-stat."
+Text is a text-no."
   (cond
    ((integerp text)
     (lyskom-view-text 'main text nil t nil (lyskom-get-current-priority) t))
-   (t 
-    (lyskom-view-text 'main (text-stat->text-no text-stat)
-		      nil t nil (lyskom-get-current-priority) t)))
+   (t
+    (signal 'lyskom-internal-error
+	    (list 'lyskom-review-tree
+		  "Called with incorrect argument."
+		  text))))
   (lyskom-run 'main 'lyskom-end-of-command))
 
 

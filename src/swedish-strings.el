@@ -47,6 +47,9 @@
 
 ;;; Set the keymap for lyskom-edit-mode
 
+(defvar lyskom-edit-prefix nil
+  "Mode-map for lyskom edit mode.")
+
 (if lyskom-edit-mode-map
     nil
   (setq lyskom-edit-mode-map (make-sparse-keymap))
@@ -99,10 +102,15 @@ Avbryt=\\[kom-edit-quit], \
 Annat se \\[describe-mode] ---")
   "*String to separate headers from text body.")
 
+(defvar lyskom-swascii-header-separator nil
+  "The swascii version of lyskom-header-separator.")
+
 
 (defvar lyskom-header-subject "\304rende: "
   "*String to prompt for subject in the edit buffer.")
 
+(defvar lyskom-swascii-header-subject nil
+  "The swascii version of lyskom-header-subject.")
 
 (defconst lyskom-strings 
   '(
@@ -796,6 +804,9 @@ Felmeddelande: %#1s**************************************************")
     )
   "A list of LysKOM-commands that the extended parser understands.")
 
+(defvar lyskom-swascii-commands nil
+  "The swascii-versions of lyskom-commands.")
+
 
 (defvar lyskom-text-start "
 [0-9]+ 199[0-9]-[0-1][0-9]-[0-3][0-9] +[0-2][0-9]:[0-5][0-9]  /[0-9]+ rad\\(er\\)?/ "
@@ -1066,8 +1077,10 @@ Users are encouraged to use their best sense of humor.")
 
 ;;; Author: Linus Tolke 
 
-(setq lyskom-slow-mode-map
-      (make-sparse-keymap))
+(defvar lyskom-slow-mode-map
+  (make-sparse-keymap)
+  "Mode map for the `slow' lyskom command mode.")
+
 (define-key lyskom-slow-mode-map "\r" 'lyskom-parse-command-and-execute)
 
 (defun lyskom-parse-command-and-execute ()
