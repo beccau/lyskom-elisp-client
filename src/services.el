@@ -1081,6 +1081,6 @@ or get-text-stat."
 
 
 
-(provide 'lyskom-services)
+(eval-and-compile (provide 'lyskom-services))
 
 ;;; services.el ends here

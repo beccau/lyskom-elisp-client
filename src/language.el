@@ -237,6 +237,6 @@ if 'lyskom-menu is not found."
            t)))
 
 			      
-(provide 'lyskom-language)
+(eval-and-compile (provide 'lyskom-language))
 
 ;;; language.el ends here

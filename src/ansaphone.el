@@ -225,6 +225,6 @@ kom-ansaphone-default-reply and kom-ansaphone-replies."
                                      t)
 
 
-(provide 'lyskom-ansaphone)
+(eval-and-compile (provide 'lyskom-ansaphone))
 
 ;;; ansaphone.el ends here

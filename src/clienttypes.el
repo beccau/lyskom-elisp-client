@@ -642,6 +642,6 @@ The element last pushed is first in the list."
   (setcdr collector (cons value (cdr collector))))
 
 
-(provide 'lyskom-clienttypes)
+(eval-and-compile (provide 'lyskom-clienttypes))
 
 ;;; clienttypes.el ends here

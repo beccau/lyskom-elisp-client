@@ -327,6 +327,6 @@ chosen according to this"
    (when lyskom-slow-mode
      (buffer-enable-undo))))
 
-(provide 'lyskom-command)
+(eval-and-compile (provide 'lyskom-command))
 
 ;;; command.el ends here

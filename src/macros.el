@@ -201,8 +201,6 @@ All the forms in BIND-LIST are evaluated before and symbols are bound."
 
 (put 'lyskom-make-face 'lisp-indent-function 1)
 
-(provide 'lyskom-macros)
-
 
 ;;; ============================================================
 ;;; Keymap handling
@@ -263,6 +261,8 @@ the current buffer, and its value is copied from the LysKOM buffer."
 (defmacro lyskom-setq-default (name value)
   (` (lyskom-set-default (quote (, name))
                          (, value))))
+
+(eval-and-compile (provide 'lyskom-macros))
 
 ;;; Local Variables: 
 ;;; eval: (put 'lyskom-traverse 'lisp-indent-hook 2)

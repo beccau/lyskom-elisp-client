@@ -1922,6 +1922,6 @@ to be bold with yellow text on a red background."
 
 
 
-(provide 'lyskom-vars)
+(eval-and-compile (provide 'lyskom-vars))
 
 ;;; vars.el ends here

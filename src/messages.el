@@ -133,7 +133,7 @@ on the value of PLACE. If PLACE is nil, 'after is assumed."
         
 
 (defun lyskom-info-request-handler (message-type sender recipient text)
-  (if (string= text "	")
+  (if (string= text "	")
       (progn
         (initiate-send-message 
          'follow 
@@ -149,6 +149,6 @@ on the value of PLACE. If PLACE is nil, 'after is assumed."
     
 (lyskom-add-personal-message-handler 'lyskom-info-request-handler 'before)
 
-(provide 'lyskom-messages)
+(eval-and-compile (provide 'lyskom-messages))
 
 ;;; messages.el ends here
