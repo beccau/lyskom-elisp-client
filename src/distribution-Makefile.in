@@ -47,7 +47,7 @@ LANGUAGES = @languages@
 
 RM = /bin/rm -f
 SHELL = /bin/sh
-LANGUAGE-EL = $(LANGUAGES:=-strings.el)
+LANGUAGE-EL = $(LANGUAGES:=-strings.el) $(LANGUAGES:=-help.el)
 EMACS-BATCH = $(EMACS) -batch
 HEADER = @@HEADER@@
 SOURCES	 = @@SOURCES@@

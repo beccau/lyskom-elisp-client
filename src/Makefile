@@ -115,6 +115,8 @@ EXTRA-SRCDIST = \
 	distribution-Makefile.in
 EXTRA-SRCVERBATIM = \
 	envcheck.el lpath.el autoconf.el \
+	help-swedish.xml help-english.xml \
+	help-compile.el \
 	$(DOCFILES)
 
 # Included in the non-source distribution archives.
