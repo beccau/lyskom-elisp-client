@@ -232,9 +232,10 @@ otherwise: the conference is read with lyskom-completing-read."
 	(lyskom-format-insert 'conf-has-motd conf-stat)
 	(lyskom-view-text (conf-stat->msg-of-day conf-stat)))
 
-					; Show all members of CONF-STAT if the user so wishes."
+      ;; Show all members of CONF-STAT if the user so wishes."
       (lyskom-scroll)
-      (if (null (lyskom-j-or-n-p (lyskom-get-string 'show-members-list-also-q)))
+      (if (null (lyskom-j-or-n-p
+		 (lyskom-get-string 'show-members-list-also-q)))
 	  nil
 	(let ((member-list (blocking-do 'get-members
 					(conf-stat->conf-no conf-stat)

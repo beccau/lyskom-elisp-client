@@ -510,6 +510,7 @@ of the person."
 		   (setq lyskom-current-conf 0)))
 	     (if self
 		 (progn
+		   (-- lyskom-last-conf-fetched)
 		   (-- lyskom-last-conf-received)
 		   (-- lyskom-last-conf-done)))
 	     (read-list-delete-read-info (conf-stat->conf-no conf)
