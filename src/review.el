@@ -1773,9 +1773,22 @@ This command accepts text number prefix arguments \(see
         (lyskom-view-text text-no))
     (lyskom-insert 'confusion-what-to-view)))
 
+;;; ============================================================
+;;;        Återse rot13 - Review a text rot13:ed
 
+(def-kom-command kom-review-rot13 (text-no)
+  "Displays the selected text rot13:ed.
 
-
+This command accepts text number prefix arguments \(see
+`lyskom-read-text-no-prefix-arg')."
+  (interactive (list (lyskom-read-text-no-prefix-arg 'review-rot13-q)))
+  (if text-no
+      (let ((kom-view-text-hook kom-view-text-hook))
+        (unless kom-review-uses-cache (cache-del-text-stat text-no))
+	(add-hook 'kom-view-text-hook 'lyskom-filter-rot13 nil t)
+        (lyskom-view-text text-no)
+	)
+    (lyskom-insert 'confusion-what-to-view)))
 
 (defun lyskom-review-get-priority ()
   "Get the priority to use for reviewing texts."

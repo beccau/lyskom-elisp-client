@@ -58,6 +58,7 @@
                   (item kom-review-last-normally-read)
                   (item kom-review-noconversion)
                   (item kom-review-converted)
+                  (item kom-review-rot13)
                   (item kom-review-mail-headers)
                   (hline)
                   (item kom-find-root)

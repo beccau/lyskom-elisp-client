@@ -3088,6 +3088,7 @@ Values other than `nil' and strings are reserved for future use."
       (lyskom-button-copy-text-no-action . lyskom-button-copy-text-no)
       (lyskom-button-review-noconversion-action . lyskom-button-review-noconversion)
       (lyskom-button-review-converted-action . lyskom-button-review-converted)
+      (lyskom-button-review-rot13-action . lyskom-button-review-rot13)
       (lyskom-button-find-root-review-action . lyskom-button-find-root-review)
       (lyskom-button-find-root-action . lyskom-button-find-root)
       (lyskom-button-review-comments-action . lyskom-button-review-comments)
@@ -3457,6 +3458,7 @@ Users are encouraged to use their best sense of humor."
     kom-review-last-normally-read
     kom-review-noconversion
     kom-review-converted
+    kom-review-rot13
     kom-review-next
     kom-find-root
     kom-review-by-to

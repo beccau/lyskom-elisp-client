@@ -419,7 +419,27 @@ when put in your `kom-view-text-hook'."
 	  (set-text->text-mass lyskom-view-text-text (substring body 0 sign))
 	  (lyskom-signal-reformatted-text 'reformat-signature))))))
 
+
 ;(add-hook 'kom-view-text-hook 'lyskom-filter-signature-hook)
+
+; review-rot13
+
+(defun lyskom-rot13-string (s)
+  (mapconcat 
+   (lambda (c)
+     (cond
+      ((and (>= c ?a) (<= c ?z)) (string (+ ?a (% (+ 13 (- c ?a)) 26))))
+      ((and (>= c ?A) (<= c ?Z)) (string (+ ?A (% (+ 13 (- c ?A)) 26))))
+      (t (string c))))
+   s ""))
+
+(defun lyskom-filter-rot13 ()
+  "Encrypts everything with rot-13. Least useless when put in your `kom-view-text-hook'."
+  (set-text->text-mass lyskom-view-text-text 
+		       (lyskom-rot13-string 
+			(text->text-mass lyskom-view-text-text)))
+  (lyskom-signal-reformatted-text 'reformat-rot13))
+
 
 (defun lyskom-view-text-convert-ISO-646-SE-to-ISO-8859-1 ()
   "Display r{ksm|rg}s as räksmörgås unless the text is an imported mail

@@ -710,6 +710,14 @@ Last argument TEXT is ignored. This is a LysKOM button action."
            (goto-char (point-max))
            (kom-review-converted arg))))
 
+(defun lyskom-button-review-rot13 (buf arg text)
+  "In the LysKOM buffer BUF, view the text ARG rot13:ed. 
+Last argument TEXT is ignored. This is a LysKOM button action."
+  (cond ((not (integerp arg)) nil)
+        (t (pop-to-buffer buf)
+           (goto-char (point-max))
+           (kom-review-rot13 arg))))
+
 (defun lyskom-button-find-root-review (buf arg text)
   "In the LysKOM buffer BUF, view the text ARG. Last argument TEXT is ignored.
 This is a LysKOM button action."
