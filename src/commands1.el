@@ -360,14 +360,14 @@ This command accepts text number prefix arguments (see
 
 See `kom-review-uses-cache'."
   (interactive (list (lyskom-read-text-no-prefix-arg 'review-commented-q)))
-  (if text-no
-      (progn
-	(lyskom-tell-internat 'kom-tell-read)
-        (unless kom-review-uses-cache
-          (cache-del-text-stat text-no))
-	(lyskom-view-commented-text
-	 (blocking-do 'get-text-stat text-no)))
-    (lyskom-insert-string 'confusion-what-to-view)))
+  (if (not text-no)
+      (lyskom-insert-string 'confusion-what-to-view)      
+    (lyskom-tell-internat 'kom-tell-read)
+    (unless kom-review-uses-cache
+      (cache-del-text-stat text-no))
+    (let ((kom-show-footnotes-immediately nil))
+      (lyskom-view-commented-text
+       (blocking-do 'get-text-stat text-no)))))
 
 (def-kom-command kom-unread-commented-text (text-no)
   "MArkes the texts that the selected text is a comment to as unread.
