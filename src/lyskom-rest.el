@@ -1816,6 +1816,7 @@ wait for it to be prefetched."
       (lyskom-message (lyskom-get-string 'waiting-for-membership)
 		      lyskom-membership-is-read
 		      total)
+      (sit-for 0)
       (lyskom-accept-process-output))))
 
 
