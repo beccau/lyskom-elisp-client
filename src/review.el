@@ -196,7 +196,8 @@ The defaults for this command is the conference that you are in."
               ;; If person is not given we must give
               ;; conf  -- Not anymore!
               ;; (not (zerop by))
-              (if (zerop lyskom-current-conf)
+              (if (or (null lyskom-current-conf)
+                      (zerop lyskom-current-conf))
                   ""
                 (cons (conf-stat->name
                          (blocking-do 'get-conf-stat

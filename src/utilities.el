@@ -955,32 +955,36 @@ return nil."
        (setq rlist (cdr rlist)))
      found)))
 
-(defun lyskom-prev-area (num prop)
+(defun lyskom-prev-area (num prop &optional goto-point-min)
   (while (> num 0)
     (let ((where (previous-single-property-change (point) prop)))
-      (when where
-        (if (not (get-text-property where prop))
-            (setq where (previous-single-property-change 
-                         where prop)))
-        (if where
-            (goto-char where)
-          (goto-char (point-min))
-          (setq num 1))))
+      (cond (where
+             (if (not (get-text-property where prop))
+                 (setq where (previous-single-property-change 
+                              where prop)))
+             (if where
+                 (goto-char where)
+               (goto-char (point-min))
+               (setq num 1)))
+            (goto-point-min (goto-char (point-min))
+                            (setq num 1))))
     (setq num (1- num))))
 
-(defun lyskom-next-area (num prop)
+(defun lyskom-next-area (num prop &optional goto-point-max)
   "Move the cursor to the next prompt in the LysKOM buffer"
   (interactive "p")
   (while (> num 0)
     (let ((where (next-single-property-change (point) prop)))
-      (when where
-        (if (not (get-text-property where prop))
-            (setq where (next-single-property-change where prop)))
-        (if where
-            (goto-char where)
-          (goto-char (point-max))
-          (setq num 1))))
-    (setq num (1- num))))
+      (cond (where
+             (if (not (get-text-property where prop))
+                 (setq where (next-single-property-change where prop)))
+             (if where
+                 (goto-char where)
+               (goto-char (point-max))
+               (setq num 1)))
+            (goto-point-max (goto-char (point-max))
+                            (setq num 1))))
+      (setq num (1- num))))
 
 ;;; ============================================================
 ;;; Database stuff

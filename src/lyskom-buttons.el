@@ -1079,3 +1079,5 @@ depending on the value of `kom-lynx-terminal'."
             (lyskom-end-of-command)))
       (lyskom-format-insert 'cant-get-aux-item))))
            
+(defun lyskom-button-apply (buf arg text)
+  (apply (car arg) (cdr arg)))

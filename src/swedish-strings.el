@@ -3355,20 +3355,28 @@ i servern. Annars sparas det i din .emacs.")
      aux-text
      lyskom-button-info-aux
      (("Information" . lyskom-button-info-aux)
-      ("Radera" . lyskom-button-delete-aux)))
+      ("Radera" . lyskom-button-delete-aux))
+     nil)
     (aux-edit-menu
      nil
      aux-edit-menu-text
      (("Växla \"hemlig\"" . lyskom-edit-toggle-secret-aux)
       ("Växla \"anonym\"" . lyskom-edit-toggle-anonymous-aux)
       ("Växla \"ärvd\""   . lyskom-edit-toggle-inherit-aux)
-      ("Ta bort"          . lyskom-edit-delete-aux)))
+      ("Ta bort"          . lyskom-edit-delete-aux))
+     nil)
     (prioritize-flag-menu
      nil
      lyskom-prioritize-flag-toggle
      (("Växla" . lyskom-prioritize-flag-toggle)
       ("Sätt på" . lyskom-prioritize-flag-set)
-      ("Stäng av" . lyskom-prioritize-flag-clear)))
+      ("Stäng av" . lyskom-prioritize-flag-clear))
+     nil)
+    (func
+     nil
+     lyskom-button-apply
+     nil
+     nil)
 ))
         
 

@@ -482,7 +482,7 @@ hooks are called, lyskom-add-sub-recipient-action is bound to the
 action in progress, lyskom-add-sub-recipient-source-conf to the
 conference being moved from (when lyskom-add-sub-recipient-action is
 'move) and lyskom-add-sub-recipient-target-conf to the conference
-being movedd to/added to/subtracted from. See also
+being moved to/added to/subtracted from. See also
 `lyskom-add-sub-recipient'.")
 
 
@@ -742,7 +742,7 @@ conference and person buttons are not expected.")
 
     ;; Info node reference
 
-    ("\\*Note[ \n\t]+\\([^:\n]*\\(\n[^:\n]*\\)?\\):\\([^.,\t\n]*\\(\n[^.,\t\n]*\\)?\\)[.,\t]" 
+    ("\\*Note[ \n\t]+\\([^:\n]*\\(\n[^:\n]*\\)?\\):\\s-*\\(\\(([^\)]+)\\)?[^.,\t\n]*\\(\n[^.,\t\n]*\\)?\\)[.,\t]" 
      info-node 1 3 kom-url-face)
 
     )
@@ -1078,7 +1078,8 @@ at random and used. This element may be a string, function or list."
 
 (def-kom-var kom-ispell-dictionary nil
   "*Dictionary to use for spell checking."
-  server)
+  server
+  inherited)
 
 (def-kom-var lyskom-button-actions nil
   "This variable defines valid button types in LysKOM. Each element is a

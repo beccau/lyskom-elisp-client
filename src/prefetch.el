@@ -235,6 +235,15 @@ lyskom-prefetch-stack."
     (lyskom-stack-push lyskom-prefetch-stack (cons 'TEXT-ALL text-no)))
   (lyskom-continue-prefetch))
 
+(defun lyskom-prefetch-text-stat-all (text-stat &optional queue)
+  "Prefetch all info about the text with text stat TEXT-STAT.
+If QUEUE is non-nil, put the request on it, otherwise put it on 
+lyskom-prefetch-stack."
+  (when (null queue)
+    (setq queue (lyskom-queue-create))
+    (lyskom-stack-push lyskom-prefetch-stack queue))
+  (lyskom-prefetch-text-all-handler text-stat queue))
+
 
 (defun lyskom-prefetch-texttree (text-no &optional queue only-new)
   "Prefetch all info about the text with number TEXT-NO and descends recursively.
