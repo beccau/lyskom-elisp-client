@@ -966,16 +966,12 @@ the client. That is done by lyskom-is-read."
 	      ;; (lyskom-member-p (misc-info->recipient-no misc-info))
 	      )
 	 (initiate-mark-as-read 'background 
-                                'lyskom-mark-as-read-callback
+                                nil
 				(misc-info->recipient-no misc-info)
 				(list (misc-info->local-no misc-info))
                                 text-stat
                                 (misc-info->recipient-no misc-info)
                                 (list (misc-info->local-no misc-info)))))))
-
-(defun lyskom-mark-as-read-callback (result text-stat recipient local-nos)
-  (lp--maybe-update-unreads recipient))
-
 
 (defun lyskom-print-header-recpt (conf-no misc)
   "Print a line of info about a recipient (or cc-recipient) of a text."

@@ -764,6 +764,10 @@ The MAPS must be consecutive. No gaps or overlaps are currently allowed."
                                     (length (text-list->texts text-list))))
   (text-list->length-internal text-list))
 
+(defsubst text-list->memq (text-list no)
+  "Return non-nil if TEXT-LIST contains TEXT-NO."
+  (memq no (text-list->texts text-list)))
+
 (defsubst text-list->delq (text-list no)
   "Remove text NO from TEXT-LIST."
   (set-text-list->texts-internal text-list (delq no (text-list->texts text-list)))
