@@ -1492,7 +1492,11 @@ If MARK-NO == 0, review all marked texts."
      '(error lyskom-error lyskom-no-users))
 
 (def-kom-command kom-who-is-on (&optional arg)
-  "Display a list of all connected users."
+  "Display a list of all connected users.
+The prefix arg controls the idle limit of the sessions showed. If the
+prefix is negativ, invisible sessions are also shown.
+
+If the prefix is 0, all visible sessions are shown."
   (interactive "P")
   (condition-case err
       (if lyskom-dynamic-session-info-flag

@@ -1588,7 +1588,9 @@ chosen according to this"
 (defun lyskom-update-prompt ()
   "Print prompt if the client knows which command will be default.
 Set lyskom-current-prompt accordingly. Tell server what I am doing."
-  (if lyskom-executing-command
+  (if (or lyskom-executing-command
+	  (and lyskom-current-prompt
+	       lyskom-dont-change-prompt))
       nil
     (let ((to-do (lyskom-what-to-do))
 	  (prompt nil))
