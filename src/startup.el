@@ -253,8 +253,8 @@ See lyskom-mode for details."
   ;; login, just because something crashed here.
   (condition-case err
       (progn
-        (run-hooks 'kom-login-hook)
-        (run-hooks 'lyskom-login-hook))
+        (run-hooks 'lyskom-login-hook)
+        (run-hooks 'kom-login-hook))
     (error (lyskom-format-insert-before-prompt
             'error-in-login-hook (format "%s" err)))))
 

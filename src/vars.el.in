@@ -170,10 +170,18 @@ This variable is stored in the LysKOM server.")
 
 This variable is not saved in the LysKOM server.")
 
+(defvar lyskom-login-hook nil
+  "What to do when logged in.
+This hook is called after we have logged in but before and command is
+accepted from the keyboard. It is called immediately before
+kom-login-hook.
+
+This variable is not stored in the LysKOM server.")
+
 (defvar kom-login-hook nil
   "*What to do when logged in.
 This is a list of commands that are executed after we have logged in but before
-any command is accepted from the keyboard.
+any command is accepted from the keyboard. See also lyskom-login-hook.
 
 This variable is stored in the LysKOM server.")
 
