@@ -164,6 +164,7 @@ library from http://www.dina.kvl.dk/~abraham/custom/")
 
     (catch 'terminate
       (if have-w3
+          (load-library "w3")
           (unless (fboundp 'w3-region)
             (message "
 --- Antique version of w3 detected (WARNING)
