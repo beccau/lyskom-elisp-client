@@ -83,6 +83,7 @@
     [kom-presence-messages-in-buffer]
     "\n"
     [kom-text-no-prompts]
+    [kom-keyboard-menu-immediate-selection]
     [kom-page-before-command]
     [kom-deferred-printing]
     [kom-max-buffer-size]
@@ -717,6 +718,7 @@ customize buffer but do not save them to the server."
     (kom-print-seconds-in-time-strings (toggle (yes no)))
     (kom-extended-status-information (toggle (yes no)))
     (kom-edit-hide-add-button (noggle (yes no)))
+    (kom-keyboard-menu-immediate-selection (noggle (yes no)))
 ))
 
 (defvar lyskom-widget-functions 

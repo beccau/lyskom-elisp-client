@@ -256,21 +256,16 @@ If there is no active area, then do something else."
     (lyskom-traverse e entries
       (if (> (lyskom-string-width (car e)) maxlen)
           (setq maxlen (lyskom-string-width (car e)))))
-    (setq prompt (concat 
-                  (substring title 0
-                             (min (lyskom-string-width title)
-                                  (- (window-width (minibuffer-window))
-                                     maxlen 3))) ": "))
+    (setq prompt (substring title 0
+			    (min (lyskom-string-width title)
+				 (- (window-width (minibuffer-window))
+				    maxlen 3))))
 
-    (let ((choice (lyskom-completing-read prompt
-                                          (lyskom-maybe-frob-completion-table
-                                           entries t)
-                                          nil
-                                          t 
-                                          (cons (car (car entries))
-                                                0) nil)))
+    (let ((choice (lyskom-read-from-menu prompt
+                                         (lyskom-maybe-frob-completion-table
+                                          entries t))))
       (when choice
-        (funcall (cdr (lyskom-string-assoc choice entries))
+        (funcall (cdr choice)
                  buf arg text)))))
 
        

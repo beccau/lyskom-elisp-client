@@ -73,6 +73,7 @@ SOURCES	 = 	komtypes.el \
 		deferred-insert.el \
 		utilities.el \
 		completing-read.el \
+		keyboard-menu.el \
 		command.el \
 		buffers.el \
 		aux-items.el \
