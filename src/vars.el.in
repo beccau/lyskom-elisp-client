@@ -1191,7 +1191,8 @@ the value of  kom-tell-phrases  for fun.")
 (defconst lyskom-admin-removed-commands
   '(kom-enable-adm-caps))
 (defconst lyskom-noadmin-removed-commands
-  '(kom-disable-adm-caps kom-remove-motd kom-set-motd kom-shutdown-server))
+  '(kom-disable-adm-caps kom-remove-motd kom-set-motd kom-shutdown-server
+                         kom-sync-database))
 
 
 ;;; ================================================================

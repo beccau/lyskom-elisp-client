@@ -70,7 +70,7 @@
   (interactive)
   (let ((conf-stat 
 	 (lyskom-read-conf-stat (lyskom-get-string 'what-conf-to-delete)
-				'(all))))
+				'(all) nil nil t)))
     (if conf-stat
 	(if (lyskom-ja-or-nej-p
 	     (lyskom-format 'confirm-delete-pers-or-conf

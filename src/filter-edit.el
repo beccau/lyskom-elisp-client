@@ -786,13 +786,13 @@ If NOERROR is non-nil, return nil instead of signaling an error."
       (setq lyskom-filter-list 
             (append
              (setq kom-permanent-filter-list (nreverse xpermanent-list))
-             (setq kom-session-filter-list (nreverse xtemporary-list))))))
-  (setq filter-edit-change-flag nil)
-  (lyskom-message "%s" (lyskom-get-string 'filter-edit-saving))
-  (lyskom-save-options lyskom-buffer
-                       (lyskom-get-string 'filter-edit-saving)
-                       (lyskom-get-string 'filter-edit-saving-done)
-                       (lyskom-get-string 'filter-edit-saving-error)))
+             (setq kom-session-filter-list (nreverse xtemporary-list))))
+      (setq filter-edit-change-flag nil)
+      (lyskom-message "%s" (lyskom-get-string 'filter-edit-saving))
+      (lyskom-save-options lyskom-buffer
+                           (lyskom-get-string 'filter-edit-saving)
+                           (lyskom-get-string 'filter-edit-saving-done)
+                           (lyskom-get-string 'filter-edit-saving-error)))))
 
 
 (defun lyskom-filter-edit-revert ()

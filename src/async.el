@@ -407,11 +407,12 @@ converted, before insertion."
 	   (not lyskom-executing-command)) ;We have time to do it.
       ;; Alter the prompt.
       (let ((buffer-read-only nil))
-	(lyskom-save-excursion
+	(save-excursion
 	 (goto-char (point-max))
 	 (beginning-of-line)
 	 (delete-region (point) (point-max)))
 	(lyskom-run 'async 'lyskom-print-prompt)))
+
 
   (let ((no-message nil))
     (run-hooks 'lyskom-new-text-hook)
