@@ -54,7 +54,7 @@ PARTS-EL = komtypes.el clienttypes.el  deferred-insert.el utilities.el \
 	prefetch.el \
 	elib-string.el  \
 	lyskom-rest.el
-HEADER-EL = vars.el macros.el
+HEADER-EL = vars.el macros.el language.el
 HEADER-ELC = vars.elc macros.elc deferred-insert.elc
 SWEDISH-EL = swedish-strings.el
 SWEDISH-ELC = swedish-strings.elc
