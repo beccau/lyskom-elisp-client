@@ -2201,5 +2201,16 @@ It ignores leading spaces and tabs."
                  '(lyskom-no-privileges))
              sep))
 
+(defvar lyskom-gensym-index 0
+  "Index to use in lyskom-gensym")
+
+(defun lyskom-gensym ()
+  "Generate a unique symbol"
+  (let ((name "t"))
+    (while (intern-soft name)
+      (setq lyskom-gensym-index (1+ lyskom-gensym-index))
+      (setq name (format "lyskom-gensym: %d" lyskom-gensym-index)))
+    (intern name)))
+
 
 (put 'lyskom-with-magic-minibuffer 'edebug-form-spec '(body))
