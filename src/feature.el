@@ -96,6 +96,7 @@
 ;;; The features
 
 (lyskom-define-feature bcc-misc nil)
+(lyskom-define-feature read-ranges nil)
 (lyskom-define-feature aux-items nil)
 (lyskom-define-feature highest-call 0)
 (lyskom-define-feature local-to-global nil)

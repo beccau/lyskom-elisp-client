@@ -474,18 +474,23 @@ clients of the event. See lyskom-mode for details on lyskom."
   (let ((protocol-version 
          (version-info->protocol-version lyskom-server-version-info)))
 
+  (when (>= protocol-version 8)
+    (lyskom-set-feature long-conf-types t))
+
+  (when (>= protocol-version 9)
+    (lyskom-set-feature dynamic-session-info t)
+    (lyskom-set-feature idle-time t))
+
   (when (>= protocol-version 10)
     (lyskom-set-feature bcc-misc t)
     (lyskom-set-feature aux-items t)
     (lyskom-set-feature highest-call 105)
     (lyskom-set-feature local-to-global t))
 
-  (when (>= protocol-version 9)
-    (lyskom-set-feature dynamic-session-info t)
-    (lyskom-set-feature idle-time t))
-
-  (when (>= protocol-version 8)
-    (lyskom-set-feature long-conf-types t))))
+  (when (>= protocol-version 11)
+    (lyskom-set-feature read-ranges t)
+    (lyskom-set-feature highest-call 110))
+  ))
 
 
 (defun lyskom-connect-filter (proc output)

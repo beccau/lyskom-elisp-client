@@ -266,7 +266,7 @@ this function shall be with current-buffer the BUFFER."
               (when (eq pers-no lyskom-pers-no)
                 (lyskom-collect 'follow)
                 (initiate-get-conf-stat 'follow nil conf-no)
-                (initiate-query-read-texts 'follow nil pers-no conf-no)
+                (initiate-query-read-texts 'follow nil pers-no conf-no t 0)
                 (lyskom-use 'follow 'lyskom-async-new-membership pers-no conf-no))
             ))))
 

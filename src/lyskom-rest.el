@@ -781,6 +781,7 @@ by PERS-NO"
                                  'collector-push
                                  lyskom-pers-no
                                  (car rec)
+                                 nil 0
                                  collector))
     (lyskom-wait-queue 'main)
 
@@ -1020,7 +1021,7 @@ found in lyskom-membership, a blocking call to the server is made."
     (or (lyskom-try-get-membership conf-no want-passive)
         (and (not (lyskom-membership-is-read))
              (let ((membership
-                    (blocking-do 'query-read-texts lyskom-pers-no conf-no)))
+                    (blocking-do 'query-read-texts lyskom-pers-no conf-no t 0)))
                (if (and membership (lyskom-visible-membership membership))
                    (lyskom-add-membership membership conf-no))
                (if (and membership

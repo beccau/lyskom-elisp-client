@@ -571,6 +571,7 @@ Return t if an element was prefetched, otherwise return nil."
                                'lyskom-prefetch-read-texts-handler
                                (elt request 2)
                                (elt request 1)
+                               t 0
                                (elt request 1)
                                queue))
 

@@ -784,7 +784,8 @@ If optional USE-PRIORITY is non-nil then use that as the priority.
              lyskom-pers-no)
           (let ((mship (blocking-do 'query-read-texts
                                     lyskom-pers-no 
-                                    (conf-stat->conf-no conf-conf-stat))))
+                                    (conf-stat->conf-no conf-conf-stat)
+                                    t 0)))
             (unless (membership->position mship)
               (set-membership->position mship pos))
             (lyskom-add-membership mship

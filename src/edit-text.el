@@ -954,6 +954,8 @@ Cannot be called from a callback."
                                            (collector-push x y))
                                          (conf-stat->conf-no author)
                                          recipient
+                                         nil
+                                         0
                                          memberships))
             (lyskom-wait-queue 'sending)
             (setq memberships (collector->value memberships))

@@ -1329,6 +1329,7 @@ Cannot be called from a callback."
                                    'collector-push
                                    pers-no
                                    conf-no
+                                   nil 0
                                    collector)
         (lyskom-wait-queue (or queue 'background))
         (car (collector->value collector)))))

@@ -318,7 +318,9 @@ otherwise: the conference is read with lyskom-completing-read."
                        (let ((membership (blocking-do
                                           'query-read-texts 
                                           (member->pers-no member)
-                                          (conf-stat->conf-no conf-stat))))
+                                          (conf-stat->conf-no conf-stat)
+                                          t
+                                          0)))
                          ;; Print a row describing the membership of MEMBER
                          ;; (described by MEMBERSHIP) in CONF-STAT.
                          (if (or (null membership))
@@ -801,7 +803,7 @@ send. If DONTSHOW is non-nil, don't display the sent message."
                 ((numberp n) 
                  (lyskom-format-insert 'set-unread-n n)
                  (blocking-do 'set-unread conf-no n)))
-          (setq membership (blocking-do 'query-read-texts lyskom-pers-no conf-no))
+          (setq membership (blocking-do 'query-read-texts lyskom-pers-no conf-no t 0))
           (lyskom-replace-membership membership)
           (if (= conf-no lyskom-current-conf)
               (set-read-list-empty lyskom-reading-list))

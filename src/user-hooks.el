@@ -78,7 +78,7 @@ Not that even unread texts may be read again when usign this function."
          (arg (and spec (if (consp spec) (cdr spec) 1))))
     (when (and arg (blocking-do 'set-unread to-conf arg))
       (let ((membership (blocking-do 'query-read-texts lyskom-pers-no 
-                                     to-conf))
+                                     to-conf t 0))
             (read-info nil))
         (lyskom-replace-membership membership)
         (read-list-delete-read-info to-conf lyskom-to-do-list)
