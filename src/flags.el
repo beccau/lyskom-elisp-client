@@ -351,5 +351,6 @@ It returns nil, and writes a message when an error occurs."
 	(condition-case err
 	    (read-from-string string)
 	  (invalid-read-syntax
-	   (lyskom-format-insert (lyskom-get-string 'error-in-options) var)
+	   (lyskom-format-insert (lyskom-get-string 'error-in-options)
+				 var string)
 	   nil)))))
