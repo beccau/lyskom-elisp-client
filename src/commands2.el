@@ -716,7 +716,11 @@ send. If DONTSHOW is non-nil, don't display the sent message."
              'message-nope 
              (or lyskom-message-recipient
                  (lyskom-get-string 'everybody))
-             lyskom-message-string)))
+             lyskom-message-string
+             (lyskom-format 'error-code
+                            (lyskom-get-error-text lyskom-errno)
+                            lyskom-errno
+                            lyskom-err-stat))))
       (lyskom-insert-string 'interrupted))                   ;+++ lyskom-errno
     ))
 

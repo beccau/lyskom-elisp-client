@@ -725,7 +725,7 @@ Read all about it at http://www.lysator.liu.se/history/")
     (message-all-info . "Send alarm\n")
     (message-recipient-info . "Send message to %#1M\n")
     (message-nope .
-     "Unable to send the message. Perhaps the recipient isn't logged on.
+     "Unable to send message. %#3s\
 The message you were sending to %#1M was:
 %#2t\n")
     (only-last . "Last texts in %#1s: ")
