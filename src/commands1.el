@@ -3168,12 +3168,22 @@ prefix argument \(C-u -), list all sessions."
 
 (defun lyskom-list-clients-collect (client version collect)
   "Collect client statistics"
-  (let* ((name (concat client " " version))
-         (el (assoc name (collector->value collect))))
-    (if el
-        (setcdr el (1+ (cdr el)))
-      (set-collector->value collect (cons (cons name 1)
-                                          (collector->value collect))))))
+  (let* ((uversion
+	  (cond ((null version) version)
+		((null client) version)
+		((string-match "(.*; CVS)" version)
+		 (replace-in-string version "(.*; CVS)" "(from CVS)"))
+		((string-match "\\s-*(build [^)]*)" version)
+		 (replace-in-string version "\\s-*(build [^)]*)" ""))
+		(t version)))
+	 (name (concat client " " uversion))
+	 (el (assoc name (collector->value collect))))
+      (if el
+	  (progn (aset (cdr el) 0 (1+ (aref (cdr el) 0)))
+		 (unless (lyskom-string-member version (aref (cdr el) 1))
+		   (aset (cdr el) 1 (cons version (aref (cdr el) 1)))))
+	(set-collector->value collect (cons (cons name (vector 1 (list version)))
+					    (collector->value collect))))))
 
 (defun lyskom-list-clients-statistics-1 (time arg defer-info)
   (initiate-get-time 'deferred
@@ -3190,7 +3200,8 @@ prefix argument \(C-u -), list all sessions."
                                        (if (equal (car el) " ")
                                            (lyskom-get-string 'Unknown)
                                          (car el))
-                                       (cdr el)))
+                                       (aref (cdr el) 0)
+				       (length (aref (cdr el) 1))))
                       (nreverse
                        (sort (collector->value (defer-info->data defer-info))
                              (lambda (a b)
