@@ -289,7 +289,9 @@ When C-G is pressed then lyskom-end-of-command is evaled."
 	(and completion-buffer
 	     (get-buffer-window completion-buffer)))
   (use-local-map lyskom-completing-map)
-  (setq unread-command-char last-command-char))
+  (if (fboundp 'map-keymap)		;Special for lucid-emacs.
+      (setq unread-command-event last-command-event)
+    (setq unread-command-char last-command-char)))
 
 
 (defun lyskom-complete-and-edit (conf-stats what
@@ -407,9 +409,16 @@ parst matching ([^)]) in string and alist are disgarded."
 
 (if lyskom-initial-completing-map
     nil
-  (let ((i (length (setq lyskom-initial-completing-map (make-keymap)))))
-    (while (>= (setq i (1- i)) 0)
-      (aset lyskom-initial-completing-map i 'lyskom-hack-minibuf)))
+  (setq lyskom-initial-completing-map (make-keymap))
+  (if (fboundp 'map-keymap)		;lucid-emacs' way of doing things.
+      (map-keymap 
+       (function (lambda (keydesc binding)
+		   (define-key lyskom-initial-completing-map keydesc 
+		     'lyskom-hack-minibuf)))
+       global-map)
+    (let ((i (length lyskom-initial-completing-map)))
+      (while (>= (setq i (1- i)) 0)
+	(aset lyskom-initial-completing-map i 'lyskom-hack-minibuf))))
   (define-key lyskom-initial-completing-map "\C-g" 'lyskom-complete-quit))
    
 
