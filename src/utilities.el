@@ -614,6 +614,8 @@ non-negative integer and 0 means the given text-no."
 	result)))
 
 (defun lyskom-get-explicit-text (arg &optional prompt default constraint) arg)
+
+;; NOTUSED: lyskom-get-command-specified-default-text
 (defun lyskom-get-command-specified-default-text (a p def &optional c) def)
 
 (defun lyskom-get-last-read-text (&optional arg prompt default constraint)
