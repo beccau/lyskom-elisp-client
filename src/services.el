@@ -1376,6 +1376,8 @@ or get-text-stat."
   (setq lyskom-multiple-blocking-return data
 	lyskom-ok-to-send-new-calls nil))
 
+(put 'blocking-do-multiple 'edebug-form-spec '(sexp body))
+
 
 
 (eval-and-compile (provide 'lyskom-services))

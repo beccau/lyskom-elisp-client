@@ -3035,6 +3035,12 @@ lyskom-get-string to retrieve regexps for answer and string for repeated query."
                                                          t)))
                           quittable)
       (signal 'quit nil))
+
+    (lyskom-message "%s" (concat prompt
+                                 (lyskom-get-string 'j-or-n)
+                                 (if (char-in-string input-char (lyskom-get-string 'y-instring))
+                                     (lyskom-get-string 'yes-string)
+                                   (lyskom-get-string 'no-string))))
     (char-in-string input-char (lyskom-get-string 'y-instring))))
 
   

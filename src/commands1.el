@@ -2990,7 +2990,7 @@ actual text to do whatever on."
 				 (lyskom-get-string 'who-to-move-from-q)
 				 '(all)
 				 nil
-				 (if conf2 (conf-stat->name conf2) "")
+				 (cons (if conf2 (conf-stat->name conf2) "") 0)
                                  t)))
 
 	 (conf-to-add-to (lyskom-read-conf-stat
@@ -3003,9 +3003,17 @@ actual text to do whatever on."
 				 (t (lyskom-error "internal error"))))
 			  '(all)
 			  nil
-			  (if conf (conf-stat->name conf) "")
+			  (cons (if conf (conf-stat->name conf) "") 0)
                           t))
 	 (result nil))
+
+    ;; Confirm add a full recipient
+
+    (when (and (eq action 'add-rcpt)
+               conf-to-add-to
+               (not (lyskom-j-or-n-p (lyskom-format 'really-add-as-recpt-q conf-to-add-to) t)))
+      (setq action 'add-copy))
+
     (setq result
 	  (cond ((eq action 'add-rcpt)
 		 (lyskom-format-insert 'adding-name-as-recipient 
