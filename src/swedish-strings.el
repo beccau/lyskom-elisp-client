@@ -666,7 +666,7 @@ Meddelandet du försökte sända till %#1M var:
 
     (have-to-be-in-conf-with-unread . "Du måste gå till ett icketomt möte först.\n")
     (Texts . "Inlägg")
-    (Date . "Datum")
+    (Written . "Skrivet")
     (Lines . "Rad.")
     (Author . "Författare")
     (Subject . "Ärende")

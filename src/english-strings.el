@@ -687,7 +687,7 @@ The message you were sending to %#1M was:
     
     (have-to-be-in-conf-with-unread . "You must go to a non-empty conference first.\n")
     (Texts . "Text")
-    (Date . "Date")
+    (Written . "Written")
     (Lines . "Len.")
     (Author . "  Author")
     (Subject . "  Subject")
