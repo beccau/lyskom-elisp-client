@@ -384,7 +384,8 @@ du har läst klart allting. Kom tillbaks senare.
     (exclude-from . "Utesluta %#1P från %#2M...")
 
     (unsubscribe-failed . "\nDet gick inte. %#1P var kanske aldrig medlem i %#2M?\n")
-    (passivate-done . "Du är nu passiv medlem i %#1M.\n")
+    (passivate-done . "Du är nu passiv medlem i %#1M.
+Gå ur mötet en gång till för gå ur helt.\n")
 
     (You . "Du")
     (could-not-create-conf . "Mötet \"%#1s\" kunde ej skapas.\n")
