@@ -108,17 +108,18 @@ this function shall be with current-buffer the BUFFER."
 	  (set-buffer buffer)
 	  (if (zerop lyskom-pers-no)
 	      nil
-	    (if (and (/= (who-info->pers-no info) 0)
-		     (/= (who-info->pers-no info) lyskom-pers-no))
-					;Don't show myself.
-		(initiate-get-conf-stat 'follow
-					'lyskom-show-changed-person
-					(who-info->pers-no info)
-					(who-info->working-conf info)
-					(who-info->doing-what info)))
-	    (if (/= (who-info->working-conf info) 0)
-		(initiate-get-conf-stat 'void nil
-					(who-info->working-conf info)))
+; This fetches the conf-stats once to much.
+;	    (if (and (/= (who-info->pers-no info) 0)
+;		     (/= (who-info->pers-no info) lyskom-pers-no))
+;					;Don't show myself.
+;		(initiate-get-conf-stat 'follow
+;					'lyskom-show-changed-person
+;					(who-info->pers-no info)
+;					(who-info->working-conf info)
+;					(who-info->doing-what info)))
+;	    (if (/= (who-info->working-conf info) 0)
+;		(initiate-get-conf-stat 'void nil
+;					(who-info->working-conf info)))
 	    (cache-add-who-info info)))))
 
      ((eq msg-no 7)			; Database is syncing.
