@@ -1919,3 +1919,12 @@ has the bug in that algorithm fixed)."
 ;;;                              '(face test-2)
 ;;;                              '(face test-default))))))
 ;;;
+
+
+(defun lyskom-is-url (text)
+  "Return non-nil if TEXT can be interpreted as an URL.
+Any whitespace and newlines in TEXT will be ignored."
+  (save-match-data
+    (let ((text (replace-in-string text "\\s-+" "")))
+      (or (string-match "^\\(file://\\|ftp://\\|gopher://\\|http://\\|https://\\|news:\\|wais://\\|mailto:\\|telnet:\\)[^\t \012\014\"<>|\\]*[^][\t \012\014\"<>|.,!(){}?'`:;]$" text)
+          (string-match "^\\(www\\|ftp\\|home\\)\\.[^\t \012\014\"<>|\\]*[^][\t \012\014\"<>|.,!(){}?'`:;]$"  text)))))
