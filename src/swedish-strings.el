@@ -858,7 +858,7 @@ Märk kuvertet \"LysKOM buggrapport för elispklienten\".\n\n")
 
     (conf-to-set-garb-nice-q . "Vilket möte vill du sätta livslängd för? ")
     (new-garb-nice-q . "Efter hur många dagar ska inlägg utplånas? ")
-    (new-keep-commented-q . "Hur många dagar nya kommentarer skydda det kommenterade? ")
+    (new-keep-commented-q . "Hur många dagar ska nya kommentarer skydda det kommenterade? ")
     (garb-nice-for-is . "Ändrar livslängden för %#1M till %#2d dag%#2?d%[%]%[ar%]...")
     (keep-commented-for-is . "Ändrar så kommentarer skyddar från utplåning i %#2d dag%#2?d%[%]%[ar%] för %#1M...")
 
