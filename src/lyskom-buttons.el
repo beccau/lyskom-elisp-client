@@ -82,36 +82,12 @@ on such functions see the documentation for lyskom-add-button-action."
 (defun kom-previous-link (num)
   "Move the cursor to the previous active area in the LysKOM buffer."
   (interactive "p")
-  (while (> num 0)
-    (let ((where (previous-single-property-change (point) 
-                                                  'lyskom-button-text)))
-      (if where
-          (progn
-            (if (not (get-text-property where 'lyskom-button-text))
-                (setq where (previous-single-property-change 
-                             where
-                             'lyskom-button-text)))
-            (if where
-                (goto-char where)
-              (goto-char (point-min))
-              (setq num 1)))))
-    (setq num (1- num))))
+  (lyskom-prev-area num 'lyskom-button-text))
 
 (defun kom-next-link (num)
   "Move the cursor to the next active area in the LysKOM buffer."
   (interactive "p")
-  (while (> num 0)
-    (let ((where (next-single-property-change (point) 'lyskom-button-text)))
-      (if where
-          (progn
-            (if (not (get-text-property where 'lyskom-button-text))
-                (setq where (next-single-property-change where
-                                                         'lyskom-button-text)))
-            (if where
-                (goto-char where)
-              (goto-char (point-max))
-              (setq num 1)))))
-    (setq num (1- num))))
+  (lyskom-next-area num 'lyskom-button-text))
 
 
 (defun kom-button-press ()

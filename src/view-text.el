@@ -91,7 +91,8 @@ Note that this function must not be called asynchronously."
 		   ;; Use a marker, because the buffer may lose data
 		   ;; at the top if kom-max-buffer-size is set.
 		   (setq start (point-max-marker))
-		   (lyskom-format-insert "%#1n " text-stat)
+		   (lyskom-format-insert "%#2@%[%#1n%] " text-stat (list 'lyskom-text-start
+                                                                         (text-stat->text-no text-stat)))
                    (let ((mx-date (car (lyskom-get-aux-item (text-stat->aux-items text-stat) 21)))
                          (mx-from (car (lyskom-get-aux-item (text-stat->aux-items text-stat) 17)))
                          (mx-author (car (lyskom-get-aux-item (text-stat->aux-items text-stat) 16)))

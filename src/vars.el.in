@@ -966,10 +966,6 @@ at random and used. This element may be a string, function or list."
       "A list of legal filter actions an their textual representation."
       local)
 
-(def-kom-var lyskom-text-start nil
-  "Regexp matching beginning of a text in lyskom buffer.
-Cf. paragraph-start.")
-
 (def-kom-var lyskom-filter-edit-map nil
   "Keymap for LysKOM filter edit"
   local)

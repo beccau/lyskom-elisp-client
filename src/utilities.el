@@ -701,3 +701,30 @@ return nil."
          (setq found (length (cdr (read-info->text-list (car rlist))))))
        (setq rlist (cdr rlist)))
      found)))
+
+(defun lyskom-prev-area (num prop)
+  (while (> num 0)
+    (let ((where (previous-single-property-change (point) prop)))
+      (when where
+        (if (not (get-text-property where prop))
+            (setq where (previous-single-property-change 
+                         where prop)))
+        (if where
+            (goto-char where)
+          (goto-char (point-min))
+          (setq num 1))))
+    (setq num (1- num))))
+
+(defun lyskom-next-area (num prop)
+  "Move the cursor to the next prompt in the LysKOM buffer"
+  (interactive "p")
+  (while (> num 0)
+    (let ((where (next-single-property-change (point) prop)))
+      (when where
+        (if (not (get-text-property where prop))
+            (setq where (next-single-property-change where prop)))
+        (if where
+            (goto-char where)
+          (goto-char (point-max))
+          (setq num 1))))
+    (setq num (1- num))))
