@@ -447,6 +447,7 @@ and you have finished reading. Please come back later.
 
     (where-on-list-q . "Placement in your list? (0-%#1d) ")
     (member-in-conf . "Joining to %#1M%#2?b%[ %#2s%]%[%]...")
+    (member-in-conf-with-low-priority . "%#1M has lower priority than your session priority, and will not be shown.\n")
     (member-in-conf-with-unread-date . "with unread from %#2s %#3d, %#1d")
     (member-in-conf-with-unread . "unread %#1d unread")
     (add-member-in . "Adding %#1P as a member of %#2M...")

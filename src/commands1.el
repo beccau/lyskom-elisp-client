@@ -836,14 +836,18 @@ If optional USE-PRIORITY is non-nil then use that as the priority.
                                   lyskom-pers-no 
                                   (conf-stat->conf-no conf-conf-stat)
                                   t 0)))
-          (unless (membership->position mship)
-            (set-membership->position mship pos))
-          (if (lyskom-try-get-membership (conf-stat->conf-no conf-conf-stat) t)
-              (progn (lyskom-replace-membership mship)
-                     (lyskom-fetch-start-of-map conf-conf-stat mship))
-            (lyskom-add-membership mship
-                                   conf-conf-stat
-                                   t))))
+          (if (< (membership->priority mship) lyskom-session-priority)
+              (lyskom-format-insert-before-prompt
+               'member-in-conf-with-low-priority
+               conf-conf-stat)
+            (unless (membership->position mship)
+              (set-membership->position mship pos))
+            (if (lyskom-try-get-membership (conf-stat->conf-no conf-conf-stat) t)
+                (progn (lyskom-replace-membership mship)
+                       (lyskom-fetch-start-of-map conf-conf-stat mship))
+              (lyskom-add-membership mship
+                                     conf-conf-stat
+                                     t)))))
       (lyskom-insert-string 'done))))
 
 

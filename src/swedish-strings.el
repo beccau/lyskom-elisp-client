@@ -438,6 +438,7 @@ du har läst klart allting. Kom tillbaks senare.
 
     (where-on-list-q . "Placering på listan? (0-%#1d) ")
     (member-in-conf . "Bli medlem i %#1M%#2?b%[ %#2s%]%[%]...")
+    (member-in-conf-with-low-priority . "%#1M har lägre prioritet än din läsnivå och kommer därför inte att visas.\n")
     (member-in-conf-with-unread-date . "med olästa från %#3d %#2s %#1d")
     (member-in-conf-with-unread . "med %#1d olästa")
     (add-member-in . "Addera %#1P som medlem i %#2M...")
