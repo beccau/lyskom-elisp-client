@@ -185,13 +185,16 @@ otherwise return nil"
 ;;;                         who-info cache
 
 
-(defun cache-initiate-who-info-buffer (who-info-arr)
+(defun cache-initiate-who-info-buffer (who-info-arr kombuf)
   "Sets the cache of who-info items."
   (setq lyskom-who-info-cache (list 'WHO-INFO-LIST))
   (lyskom-save-excursion
    (setq lyskom-who-info-buffer 
 	 (get-buffer-create (concat (buffer-name) "-who")))
    (set-buffer lyskom-who-info-buffer)
+   (make-local-variable 'kom-buffer)
+   (setq kom-buffer kombuf)
+   (local-set-key [mouse-2] 'kom-mouse-2)
    (erase-buffer))
   (mapcar 'cache-add-who-info
 	  (sort (lyskom-array-to-list who-info-arr)
@@ -275,10 +278,7 @@ ARG: session-info"
 	   (lyskom-print-who-info pers-conf-stat conf-conf-stat who-info sesno
 				  (function
 				   (lambda (string)
-				     (insert
-				      (if kom-emacs-knows-iso-8859-1
-					  string
-					(iso-8859-1-to-swascii string))))))
+				     (insert string))))
 	   (setq max (point-max-marker))
 	   (goto-char (point-max)))
 	 (delete-char 1))

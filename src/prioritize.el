@@ -90,6 +90,8 @@ to move conferences and \\[kom-prioritize-set-priority] to alter the priority."
       (make-local-variable 'lyskom-prioritize-buffer)
       (make-local-variable 'lyskom-prioritize-stack)
       (make-local-variable 'lyskom-pers-no)
+      (make-local-variable 'kom-buffer)
+      (setq kom-buffer buffer)
       (setq lyskom-prioritize-buffer buffer)
       (setq lyskom-prioritize-stack nil)
       (setq lyskom-pers-no pers-no)
@@ -121,8 +123,8 @@ Args: CONF-STAT BUFFER."
       (let ((buffer-read-only nil))
 	(lyskom-format-insert 'prio-row
 			      (membership->priority membership)
-			      (conf-stat->conf-no conf-stat)
-			      (conf-stat->name conf-stat))))))
+			      conf-stat
+			      conf-stat)))))
 
 
 (defun lyskom-prioritize-3 (buffer)

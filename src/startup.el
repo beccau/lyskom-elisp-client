@@ -78,6 +78,7 @@ See lyskom-mode for details."
 	       (proc (open-network-stream name buffer host port)))
 	  (switch-to-buffer buffer)
 	  (lyskom-mode)			;Clearing lyskom-default...
+	  (setq kom-buffer buffer)
 	  (setq lyskom-default-user-name username)
 	  (setq lyskom-default-password password)
 	  (setq lyskom-server-name host)
@@ -434,6 +435,7 @@ to see, set of call."
 	(server-name lyskom-server-name)
 	)
     (kill-all-local-variables)
+    (make-local-variable 'kom-buffer)
     (make-local-variable 'lyskom-blocking-return)
     (make-local-variable 'lyskom-unparsed-buffer)
     (make-local-variable 'lyskom-unparsed-marker)

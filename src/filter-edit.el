@@ -352,7 +352,7 @@ If NEWLINE is non-nil, insert a newline after the header."
                       (setq tmp (filter-entry->start tmp))
                     (lyskom-error (lyskom-get-string 'filter-edit-end-of-list))))))
 
-              ((= lineno (length (filter-entry->lines entry)))
+              ((= lineno (1- (length (filter-entry->lines entry))))
                (setq tmp (elt entry-list (1+ entry-no)))
                (if tmp 
                    (setq tmp (filter-entry->start tmp))
