@@ -503,6 +503,7 @@ i svensk datorhistoria. Läs mer på http://www.lysator.liu.se/history/")
     (permitted-submitters-no-name . "Tillåtna författare:%22#1m %#3s(%#2M)\n")
     (supervisor-is-no-name . "Organisatör:     %25#1p %#3s(%#2P)\n")
     (presentation-no . "Presentation:    %25#1n\n")
+    (conf-mship-priority . "Prioritet:       %25#1n%#2?b%[ %#2s%]%[%]\n")
     (conf-has-motd . "\n%#1M har en lapp på dörren:\n")
     (status-conf-generic . "%-40#1s %#2s\n")
 

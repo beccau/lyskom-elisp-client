@@ -848,11 +848,12 @@ FOOTN-TO or FOOTN-IN."
 			   year
 			   wday
 			   yday
-			   isdst)
+			   isdst
+                           &optional tzhr tzmin)
   "Create a time from all parameters."
   (cons
    'TIME
-   (vector sec min hour mday mon year wday yday isdst )))
+   (vector sec min hour mday mon year wday yday isdst tzhr tzmin)))
 
 
 ;;; Selectors:
@@ -892,6 +893,14 @@ FOOTN-TO or FOOTN-IN."
 (defsubst time->isdst (time)
   "Get isdst from time."
   (elt (cdr time) 8))
+
+(defsubst time->tzhr (time)
+  "Get isdst from time."
+  (elt (cdr time) 9))
+
+(defsubst time->tzmin (time)
+  "Get isdst from time."
+  (elt (cdr time) 10))
 
 
 ;;; Predicate:

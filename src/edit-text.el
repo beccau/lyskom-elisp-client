@@ -1036,6 +1036,9 @@ text is a member of some recipient of this text."
 ;;; ============================================================
 ;;; Info node stuff
 
+(defvar Info-current-node)
+(defvar Info-current-file)
+
 (defun kom-yank-info-nodename ()
   "Put the current Info-node on the kill-ring."
   (interactive)
