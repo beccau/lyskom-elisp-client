@@ -43,7 +43,7 @@
 
 
 ;;;###autoload
-(defun lyskom (&optional host username password)
+(defun lyskom (&optional host username password session-priority)
   "Start a LysKOM session.
 Optional arguments: HOST, USERNAME and PASSWORD.
 
@@ -53,7 +53,10 @@ See lyskom-mode for details."
 				     (or (getenv "KOMSERVER")
 					 lyskom-default-server)))
 		     nil
-		     nil))
+		     nil
+		     (if current-prefix-arg
+			 (prefix-numeric-value current-prefix-arg)
+		       nil)))
 
   (run-hooks 'lyskom-init-hook)
   (setq username
@@ -107,6 +110,8 @@ See lyskom-mode for details."
 	      (setq proc (open-network-stream name buffer host port))
 	      (switch-to-buffer buffer)
 	      (lyskom-mode)		;Clearing lyskom-default...
+	      (if session-priority
+		  (setq lyskom-session-priority session-priority))
 	      (setq lyskom-buffer buffer)
 	      (setq lyskom-default-user-name username)
 	      (setq lyskom-default-password password)
