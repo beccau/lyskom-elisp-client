@@ -193,15 +193,9 @@ Note that this function must not be called asynchronously."
 			    (if is-marked-by-me
 				(if (= num-marks 1)
 				    (lyskom-get-string 'marked-by-you)
-				  (if (= num-marks 2)
-				      (lyskom-get-string 
-				       'marked-by-you-and-one)
-				    (lyskom-format 'marked-by-you-and-several
-						   (1- num-marks))))
-			      (if (= num-marks 1)
-				  (lyskom-get-string 'marked-by-one)
-				(lyskom-format 'marked-by-several
-					       num-marks))))))
+                                  (lyskom-format 'marked-by-you-and-others
+                                                 (1- num-marks)))
+                              (lyskom-format 'marked-by-several num-marks)))))
 		   
 		     (lyskom-print-text text-stat text
 					mark-as-read text-no flat-review))

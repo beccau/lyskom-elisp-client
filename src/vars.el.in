@@ -78,6 +78,10 @@ Dont change these. These are defined by the protocol.")
   (mapcar 'make-local-variable lyskom-local-variables)
   (mapcar 'make-local-hook lyskom-local-hooks))
 
+(defvar lyskom-is-loaded nil
+  "Non-nil when lyskom has been loaded.")
+
+
 (def-kom-var kom-dont-read-saved-variables '(kom-dont-read-saved-variables
                                              lyskom-login-hook)
   "*Non nil means don't read some variables from the server.

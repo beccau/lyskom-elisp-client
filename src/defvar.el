@@ -215,6 +215,8 @@ local-hook      A hook variable that is made local in LysKOM buffers."
         (setq arglist (cdr arglist)))
 
       (` (progn (dont-compile (if (and (boundp (quote (, name)))
+                                       (or (not (boundp lyskom-is-loaded))
+                                           (not lyskom-is-loaded))
                                        (listp kom-dont-read-saved-variables))
                                   (add-to-list 'kom-dont-read-saved-variables
                                                (quote (, name)))))
