@@ -103,8 +103,9 @@ SOURCES	 = 	komtypes.el \
 		option-edit.el \
 		talkback.el \
 		faqs.el \
+		user-hooks.el \
 		lyskom-rest.el
-                # lyskom-rest.el should be the last file!
+                # lyskom-rest.el must be the last file!
 
 # Included in the source distribution archive.
 EXTRA-SRCDIST = \

@@ -1538,10 +1538,16 @@ Args: CONF-STAT MEMBERSHIP"
   (lyskom-run-hook-with-args 'lyskom-change-conf-hook 
                       lyskom-current-conf
                       (conf-stat->conf-no conf-stat))
+  (lyskom-run-hook-with-args 'kom-change-conf-hook 
+                      lyskom-current-conf
+                      (conf-stat->conf-no conf-stat))
   (setq lyskom-current-conf (conf-stat->conf-no conf-stat))
   (lyskom-format-insert 'conf-all-read 
 			conf-stat)
   (lyskom-run-hook-with-args 'lyskom-after-change-conf-hook 
+                      lyskom-current-conf
+                      (conf-stat->conf-no conf-stat))
+  (lyskom-run-hook-with-args 'kom-after-change-conf-hook 
                       lyskom-current-conf
                       (conf-stat->conf-no conf-stat))
   (lyskom-change-conf-check-faqs conf-stat))

@@ -350,9 +350,9 @@ is non-nil."
   "Smash case and diacritical marks of all chars in s." 
   (lyskom-save-excursion
    (and lyskom-buffer (set-buffer lyskom-buffer))
-   (let ((l (length s))
-	 (s2 (string-to-vector 
-              (encode-coding-string s lyskom-server-coding-system))))
+   (let* ((s2 (string-to-vector 
+               (encode-coding-string s lyskom-server-coding-system)))
+          (l (length s2)))
      (while (> l 0)
        (setq l (1- l))
        (aset s2 l (lyskom-unicase-char (aref s2 l))))
@@ -1421,3 +1421,4 @@ in the 20th century")
                                    nil
                                    nil
                                    nil)))
+
