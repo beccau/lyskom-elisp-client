@@ -99,7 +99,7 @@ first non-white character was not equal to CHAR."
 
 (defun lyskom-char-p (char)
   "Check if next token is CHAR (a character)."
-  (string-match (format "\\`%c[ \t\n\r]" char) (lyskom-string-to-parse)))
+  (string-match (format "\\`[ \t\n\r]*%c[ \t\n\r]" char) (lyskom-string-to-parse)))
 
 
 (defun lyskom-string-to-parse ()
@@ -1146,6 +1146,18 @@ functions and variables that are connected with the lyskom-buffer."
     (lyskom-debug-insert lyskom-proc
                          (format " Current string: ")
                          (buffer-substring lyskom-parse-pos (point-max))))
+
+  (lyskom-message "Saving debugging information...")
+  (setq lyskom-backtrace-list (cons (list (current-time-string)
+                                          (let* ((buffer (generate-new-buffer " *Backtrace*"))
+                                                 (standard-output buffer))
+                                            (backtrace)
+                                            (prog1 (buffer-string buffer)
+                                              (kill-buffer buffer)))
+                                          (lyskom-string-to-parse))
+                                    lyskom-backtrace-list))
+  (lyskom-message "Saving debugging information...done")
+
 
   (signal 'lyskom-protocol-error
           (format "Protocol error in %S: %s"

@@ -1715,6 +1715,9 @@ kom-go-to-next-conf might go to the same conference again.)")
 (def-kom-var lyskom-debug-communications-to-buffer nil
   "Non-nil means all communications with the server is stored in a buffer.
 The name is stored in lyskom-debug-communications-to-buffer-buffer.")
+
+(def-kom-var lyskom-backtrace-list nil
+  "List containing debugging information")
   
 (def-kom-var lyskom-debug-what-i-am-doing t
   "Non-nil means asynchronous message 5 will be logged to the debug
