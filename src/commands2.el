@@ -597,10 +597,12 @@ send. If DONTSHOW is non-nil, don't display the sent message."
               (if (not dontshow)
                   (lyskom-handle-as-personal-message
                    (if lyskom-message-recipient
-                       (lyskom-format 'message-sent-to-user
+                       (lyskom-format (lyskom-get-string-sol 
+                                       'message-sent-to-user)
                                       lyskom-message-string 
                                       lyskom-message-recipient)
-                     (lyskom-format 'message-sent-to-all
+                     (lyskom-format (lyskom-get-string-sol 
+                                     'message-sent-to-all)
                                     lyskom-message-string))
                    lyskom-pers-no
                    lyskom-filter-outgoing-messages))

@@ -214,6 +214,28 @@ enabled mode."
   server
   inherited)
 
+(def-kom-var kom-long-lines nil
+  "*If non-nil, then some lines and borders will be made longer."
+  server
+  inherited)
+
+(def-kom-var kom-text-footer-dash-length 52
+  "*If non-nil, the total length of the text footer, when dashes are in use.
+Note that the footer may end up longer than this if one or more elements
+together are longer than this length.
+
+This length is currently ignored when kom-text-footer-format is used."
+  server
+  inherited)
+
+(def-kom-var kom-text-header-dash-length 60
+  "*If non-nil, the total length of the dashes before a text body.
+If kom-dashed-lines is non-nil, this is ignored."
+  server
+  inherited)
+
+
+
 (def-kom-var kom-text-footer-format nil
   "*If non-nil, this specifies the format of a text footer.
 

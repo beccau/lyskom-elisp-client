@@ -236,7 +236,7 @@ Handler to implement remote control of the ansaphone."
                                          'ansaphone-new-message)
                                         arg))
         (lyskom-insert-before-prompt
-         (lyskom-format (lyskom-get-string 'remote-set-message)
+         (lyskom-format (lyskom-get-string-sol 'remote-set-message)
                         sender
                         (current-time-string)
                         arg))

@@ -1026,7 +1026,7 @@ Don't ask for confirmation."
 	  (delq lyskom-buffer lyskom-sessions-with-unread-letters))
     (set-process-sentinel lyskom-proc nil)
     (delete-process lyskom-proc)
-    (lyskom-insert-string 'session-ended)
+    (lyskom-insert-string (lyskom-get-string-sol 'session-ended))
     (lyskom-scroll)
     (setq mode-line-process (lyskom-get-string 'mode-line-down))
     (run-hooks 'kom-quit-hook))

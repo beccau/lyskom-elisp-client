@@ -62,7 +62,7 @@
                      (lyskom-get-string 'ansaphone-new-message))))
         (lyskom-last-text-format-flags nil))
     (setq kom-ansaphone-default-reply message)
-    (lyskom-format-insert (lyskom-get-string 'ansaphone-message)
+    (lyskom-format-insert (lyskom-get-string-sol 'ansaphone-message)
                           kom-ansaphone-default-reply)))
 
 
@@ -77,7 +77,7 @@
   (if kom-ansaphone-on
       (progn
         (setq lyskom-ansaphone-when-set (current-time-string))
-        (lyskom-format-insert (lyskom-get-string 'ansaphone-message)
+        (lyskom-format-insert (lyskom-get-string-sol 'ansaphone-message)
                               kom-ansaphone-default-reply))))
 
 
