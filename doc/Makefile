@@ -35,6 +35,12 @@ elisp-client: elisp-client.latexinfo
 elisp-client.txt: elisp-client
 	emacs -batch -l `pwd`/info-nuke -f batch-info-nuke $?
 
+elisp-client.dvi: elisp-client.latexinfo
+	latex elisp-client.latexinfo
+	texinfo elisp-client.??
+	latex elisp-client.latexinfo
+
 clean:
 	$(RM) $(GENERIC-CLEAN) elisp-client elisp-client.txt
 	$(RM) *.aux *.dvi *.fn *.ky *.log *.pg *.tp *.vr
+	$(RM) *.bbl *.blg *.fns *.idx *.ilg *.ind *.kys *.pgs *.tps *.vrs
