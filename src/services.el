@@ -1259,6 +1259,12 @@ Args: KOM-QUEUE HANDLER SESSION-NO &rest DATA"
    (lyskom-send-packet kom-queue (lyskom-format-objects 105 conf-no keep))
    (cache-del-conf-stat conf-no)))
 
+(defun initiate-set-pers-flags (kom-queue handler pers-no flags &rest data)
+  (lyskom-server-call
+    (lyskom-call kom-queue lyskom-ref-no handler data 'lyskom-parse-void)
+    (lyskom-send-packet kom-queue (lyskom-format-objects 106 pers-no flags))
+    (cache-del-pers-stat pers-no)))
+
 
 
 ;;; ================================================================

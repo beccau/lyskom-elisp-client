@@ -2711,11 +2711,16 @@ If MARK-NO is nil, review all marked texts."
      '(error lyskom-error lyskom-no-users))
 
 (def-kom-command kom-who-is-on (&optional arg)
-  "Display a list of all connected users.
-The prefix arg controls the idle limit of the sessions showed. If the
-prefix is negative, invisible sessions are also shown.
+  "Display a list of active connected users.
+With a positive prefix argument ARG, list sessions who have been active 
+in the last ARG minutes.
 
-If the prefix is 0, all visible sessions are shown."
+With a positive zero prefix argument ARG, list all visible sessions.
+
+With a negative nonzero prefix argument ARG, list both visible and
+invisible sessions who have been active in the last -ARG minutes.
+
+With a negative zero prefix argument (C-u -), list all sessions."
   (interactive "P")
   (condition-case nil
       (if (lyskom-have-feature dynamic-session-info)

@@ -1736,6 +1736,12 @@ Point must be located on the line where the subject is."
           (goto-char (point-min))
           (when (lyskom-edit-find-separator t)
             (delete-region (match-beginning 0) (match-end 0))
+            (unless kom-edit-hide-add-button
+              (save-excursion
+                (beginning-of-line)
+                (forward-line -2)
+                (delete-region (progn (beginning-of-line) (point))
+                               (progn (forward-line 1) (point)))))
             (insert (make-string kom-text-header-dash-length ?-))
             (forward-line 1)
             (beginning-of-line)
