@@ -160,7 +160,7 @@ Email-address:\n\nOther:\t")
     ; No entries.
 
     ; From services.el:
-    ; No entries.
+    (interrupted . "Interrupted")
 
     ; From cache.el:
     ; No entries.
@@ -304,7 +304,7 @@ and you have finished reading. Please come back later.
     (go-to-conf . "Go to conference %#1M.\n")
     (cant-go-to-his-mailbox . "You are not allowed to go to %#1s's mailbox.\n")
     (not-member-of-conf . "You are not subscribed to %#1s.\n")
-    (about-to-change-name-from . "%#1s\n")
+    (about-to-change-name-from . "%#1P\n")
     (change-name-done . "Done. New name: %#1s.\n")
     (change-name-nope . "Didn't work. Error code %#3d. %#2s.\n")
     (change-supervisor-from-to . "Change supervisor of %#1s to %#2s...")

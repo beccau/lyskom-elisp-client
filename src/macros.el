@@ -66,6 +66,51 @@ Value returned is always nil."
 		    forms)
 	      '(set-buffer __buffer__))))
 
+;; The following is equal to this:
+;; (eval-when-compile (require 'edebug))
+;; (def-edebug-spec lyskom-save-excursion t)
+(put 'lyskom-save-excursion 'edebug-form-spec t)
+
+;;;; LysKOM user commands
+
+;; The new, blocking commands have a very similar structure
+;;
+;;  (defun kom-cmd (args)
+;;    "Documentation"
+;;    (interactive "...")
+;;    (lyskom-start-of-command 'kom-cmd)
+;;    (unwind-protect
+;;        (progn ...)
+;;      (lyskom-end-of-command)))
+;;
+;; This can now be written as
+;;
+;; (def-kom-command kom-cmd (args)
+;;   "Documentation"
+;;   (interactive "...")
+;;   ...)
+
+
+(defmacro def-kom-command (cmd args doc interactive-decl &rest forms)
+  (list 'defun cmd args doc interactive-decl
+	(list 'lyskom-start-of-command (list 'quote cmd))
+	(list 'unwind-protect
+	      (cons 'progn
+		    forms)
+	      (list 'lyskom-end-of-command))))
+
+
+;;(def-edebug-spec def-kom-command
+;;  (&define name lambda-list
+;;                [&optional stringp]   ; Match the doc string, if present.
+;;                ("interactive" interactive)
+;;                def-body))
+(put 'def-kom-command 'edebug-form-spec
+     '(&define name lambda-list
+	       [&optional stringp]	; Match the doc string, if present.
+	       ("interactive" interactive)
+	       def-body))
+
 
 ;;;; Some useful macros to make the code more readable.
 

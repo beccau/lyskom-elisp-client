@@ -298,9 +298,10 @@ to conf-no translator."
 				(list (conf-stat->name 
 				       (blocking-do 'get-conf-stat no)))))
 			     mappedlist)))
-	(if (and (= (length strings) 1)
-		 (string= string (car (car strings))))
-	    t				; Exact
+	(if (= (length strings) 1)
+	    (if (string= string (car (car strings)))
+		t				; Exact
+	      (car (car strings)))
 	(lyskom-try-complete-partials string strings)))))))
 
 

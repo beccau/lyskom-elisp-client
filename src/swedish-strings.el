@@ -166,7 +166,7 @@ Email-adress:\n\nAnnat:\t")
     ; No entries.
 
     ; From services.el:
-    ; No entries.
+    (interrupted . "Kommandot avbrutet")
 
     ; From cache.el:
     ; No entries.

@@ -663,8 +663,11 @@ or get-text-stat."
 				  (symbol-name command)))
 	     'blocking 'blocking-return
 	     data)
-      (while (eq lyskom-blocking-return 'not-yet-gotten)
+      (while (and (eq lyskom-blocking-return 'not-yet-gotten)
+		  (not lyskom-quit-flag))
 	(accept-process-output))
+      (if lyskom-quit-flag (error (lyskom-get-string 'interrupted)))
+      (setq lyskom-quit-flag nil)
       lyskom-blocking-return)))
 
 
