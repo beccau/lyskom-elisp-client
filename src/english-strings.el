@@ -1803,6 +1803,8 @@ Select whether to execute command or keyboard macro.")
     (no . "No ")
     (max-text-length . "For articles shorter than: ")
 
+    (friends . "Friends and other special people")
+
     (turned-off .      "Turned off           ")
     (number-of-times . "A few times")
     (sound-file . "Audio file")

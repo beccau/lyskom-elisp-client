@@ -88,15 +88,30 @@ See lyskom-mode for details."
        (t
 	(setq host (substring host 0 (match-beginning 0)))))))
 
-    (let* ((buffer (get-buffer host))
+    (let* ((duplicate-buffers
+            (delq nil
+                  (mapcar (lambda (buffer)
+                            (and (lyskom-buffer-p buffer)
+                                 (buffer-name buffer)
+                                 (string-match (regexp-quote host)
+                                               (buffer-name buffer))
+                                 (save-excursion (set-buffer buffer)
+                                                 (and 
+                                                  (boundp 'lyskom-server-port)
+                                                  (eq port lyskom-server-port)))
+                                 buffer))
+                          (buffer-list))))
 	   (name nil)
 	   (proc nil)
+           (buffer (car duplicate-buffers))
            (reused-buffer nil))
-      (if (and buffer
-	       (lyskom-buffer-p buffer)
+      
+
+      (if (and duplicate-buffers
 	       (not (prog1
 			(j-or-n-p (lyskom-get-string
-				   'start-new-session-same-server))
+				   'start-new-session-same-server)
+                                  t)
 		      (message ""))))
 	  (progn 
             (switch-to-buffer buffer)
