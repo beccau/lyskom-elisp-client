@@ -529,7 +529,7 @@ If NEWLINE is non-nil, insert a newline after the header."
 			    lyskom-filter-predicate-list
 			    t)
                            nil t))
-    (setq argstring (read-from-minibuffer
+    (setq argstring (lyskom-read-from-minibuffer
                      (lyskom-format 'filter-edit-insert-arg what pred)))
     (setq what (cdr (assoc what rev-what)))
 

@@ -348,16 +348,18 @@ Ask for the name of the person, the conference to add him/her to."
 (def-kom-command kom-change-priority (&optional conf)
   "Change the priority of a conference."
   (interactive)
-  
   (let* ((conf-stat (if conf (blocking-do 'get-conf-stat conf)
                       (lyskom-read-conf-stat 
                        (lyskom-get-string 'change-priority-for-q)
                        '(all) nil "" t)))
-         (mship (lyskom-get-membership (conf-stat->conf-no conf-stat) t)))
+         (mship (lyskom-get-membership (conf-stat->conf-no conf-stat) t))
+	 (kom-membership-default-priority nil))
     (blocking-do-multiple ((who (get-conf-stat lyskom-pers-no))
                            (pers-stat (get-pers-stat lyskom-pers-no)))
-      (cond ((null mship) 
-             (lyskom-format-insert 'not-member-of-conf conf))
+      (cond ((and (null mship) conf-stat)
+             (lyskom-format-insert 'not-member-of-conf conf-stat))
+	    ((null conf-stat)
+	     (lyskom-format-insert 'no-such-conf))
             (t (lyskom-add-member-answer
                 (lyskom-try-add-member conf-stat who pers-stat nil
                                        'change-priority-for t)

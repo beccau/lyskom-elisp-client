@@ -397,7 +397,34 @@ string to search in."
                                         &optional predicate require-match
                                         init hist def inherit-input-method)
            (completing-read prompt table predicate require-match init hist)))))
-     
+
+(eval-and-compile
+  (cond ((eval-when-compile (string-match "XEmacs" (emacs-version)))
+	 (defun lyskom-read-from-minibuffer (prompt 
+					     &optional initial-contents
+					     keymap read hist default-value
+					     inherit-input-method)
+	   (read-from-minibuffer prompt
+				 initial-contents
+				 keymap
+				 read
+				 hist)))
+	((eval-when-compile (> emacs-major-version 19))
+	 (fset 'lyskom-read-from-minibuffer 
+	       (symbol-function 'read-from-minibuffer)))
+	(t (defun lyskom-read-from-minibuffer (prompt 
+					       &optional initial-contents
+					       keymap read hist default-value
+					       inherit-input-method)
+	     (read-from-minibuffer prompt
+				   initial-contents
+				   keymap
+				   read
+				   hist)))))
+
+(lyskom-external-function temp-minibuffer-message)
+(lyskom-provide-function minibuffer-message (message)
+  (temp-minibuffer-message message))
 
 
 (lyskom-provide-function last (x &optional n)

@@ -1976,7 +1976,7 @@ Return-value: 'no-session if there is no suitable session to switch to
                             (lyskom-get-string 'need-library))
     (let* ((expr (or exprx
                      (lyskom-with-lyskom-minibuffer
-                      (read-from-minibuffer 
+                      (lyskom-read-from-minibuffer 
                        (lyskom-get-string 'calc-expression)
                        nil nil nil 'lyskom-expression-history))))
            (result (calc-eval expr)))
@@ -2020,7 +2020,7 @@ Return-value: 'no-session if there is no suitable session to switch to
                               (lyskom-get-string 'label-secret))))
            (setq label
                  (lyskom-with-lyskom-minibuffer
-                  (read-from-minibuffer 
+                  (lyskom-read-from-minibuffer 
                    (lyskom-get-string 'label-what-label))))
            (blocking-do 
             'modify-text-info
@@ -2050,7 +2050,7 @@ Return-value: 'no-session if there is no suitable session to switch to
                               (lyskom-get-string 'label-secret))))
            (setq label
                  (lyskom-with-lyskom-minibuffer
-                  (read-from-minibuffer 
+                  (lyskom-read-from-minibuffer 
                    (lyskom-get-string 'label-what-label))))
            (blocking-do 
             'modify-conf-info

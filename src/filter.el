@@ -459,8 +459,9 @@ Otherwise return nil."
 	      (if (null subject)
               (setq subject lyskom-current-subject))
 	      (setq subject 
-                (read-from-minibuffer (lyskom-get-string 'filter-subject)
-                                      subject))
+                (lyskom-read-from-minibuffer 
+		 (lyskom-get-string 'filter-subject)
+		 subject))
 	      (setq filter (cons (cons 'subject subject) filter))
 	      (setq conf (lyskom-read-conf-no
                       (lyskom-get-string 'filter-in-conf)
@@ -613,9 +614,9 @@ the current text"
 	    (if conf-stat
             (progn
               (setq text 
-                    (read-from-minibuffer (lyskom-get-string 
-                                           'filter-which-text)
-                                          (or text "")))
+                    (lyskom-read-from-minibuffer (lyskom-get-string 
+						  'filter-which-text)
+						 (or text "")))
               (setq filter (cons (cons 'text text) filter))
               (setq conf (lyskom-read-conf-no
                           (lyskom-get-string 'filter-in-conf)

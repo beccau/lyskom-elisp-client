@@ -180,15 +180,15 @@ the children object"
         (setq buflist (cdr buflist))))))
 
 
-(add-hook 'kill-buffer-hook
-          'lyskom-buffer-hierarchy-kill-hook)
-(add-hook 'kill-buffer-hook
-	  '(lambda ()
-	     (when (eq major-mode 'lyskom-mode)
-	       (let ((lyskom-trim-buffer-delete-to
-		      (point-max)))
-		 (run-hooks 'lyskom-trim-buffer-hook))))
-	  nil t)
+(defun lyskom-buffer-kill-trim-hook ()
+  "When killing a buffer, run trimming hooks."
+  (when (eq major-mode 'lyskom-mode)
+    (let ((lyskom-trim-buffer-delete-to (point-max)))
+      (lyskom-ignore lyskom-trim-buffer-delete-to)
+      (run-hooks 'lyskom-trim-buffer-hook))))
+
+(add-hook 'kill-buffer-hook 'lyskom-buffer-hierarchy-kill-hook)
+(add-hook 'kill-buffer-hook 'lyskom-buffer-kill-trim-hook)
 (add-hook 'kill-buffer-query-functions
           'lyskom-buffer-hierarchy-query-kill-function)
 

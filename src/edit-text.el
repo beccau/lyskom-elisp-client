@@ -1051,7 +1051,7 @@ given, prepend each line with your commenting prefix (or '>')."
 		(cond
 		 ((null current-prefix-arg)
 		  (string-to-int 
-		   (read-from-minibuffer 
+		   (lyskom-read-from-minibuffer 
 		    (format "%s" (lyskom-get-string 'which-text-include)))))
 		 ((prefix-numeric-value current-prefix-arg)))))
   (let ((buffer (current-buffer))

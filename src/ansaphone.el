@@ -58,7 +58,7 @@
   "Change the default automatic reply message."
   (interactive)
   (let ((message (or message
-                    (read-from-minibuffer 
+                    (lyskom-read-from-minibuffer 
                      (lyskom-get-string 'ansaphone-new-message)
                      (if (stringp kom-ansaphone-default-reply)
                           (cons kom-ansaphone-default-reply 0)))))

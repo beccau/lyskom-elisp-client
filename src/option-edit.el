@@ -1347,7 +1347,7 @@ customize buffer but do not save them to the server."
 ;;;
 
 (defun lyskom-widget-string-action (widget &optional event)
-  (let ((tmp (read-from-minibuffer 
+  (let ((tmp (lyskom-read-from-minibuffer 
               (format "%s: " (widget-get widget ':tag))
               (widget-value widget))))
     (widget-value-set widget tmp)
