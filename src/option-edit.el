@@ -1522,9 +1522,7 @@ All key bindings:
                                'which-conf)
                               (t 'which-name)))
                        (widget-get widget ':lyskom-predicate)
-                       nil
-                       ""
-                       t)))
+                       nil "" t)))
   (widget-setup))
                
 (defun lyskom-widget-name-value-create (widget)
