@@ -1342,6 +1342,14 @@ RECPT-TYPE is the type of recipient to add."
                             nil nil nil nil nil nil nil nil)
                            0 "")))
 
+(defun kom-edit-add-world-readable ()
+  (interactive)
+  (lyskom-edit-insert-aux-item
+   (lyskom-create-aux-item 0 34 0 0
+                           (lyskom-create-aux-item-flags
+                            nil nil nil nil nil nil nil nil)
+                           0 "")))
+
 (defun kom-edit-insert-link ()
   (interactive)
   (let ((item (lyskom-read-link)))

@@ -988,7 +988,7 @@ timeformat-* strings are tailored to be used as formats for this
 function.
 
 The arguments to the format string are (in order): year, month number
-(starting with one for January), day-of-month number, hour, minute,
+\(starting with one for January), day-of-month number, hour, minute,
 second, full name of the day of the week, abbreviated name of the day
 of the week.
 

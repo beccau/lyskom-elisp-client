@@ -1794,6 +1794,7 @@ is a list of vectors, where each vector specifies an item.
     kom-set-motd-text
     kom-remove-presentation
     kom-create-aux-item
+    kom-status-server
     ))
 
 ;;; ================================================================
