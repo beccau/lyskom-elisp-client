@@ -844,6 +844,14 @@ don't send a reply.
 If none of the elements match, KOM-ANSAPHONE-DEFAULT-REPLY is sent."
   server)
 
+(def-kom-var kom-agree-text nil
+  "*If non-nil the default text to use when agreeing with a text.
+This variable can be a string, function or list. If a string, the
+string is used as the message. If a function, the function is called
+and the return value is used. If a list, one of the elements is selected
+at random and used. This element may be a string, function or list."
+  server)
+
 (def-kom-var kom-default-language nil
   "*Which language to use for new sessions."
   server inherited protected)
@@ -1034,6 +1042,7 @@ Users are encouraged to use their best sense of humor."
     kom-review-all-marked-texts
     kom-add-recipient
     kom-add-copy
+    kom-add-bcc
     kom-sub-recipient
     kom-move-text
     kom-add-comment

@@ -2161,7 +2161,7 @@ Uses Protocol A version 8 calls"
 	 (format-string-2 (lyskom-info-line-format-string
 			   session-width "s" "s"))
 	 (lyskom-default-conf-string 'not-present-anywhere)
-         (lyskom-default-pers-string 'secret-person))
+         (lyskom-default-pers-string 'unknown-person))
 
     (if conf-stat
 	(lyskom-format-insert 'who-is-active-and-member conf-stat))
@@ -2237,7 +2237,7 @@ Uses Protocol A version 9 calls"
 	 (format-string-3 (lyskom-info-line-format-string
 			   session-width "D" "s"))
 	 (lyskom-default-conf-string 'not-present-anywhere)
-         (lyskom-default-pers-string 'secret-person))
+         (lyskom-default-pers-string 'unknown-person))
 
     (if (zerop idle-hide)
 	(lyskom-insert (lyskom-get-string 'who-is-active-all))

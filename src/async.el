@@ -312,7 +312,7 @@ according to the value of FLAG."
        "%s"
        (lyskom-format 'has-entered
                       (or conf-stat
-                          (lyskom-get-string 'secret-person))
+                          (lyskom-get-string 'unknown-person))
                       server
                       ))))
 
@@ -325,7 +325,7 @@ according to the value of FLAG."
                                                    '(face kom-presence-face))
                                               server)
         (lyskom-format-insert-before-prompt 'has-entered-r
-                                            (lyskom-get-string 'secret-person)
+                                            (lyskom-get-string 'unknown-person)
                                             (and kom-text-properties
                                                  '(face kom-presence-face))
                                             server))))))
@@ -343,7 +343,7 @@ according to the value of FLAG."
     (lyskom-message
      "%s"
      (lyskom-format 'has-left (or conf-stat
-				  (lyskom-get-string 'secret-person))
+				  (lyskom-get-string 'unknown-person))
                     server))))
   (cond
    ((lyskom-show-presence (conf-stat->conf-no conf-stat)
@@ -354,7 +354,7 @@ according to the value of FLAG."
 						 '(face kom-presence-face))
                                             server)
       (lyskom-format-insert-before-prompt 'has-left-r
-					  (lyskom-get-string 'secret-person)
+					  (lyskom-get-string 'unknown-person)
 					  (and kom-text-properties
 					       '(face kom-presence-face))
                                           server))))))

@@ -2015,6 +2015,14 @@ is alive."
                                          
 
 
+(defun lyskom-default-agree-string (&optional text)
+  (unless text (setq text kom-agree-text))
+  (cond ((null text) (lyskom-get-string 'default-agree-string))
+        ((stringp text) text)
+        ((functionp text) (funcall text))
+        ((listp text) (lyskom-default-agree-string
+                       (elt text (random (length kom-agree-text)))))))
+
 (def-kom-command kom-agree (&optional text-no)
   "Convenience function to add agreement."
   (interactive (list (lyskom-read-text-no-prefix-arg 'what-agree-no
@@ -2022,7 +2030,7 @@ is alive."
   (lyskom-format-insert 'agreeing text-no)
   (lyskom-fast-reply text-no
                      (lyskom-read-string (lyskom-get-string 'agree-prompt)
-                                         (lyskom-get-string 'default-agree-string)
+                                         (lyskom-default-agree-string)
                                          'lyskom-fast-reply-history)))
     
 
