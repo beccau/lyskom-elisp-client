@@ -548,14 +548,16 @@ A number means use that text as the default."
           (eq '- current-prefix-arg))
       (let ((current-prefix-arg
              (if (eq '- current-prefix-arg) -1 current-prefix-arg)))
-        (if (> current-prefix-arg 0)
-            current-prefix-arg
+        (cond
+	 ((> current-prefix-arg 0) current-prefix-arg)
+	 ((zerop current-prefix-arg) (lyskom-read-number prompt default))
+	 (t
           (save-excursion
             (backward-text (- 1 current-prefix-arg))
             (if (looking-at "\\([0-9]+\\)\\s-")
                 (string-to-int (match-string 1))
               (lyskom-error (lyskom-get-string 'bad-text-no-prefix)
-                            current-prefix-arg))))))
+                            current-prefix-arg)))))))
      ((listp current-prefix-arg)
       (lyskom-read-number prompt (lyskom-text-at-point)))
      (t (lyskom-error (lyskom-get-string 'bad-text-no-prefix)
