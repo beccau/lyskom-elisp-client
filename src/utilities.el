@@ -58,6 +58,10 @@
 
           ;; Check coding system
           (when (and enable-multibyte-characters
+                     (not (memq 'utf-8
+                                (lyskom-coding-system-get
+                                 (symbol-value (car coding-category-list))
+                                 'alias-coding-systems)))
                      (not (memq lyskom-server-coding-system
                                 (lyskom-coding-system-get
                                  (symbol-value (car coding-category-list))
