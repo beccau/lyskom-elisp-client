@@ -74,6 +74,7 @@
     [kom-auto-confirm-new-conferences]
     "\n"
     [kom-idle-hide]
+    [kom-remember-password]
     [kom-show-where-and-what]
     [kom-show-since-and-when]
     "\n"
@@ -649,6 +650,7 @@ All key bindings:
                       :menu-tag some-persons))))
     (kom-show-where-and-what (toggle (yes no)))
     (kom-show-since-and-when (toggle (yes no)))
+    (kom-remember-password (toggle (yes no)))
     (kom-idle-hide (number))
     (kom-show-footnotes-immediately (toggle (yes no)))
     (kom-follow-comments-outside-membership (toggle (yes no)))

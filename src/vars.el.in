@@ -1720,6 +1720,15 @@ command is accepted from the keyboard. Unlike `lyskom-login-hook' it
 can be stored in the server."
   server)
 
+(def-kom-var kom-remember-password nil
+  "**Controls whatever to store the password in the session buffer.
+
+When this is set to `t', the client will store the password for the 
+current session as a buffert local variable. This can be used in
+conjunction with kom-relogin-behaviour to reattach dead sessions
+automatically."
+  server)
+
 (def-kom-var kom-confirm-add-recipients t
   "**Controls confirmation when adding recipients.
 
