@@ -2901,5 +2901,10 @@ måste du trycka på enter för att fortsätta.
 ----------------------------------------------------------------
 "
                                       '(face kom-warning-face))
+  (ding)
+  ;; Make sure the user actually gets a beep.
+  (if visible-bell
+      (let ((visible-bell nil))
+	(ding)))
   (read-from-minibuffer 
    (lyskom-format "%#1@Tryck return eller enter för att gå vidare: " '(face kom-warning-face))))
