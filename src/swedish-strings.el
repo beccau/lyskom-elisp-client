@@ -1092,6 +1092,12 @@ Uppkopplad sedan %#8s%#9s")
     (anonymous . "anonym")
     (Anonymous . "Anonym")
 
+    ;; Some Help
+
+    (where-is-doesnt-exist . "Kommandot %#1s finns inte")
+    (where-is-on-no-key . "%#1s finns inte på någon tangent")
+    (where-is-on-key . "%#1s finns på %#2s")
+
     ;; From aux-items.el
 
     (content-type-aux . "Innehållstyp: %#1s")
@@ -1324,6 +1330,8 @@ Innehåll:    \"%#9s\"
     (kom-change-language      . "Ändra språk")
     (kom-calculate            . "Beräkna")
     (kom-list-marks           . "Lista markeringar")
+
+    (kom-where-is             . "Var finns kommandot")
 
     (kom-fast-reply           . "Snabb replik")
     (kom-agree                . "Hålla med")

@@ -1113,6 +1113,8 @@ ordinary LysKOM texts."
     kom-change-language
     kom-calculate
 
+    kom-where-is
+
     kom-next-kom
     kom-previous-kom
     kom-next-unread-kom
@@ -1786,6 +1788,9 @@ an unknown person.")
 
 (def-kom-var kom-no-comments-to-motd nil
   "This should always be set to nil unless you are Klaus Zeuge.") ;+++SOJGE
+
+(def-kom-var kom-w3-simplify-body t
+  "Strip color information from body tag.")
 
 (def-kom-var lyskom-format-special 
   '(("html"               . lyskom-format-html)

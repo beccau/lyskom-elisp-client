@@ -1726,6 +1726,32 @@ is alive."
           (error (lyskom-get-string 'no-unread-lyskom))))))
 
 
+;;; ============================================================
+;;; Var finns kommandot                 (kom-where-is)
+;;; Author: David Byers
+
+(def-kom-emacs-command kom-where-is (cmd)
+  "Show on which key a LysKOM command is"
+  (interactive
+   (list (lyskom-read-extended-command)))
+  (let ((w (where-is-internal cmd))
+        (msg nil))
+    (cond ((null cmd)
+           (setq msg (lyskom-format (lyskom-get-string 'where-is-doesnt-exist)
+                                    (lyskom-command-name cmd))))
+          ((null w)
+           (setq msg (lyskom-format (lyskom-get-string 'where-is-on-no-key)
+                                    (lyskom-command-name cmd))))
+          (t (setq msg (lyskom-format (lyskom-get-string 'where-is-on-key)
+                                      (lyskom-command-name cmd)
+                                      (mapconcat
+                                       (lambda (x) 
+                                         (format "`%s'" (key-description x)))
+                                       w ", ")))))
+    (if kom-where-is-running-as-kom-command
+        (lyskom-insert-before-prompt (concat msg "\n"))
+      (message msg))))
+
 ;;;============================================================
 ;;;  Visa user-arean                    (kom-show-user-area)
 ;;;
