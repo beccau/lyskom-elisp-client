@@ -639,6 +639,12 @@ The MAPS must be consecutive. No gaps or overlaps are currently allowed."
                         (nconc (text-list->texts text-list)
                                texts)))
 
+(defun text-list->trim-head (tlist n)
+  "Destructively remove all but the N last elements from TLIST.
+Do nothing if the TLIST is less than N elements long."
+  (set-text-list->texts tlist (nthcdr (max (- (text-list->length tlist) n) 0)
+				      (text-list->texts tlist))))
+
 
 ;;; ================================================================
 ;;;                         version-info
