@@ -174,7 +174,7 @@ reasonable guess."
         ;; Both are confs of equal priority; check position in mship
         ((and (eq (read-info->type a) 'CONF) 
               (eq (read-info->type b) 'CONF))
-         (>= (lyskom-membership-position 
+         (< (lyskom-membership-position 
              (conf-stat->conf-no (read-info->conf-stat a)))
             (lyskom-membership-position 
              (conf-stat->conf-no (read-info->conf-stat b)))))
