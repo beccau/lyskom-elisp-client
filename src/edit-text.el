@@ -508,8 +508,8 @@ so it's not as clean as it ought to be."
                                                         subject)))
                 (if extra-headers
                     (setq misc-list (apply 'lyskom-create-misc-list
-                                           (cdr (nconc headers
-                                                       extra-headers))))))
+                                           (nconc (elt headers 1)
+						  extra-headers)))))
 
               ;;
               ;; Run user hooks
