@@ -707,7 +707,7 @@ send. If DONTSHOW is non-nil, don't display the sent message."
 					lyskom-pers-no
 					conf-no)))
           (lyskom-ignore result)
-	  (lyskom-replace-membership membership lyskom-membership)
+	  (lyskom-replace-membership membership)
 	  (if (= conf-no lyskom-current-conf)
 	      (set-read-list-empty lyskom-reading-list))
 	  (read-list-delete-read-info conf-no lyskom-to-do-list)

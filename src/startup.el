@@ -556,8 +556,8 @@ This is called at login and after prioritize and set-unread."
 (defun lyskom-set-membership (membership)
   "Sets lyskom-membership to a new value.
 Args: MEMBERSHIP."
-  (setq lyskom-membership (sort (listify-vector membership)
-				'lyskom-membership-<))
+  (setq lyskom-membership (listify-vector membership))
+  (lyskom-sort-membership)
   (setq lyskom-membership-is-read t))
 
 

@@ -276,7 +276,7 @@ this function shall be with current-buffer the BUFFER."
   (if conf-stat
       (lyskom-format-insert-before-prompt 'no-longer-member conf-stat)
     (lyskom-format-insert-before-prompt 'no-longer-member-n conf-no))
-  (lyskom-remove-membership conf-no lyskom-membership)
+  (lyskom-remove-membership conf-no)
   (when (eq conf-no lyskom-current-conf)
     (lyskom-leave-current-conf))
   (read-list-delete-read-info conf-no lyskom-to-do-list)
@@ -298,7 +298,7 @@ this function shall be with current-buffer the BUFFER."
          conf-conf-stat))
 
     (cond ((membership-type->passive (membership->type membership))
-           (lyskom-replace-membership membership lyskom-membership)
+           (lyskom-replace-membership membership)
            (when (eq conf-no lyskom-current-conf)
              (lyskom-leave-current-conf))
            (read-list-delete-read-info conf-no lyskom-to-do-list)
@@ -310,7 +310,7 @@ this function shall be with current-buffer the BUFFER."
           ;; FIXME: Maybe fix this.
 
           (cur-mship
-           (lyskom-replace-membership membership lyskom-membership))
+           (lyskom-replace-membership membership))
 
           ;; Not a member. Completely new. Deal with it.
           (t (lyskom-add-membership membership conf-no))))))
