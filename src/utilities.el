@@ -1594,6 +1594,10 @@ Returns a list (YEAR MONTH DAY) corresponding to the date in ARG."
            (not (zerop (% year 100))))
       (zerop (% year 400))))
 
+(defun lyskom-days-in-year (year)
+  "Return number of days in YEAR."
+  (if (lyskom-is-leap-year year) 366 365))
+
 (defun lyskom-days-in-month (year month)
   "Return the number of days mONTH of YEAR.
 Args: YEAR MONTH"

@@ -300,11 +300,10 @@ all review-related functions."
                              (lyskom-format 'first-n
                                             (- count))))))
          (by (lyskom-read-conf-no 
-              (lyskom-format 'review-info (lyskom-format 'info-by-whom info))
+              `(review-info ,(lyskom-format 'info-by-whom info))
               '(pers) t nil t))
          (to (lyskom-read-conf-no 
-              (lyskom-format 'review-info
-                             (lyskom-format 'info-to-conf info))
+              `(review-info ,(lyskom-format 'info-to-conf info))
               '(all) 
               t nil t)))
 
@@ -379,11 +378,10 @@ texts, review the last N texts instead of the first (you can use
                              (lyskom-format 'first-n
                                             (- count))))))
          (by (lyskom-read-conf-no 
-              (lyskom-format 'unread-info (lyskom-format 'info-by-whom info))
+              `(unread-info ,(lyskom-format 'info-by-whom info))
               '(pers) t nil t))
          (to (lyskom-read-conf-no 
-              (lyskom-format 'unread-info
-                             (lyskom-format 'info-to-conf info))
+              `(unread-info ,(lyskom-format 'info-to-conf info))
               '(all) t nil t)))
 
     (if (not (zerop to))

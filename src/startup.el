@@ -544,9 +544,8 @@ shown to other users."
                 (let ((name nil))
                   (while (or (null name)
                              (string= name ""))
-                    (setq name (lyskom-read-conf-name
-                                (lyskom-get-string 'what-is-your-name) 
-                                '(pers none) t "" t)))
+                    (setq name (lyskom-read-conf-name 'what-is-your-name
+                                                      '(pers none) t "" t)))
                   (setq new-me
                         (or (conf-z-info->conf-no 
                              (lyskom-lookup-conf-by-name name '(pers)))
