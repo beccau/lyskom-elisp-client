@@ -61,3 +61,10 @@
       ((and (eq (eval-when-compile emacs-major-version) 19)
             (> emacs-major-version 19))
        (error "A LysKOM client compiled for Emacs 19 will not run in newer versions of Emacs.")))
+
+;;; Check some basic misfeatures that are still all too common
+
+(eval-and-compile
+  (if (and (stringp (read-kbd-macro "<SPC>"))
+           (string-equal (read-kbd-macro "<SPC>") "<SPC>"))
+      (error "You probably have a file named macedit.elc in Emacs' load path.\nIt is obsolete and must be removed in order for LysKOM to work.")))
