@@ -146,8 +146,7 @@ This function does not tell the server about the change."
 (defun lyskom-change-membership-position (conf-no new-position)
   "Change the position of memberhip for CONF-NO to NEW-POSITION.
 This function does not tell the server about the change."
-  (let* ((mship (lyskom-get-membership conf-no t))
-         (old-position (membership->position mship)))
+  (let* ((mship (lyskom-get-membership conf-no t)))
     (when mship
       (set-membership->position mship new-position)
        (lyskom-replace-membership mship))))
@@ -1687,7 +1686,7 @@ With prefix arg, contract only those that were created by self."
   "Display a list of all memberships with the option to change order,
 priority, flags, and a number of other things.
 
-See `kom-priotitize-in-window'."
+See `kom-prioritize-in-window'."
   (interactive)
   (lyskom-prioritize))
 

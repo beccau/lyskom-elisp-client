@@ -868,6 +868,9 @@ All key bindings:
 ;;;
 
 (defun kom-filter-edit ()
+  "Interactively edit text filters. This command starts a special mode
+in which it is possble to create and alter filters. Use this to remove
+undesired filters and to create complex filters."
   (interactive)
   (let ((buf (current-buffer))
         (filters lyskom-filter-list)
