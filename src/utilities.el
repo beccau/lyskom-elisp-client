@@ -299,6 +299,21 @@ The value is actually the element of LIST whose car equals KEY."
     (and (boundp sym) (symbol-value sym))))
 
 
+;;; ============================================================
+;;; Prefix arguments
+
+(defun lyskom-read-text-no-prefix-arg (prompt &optional command)
+  "Call in interactive list to read text-no"
+  (cond
+   ((null current-prefix-arg) lyskom-current-text)
+   ((integerp current-prefix-arg) current-prefix-arg)
+   ((listp current-prefix-arg) 
+    (lyskom-read-number prompt (lyskom-text-at-point)))
+   (t (lyskom-error (lyskom-get-string 'bad-text-no-prefix)
+                    current-prefix-arg))))
+
+
+
 ;;; ======================================================================
 ;;; Display device management
 ;;;

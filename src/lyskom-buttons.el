@@ -984,7 +984,7 @@ depending on the value of `kom-lynx-terminal'."
 
 (defun lyskom-button-delete-aux (buf arg text)
   (let ((aux nil))
-    (cond ((aux-item-p arg))
+    (cond ((lyskom-aux-item-p arg))
           ((listp arg)
            (let ((items (cond ((eq 'text (car arg))
                                (text-stat->aux-items 
@@ -1017,7 +1017,7 @@ depending on the value of `kom-lynx-terminal'."
 (defun lyskom-button-info-aux (buf arg text)
   (pop-to-buffer buf)
   (let ((aux nil))
-    (cond ((aux-item-p arg))
+    (cond ((lyskom-aux-item-p arg))
           ((listp arg) 
            (let ((items (cond ((eq 'text (car arg))
                                (text-stat->aux-items 

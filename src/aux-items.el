@@ -70,7 +70,7 @@
 
 
 (defun lyskom-aux-item-definition-call (def method &rest args)
-  (when (aux-item-p def)
+  (when (lyskom-aux-item-p def)
     (setq def (lyskom-find-aux-item-definition def)))
   (cond ((listp method)
          (let ((result nil))
@@ -88,7 +88,7 @@
 
 
 (defun lyskom-aux-item-definition-field (def method)
-  (when (aux-item-p def)
+  (when (lyskom-aux-item-p def)
     (setq def (lyskom-find-aux-item-definition def)))
   (cdr (assq method def)))
 

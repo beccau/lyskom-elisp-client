@@ -94,9 +94,12 @@ this function shall be with current-buffer the BUFFER."
 	      new-name
 	      (lyskom-default-button 'conf conf-no)))
 	 ;; (cache-del-conf-stat conf-no) ;+++Borde {ndra i cachen i st{llet.
-	 (let ((cached-stat (cache-get-conf-stat conf-no)))
-	   (if cached-stat
-	       (set-conf-stat->name cached-stat new-name)))
+	 (let ((cached-stat (cache-get-conf-stat conf-no))
+               (cached-ustat (cache-get-uconf-stat conf-no)))
+	   (when cached-stat
+             (set-conf-stat->name cached-stat new-name))
+	   (when cached-ustat
+             (set-uconf-stat->name cached-ustat new-name)))
 	 (cond
 	  ((lyskom-is-in-minibuffer))
           ((lyskom-show-presence conf-no kom-presence-messages)

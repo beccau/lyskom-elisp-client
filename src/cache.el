@@ -227,7 +227,7 @@ otherwise return nil"
   "Get static-session-info for session SESSION, or nil if nothing is cached."
   (let ((tx (cache-assoc session lyskom-static-session-info-cache)))
     (cond
-     ((static-session-info-p tx) tx))))
+     ((lyskom-static-session-info-p tx) tx))))
 
   
 (defun cache-add-static-session-info (session info)
