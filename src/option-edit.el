@@ -607,7 +607,7 @@ customize buffer but do not save them to the server."
          (function
           (lambda (x)
             (list 'item
-                  ':tag (elt x 1)
+                  ':tag (lyskom-language-name (car x))
                   ':format "%t"
                   ':value (elt x 0))))
          lyskom-languages)))

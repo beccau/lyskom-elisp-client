@@ -122,6 +122,7 @@ is saved before executing FORMS and restored when FORMS have finished."
 
 
 
+(if (not (fboundp 'def-kom-var))
 (defmacro def-kom-var (name value &rest args)
     "Define a variable with name NAME and initial value VALUE.
 Remaining args, ARGS may be
@@ -219,6 +220,7 @@ local-hook      A hook variable that is made local in LysKOM buffers."
                                  buffer-local
                                  minibuffer
                                  widget-spec)))))))
+)
 
 (put 'def-kom-var 'edebug-form-spec
      '(&define name form &rest sexp))
