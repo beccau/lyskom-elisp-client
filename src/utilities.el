@@ -784,12 +784,7 @@ name of the day of week."
                         (elt now 6)))))
 
 (defun lyskom-client-date ()
-  "Format the current client time as a string.
-The optional format string FMT specifies the format. If no format string
-is supplied time-yyyy-mm-dd-hh-mm is used. The arguments to the format
-string are the following: the year, the month, the day, the hour, the 
-minutes, the seconds, the full name of the day of week, the abbreviated
-name of the day of week."
+  "Return the current time at the client as a LysKOM time structure."
   (let ((now (decode-time)))
     (lyskom-create-time (elt now 0)     ;sec
                         (elt now 1)     ;min
