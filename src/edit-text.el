@@ -374,7 +374,7 @@ Entry to this mode runs lyskom-edit-mode-hook."
 				       nil t)
 		    (end-of-line)
 		    (if (/= (point) old)
-			(signal 'lyskom-no-subject 'enter-subject-idi))))
+			(signal 'lyskom-no-subject '(enter-subject-idi)))))
 	      (setq message (lyskom-edit-extract-text))
 	      (setq mode-name "LysKOM sending")
 	      (save-excursion
@@ -402,7 +402,7 @@ Entry to this mode runs lyskom-edit-mode-hook."
      (if (cdr (cdr err))
 	 (goto-char (car (cdr (cdr err)))))
      (lyskom-beep lyskom-ding-on-no-subject)
-     (lyskom-message (lyskom-get-string (cdr err))))))
+     (lyskom-message (lyskom-get-string (car (cdr err)))))))
 
 
 (defun kom-edit-quit ()
