@@ -90,7 +90,10 @@ lyskom.elc: lyskom.el
 
 # Only testing
 .PHONY: verbose
-verbose: $(HEADER-EL) $(SWEDISH-EL) $(PARTS-EL)
+verbose: verbose-el lyskom.elc
+
+.PHONY: verbose-el
+verbose-el: $(HEADER-EL) $(SWEDISH-EL) $(PARTS-EL)
 	@echo "Building lyskom.el"
 	@echo "" > lyskom.el
 	@for i in $(HEADER-EL) $(SWEDISH-EL) $(PARTS-EL) ; do \

@@ -72,6 +72,13 @@ The value is actually the element of LIST whose cdr is KEY."
   (reverse (assoc key (mapcar (function reverse) cache))))
 
 
+(defun nfirst (n list)
+  "Return a list of the N first elements of LIST."
+  (if (or (<= n 0) (not list))
+      nil
+    (cons (car list) (nfirst (1- n) (cdr list)))))
+
+
 (defun skip-first-zeros (list)
   (while (and list (zerop (car list)))
     (setq list (cdr list)))
@@ -108,6 +115,15 @@ The value is actually the element of LIST whose cdr is KEY."
           (string-match re "")
         (error (setq result nil))))
     result))
+
+
+(defun mapcar2 (fn seq1 seq2)
+  (let (result)
+    (while (and seq1 seq2)
+      (setq result (cons (funcall fn (car seq1) (car seq2)) result))
+      (setq seq1 (cdr seq1)
+            seq2 (cdr seq2)))
+    (nreverse result)))
 
 
 ;;;

@@ -142,6 +142,12 @@ This variable is stored in the LysKOM server.")
 
 This variable is stored in the LysKOM server.")
 
+(defvar kom-continuous-scrolling t
+  "*Non-nil means scroll LysKOM window as text is inserted. The last viewed
+position (generally the most recent prompt) will alsways be visisble.
+
+This variable is stored in the LysKOM server.")
+
 (defvar kom-higher-priority-breaks nil
   "*Non-nil means allow texts from conferences with highter priority to break in.
 If the value is 'express then texts are allowed to break in the middle of a
@@ -543,6 +549,7 @@ This variable is not saved in the LysKOM server.")
     kom-membership-default-priority
     kom-mercial 
     kom-page-before-command 
+    kom-continuous-scrolling
     kom-permanent-filter-list
     kom-presence-messages-in-buffer
     kom-quit-hook
