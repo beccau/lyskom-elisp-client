@@ -850,9 +850,9 @@ its first argument and remaining list items appended to the argument list."
 	(strategy-args '()))
     (cond
      ((listp strategy)
-      (setq strategy-func (first strategy))
-      (setq prefix (funcall (second strategy) prefix))
-      (setq strategy-args (cddr strategy))
+      (setq strategy-func (car strategy))
+      (setq prefix (funcall (car (cdr strategy)) prefix))
+      (setq strategy-args (cdr (cdr strategy)))
       (apply strategy-func prefix prompt default constraint
 	     strategy-args))
      ((functionp strategy)
