@@ -299,6 +299,9 @@ different packets.")
 (defvar lyskom-who-info-buffer nil
   "Buffer for the who info presentation.")
 
+(defvar lyskom-who-info-buffer-is-on nil
+  "Says wether we are collecting who-information or not.")
+
 
 (defvar lyskom-is-parsing t
   "True when parsing a result.

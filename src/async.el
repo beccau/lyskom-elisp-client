@@ -149,7 +149,8 @@ this function shall be with current-buffer the BUFFER."
 				      pers-no))
 ;	  (if (not (zerop lyskom-pers-no))
 ;	      (initiate-who-is-on 'who-buffer 'cache-set-who-info-list))
-	  (if (not (zerop lyskom-pers-no))
+	  (if (and (not (zerop lyskom-pers-no))
+		   lyskom-who-info-buffer-is-on)
 	      (initiate-get-session-info 'who-buffer 'cache-add-session-info
 					 session-no))
 	  )))
