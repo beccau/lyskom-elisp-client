@@ -165,7 +165,7 @@
 (defun lyskom-define-menu-xemacs (menus)
   (let ((type nil)
         (parameters nil))
-    (ignore type parameters)            ; Are they ever used?
+    (lyskom-ignore type parameters)            ; Are they ever used?
     (cond ((null (car menus)))
           ((listp (car menus))          ; Menu bar
            (mapcar 'lyskom-define-menu-xemacs

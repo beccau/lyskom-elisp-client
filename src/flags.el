@@ -92,6 +92,7 @@
                        (lyskom-get-string 'could-not-save-options)))
 
 
+(lyskom-external-function edit-options)
 (defun kom-edit-options ()
   "Edit options for the lyskom client."
   (interactive)

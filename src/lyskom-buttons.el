@@ -689,6 +689,7 @@ This is a LysKOM button action."
 This is a LysKOM button action."
   (kill-new text))
 
+(lyskom-external-function compose-mail)
 (defun lyskom-button-open-email (but arg text)
   "In the LysKOM buffer BUF, ignore ARG and open TEXT as an e-mail address.
 This is a LysKOM button action."

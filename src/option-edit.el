@@ -573,7 +573,7 @@ customize buffer but do not save them to the server."
                                 (symbol-value variable)))
          (storage-widget nil))
 
-    (ignore value help-sym dummy)       ; Are they ever used?
+    (lyskom-ignore value help-sym dummy)       ; Are they ever used?
 
     (setq storage-widget
           (condition-case nil

@@ -119,6 +119,10 @@
    (t nil)))
 
 
+(defun lyskom-ignore (&rest args)
+  "Ignore all arguments"
+  )
+
 (defun regexpp (re)
   "Return non-nil if RE looks like a valid regexp."
   (let ((result t))

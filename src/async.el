@@ -245,6 +245,7 @@ this function shall be with current-buffer the BUFFER."
           (cache-del-conf-stat conf-no)
           (cache-del-text-stat text-no)
          ;; FIXME: Code here.
+          (lyskom-ignore misc-type)
          )))
 
      ((eq msg-no 18)                    ; New membership

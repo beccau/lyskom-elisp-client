@@ -646,11 +646,14 @@ Put the requests on QUEUE."
   (lyskom-stop-prefetch)
   (let ((size (length memberships))
 	(i 0)
-        (old-mships (mapcar (lambda (mship)
-                              (and (lyskom-try-get-membership
-                                    (membership->conf-no mship))
-                                   (membership->conf-no mship)))
-                            memberships)))
+;;; Commented out 1999-06-28 byers
+;;; Used by removed code below
+;;;        (old-mships (mapcar (lambda (mship)
+;;;                              (and (lyskom-try-get-membership
+;;;                                    (membership->conf-no mship))
+;;;                                   (membership->conf-no mship)))
+;;;                            memberships))
+        )
     (lyskom-insert-memberships-in-membership memberships)
     (while (< i size)
       (let ((membership (aref memberships i)))

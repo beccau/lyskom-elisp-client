@@ -637,6 +637,7 @@ send. If DONTSHOW is non-nil, don't display the sent message."
   (remove-hook 'lyskom-send-message-exit-hook
                'lyskom-send-message-turn-off-resize-on-exit))
                
+(defvar resize-minibuffer-mode)
 (defun lyskom-send-message-resize-minibuffer ()
   "Temporarily turn on resizing of minibuffer"
   (let ((tmp nil))
@@ -690,7 +691,7 @@ send. If DONTSHOW is non-nil, don't display the sent message."
                (membership (blocking-do 'query-read-texts
 					lyskom-pers-no
 					conf-no)))
-          (ignore result)
+          (lyskom-ignore result)
 	  (lyskom-replace-membership membership lyskom-membership)
 	  (if (= conf-no lyskom-current-conf)
 	      (set-read-list-empty lyskom-reading-list))
@@ -1915,6 +1916,7 @@ is alive."
 ;;; ============================================================
 ;;; Beräkna
 
+(lyskom-external-function calc-eval)
 (def-kom-command kom-calculate (&optional exprx)
   "Calculate optional arg EXPRX, or prompt the user for an expression."
   (interactive)
