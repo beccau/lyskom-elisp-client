@@ -1328,10 +1328,10 @@ or get-text-stat."
   (save-excursion
     (set-buffer (or lyskom-buffer
                     (process-buffer lyskom-proc)))
-    (let ((lyskom-blocking-return 'not-yet-gotten))
-      (lyskom-run queue 'blocking-return (list t))
+    (let ((collector (make-collector)))
+      (lyskom-run queue (lambda (c) (set-collector->value c t)) collector)
       (unwind-protect
-	  (while (and (eq lyskom-blocking-return 'not-yet-gotten)
+	  (while (and (null (collector->value collector))
 		      (not lyskom-quit-flag))
 	    (lyskom-accept-process-output))
 	(setq lyskom-ok-to-send-new-calls t)
@@ -1341,7 +1341,7 @@ or get-text-stat."
 	    (lyskom-insert-before-prompt (lyskom-get-string 'interrupted))
 	    (signal 'quit nil)))
       (setq lyskom-quit-flag nil)
-      lyskom-blocking-return)))
+      (collector->value collector))))
 
 
 (defvar lyskom-multiple-blocking-return nil
