@@ -709,7 +709,9 @@ to be displayed in the buffer."
 
 
 (def-kom-var kom-friends nil
-  "*List of people whose names should be formatted using kom-friends-face."
+  "*List of people whose names should be formatted using kom-friends-face.
+Also used in kom-who-is-on-and-friend. This is a list of integers (person
+numbers)."
   server)
 
 (def-kom-var kom-morons nil
@@ -1009,7 +1011,7 @@ Do not use this variable for proxy authentication.")
     ("kom.cd.chalmers.se" . "CD-KOM")
     ("community.roxen.com" . "Roxen Community KOM")
     ("kom.ds.hj.se" . "DSKOM")
-    ("sno.pp.se" . "SnoppKOM"))
+    ("kom.sno.pp.se" . "SnoppKOM"))
   "*An alist mapping server names to shorter identification strings")
 
 (def-kom-var kom-ansaphone-on nil
