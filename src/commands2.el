@@ -2069,8 +2069,7 @@ is alive."
   "Add a FAQ to a conference"
   (interactive (list (lyskom-read-conf-no 'conf-to-add-faq '(conf) nil nil t)
                      (lyskom-read-number 'text-to-add-as-faq)))
-  (let ((text (blocking-do 'get-text-stat text-no))
-        (current-faqs nil))
+  (let ((text (blocking-do 'get-text-stat text-no)))
     (if (null text)
         (lyskom-format-insert 'no-such-text-no text-no)
       (lyskom-format-insert 'adding-faq text-no conf-no)

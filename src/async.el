@@ -480,12 +480,15 @@ Non-nil NOBEEP means don't beep."
         (setq when (substring when 4 19))
       (setq when (substring when 11 19)))
 
+    (setq nobeep (or nobeep (and kom-ansaphone-on
+                                 kom-silent-ansaphone)))
+
     (cond ((or (null recipient)		; Have been seen to be nil when
                                         ; listing recorded
                                         ; messages. Should it be?
                                         ; /davidk
 	       (eq recipient 0))	; Public message
-           (if (not nobeep) (lyskom-beep kom-ding-on-common-messages))
+           (if (not nobeep) (lyskom-beep kom-ding-on-common-messages sender))
            (lyskom-format (lyskom-get-string-sol 'message-broadcast)
                           (cond
                            ((stringp sender) sender)
@@ -494,7 +497,7 @@ Non-nil NOBEEP means don't beep."
                           message
                           when))
           ((= (conf-stat->conf-no recipient) lyskom-pers-no) ; Private
-           (if (not nobeep) (lyskom-beep kom-ding-on-personal-messages))
+           (if (not nobeep) (lyskom-beep kom-ding-on-personal-messages sender))
            (lyskom-format (lyskom-get-string-sol 'message-from)
                           (cond
                            ((stringp sender) sender)
@@ -503,7 +506,7 @@ Non-nil NOBEEP means don't beep."
                           message
                           when))
           (t                            ; Group message
-           (if (not nobeep) (lyskom-beep kom-ding-on-group-messages))
+           (if (not nobeep) (lyskom-beep kom-ding-on-group-messages recipient))
            (lyskom-format (lyskom-get-string-sol 'message-from-to)
                           message
                           (cond

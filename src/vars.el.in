@@ -818,6 +818,10 @@ part is optional. If it is not specified, port 80 is assumed.")
   "t if automatic replies to personal messages are in effect."
   local)
 
+(def-kom-var kom-silent-ansaphone nil
+  "*Non-nil if messages should not cause beeps when the ansaphone is on."
+  server)
+
 (def-kom-var kom-ansaphone-record-messages t
   "*t if messages are recorded while the ansaphone is on."
   server)
