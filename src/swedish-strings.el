@@ -1536,6 +1536,8 @@ Uppkopplad sedan %#8s%#9s")
 
     (reformat-rot13 . "rot13")
 
+    (reformat-utf-8 . "var UTF-8")
+
     (need-library . "Paketet \"%#1s\" behövs för att utföra detta kommando.\n")
     (calc-expression . "Uttryck: ")
 

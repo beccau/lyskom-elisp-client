@@ -1486,6 +1486,8 @@ On since %#8s%#9s")
 
     (reformat-deswascii . "was swascii")
 
+    (reformat-utf-8 . "was UTF-8")
+
     (reformat-rot13 . "rot13")
 
     (need-library . "The \"%#1s\" package is required for this command.\n")
