@@ -899,6 +899,8 @@ Text:
     (kom-review-by-to           "Review last")
     (kom-review-first           "Review first")
     (kom-view-commented-text    "Review (the) commented (article)")
+    (kom-view-previous-commented-text
+     				"Review (the) previouls commented (article)")
     (kom-review-stack           "Review stack")
     (kom-review-presentation    "Review presentation")
     (kom-review-backward        "(Review) Backwards")

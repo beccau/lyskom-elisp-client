@@ -148,6 +148,14 @@ position (generally the most recent prompt) will alsways be visisble.
 
 This variable is stored in the LysKOM server.")
 
+;; Should this be set to nil if baud-rate is low?
+;; This is set to nil until we are sure that it works OK.
+(defvar kom-delayed-printing nil
+  "*Non-nil means delay printing of some information not in the cache.
+You might want to turn this off to have the old, linear behaviour.
+
+This variable is not stored in the LysKOM server.")
+
 (defvar kom-higher-priority-breaks nil
   "*Non-nil means allow texts from conferences with highter priority to break in.
 If the value is 'express then texts are allowed to break in the middle of a

@@ -918,6 +918,8 @@ Text:
     (kom-review-by-to           "\305terse senaste")
     (kom-review-first           "\305terse f\366rsta")
     (kom-view-commented-text    "\305terse det kommenterade")
+    (kom-view-previous-commented-text
+     				"\305terse det f\366reg\345ende kommenterade")
     (kom-review-stack           "\305terse lista")
     (kom-review-presentation    "\305terse presentation")
     (kom-review-backward        "(\305terse) Bakl\344nges")
