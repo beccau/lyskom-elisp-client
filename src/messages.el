@@ -133,7 +133,7 @@ on the value of PLACE. If PLACE is nil, 'after is assumed."
         
 
 (defun lyskom-info-request-handler (message-type sender recipient text)
-  (if (string= text "	")
+  (if (string= text "\011\016\006\017")
       (progn
         (initiate-send-message 
          'follow 

@@ -503,7 +503,8 @@ the user is a member of. Uses blocking-do. Returns t if TEXT-STAT is nil."
                result
                (cond
                 ((eq format-letter ?p)
-                 (lyskom-format (format "%%%s#1p" field-width) author))
+                 (lyskom-format (format "%%%s#1p" field-width) 
+                                (or author (text-stat->author text))))
 
                 ((eq format-letter ?P)
                  (lyskom-format (format "%%%s#1P" field-width) 
