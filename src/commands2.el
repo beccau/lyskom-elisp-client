@@ -502,7 +502,8 @@ means send the message to everybody."
        (if to-conf-stat
 	   (lyskom-format 'message-sent-to-user
 			  string (conf-stat->name to-conf-stat))
-	 (lyskom-format 'message-sent-to-all string)))
+	 (lyskom-format 'message-sent-to-all string))
+       lyskom-pers-no)
     (lyskom-insert-before-prompt
      (lyskom-get-string 'message-nope)))
   (lyskom-end-of-command))
