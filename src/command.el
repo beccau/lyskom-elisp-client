@@ -587,7 +587,8 @@ chosen according to this"
              (and (null lyskom-proc) (null lyskom-buffer)))
          (lyskom-error "%s" (lyskom-get-string 'not-lyskom-buffer)))
 
-        ((and (not dead-ok)
+        ((and (not (or dead-ok
+		       (memq function kom-relogin-inhibit-commands)))
               (or (not lyskom-proc)
                   (memq (process-status lyskom-proc) '(closed signal exited nil))))
 	 (if (or (eq t kom-relogin-behaviour)

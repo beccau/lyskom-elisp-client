@@ -75,6 +75,7 @@
     "\n"
     [kom-idle-hide]
     [kom-relogin-behaviour]
+    [kom-relogin-inhibit-commands]
     [kom-remember-password]
     [kom-show-where-and-what]
     [kom-show-since-and-when]
@@ -676,6 +677,9 @@ All key bindings:
 				   (string nil 
 					   :tag given-session-name
 					   :help-echo select-buffer))))			 
+
+    (kom-relogin-inhibit-commands (repeat (command nil :tag command)
+					  :indent 4))
 
     (kom-login-hook (repeat (command nil :tag command)
                             :indent 4))

@@ -1829,6 +1829,16 @@ command is accepted from the keyboard. Unlike `lyskom-login-hook' it
 can be stored in the server."
   server)
 
+(def-kom-var kom-relogin-inhibit-commands '(kom-next-kom 
+					    kom-previous-kom 
+					    kom-where-is 
+					    kom-next-unread-kom)
+  "**Commands for which relogin is disabled.
+
+This should be set to a list of commands for which relogin should not
+be offered or used."
+  server)
+
 (def-kom-var kom-relogin-behaviour 'ask
   "**Controls how to behave when commands are issued in dead sessions.
 
