@@ -70,7 +70,7 @@ full name and organization, eg. \"Joe Hacker, MIT\". If you spelled your name
 incorrectly, or you wish to change it, answer 'no' to the question below.
 
 For the time being the LysKOM server stores most of the information so that
-anybody can read it. Only passwords are currently encrypted.
+anybody can read it. Only passwords are encrypted.
 
 If you ar uncertain about how to use LysKOM, you can retreive a manual by
 anonymous ftp to ftp.lysator.liu.se. Ask your system administrator for help
