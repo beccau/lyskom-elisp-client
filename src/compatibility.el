@@ -164,6 +164,22 @@ KEYS should be a string in the format used for saving keyboard macros
 ;;;
 
 
+(lyskom-provide-macro char-before (&optional pos buffer)
+  `(save-excursion
+     (save-restriction 
+       (widen)
+       ,@(if buffer `((set-buffer ,buffer)))
+       ,(if pos 
+	    `(if (or (> ,pos (point-max))
+		     (<= ,pos (point-min)))
+		 nil
+	       (goto-char ,pos)
+	       (preceding-char))
+	   `(if (<= (point) (point-min))
+		nil
+	      (preceding-char))))))
+		       
+
 (lyskom-provide-function characterp (obj)
   (integerp obj))
 
