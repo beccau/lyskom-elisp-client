@@ -654,8 +654,14 @@ The position lyskom-last-viewed will always remain visible."
 		(set-window-start win lyskom-last-viewed)
 		(move-to-window-line -1)
 		(vertical-motion 1)
-		(if (not (pos-visible-in-window-p))
-		    (forward-char -1))))))))
+		(when (not (pos-visible-in-window-p))
+		    (forward-char -1)
+                    (when (> (current-column)
+                             (window-width))
+                      (backward-char (+ (- (current-column)
+                                            (window-width))
+                                        2)))
+                    )))))))
 	
 
 (defun lyskom-insert (string)

@@ -507,7 +507,7 @@ text is a member of some recipient of this text."
                        (lyskom-wait-queue 'sending)
                        (setq author-is-member (collector->value collector))
 
-                       (if (and (null (apply 'append author-is-member))
+                       (if (and (null (delq nil author-is-member))
 				(not (zerop author-number))
                                 (lyskom-j-or-n-p
                                  (let ((kom-deferred-printing nil))
