@@ -558,8 +558,12 @@ If optional APPEND is non-nil, add at the end of HOOK."
 ;;;
 
 (defun lyskom-princ (string &optional stream)
-  "Similar to princ but will only print a string. Does not lose text properties
-under XEmacs."
+  "Output the printed representation of STRING, any Lisp STRING.
+No quoting characters are used; no delimiters are printed around
+the contents of strings. Text properties are retained.
+
+Output stream is STREAM, or value of standard-output, and must be a
+buffer or a marker. Function or minibuffer streams are not supported."
   (let ((old-point nil)
         (start-point nil)
         (old-buffer (current-buffer)))
@@ -570,7 +574,14 @@ under XEmacs."
                  (setq old-point (point))
                  (set-buffer (marker-buffer stream))
                  (goto-char stream)
-                 (setq start-point (point))))
+                 (setq start-point (point)))
+                ((null stream)
+                 (cond ((bufferp standard-output) (set-buffer standard-output))
+                       ((markerp standard-output) 
+                        (setq old-point (point))
+                        (set-buffer (marker-buffer standard-output))
+                        (goto-char standard-output)
+                        (setq start-point (point))))))
 
           (insert string))
       (cond ((markerp stream) 
