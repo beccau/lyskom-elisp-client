@@ -1360,6 +1360,13 @@ before reading it.\n")
     (filter-edit-restart-p . "You have made changes. Really revert? ")
     (filter-edit-help . "p Up, n Down, i New line, M-i New filter, d Delete line, M-d Delete filter")
     (filter-edit-header . "Edit filters on \"%s\"\n")
+    (filter-edit-footer . "
+ Up line:     p  New line:       i    Delete line:       d
+ Up filter:   P  New filter:     M-i  Delete filter:     M-d
+ Down line:   n  Save changes:   s    Change action:     a
+ Down filter: N  Revert changes: g    Change permanence: t
+ Quit:        q                       More help:         C-h m
+")
     (filter-edit-saving . "Saving changes...")
     (filter-edit-saving-done . "Saving changes...done")
     (filter-edit-saving-error . "Couldn't save changes!")

@@ -759,7 +759,8 @@ If NOERROR is non-nil, return nil instead of signaling an error."
         (delete-region filter-edit-list-start filter-edit-list-end)
         (goto-char filter-edit-list-start)
         (insert "\n")
-        (lyskom-format-filter-list (copy-filter-list lyskom-filter-list))
+        (lyskom-format-filter-list (copy-filter-list filter-edit-filter-list))
+	(set-marker filter-edit-list-end (point))
         (setq filter-edit-change-flag nil)
         (lyskom-filter-edit-beginning-of-list))))
 
@@ -894,7 +895,9 @@ undesired filters and to create complex filters."
       (setq filter-edit-list-start (point-marker))
       (insert "\n")
       (lyskom-format-filter-list (copy-filter-list filter-edit-filter-list))
-      (setq filter-edit-list-end (point-max-marker)))
+      (setq filter-edit-list-end (point-max-marker))
+      (insert (make-string (1- (window-width)) ?=)
+	      (format (lyskom-get-string 'filter-edit-footer))))
     (setq lyskom-edit-return-to-configuration curwin)
     (lyskom-filter-edit-beginning-of-list)))
 
