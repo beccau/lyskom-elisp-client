@@ -773,9 +773,10 @@ its first argument and remaining list items appended to the argument list."
            (or always-prompt
                (lyskom-read-text-no-prompt-p lyskom-current-command)))
       (lyskom-read-number prompt 
-                          (if (lyskom-plusp text-no) 
-                              text-no
-                            (lyskom-default-value 'lyskom-current-text))))
+                          (cond ((lyskom-plusp default) default)
+                                ((lyskom-plusp text-no) text-no)
+                                (t (lyskom-default-value
+                                    'lyskom-current-text)))))
      ((and (lyskom-plusp text-no)) ;; a proper text-no
       text-no)
      ((null current-prefix-arg) ;; a fall-back when no strategy had kicked in
