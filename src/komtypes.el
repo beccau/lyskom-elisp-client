@@ -793,7 +793,7 @@ Do nothing if the TLIST is less than N elements long."
   (set-text-list->texts-internal tlist (nthcdr (max (- (text-list->length tlist) n) 0)
                                                (text-list->texts tlist)))
   (when (text-list->length-internal tlist)
-    (set-text-list->length-internal tlist (- (text-list->length-internal tlist) n)))
+    (set-text-list->length-internal tlist n))
   (unless (text-list->texts tlist)
     (set-text-list->length-internal tlist 0)
     (set-text-list->tail tlist nil)))
