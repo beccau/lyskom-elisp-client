@@ -433,6 +433,7 @@ du har läst klart allting. Kom tillbaks senare.
     (text-to-delete-footnote-from . "Vilket inlägg vill du subtrahera en fotnot från:")
     (text-to-add-cross-reference-to . "Vilket inlägg vill du addera en referens till:")
     (text-has-no-recipients-r . "Inlägg %#1n har inga mottagare\n")
+    (cant-move-from-to-same . "Mötet du flyttar till kan inte vara samma som du flyttar från.\n")
 
     (where-on-list-q . "Placering på listan? (0-%#1d) ")
     (member-in-conf . "Bli medlem i %#1M%#2?b%[ %#2s%]%[%]...")
