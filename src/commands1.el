@@ -2371,8 +2371,6 @@ Uses Protocol A version 9 calls"
 	(len (length who-info-list))
 	(i 0)
 	(res nil))
-    (setq members (mapcar 'member->conf-no
-			  (append (member-list->members members))))
     (while (< i len)
       (if (lyskom-member-list-find-member
            (who-info->pers-no (aref who-info-list i))
@@ -2388,8 +2386,6 @@ Uses Protocol A version 9 calls"
 	(len (length who-info-list))
 	(i 0)
 	(res nil))
-    (setq members (mapcar 'member->conf-no
-			  (append (member-list->members members))))
     (while (< i len)
       (if (lyskom-member-list-find-member 
            (dynamic-session-info->person (aref who-info-list i))
