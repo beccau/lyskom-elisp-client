@@ -89,7 +89,7 @@ See lyskom-mode for details."
 	    (setq lyskom-default-password password)
 	    (setq lyskom-server-name host)
 	    (setq lyskom-proc proc)
-        (lyskom-set-face-scheme kom-default-face-scheme)
+	    (lyskom-setup-faces)
 	    (lyskom-insert
 	     (lyskom-format 'try-connect lyskom-clientversion host))
 	    (set-process-filter proc 'lyskom-connect-filter)
