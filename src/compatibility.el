@@ -212,7 +212,7 @@ of the lyskom-provide-* functions instead."
 ;;; ============================================================
 ;;; Character stuff
 
-(lyskom-provide-subst char-to-int (c) c)
+(lyskom-provide-function char-to-int (c) c)
 
 ;;; ======================================================================
 ;;; Event stuff

@@ -37,6 +37,7 @@
 #
 
 CLIENTVERSION = 0.45-beta
+DOCFILES=NEWS-0.45 MIGRATION-0.44-0.45
 
 FTPDIR = /usr/ftp/pub/lyskom/elisp-client
 LISPDIR = /usr/gnu/share/emacs/site-lisp
@@ -146,6 +147,9 @@ release: $(HEADER) $(SOURCES) $(DISTSRC) $(MISC)
 	cp $(HEADER) $(SOURCES) $(MISC) lyskom-$(CLIENTVERSION)
 	for i in $(DISTFILES) ; do \
 		cp distribution-$$i lyskom-$(CLIENTVERSION)/$$i ; \
+	done
+	for i in $(DOCFILES) ; do \
+		cp ../doc/$$i lyskom-$(CLIENTVERSION)/$$i ; \
 	done
 	tar cvf lyskom-$(CLIENTVERSION).tar lyskom-$(CLIENTVERSION)
 	gzip -9 lyskom-$(CLIENTVERSION).tar
