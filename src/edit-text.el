@@ -896,13 +896,14 @@ Cannot be called from a callback."
           (lyskom-message "%s" (lyskom-get-string 'checking-rcpt))
 
           ;;
-          ;; For each commented text, get the author
-          ;;
+          ;; For each commented text, get the author. Do not include
+          ;; ones that are listed in kom-dont-check-commented-authors
         
           (mapcar 
            (lambda (x)
              (let ((text (blocking-do 'get-text-stat x)))
-               (when text
+               (when (and text (not (memq (text-stat->author text)
+                                          kom-dont-check-commented-authors)))
                  (add-to-list 'author-list (text-stat->author text)))))
            comm-to-list)
 

@@ -683,6 +683,11 @@ to be displayed in the buffer."
   "*List of people whose names should be formatted using kom-morons-face."
   server)
 
+(def-kom-var kom-dont-check-commented-authors nil
+  "*List of recipients who do not need to be added to comments that they
+might not see. Typically this list consists of import agents."
+  server)
+
 (def-kom-var kom-default-face-scheme nil  
   "*Face scheme to use per default for new logins.")
 

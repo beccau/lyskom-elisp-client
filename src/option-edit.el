@@ -197,6 +197,7 @@
     "\n\n"
     [kom-confirm-multiple-recipients]
     [kom-check-commented-author-membership]
+    [kom-dont-check-commented-authors]
     [kom-check-for-new-comments]
 
     "\n\n"
@@ -665,6 +666,8 @@ customize buffer but do not save them to the server."
     (kom-show-unread-in-frame-title (toggle (yes no)))
     (kom-confirm-add-recipients (toggle (yes no)))
     (kom-trim-buffer-minimum (number))
+    (kom-dont-check-commented-authors (repeat (person nil 
+                                                      :tag name) :indent 4))
 ))
 
 (defvar lyskom-widget-functions 
