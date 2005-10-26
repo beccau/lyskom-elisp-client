@@ -51,6 +51,7 @@
   "Set up the prefetch system"
   (setq lyskom-prefetch-queue (lyskom-queue-create))
   (setq lyskom-pending-prefetch 0)
+  (setq lyskom-inhibit-prefetch nil)
   (setq lyskom-membership-is-read 0))
 
 (defun lyskom-reset-prefetch ()
