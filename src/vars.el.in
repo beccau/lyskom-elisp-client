@@ -271,6 +271,7 @@ the priority among links that match the same text is undefined."
 
     (kom-filter-author (filter-author
                         (default . (lyskom-default-conference-at-point
+				    lyskom-default-conference-author-of-text-at-point
                                     lyskom-default-conference-last-author))
                         (filter . (lyskom-default-conference-not-self)))
                        (filter-in-conf
@@ -369,10 +370,12 @@ the priority among links that match the same text is undefined."
 
     (kom-moronify (moronify-whom
 		   (default . (lyskom-default-conference-at-point
+			       lyskom-default-conference-author-of-text-at-point
 			       lyskom-default-conference-last-author))))
 
     (kom-befriend (befriend-whom
 		   (default . (lyskom-default-conference-at-point
+			       lyskom-default-conference-author-of-text-at-point
 			       lyskom-default-conference-last-author))))
 
     (kom-send-alarm (who-to-send-message-to
