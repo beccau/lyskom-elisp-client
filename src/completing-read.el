@@ -203,6 +203,11 @@ See lyskom-read-conf for a description of the parameters."
        (list (text-stat->author
               (blocking-do 'get-text-stat (lyskom-get-last-read-text))))))
 
+(defun lyskom-default-conference-author-of-text-at-point (&rest args)
+  (let ((text (lyskom-text-at-point)))
+    (and text 
+	 (list (text-stat->author (blocking-do 'get-text-stat text))))))
+
 (defun lyskom-default-conference-restriction (predicate &rest args)
   (and (assq 'restrict predicate)
        (cdr (assq 'restrict predicate))))

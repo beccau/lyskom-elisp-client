@@ -518,6 +518,30 @@ This command accepts text number prefix arguments \(see
                  nil)))))
     (and tmp (list tmp))))
 
+(def-kom-command kom-moronify (&optional whom)
+  "Add person to `kom-morons' list."
+  (interactive)
+  (let ((moron (or whom
+		   (lyskom-read-conf-no 'moronify-whom '(pers) nil nil t))))
+    (when (not (memq moron kom-morons))
+      (setq kom-morons (cons moron kom-morons))
+      (lyskom-save-options (current-buffer)
+			   (lyskom-get-string 'moronify-saving)
+			   (lyskom-get-string 'moronify-saving-done)
+			   (lyskom-get-string 'moronify-saving-error)))))
+
+(def-kom-command kom-befriend (&optional whom)
+  "Add person to `kom-friends' list."
+  (interactive)
+  (let ((friend (or whom
+		    (lyskom-read-conf-no 'befriend-whom '(pers) nil nil t))))
+    (when (not (memq friend kom-friends))
+      (setq kom-friends (cons friend kom-friends))
+      (lyskom-save-options (current-buffer)
+			   (lyskom-get-string 'befriend-saving)
+			   (lyskom-get-string 'befriend-saving-done)
+			   (lyskom-get-string 'befriend-saving-error)))))
+
 (def-kom-command kom-send-message (&optional who message)
   "Send a message to another user or all members of a conference.
 Messages sent with this command are not texts and are not stored
