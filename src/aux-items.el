@@ -361,6 +361,8 @@ Invalid tests are silently ignored."
   (info . lyskom-aux-item-info)
   (status-print . lyskom-print-elisp-client-rejected-invitation))
 
+(def-aux-item elisp-client-enriched-headers 10002)
+
 
 ;;; ================================================================
 

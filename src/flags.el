@@ -146,6 +146,8 @@ settings and save them to your emacs init file."
                            (data (lyskom-encode-coding-string 
                                   (lyskom-flag-value-to-string var)
                                   (or lyskom-server-coding-system 'raw-text))))
+                       (when (lyskom-multibyte-string-p data)
+                         (lyskom-format-insert-before-prompt "Errors encoding %#1s\n" name))
                        (format "%dH%s %dH%s" 
                                (lyskom-string-bytes name) name
                                (lyskom-string-bytes data) data)))

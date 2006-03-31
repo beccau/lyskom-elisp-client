@@ -378,7 +378,11 @@ Each element is parsed by PARSER, a function that takes no arguments."
    ((lyskom-char-p ?*) (lyskom-expect-char ?*))
    (t (lyskom-expect-char ?{)
       (prog1
-	  (lyskom-fill-vector (make-vector len nil) parser)
+          (let ((res nil))
+            (while (> len 0)
+              (setq res (cons (funcall parser) res) len (1- len)))
+            (apply 'vector (nreverse res)))
+;        (lyskom-fill-vector (make-vector len nil) parser)
 	(lyskom-expect-char ?})))))
 
 (defun lyskom-parse-list (len parser)

@@ -2271,7 +2271,12 @@ in lyskom-messages."
       (unwind-protect
           (save-excursion
             (set-buffer tmpbuf)
-            (insert (substring text 10))
+            (if (lyskom-get-aux-item (text-stat->aux-items text-stat) 10002)
+                (insert (aux-item->data (car (lyskom-get-aux-item (text-stat->aux-items text-stat) 10002))))
+              (insert "Content-Type: text/enriched\n\n"))
+            (if (lyskom-get-aux-item (text-stat->aux-items text-stat) 1)
+                (insert text)
+              (insert (substring text 10)))
             (format-decode-buffer)
             (lyskom-signal-reformatted-text 'reformat-enriched)
             (lyskom-button-transform-text (buffer-string) text-stat)

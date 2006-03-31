@@ -305,6 +305,9 @@ If there is no active area, then do something else."
 
 (defun lyskom-fix-pseudo-url (url)
   (save-match-data
+    (when (string-match "^google:/*" url)
+      (setq url (concat "http://www.google.com/search?q="
+                        (substring url (match-end 0)))))
     (if (not (string-match lyskom-url-protocol-regexp url))
         (cond ((string-match "^www\\." url) 
                (concat "http://" url))

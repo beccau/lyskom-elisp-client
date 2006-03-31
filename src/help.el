@@ -87,6 +87,7 @@
     (i  . lyskom-help-format-i)
     (list . lyskom-help-format-list)
     (item . lyskom-help-format-item)
+    (keymap . lyskom-help-format-keymap)
     (inline . lyskom-help-format-inline)
     (refer . lyskom-help-format-refer)
     (cref . lyskom-help-format-cref)
@@ -159,6 +160,10 @@
   (lyskom-insert "  * ")
   (lyskom-do-help-format (lyskom-help-data-get-data data))
   (lyskom-insert "\n"))
+
+(defun lyskom-help-format-keymap (data)
+  (let ((this-command-keys nil))
+    (lyskom-insert (lyskom-help t))))
 
 (defun lyskom-help-format-refer (data)
   (let* ((id (intern (lyskom-help-data-get-attr 'id data)))
