@@ -3823,10 +3823,10 @@ ta fram menyer.")
 
     (kom-autowrap-doc . "\
   Om detta är påslaget så kommer LysKOM att försöka bryta om raderna i
-  stycken vars rader egentligen är längre än skärmen är bred. Stycken
-  som verkar vara förformatterade av författaren bryts dock aldrig om.
-  Det går att ange en maximal längd i tecken på inlägg som får brytas
-  om (vilket kan vara användbart för att undvika mycket långa inlägg).")
+  stycken vars rader är för långa. Stycken som verkar vara
+  förformatterade av författaren bryts dock aldrig om. Det går att ange
+  en maximal längd i tecken på inlägg som får brytas om (vilket kan vara
+  användbart för att undvika mycket långa inlägg).")
 
     (kom-autowrap-timeout-doc . "\
   Denna inställning begränsar hur lång tid automatisk ombrytning av
