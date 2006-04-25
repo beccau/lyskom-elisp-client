@@ -2518,7 +2518,6 @@ or not."
 
         (goto-char (point-max))
         (skip-chars-backward " \t\r\n")
-        (buffer-substring (point-min) (point))
 
         (let* ((pos (1- (point-max))))
           (while (and (> pos 0) 
