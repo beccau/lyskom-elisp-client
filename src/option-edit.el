@@ -258,7 +258,6 @@
     [kom-edit-hide-add-button]
     [kom-cite-string]
     [kom-ispell-dictionary]
-    [kom-write-text-recipient-strategy]
     "\n"
     sending-doc
     "\n\n"
@@ -591,8 +590,6 @@ All key bindings:
     (kom-async-highlight-text-body (toggle (on off)))
     (kom-personal-messages-in-window (open-window))
     (kom-write-texts-in-window (open-window))
-    (kom-write-text-recipient-strategy  (choice ((const (ask-every-time ask)) 
-						 (const (current-meeting current)))))
     (kom-list-membership-in-window (open-window))
     (kom-edit-filters-in-window (open-window))
     (kom-prioritize-in-window (open-window))
