@@ -1778,6 +1778,11 @@ recipients are handled."
 
                      ((numberp arg) arg)
 
+		     ((and (eq kom-write-text-recipient-strategy 'current) 
+			   (eq prompt 'who-send-text-to) 
+			   (not (eq 0 lyskom-current-conf)))
+		      lyskom-current-conf)
+
                      (t (lyskom-read-conf-no prompt '(pers conf) nil nil t))))
          (conf-stat (blocking-do 'get-conf-stat tono)))
     (cache-del-conf-stat tono)

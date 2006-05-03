@@ -3297,6 +3297,8 @@ Nuvarande rättigheter för %#1P (%#1p):
     (ask-every-time . "Fråga varje gång      ")
     (fixed-priority . "Fast prioritet")
 
+    (current-meeting . "Nuvarande möte")
+
     (messages-in-lyskom-buffer . "I LysKOM-bufferten  ")
     (discard-messages .          "Ingenstans          ")
     (in-named-buffer .           "I namngiven buffert:")
@@ -3716,12 +3718,14 @@ ta fram menyer.")
   att citera KOM-inlägg som man gör med sladdpost och News eftersom det
   kommenterade inlägget oftast finns tillgängligt.")
 
+    (kom-write-text-recipient-strategy-doc . "\
+  Bestämmer om skriv inlägg ska fråga efter en mottagare eller använda 
+  nuvarande möte.")
 
     (kom-created-texts-are-read-doc . "\
   Om detta är påslaget kommer alla inlägg man själv skriver att läsmarkeras
   automatiskt. Om inställningen är avslagen så får man läsa sådant man
   själv skriver.")
-
 
     (kom-default-mark-doc . "\
   Den markeringstyp som används för nya markeringar. En markeringstyp är ett
@@ -4566,6 +4570,8 @@ ta fram menyer.")
 "Läs prioriterade texter:                  ")
     (kom-created-texts-are-read-tag . 
 "Läsmarkera skapade texter:                ")
+    (kom-write-text-recipient-strategy-tag . 
+"Mottagare vid skriv inlägg:               ")
     (kom-default-mark-tag           . 
 "Defaultmarkering:                         ")
     (kom-print-number-of-unread-on-entrance-tag . 
