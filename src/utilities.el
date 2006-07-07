@@ -1309,11 +1309,13 @@ car of each element is the recipient number and the cdr is the type."
                              result)))))
     (nreverse result)))
 
-(defun lyskom-text-comments (text-stat)
-  "Return the list of comments to TEXT-STAT"
+(defun lyskom-text-comments (text-stat &optional skip-footnotes)
+  "Return the list of comments to TEXT-STAT.
+If optional SKIP-FOOTNOTES is non-nil, do not return footnotes."
   (let ((result nil))
     (lyskom-traverse misc (text-stat->misc-info-list text-stat)
-      (cond ((eq (misc-info->type misc) 'FOOTN-IN)
+      (cond ((and (not skip-footnotes)
+                  (eq (misc-info->type misc) 'FOOTN-IN))
              (setq result (cons (misc-info->footn-in misc) result)))
             ((eq (misc-info->type misc) 'COMM-IN)
              (setq result (cons (misc-info->comm-in misc) result)))))
