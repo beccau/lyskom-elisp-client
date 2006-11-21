@@ -2606,7 +2606,7 @@ Several variables affect display. See `kom-show-where-and-what',
 
 (def-kom-command kom-who-is-on-in-conference (&optional arg)
   "Display a list of all connected users who are members of a
-particular cnoference.
+particular conference.
 
 With a positive prefix argument ARG, list sessions who have been
 active in the last ARG minutes. With a positive zero prefix argument
