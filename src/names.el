@@ -1673,7 +1673,7 @@ Namnsdagar enligt namnlängd från 1986, med uppenbara helgdagar borttagna."
                         "\
 Namnsdagar enligt namnlängd från 1993, med uppenbara helgdagar borttagna."
                         '((1 . (
-                                (1 . (""))
+                                (1 . ())
                                 (2 . ("Svea" "Sverker"))
                                 (3 . ("Alfred" "Alfrida"))
                                 (4 . ("Rut" "Ritva"))
