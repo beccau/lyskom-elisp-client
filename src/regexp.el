@@ -77,8 +77,8 @@ regexp is in the cache."
     (lyskom-re-parse-modify-last
      parse
      'LIMIT
-     (cons (string-to-int (match-string 1 (regex-parse->re parse)))
-           (string-to-int (match-string 1 (regex-parse->re parse))))))
+     (cons (lyskom-string-to-number (match-string 1 (regex-parse->re parse)))
+           (lyskom-string-to-number (match-string 1 (regex-parse->re parse))))))
 
    ((eq (string-match "\\([0-9]+\\)?,\\([0-9]+\\)?}" (regex-parse->re parse)
                       (regex-parse->pos parse))
@@ -88,8 +88,8 @@ regexp is in the cache."
       (lyskom-re-parse-modify-last 
        parse
        'LIMIT 
-       (cons (and min (string-to-int min))
-             (and max (string-to-int max))))))
+       (cons (and min (lyskom-string-to-number min))
+             (and max (lyskom-string-to-number max))))))
 
    (t (throw 'lyskom-re-parse 'syntax-error)))
   (set-regex-parse->pos parse (match-end 0)))

@@ -1670,7 +1670,7 @@ non-nil. If MATCH-NUMBER is 'angled, only match a number inside <>."
 		     (nil
 		      ""))))
       (if match-number
-	  (string-to-int (buffer-substring (match-beginning 2)
+	  (lyskom-string-to-number (buffer-substring (match-beginning 2)
 					   (match-end 2)))
 	t)
     nil))

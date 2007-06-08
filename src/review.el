@@ -1640,7 +1640,7 @@ all review-related functions."
 
 (defun lyskom-cross-referenced-text (aux-item-xref)
   (and (string-match "^T\\([0-9]+\\)" (aux-item->data aux-item-xref))
-       (string-to-int (match-string 1 (aux-item->data aux-item-xref)))))
+       (lyskom-string-to-number (match-string 1 (aux-item->data aux-item-xref)))))
 
 (defun lyskom-review-cross-references (text-stat)
   "Handles the return from the initiate-get-text-stat,

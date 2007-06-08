@@ -119,7 +119,7 @@ Signal lyskom-protocol-error if the next token is not a number."
    ((looking-at "[ \n]*[0-9]+")
     (if (char-after (match-end 0))
         (progn (setq lyskom-parse-pos (goto-char (match-end 0)))
-               (string-to-int (match-string 0)))
+               (lyskom-string-to-number (match-string 0)))
       (signal 'lyskom-parse-incomplete nil)))
    ((looking-at "[ \n]*\\'") 
     (goto-char (point-max))
@@ -174,7 +174,7 @@ Signal lyskom-protocol-error if the next token is not a string."
    (t
     (let* ((num (match-string 0))
            (end (match-end 0))
-           (len (string-to-int num)))
+           (len (lyskom-string-to-number num)))
       (setq lyskom-parse-pos end)
       (cond
        ((< (point-max) (+ lyskom-parse-pos len))
@@ -207,7 +207,7 @@ Signal lyskom-protocol-error if the next token is not a string."
 ;;                             to-parse)) ;Not a legal string.
 ;;     (t
 ;;      (let ((end (match-end 0))
-;;            (len (string-to-int to-parse)))
+;;            (len (lyskom-string-to-number to-parse)))
 ;;        (setq lyskom-parse-pos (+ lyskom-parse-pos end))
 ;;        (cond
 ;;         ((< (point-max) (+ lyskom-parse-pos len))
@@ -239,7 +239,7 @@ Signal lyskom-protocol-error if the next token is not a string."
                              to-parse)) ;Not a legal string.
      (t
       (let ((end (match-end 0))
-	    (len (string-to-int to-parse)))
+	    (len (lyskom-string-to-number to-parse)))
 	(setq lyskom-parse-pos (+ lyskom-parse-pos end))
 	(cond
 	 ((< (point-max) (+ lyskom-parse-pos len))

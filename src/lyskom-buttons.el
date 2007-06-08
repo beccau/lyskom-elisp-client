@@ -1429,7 +1429,7 @@ ARG may be a conf-stat, pers-stat, uconf-stat, conf-z-info, integer or string."
                           ((lyskom-uconf-stat-p arg) (uconf-stat->conf-no arg))
                           ((numberp arg) arg)
                           ((lyskom-conf-z-info-p arg) (conf-z-info->conf-no arg))
-                          ((stringp arg) (string-to-int arg)))))
+                          ((stringp arg) (lyskom-string-to-number arg)))))
       (when conf-no
         (cond ((cache-get-conf-stat conf-no))
               (conf-no (initiate-get-conf-stat 'background nil conf-no)

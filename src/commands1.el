@@ -240,7 +240,7 @@ This command accepts text number prefix arguments (see
 
 (defun lyskom-print-comment-like-aux (item object)
   (when (lyskom-aux-item-validate (aux-item->data item) 'lyskom-string-to-int)
-    (let* ((text-no (string-to-int (aux-item->data item)))
+    (let* ((text-no (lyskom-string-to-number (aux-item->data item)))
            (text-stat nil)
            (text nil))
       (unless kom-deferred-printing
@@ -2269,7 +2269,7 @@ exist."
 
          ;; Incorrect completion, integer entered.
          ((string-match "\\`\\s-*[0-9]+\\s-*\\'" mark)
-          (setq mark-type (string-to-int mark)))
+          (setq mark-type (lyskom-string-to-number mark)))
 
          ;; Incorrect completion; create new symbolic mark type.
          ((and create-nonexistent

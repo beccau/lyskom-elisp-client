@@ -68,8 +68,8 @@
     (lyskom-traverse item aux-list
       (when (string-match "^\\([0-9]+\\) \\([0-9]+\\)" (aux-item->data item))
         (setq lyskom-read-faqs
-              (cons (cons (string-to-int (match-string 1 (aux-item->data item)))
-                          (string-to-int (match-string 2 (aux-item->data item))))
+              (cons (cons (lyskom-string-to-number (match-string 1 (aux-item->data item)))
+                          (lyskom-string-to-number (match-string 2 (aux-item->data item))))
                     lyskom-read-faqs))))))
 
 ;;; ======================================================================
@@ -170,9 +170,9 @@ do this. To add a FAQ, use `kom-add-server-faq'."
                                         nil t)))
         (when text-no
           (lyskom-format-insert 'deleting-faq 
-                                (string-to-int text-no)
+                                (lyskom-string-to-number text-no)
                                 conf-stat)
-          (cache-del-text-stat (string-to-int text-no))
+          (cache-del-text-stat (lyskom-string-to-number text-no))
           (when conf-stat
             (cache-del-conf-stat (conf-stat->conf-no conf-stat)))
           (lyskom-report-command-answer
@@ -310,7 +310,7 @@ create a new FAQ."
                                   faq-list)
                                  nil t)
                                 faq-list))))
-         (text-no (and text-no-aux (string-to-int (car text-no-aux))))
+         (text-no (and text-no-aux (lyskom-string-to-number (car text-no-aux))))
          (aux-no (and text-no-aux (cdr text-no-aux))))
 
     (cond 

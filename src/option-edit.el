@@ -1733,7 +1733,7 @@ All key bindings:
     (widget-setup)))
 
 (defun lyskom-widget-number-value-to-external (widget value)
-  (cond ((stringp value) (string-to-int value))
+  (cond ((stringp value) (lyskom-string-to-number value))
 	((numberp value) value)
 	((null value) 0)
 	(t (error "unable to convert settings value"))))

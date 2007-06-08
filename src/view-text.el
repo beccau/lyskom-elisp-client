@@ -829,8 +829,8 @@ blocking-do."
                         (cond ((null field-width) 42)
                               ((string= "" field-width) 42)
                               ((eq ?= (aref field-width 0))
-                               (string-to-int (substring field-width 1)))
-                              (t (string-to-int field-width)))))
+                               (lyskom-string-to-number (substring field-width 1)))
+                              (t (lyskom-string-to-number field-width)))))
                  
                    (lyskom-format 
                     "%#1s"

@@ -499,7 +499,7 @@ If NEWLINE is non-nil, insert a newline after the header."
          (cond ((memq what '(author subject text recipient))
 		(setq arg argstring))
                ((memq what '(author-no recipient-no))
-		(setq arg (string-to-int argstring)))
+		(setq arg (lyskom-string-to-number argstring)))
                ((memq what '(author-re subject-re text-re recipient-re))
                 (setq arg argstring)
                 (lyskom-filter-verify-regexp arg))))
