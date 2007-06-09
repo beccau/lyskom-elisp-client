@@ -267,7 +267,7 @@ See lyskom-read-conf for a description of the parameters."
 
     (uconf-stat->name
      (car
-      (filter-list 
+      (lyskom-filter-list 
        (lambda (uconf-stat)
          (and uconf-stat
               (not (memq nil

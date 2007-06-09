@@ -2873,8 +2873,8 @@ Change privileges for %#1P (%#1p)...")
 
   ;; Running in) buffer
 
-  (define-key lyskom-en-mode-map (kbd "M-p") 'backward-text)
-  (define-key lyskom-en-mode-map (kbd "M-n") 'forward-text)
+  (define-key lyskom-en-mode-map (kbd "M-p") 'kom-backward-text)
+  (define-key lyskom-en-mode-map (kbd "M-n") 'kom-forward-text)
   (define-key lyskom-en-mode-map (kbd "C-M-p") 'kom-prev-prompt)
   (define-key lyskom-en-mode-map (kbd "C-M-n") 'kom-next-prompt)
   (define-key lyskom-en-mode-map (kbd "s a") 'kom-save-text)

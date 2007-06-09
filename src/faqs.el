@@ -426,7 +426,7 @@ create a new FAQ."
                        (conf-stat->aux-items conf-stat)
                      (server-info->aux-item-list lyskom-server-info)))
          (faq-list
-          (filter-list 
+          (lyskom-filter-list 
            (lambda (faq)
              (not (lyskom-faq-is-read conf-no faq)))
            (delq nil

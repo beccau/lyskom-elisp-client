@@ -2448,9 +2448,9 @@ person you need either the old password for the person, or have
 administrative privileges enabled."
   (interactive)
   (let ((pers-no (lyskom-read-conf-no 'whos-passwd '(pers) nil nil t))
-	(old-pw (silent-read (lyskom-get-string 'old-passwd)))
-	(new-pw1 (silent-read (lyskom-get-string 'new-passwd)))
-	(new-pw2 (silent-read (lyskom-get-string 'new-passwd-again))))
+	(old-pw (lyskom-silent-read (lyskom-get-string 'old-passwd)))
+	(new-pw1 (lyskom-silent-read (lyskom-get-string 'new-passwd)))
+	(new-pw2 (lyskom-silent-read (lyskom-get-string 'new-passwd-again))))
 
     (if (lyskom-string= new-pw1 new-pw2)
 	(progn

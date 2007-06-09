@@ -1202,7 +1202,7 @@ i.e creates the buffer, sets all markers and pointers."
 	  (call-info (lyskom-locate-ref-no kom-queue ref-no)))
      (set-buffer lyskom-unparsed-buffer)
      (if call-info
-	 (apply-parser call-info))
+	 (lyskom-apply-parser call-info))
      (set-buffer buffer)
      (lyskom-decrease-pending-calls)
      (setq lyskom-pending-calls
@@ -1239,7 +1239,7 @@ car is equal to ELT."
     (cdr head)))
 
 
-(defun apply-parser (call-info)
+(defun lyskom-apply-parser (call-info)
   "Try to parse a reply from the server.
 CALL-INFO looks like this: (See lyskom-call-data). 
 	('CALL REF-NO PARSER PARSER-DATA HANDLER HANDLER-DATA)

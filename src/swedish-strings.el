@@ -2774,9 +2774,9 @@ Nuvarande rättigheter för %#1P (%#1p):
   (define-key lyskom-sv-mode-map (kbd "M-m") 'kom-toggle-mark-as-read-prefix)
   (define-key lyskom-sv-mode-map (kbd "M-c") 'kom-toggle-cache-prefix)
 
-  (define-key lyskom-sv-mode-map (kbd (lyskom-keys 'button2)) 'kom-button-click)
+  (define-key lyskom-sv-mode-map (kbd (lyskom-keys 'button2)) 'kom-mouse-null)
+  (define-key lyskom-sv-mode-map (kbd (lyskom-keys 'button2up)) 'kom-button-click)
   (define-key lyskom-sv-mode-map (kbd (lyskom-keys 'button3))   'kom-popup-menu)
-  (define-key lyskom-sv-mode-map (kbd (lyskom-keys 'button2up)) 'kom-mouse-null)
   (define-key lyskom-sv-mode-map (kbd (lyskom-keys 'button3up)) 'kom-mouse-null)
   (define-key lyskom-sv-mode-map (kbd "*")     'kom-button-press)
   (define-key lyskom-sv-mode-map (kbd "=")     'kom-menu-button-press)
@@ -3025,8 +3025,8 @@ Nuvarande rättigheter för %#1P (%#1p):
 
   ;; Running in buffer
 
-  (define-key lyskom-sv-mode-map (kbd "M-p") 'backward-text)
-  (define-key lyskom-sv-mode-map (kbd "M-n") 'forward-text)
+  (define-key lyskom-sv-mode-map (kbd "M-p") 'kom-backward-text)
+  (define-key lyskom-sv-mode-map (kbd "M-n") 'kom-forward-text)
   (define-key lyskom-sv-mode-map (kbd "C-M-p") 'kom-prev-prompt)
   (define-key lyskom-sv-mode-map (kbd "C-M-n") 'kom-next-prompt)
 

@@ -140,7 +140,7 @@ return non-nil if the item is to be included in the list."
 in ADDED added."
   (let ((new-nos (nconc (mapcar 'aux-item->aux-no deleted)
                         (mapcar 'aux-item->aux-no added))))
-    (nconc (filter-list (lambda (el) (not (memq (aux-item->aux-no el) new-nos)))
+    (nconc (lyskom-filter-list (lambda (el) (not (memq (aux-item->aux-no el) new-nos)))
                         item-list)
            added)))
 
