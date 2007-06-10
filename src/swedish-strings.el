@@ -2036,7 +2036,8 @@ i emacs.
 andras inlägg, och kommentarer till dina inlägg kan få en blandning av
 tecken som inte går att visa ordentligt. Du bör byta språkomgivning i
 emacs till en som använder \"%#2s\" som förstahandsval för
-teckenkodning.
+teckenkodning (se Emacs-manualen och kommandot set-language-environment
+för mer information).
 
 ")
 

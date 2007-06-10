@@ -676,9 +676,7 @@ function work as a name-to-conf-stat translator."
                                                           candidate-list)))
           (if specials (setq name-list (nconc specials name-list)))
 
-          (cond ((lyskom-completing-member string name-list) 
-                 (or (and (= (length name-list) 1) t) string)) ; Exact match
-                ((= (length name-list) 1) (car name-list))
+          (cond ((= (length name-list) 1) (if (string= (car name-list) string) t (car name-list)))
                 ((string-match (lyskom-get-string 'person-or-conf-no-regexp)
                                string) nil)
                 ((string-match (lyskom-get-string 'session-no-regexp)

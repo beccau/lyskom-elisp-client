@@ -1988,7 +1988,8 @@ but the LysKOM server you are using recommends \"%#2s\".
 You may encounter problems when writing comments, and comments to your
 texts may contain a mix of characters that cannot be encoded or
 displayed correctly. Please consider changing your language
-environment to one that uses \"%#2s\" to encode text.
+environment to one that uses \"%#2s\" to encode text (see the Emacs
+manual and the command set-language-environment for more information).
 
 ")
 
