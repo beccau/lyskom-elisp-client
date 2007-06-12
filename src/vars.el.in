@@ -3432,6 +3432,21 @@ numeric reference.
 Values other than `t' and `nil' are reserved for future use."
   server)
 
+(def-kom-var kom-preferred-charsets '(iso-8859-1 utf-8)
+  "**Character sets to try encoding texts with.
+
+Thie setting may contain a list of valid MIME character sets. When
+encoding a text to send to the server, the client will use the default
+server character set whenever possible. If it is insufficient, it will
+try the character sets listed in this setting, in order. If they are
+also insufficient, it will attempt to find some other character set
+that works.
+
+WARNING: this setting only applies to Gnu Emacs. In XEmacs, customize
+the variable mm-coding-system-priorities instead; you may have to load
+Gnus in order to do so."
+  server)
+
 
 (def-kom-var kom-mercial nil
   "**What you are doing when you're done reading.
