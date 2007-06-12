@@ -2686,11 +2686,13 @@ This command accepts text number prefix arguments \(see
 	    
 
 	(set-buffer buf)
-	(let ((buffer-read-only nil))
-	  (apply 'call-process (if (boundp 'diff-command)
-				   diff-command
-				 "diff")
-		 nil buf nil args))
+	(lyskom-insert
+	 (with-temp-buffer
+	   (apply 'call-process (if (boundp 'diff-command)
+				    diff-command
+				  "diff")
+		  nil t nil args)
+	   (buffer-string)))
 	(delete-file oldfile)
 	(delete-file newfile))))))
       
