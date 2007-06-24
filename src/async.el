@@ -403,7 +403,11 @@ according to the value of FLAG."
 
 (defun lyskom-show-logged-in-person (conf-stat)
   "Visa p} kommandoraden vem som loggat in."
-  (let ((server (lyskom-session-nickname)))
+  (let ((server (lyskom-session-nickname))
+	(login-when-date (let ((kom-print-relative-dates nil))
+			   (lyskom-format-time 'date)))
+	(login-when-time (let ((kom-print-relative-dates nil))
+			   (lyskom-format-time 'time))))
     (cond
      ((lyskom-is-in-minibuffer))
      ((lyskom-show-presence (conf-stat->conf-no conf-stat)
@@ -419,21 +423,24 @@ according to the value of FLAG."
     (cond
      ((lyskom-show-presence (conf-stat->conf-no conf-stat)
                             kom-presence-messages-in-buffer)
-      (if conf-stat
-          (lyskom-format-insert-before-prompt 'has-entered-r conf-stat
-                                              (and kom-text-properties
-                                                   `(face ,kom-presence-face))
-                                              server)
-        (lyskom-format-insert-before-prompt 'has-entered-r
-                                            (lyskom-get-string 'unknown-person)
-                                            (and kom-text-properties
-                                                 `(face ,kom-presence-face))
-                                            server))))))
+      (lyskom-format-insert-before-prompt 'has-entered-r
+					  (or conf-stat 
+					      (lyskom-get-string
+					       'unknown-person))
+					  (and kom-text-properties
+					       (list 'face kom-presence-face))
+					  server
+					  login-when-date
+					  login-when-time)))))
 
 
 (defun lyskom-show-logged-out-person (conf-stat session-no)
   "Visa p} kommandoraden vem som loggat ut."
-  (let ((server (lyskom-session-nickname)))
+  (let ((server (lyskom-session-nickname))
+	(logout-when-date (let ((kom-print-relative-dates nil))
+			    (lyskom-format-time 'date)))
+	(logout-when-time (let ((kom-print-relative-dates nil))
+			    (lyskom-format-time 'time))))
   (cond
    ((lyskom-is-in-minibuffer))
    ((lyskom-show-presence (conf-stat->conf-no conf-stat) 
@@ -446,16 +453,15 @@ according to the value of FLAG."
   (cond
    ((lyskom-show-presence (conf-stat->conf-no conf-stat)
                           kom-presence-messages-in-buffer)
-    (if conf-stat
-	(lyskom-format-insert-before-prompt 'has-left-r conf-stat
-					    (and kom-text-properties
-						 `(face ,kom-presence-face))
-                                            server)
-      (lyskom-format-insert-before-prompt 'has-left-r
-					  (lyskom-get-string 'unknown-person)
-					  (and kom-text-properties
-					       `(face ,kom-presence-face))
-                                          server))))))
+    (lyskom-format-insert-before-prompt 'has-left-r 
+					(or conf-stat
+					    (lyskom-get-string
+					     'unknown-person))
+					(and kom-text-properties
+					     (list 'face kom-presence-face))
+					server
+					logout-when-date
+					logout-when-time)))))
 
 
 

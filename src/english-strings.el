@@ -1091,9 +1091,9 @@ for a text.
 ===============================================================================
 ")
     (has-entered . "%#1:P has entered %#2s.")
-    (has-entered-r . "%#2@%#1P has entered %#3s.\n")
+    (has-entered-r . "%#2@%#1P has entered %#3s (%#4s %#5s).\n")
     (has-left . "%#1:P has left %#2s.")
-    (has-left-r . "%#2@%#1P has left %#3s.\n")
+    (has-left-r . "%#2@%#1P has left %#3s (%#4s %#5s).\n")
     (Unknown . "Unknown")
     (unknown . "unknown")
     (Unknown2 . "Unknown")
@@ -1303,7 +1303,7 @@ You should set it to a better value.\n")
 %#2s
 LysKOM session killed abnormally
 Error message: %#1s**************************************************")
-    (closed-connection-other-buf . "
+    (closed-connection-other-buf . "\
 **************************************************
 The LysKOM session %#1s was killed abnormally.
 **************************************************
