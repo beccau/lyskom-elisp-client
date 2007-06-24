@@ -657,7 +657,9 @@ send. If DONTSHOW is non-nil, don't display the sent message."
                                   lyskom-default-async-dashed-lines-face)))
                     (when kom-async-highlight-text-body
                       `(face ,(or kom-async-text-body-face
-                                  lyskom-default-async-text-body-face))))
+                                  lyskom-default-async-text-body-face)))
+		    (let ((kom-print-relative-dates nil))
+		      (lyskom-format-time 'date-and-time)))
                    lyskom-pers-no
                    kom-filter-outgoing-messages))
             (lyskom-format-insert-before-prompt

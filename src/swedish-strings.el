@@ -770,7 +770,7 @@ i svensk datorhistoria. Läs mer på http://www.lysator.liu.se/history/")
 %[%#3$\
 ================================================================
 %]%[%#4$\
-Ditt meddelande till %#2M:
+Ditt meddelande till %#2M (%#5s):
 
 %#1t
 %]%[%#3$\
@@ -780,7 +780,7 @@ Ditt meddelande till %#2M:
 %[%#3$\
 ================================================================
 %]%[%#4$\
-Ditt alarmmeddelande löd:
+Ditt alarmmeddelande löd (%#5s):
 
 %#1t
 %]%[%#3$\
@@ -790,7 +790,7 @@ Ditt alarmmeddelande löd:
 %[%#3$\
 ===============================================================================
 %]%[%#4$\
-Ditt meddelande till %#2M:
+Ditt meddelande till %#2M (%#5s):
 
 %#1t
 %]%[%#3$\
@@ -800,7 +800,7 @@ Ditt meddelande till %#2M:
 %[%#3$\
 ===============================================================================
 %]%[%#4$\
-Ditt alarmmeddelande löd:
+Ditt alarmmeddelande löd (%#5s):
 
 %#1t
 %]%[%#3$\

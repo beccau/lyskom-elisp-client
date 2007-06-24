@@ -757,14 +757,14 @@ Read all about it at http://www.lysator.liu.se/history/")
     (message-prompt . "Message%#1?z%[%]%[ (till alla inloggade)%]: ")
     (message-sent-to-user . "\
 %[%#3$================================================================
-%]%[%#4$Your message for %#2M:
+%]%[%#4$Your message for %#2M (%#5s):
 
 %#1t
 %]%[%#3$----------------------------------------------------------------
 %]")
     (message-sent-to-all . "\
 %[%#3$================================================================
-%]%[%#4$Your public message
+%]%[%#4$Your public message (%#5s):
 
 %#1t
 %]%[%#3$----------------------------------------------------------------
@@ -772,7 +772,7 @@ Read all about it at http://www.lysator.liu.se/history/")
     (message-sent-to-user-long . "\
 %[%#3$\
 ===============================================================================
-%]%[%#4$Your message for %#2M:
+%]%[%#4$Your message for %#2M (%#5s):
 
 %#1t
 %]%[%#3$\
@@ -781,7 +781,7 @@ Read all about it at http://www.lysator.liu.se/history/")
     (message-sent-to-all-long . "\
 %[%#3$\
 ===============================================================================
-%]%[%#4$Your public message
+%]%[%#4$Your public message (%#5s):
 
 %#1t
 %]%[%#3$\
