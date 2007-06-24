@@ -98,7 +98,6 @@ Note that this function must not be called asynchronously."
                    lyskom-view-text-text-stat text-stat)
 	     (if (and text-stat text)
 		 (progn
-                   (run-hooks 'lyskom-view-text-hook)
                    (run-hooks 'kom-view-text-hook)
 		   ;; Use a marker, because the buffer may lose data
 		   ;; at the top if kom-max-buffer-size is set.
