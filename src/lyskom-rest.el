@@ -2427,9 +2427,10 @@ in lyskom-messages."
 
 (defun lyskom-format-html (text text-stat package function)
   ;; Find settings for this author
-  (let ((author-setting (and text-stat (or (assq (text-stat->author text-stat)
-                                                 kom-format-html-authors)
-                                           (assq t kom-format-html-authors)))))
+  (let ((author-setting (and text-stat 
+			     (lyskom-indirect-assq (text-stat->author
+						    text-stat)
+						   kom-format-html-authors))))
     (when (and (cdr author-setting)
                (condition-case e (progn (require package) t) (error nil)))
       (add-text-properties 0 (length text) `(special-insert ,function) text)
