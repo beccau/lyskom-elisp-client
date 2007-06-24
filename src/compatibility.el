@@ -212,7 +212,9 @@ KEYS should be a string in the format used for saving keyboard macros
 ;;; we could code using the standard names. We don't do that any
 ;;; more. Instead, we define aliases in our own namespace.
 
-(defvar enable-multibyte-characters nil)
+(unless (boundp 'enable-multibyte-characters)
+  (defvar enable-multibyte-characters nil))
+
 (lyskom-function-alias set-buffer-multibyte (arg)
   (put 'enable-multibyte-characters 'permanent-local t)
   (make-local-variable 'enable-multibyte-characters)

@@ -2288,7 +2288,7 @@ suitable for use as initial input in a magic minibuffer."
      (lambda (buf)
        (save-excursion
          (set-buffer buf)
-         (make-variable-buffer-local 'lyskom-server-uses-utc)
+         (make-local-variable 'lyskom-server-uses-utc)
          (setq lyskom-server-uses-utc val)))
      lyskom-buffer)))
 
