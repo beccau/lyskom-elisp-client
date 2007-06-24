@@ -505,39 +505,12 @@ kom-next- and -previous-link won't notice the button"
                  (list 'face 
                        (or face
                            (or 
-                            (lyskom-traverse el kom-highlight-conferences
-                              (cond ((and (symbolp (car el))
-                                          (boundp (car el))
-                                          (listp (symbol-value (car el)))
-                                          (memq numarg (symbol-value (car el))))
-                                     (lyskom-traverse-break
-                                      (cond ((facep (cdr el)) (cdr el))
-                                            ((and (symbolp (cdr el))
-                                                  (boundp (cdr el)))
-                                             (symbol-value (cdr el))))))
-                                    ((and (symbolp (car el))
-                                          (boundp (car el))
-                                          (eq numarg (symbol-value (car el))))
-                                     (lyskom-traverse-break
-                                      (cond ((facep (cdr el)) (cdr el))
-                                            ((and (symbolp (cdr el))
-                                                  (boundp (cdr el)))
-                                             (symbol-value (cdr el))))))
-                                    ((and (functionp (car el))
-                                          (funcall (car el) arg))
-                                     (lyskom-traverse-break
-                                      (cond ((facep (cdr el)) (cdr el))
-                                            ((and (symbolp (cdr el))
-                                                  (boundp (cdr el)))
-                                             (symbol-value (cdr el))))))
-                                    ((and (listp (car el))
-                                          (memq numarg (car el)))
-                                     (lyskom-traverse-break
-                                      (cond ((facep (cdr el)) (cdr el))
-                                            ((and (symbolp (cdr el))
-                                                  (boundp (cdr el)))
-                                             (symbol-value (cdr el)))))))
-                              nil)
+			    (let ((val (lyskom-indirect-assq 
+					numarg kom-highlight-conferences)))
+			      (when val
+				(cond ((facep val) val)
+				      ((and (symbolp val) (boundp val))
+				       (symbol-value val)))))
                             kom-active-face))
                        'mouse-face kom-highlight-face
                        'lyskom-button-text text

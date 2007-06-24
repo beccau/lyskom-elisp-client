@@ -232,7 +232,7 @@ when recursing due to bound symbols being used as keys."
       (cond ((atom el) (when (eq el key) (throw 'lyskom-indirect-assq-return default-return)))
 	    ((eq t (car el)) (setcar memo-list (cdr el)))
 	    ((functionp (car el))
-	     (when (funcall (car el) key)
+	     (when (condition-case nil (funcall (car el) key) (error nil))
 	       (throw 'lyskom-indirect-assq-return (cdr el))))
 	    ((and (symbolp (car el)) (boundp (car el)))
 	     (cond ((listp (symbol-value (car el)))

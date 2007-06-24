@@ -83,6 +83,10 @@
     [kom-highlight-conferences]
     [kom-friends]
     [kom-morons]
+    [kom-person-list-1]
+    [kom-person-list-2]
+    [kom-person-list-3]
+    [kom-person-list-4]
     "\n"
     [kom-show-unread-in-frame-title]
     [kom-unread-mode-line-type]
@@ -761,6 +765,10 @@ All key bindings:
              ))
     (kom-friends (repeat (person nil :tag name) :indent 4))
     (kom-morons (repeat (person nil :tag name) :indent 4))
+    (kom-person-list-1 (repeat (person nil :tag name) :indent 4))
+    (kom-person-list-2 (repeat (person nil :tag name) :indent 4))
+    (kom-person-list-3 (repeat (person nil :tag name) :indent 4))
+    (kom-person-list-4 (repeat (person nil :tag name) :indent 4))
     (kom-url-viewer-preferences (repeat (url-viewer nil :tag viewer-program)
                                         :indent 4))
     (kom-windows-browser-command (file))
