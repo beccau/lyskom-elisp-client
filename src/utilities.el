@@ -219,10 +219,12 @@ other atom		Return the cdr of the element if KEY is eq
 If an element in ASSOC-LIST is not a cons, but is eq KEY, return
 the default return value (which defaults to t, but can be changed
 when recursing due to bound symbols being used as keys."
-  (catch 'lyskom-indirect-assq-return
-    (let ((memo-list (cons nil nil)))
-      (lyskom-indirect-assq-2 key assoc-list memo-list t)
-      (car memo-list))))
+  (if (listp assoc-list)
+      (catch 'lyskom-indirect-assq-return
+	(let ((memo-list (cons nil nil)))
+	  (lyskom-indirect-assq-2 key assoc-list memo-list t)
+	  (car memo-list)))
+    (eq assoc-list t)))
 
 (defun lyskom-indirect-assq-2 (key assoc-list &optional memo-list default-return)
   "Internal function to implement lyskom-indirect-assoc."
