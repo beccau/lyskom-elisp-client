@@ -2431,7 +2431,7 @@ in lyskom-messages."
 			     (lyskom-indirect-assq (text-stat->author
 						    text-stat)
 						   kom-format-html-authors))))
-    (when (and (cdr author-setting)
+    (when (and author-setting
                (condition-case e (progn (require package) t) (error nil)))
       (add-text-properties 0 (length text) `(special-insert ,function) text)
       (lyskom-signal-reformatted-text 'reformat-html)
