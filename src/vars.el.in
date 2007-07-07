@@ -2861,6 +2861,15 @@ Non-string values are reserved for future use.")
   local
   protected)
 
+(def-kom-var kom-ssh-general-errors
+  "\\<\\(Enter passphrase.*$\\|^.*password.*$\\)\\|refused\\|disconnect\\|denied\\|error\\|key not found\\|cannot listen\\|[Aa]ddress already in use\\>"
+  "**Regexp for messages from ssh that indicate that ssh has failed.")
+
+(def-kom-var kom-ssh-forwarding-errors
+  "\\<cannot listen\\|[Aa]ddress already in use\\>"
+  "**Regexp for messages from ssh that indicate that forwarding failed.")
+
+
 (def-kom-var kom-www-proxy nil
   "**Controls use of an HTTP proxy for the LysKOM session.
 
