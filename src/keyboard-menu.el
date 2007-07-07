@@ -156,7 +156,7 @@ same element's cdr."
               (overlay-put lyskom-keyboard-menu-overlay
                            'face kom-mark-face))))
     (save-excursion
-      (unless (pos-visible-in-window-p pos)
+      (unless (lyskom-pos-visible-in-window-p pos)
         (recenter)))))
 
 

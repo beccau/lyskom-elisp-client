@@ -135,7 +135,7 @@ The insertion will be at (point)."
       nil
     (let ((window (get-buffer-window lyskom-buffer)))
       (if window
-	  (if (pos-visible-in-window-p (point-max) window)
+	  (if (lyskom-pos-visible-in-window-p (point-max) window)
 	      nil
 	    ;; This means that this insertion moved point out of the
 	    ;; window. The scrolling becomes tricky. One big problem is

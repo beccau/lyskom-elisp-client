@@ -1901,7 +1901,7 @@ See `kom-allow-incompleteness'."
                           (lyskom-format-insert 'no-created-confs pers)
                         (let ((window (get-buffer-window (current-buffer))))
                           (if (and window was-at-max)
-                              (if (pos-visible-in-window-p (point-max) window)
+                              (if (lyskom-pos-visible-in-window-p (point-max) window)
                                   (goto-char (point-max))
                                 (and kom-continuous-scrolling (lyskom-scroll)))))))
                   (quit (aset counter 0 t)

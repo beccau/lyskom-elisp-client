@@ -639,7 +639,7 @@ chosen according to this"
                           (t (format "%S" lyskom-current-prompt)))
                     t)))
   (setq mode-line-process (lyskom-get-string 'mode-line-working))
-  (if (pos-visible-in-window-p (point-max))
+  (if (lyskom-pos-visible-in-window-p (point-max))
       (save-excursion
         (goto-char (point-max))
         (lyskom-set-last-viewed)))
@@ -650,7 +650,7 @@ chosen according to this"
   (if (and (eq (window-buffer (selected-window))
                (current-buffer))) 
       (progn
-	(if (pos-visible-in-window-p (1- (point-max)))
+	(if (lyskom-pos-visible-in-window-p (1- (point-max)))
 	    (goto-char (point-max)))
 	(sit-for 0)))
   (run-hooks 'lyskom-before-command-hook)
@@ -676,7 +676,7 @@ chosen according to this"
     (setq lyskom-current-prompt nil)	; Already set in s-o-c really
     (lyskom-scroll)
     (setq mode-line-process (lyskom-get-string 'mode-line-waiting))
-    (if (pos-visible-in-window-p (point-max) (selected-window))
+    (if (lyskom-pos-visible-in-window-p (point-max) (selected-window))
         (lyskom-set-last-viewed))
     (lyskom-prefetch-and-print-prompt)
     (run-hooks 'lyskom-after-command-hook)

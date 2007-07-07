@@ -1997,8 +1997,8 @@ buglist style, automating the removal of closed subjects and change-marks."
 	  ;; with a space wherever some form of "[ ]" follows
 	  ;; (and X:s, since some morons were too inept to
 	  ;;  handle these highly advanced syntactic rules)
-          (while (re-search-backward "^\\s-*[!X][ \t(]*\\[" nil t)
-            (replace-regexp "^\\(\\s-*\\)[!X]\\([ \t(]*\\[\\)" "\\1 \\2"))
+          (while (re-search-backward "^\\(\\s-*\\)[!X]\\([ \t(]*\\[\\)" nil t)
+            (replace-match "\\1 \\2"))
 	  (goto-char pb)
 	  ;; new pass; leave all [ ], [/] and [\] subjects untouched,
 	  ;; but remove the rest, except for category headers, who remain.

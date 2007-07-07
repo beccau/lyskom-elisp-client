@@ -686,6 +686,9 @@ send. If DONTSHOW is non-nil, don't display the sent message."
             (t (setq lyskom-message-string (substring lyskom-message-string 
                                                       0 size)))))))
 
+(lyskom-with-external-functions (resize-minibuffer-setup 
+				 resize-minibuffer-mode)
+
   (defun lyskom-send-message-turn-off-resize-on-exit ()
     (resize-minibuffer-mode -1)
     (remove-hook 'kom-send-message-exit-hook
@@ -693,8 +696,6 @@ send. If DONTSHOW is non-nil, don't display the sent message."
 
   ;; USER-HOOK: lyskom-send-message-resize-minibuffer
   (defvar resize-minibuffer-mode)
-
-(lyskom-with-external-functions (resize-minibuffer-setup)
 
   (defun lyskom-send-message-resize-minibuffer ()
     "Temporarily turn on resizing of minibuffer"
