@@ -451,7 +451,7 @@ clients of the event. See lyskom-mode for details on lyskom."
                      (goto-char (point-max))
                      (re-search-backward "^--- .* ---$" nil t)
                      (not (re-search-forward "^ok$" nil t)))
-              (when (re-search-forward "\\<\\(Enter passphrase.*$\\|^.*password.*$\\)\\|refused\\|disconnect\\|denied\\|error\\|key not found\\>" nil t)
+              (when (re-search-forward "\\<\\(Enter passphrase.*$\\|^.*password.*$\\)\\|refused\\|disconnect\\|denied\\|error\\|key not found\\|cannot listen\\|[Aa]ddress already in use\\>" nil t)
                 (cond ((match-string 1)
                        (process-send-string 
                         proc
