@@ -2063,6 +2063,21 @@ written a presentation.%]
 
 ")
 
+    (delete-user-area-warning . "\
+%#1@\
+========================================================================
+If you delete your user area, all your saved settings will be lost. You
+can restore the user area by saving your current settings, but any
+saved settings from other clients will still be lost.
+
+Are you completely certain that you know what you are doing and that
+you really want to delete your user area?
+========================================================================
+")
+    (delete-user-area-confirm . "Delete your user area and all saved settings? ")
+    (removing-user-area . "Removing reference to user area from person status...")
+    (deleting-user-area . "Deleting the user area...")
+
     (status-server-stats . "Server statistics:\n\n")
     (current-average . "current")
 

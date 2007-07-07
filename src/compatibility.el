@@ -395,7 +395,10 @@ visible in the event's window."
 
   (lyskom-function-alias event-closest-point (e)
     "Return the character position closest to the mouse event EVENT."
-    (car (cdr (event-start e)))))
+    (car (cdr (event-start e))))
+
+  (lyskom-function-alias event-type (e)
+    (event-basic-type e)))
 
 
 ;;; ======================================================================

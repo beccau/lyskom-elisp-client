@@ -1843,6 +1843,24 @@ primarily intended for use by developers."
                       nil nil nil nil nil)
     (lyskom-wait-queue 'main)))
 
+(def-kom-command kom-delete-user-area ()
+  "Remove the user area of the current person. The user area
+is where all settings are stored. Deleting it means all settings
+are lost. Do not delete the user area unless you're sure you really
+want to."
+  (interactive)
+  (lyskom-format-insert 'delete-user-area-warning
+			`(face ,kom-warning-face))
+  (when (lyskom-ja-or-nej-p (lyskom-get-string 'delete-user-area-confirm))
+    (let* ((pers-stat (blocking-do 'get-pers-stat lyskom-pers-no))
+	   (user-area (pers-stat->user-area pers-stat)))
+      (lyskom-insert 'deleting-user-area)
+      (lyskom-report-command-answer (blocking-do 'delete-text user-area))
+      (lyskom-insert 'removing-user-area)
+      (lyskom-report-command-answer (blocking-do 'set-user-area lyskom-pers-no 0))
+      )))
+  
+
 
 ;;;============================================================
 ;;; Bli anonym
