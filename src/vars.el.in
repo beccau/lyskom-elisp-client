@@ -592,6 +592,7 @@ The format of this variable may change in the future.
     (kom-add-no-comments              :refer read-or-written)
     (kom-add-private-answer           :refer read-or-written)
     (kom-add-request-confirm          :refer read-or-written)
+    (kom-move-comment		      :refer read-or-written)
 
     ;; Default specification
 
@@ -3678,6 +3679,7 @@ Users are encouraged to use their best sense of humor."
     kom-move-text-tree
     kom-add-comment
     kom-sub-comment
+    kom-move-comment
     kom-add-cross-reference
     kom-add-member
     kom-sub-member

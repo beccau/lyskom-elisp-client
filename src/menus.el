@@ -154,6 +154,7 @@
            (menu commented
                  ((item kom-add-comment)
                   (item kom-sub-comment)
+		  (item kom-move-comment)
                   (item kom-add-footnote)
                   (item kom-sub-footnote)))
            (menu aux-items 
