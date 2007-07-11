@@ -1238,12 +1238,12 @@ will be prompted for the mark."
 
 (defun lyskom-help-get-keylist (keymap)
   (and keymap
-       (let (list)
+       (let (keylist)
          (lyskom-map-keymap
           (lambda (event function)
-            (setq list (cons (cons event function) list)))
+            (setq keylist (cons (cons event function) keylist)))
           keymap t)
-         (nreverse list))))
+         (nreverse keylist))))
 
 
 ;;; ================================================================

@@ -578,6 +578,7 @@ Read all about it at http://www.lysator.liu.se/history/")
 
     (who-to-move-from-q . "Move text %#1n from where? ")
     (who-to-move-to-q . "Move text %#1n to where? ")
+    (edit-who-to-move-to-q . "Move text to where? ")
     (who-to-move-to-or-sub-q . "Move to where (empty to just remove recipient)? ")
     (move-footnotes-too-q . "Try to move footnotes? ")
     (move-attachments-too-q . "Try to move attachments? ")

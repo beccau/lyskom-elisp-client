@@ -607,6 +607,7 @@ i svensk datorhistoria. Läs mer på http://www.lysator.liu.se/history/")
 
     (who-to-move-from-q . "Från vilket möte vill du flytta text %#1n? ")
     (who-to-move-to-q . "Vart vill du flytta text %#1n? ")
+    (edit-who-to-move-to-q . "Vart vill du flytta texten? ")
     (who-to-move-to-or-sub-q . "Vart vill du flytta texten (tomt för att bara subtrahera)? ")
     (move-footnotes-too-q . "Försök flytta fotnoter också? ")
     (move-attachments-too-q . "Försök flytta bilagor också? ")
