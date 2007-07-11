@@ -4105,9 +4105,6 @@ longer a comment to move-from, but a comment to move-to."
 			       (mapcar (lambda (p)
 					 (lyskom-text-recipients (blocking-do 'get-text-stat p) t))
 				       parents)))
-	 (parent-authors (mapcar (lambda (p)
-				   (text-stat->author (blocking-do 'get-text-stat p)))
-				 parents))
 	 (proposed-rcpts nil))
 
     ;; Parent recipients live on in this text
@@ -4256,6 +4253,7 @@ If TO-TEXT is nil, then just remove TEXT-NO as comment to FROM-TEXT."
 				 wanted-rcpts)))
       (when (and (= 1 (length a))
 		 (= 1 (length b))
+		 (null (cdr (assq (car (car a)) wanted-rcpts)))  
 		 (not (eq (car (car a)) (car (car b))))
 		 (j-or-n-p (lyskom-format 'move-conf-as-rcpt-q
 					  text-no
