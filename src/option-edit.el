@@ -580,6 +580,9 @@ All key bindings:
                                           lyskom-last-known-pers-no
                                           kom-presence-messages
                                           kom-dont-complain-about-missing-presentation
+					  kom-respect-ancient-content-types
+					  kom-read-last-text-hook-conf-list
+					  kom-list-summary-hook-conf-list
                                           lyskom-settings-version)
   "List of user variables not in lyskom-custom-variables.")
 
