@@ -194,9 +194,23 @@ fast: $(HEADER-ELC) $(LANGUAGE-ELC) $(SOURCES-ELC)
 	cat $^ >$(TARGET)
 
 
-check: $(TARGET-EL)
+check: $(TARGET-EL) check-eof
 	$(EMACS-BATCH) -l lpath.el -l $< -l check-strings.el \
 			-f lyskom-check-strings
+
+check-eof:
+	for i in $(HEADER) $(LANGUAGE-EL) $(SOURCES); \
+	do \
+	    sz=`wc -c < $$i`; \
+	    sz=`expr $$sz - 1`; \
+	    lastchar=`od -t d1 -j $$sz $$i|awk 'NF==2 {print $$2}'`; \
+	    if [ $$lastchar != 10 ]; \
+	    then \
+		echo $$i:`wc -l < $$i`: bad file ending >&2; \
+		exit 1; \
+	    fi \
+	done
+
 
 TAGS: $(HEADER) $(LANGUAGE-EL) $(SOURCES)
 	etags $^
