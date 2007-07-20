@@ -546,8 +546,9 @@ lyskom-reading-list."
                (let ((text-stat (blocking-do 'get-text-stat no)))
                  (if (and text-stat
                           (or review-tree
-                              (not (lyskom-text-read-p text-stat t))
-                              kom-follow-comments-outside-membership))
+                              kom-follow-comments-outside-membership
+                              (and (lyskom-member-of-at-least-one-p (lyskom-text-recipients text-stat))
+                                   (not (lyskom-text-read-p text-stat t)))))
                      (setq comments (cons no comments)))))
               ((memq no mx-attachments-in)
                (lyskom-skip-attachments no mark-as-read))))
@@ -572,8 +573,9 @@ lyskom-reading-list."
 	(let ((text-stat (blocking-do 'get-text-stat no)))
 	  (if (or review-tree
 		  (and text-stat
-		       (or (not (lyskom-text-read-p text-stat))
-                           kom-follow-comments-outside-membership)))
+                       (or kom-follow-comments-outside-membership
+                           (and (lyskom-member-of-at-least-one-p (lyskom-text-recipients text-stat))
+                                (not (lyskom-text-read-p text-stat t))))))
 	      (setq footnotes (cons no footnotes)))))
       (if footnotes
 	  (read-list-enter-read-info
