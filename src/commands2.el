@@ -2717,6 +2717,22 @@ This command accepts text number prefix arguments \(see
     
 
 ;;; ================================================================
+;;;             Visa URL - Show URL
+;;; View an URL in the current browser.
+
+;;; Author: Per Cederqvist
+
+(def-kom-command kom-view-url-in-text (n)
+  "Display the first URL in the current text of a LysKOM buffer.
+With a prefix argument, view the Nth URL in the text."
+  (interactive "p")
+  (save-excursion
+    (let ((end (point)))
+      (kom-backward-text)
+      (re-search-forward lyskom-url-protocol-regexp end nil n)
+      (kom-button-press))))
+
+;;; ================================================================
 ;;;             Skapa aux-item
 
 (def-kom-command kom-create-aux-item ()
