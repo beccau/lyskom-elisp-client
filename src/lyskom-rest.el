@@ -422,7 +422,7 @@ failed."
 
 (def-kom-command kom-go-to-pri-session ()
   "Go to a prioritized session with unreads. This pseudo command is
-generally invoked frmo the prompt when there is a session with unread
+generally invoked from the prompt when there is a session with unread
 texts that has a higher priority than the current session.
 
 See `kom-server-priority' and `kom-server-priority-breaks' for
