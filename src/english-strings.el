@@ -1611,6 +1611,7 @@ On since %#8s%#9s")
     (all-faqs-header . "All FAQs for %#1?b%[%#1M%]%[the server%]:\n")
 
     (too-many-languages . "Cannot code that many character sets. Send uncoded? ")
+    (too-many-languages-error . "Cannot code that many character sets. Unable to send text.")
     (too-many-content-types . "Cannot figure out what content type you want. Simplify the text.")
 
     (cross-reference-text-status-aux . "See text:              %10#1n /%#2P/")

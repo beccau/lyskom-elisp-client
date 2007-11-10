@@ -1660,6 +1660,7 @@ Uppkopplad sedan %#8s%#9s")
     (all-faqs-header . "Alla FAQ till %#1?b%[%#1M%]%[servern%]:\n")
 
     (too-many-languages . "För många teckenuppsättningar för att koda. Skicka in okodat? ")
+    (too-many-languages-error . "För många teckenuppsättningar för att koda. Kan inte skicka in inlägget.")
     (too-many-content-types . "Kan inte avgöra innehållstyp. Förenkla inlägget.")
 
     (cross-reference-text-status-aux . "Se även inlägg:                 %10#1n /%#2P/")

@@ -573,8 +573,7 @@ This runs `kom-send-text-hook' and (for backwards compatibility)
                   (if (and mime-charset (null charset))
                       (setq full-message
                             (lyskom-mime-encode-string full-message mime-charset))
-                    (when (lyskom-j-or-n-p 'too-many-languages)
-                      (keyboard-quit)))
+		    (lyskom-error (lyskom-get-string 'too-many-languages-error)))
 
                   ;; Add the charset data to the content type
 
