@@ -79,12 +79,12 @@
 (defmacro lyskom-server-call (&rest body)
   "Macro to protect initiate-somethings 
 from being called in the wrong buffer."
-  (` (let ((initiate-something-saved-buffer (current-buffer)))
-       (unwind-protect
-           (prog2 (or lyskom-output-queues (set-buffer lyskom-buffer))
-               lyskom-ref-no
-             (,@ body))
-         (set-buffer initiate-something-saved-buffer)))))
+  `(let ((initiate-something-saved-buffer (current-buffer)))
+     (unwind-protect
+	 (prog2 (or lyskom-output-queues (set-buffer lyskom-buffer))
+	     lyskom-ref-no
+	   ,@body)
+       (set-buffer initiate-something-saved-buffer))))
 
 (put 'lyskom-server-call 'lisp-indent-function 0)
 (put 'lyskom-server-call 'edebug-form-spec t)

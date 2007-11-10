@@ -61,7 +61,7 @@ returns non-nil, no more actions will be applied.")
 	  (nreverse 
 	   (cons t (delq nil (mapcar
 			       (lambda (conf-stat) 
-				 (and (lyskom-i-am-supervisor conf-stat t)
+				 (and (or t (lyskom-i-am-supervisor conf-stat t))
 				      conf-stat))
 			       (collector->value rcpt-confs))))))
 
