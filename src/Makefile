@@ -312,8 +312,7 @@ redhat-packages: $(PACKAGENAME)-src-$(CLIENTVERSION).tar.gz
 	    -e "s/#REDHATCLIENTVERSION#/$(REDHATCLIENTVERSION)/" \
 	    <$(PACKAGENAME).spec \
 	    >$(RPMROOT)/SPECS/$(PACKAGENAME)-$(REDHATCLIENTVERSION).spec
-	rpm -ba $(RPMROOT)/SPECS/$(PACKAGENAME)-$(REDHATCLIENTVERSION).spec
-
+	rpmbuild -ba $(RPMROOT)/SPECS/$(PACKAGENAME)-$(REDHATCLIENTVERSION).spec
 ######################################################################
 # Debian packages
 
