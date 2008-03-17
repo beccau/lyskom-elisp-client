@@ -202,6 +202,7 @@
     [kom-session-nickname]
     "\n"
     [kom-read-depth-first]
+    [kom-read-related-first]
     [kom-reading-puts-comments-in-pointers-last]
     [kom-show-footnotes-immediately]
     [kom-follow-comments-outside-membership]
@@ -655,6 +656,9 @@ All key bindings:
     (kom-show-footnotes-immediately (toggle (yes no)))
     (kom-follow-comments-outside-membership (toggle (yes no)))
     (kom-read-depth-first (toggle (depth-first time-order)))
+    (kom-read-related-first (choice ((const (off nil))
+				     (const (ancestor oldest-ancestor))
+				     (const (relative oldest-relative)))))
     (kom-continuous-scrolling  (toggle (on off)))
     (kom-deferred-printing (toggle (on off)))
     (kom-higher-priority-breaks (choice ((const (express-break express))
