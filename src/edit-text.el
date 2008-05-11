@@ -521,9 +521,10 @@ This runs `kom-send-text-hook' and (for backwards compatibility)
                      (lyskom-edit-send-check-recipients misc-list
                                                         subject)))
                 (if extra-headers
-                    (setq misc-list (apply 'lyskom-create-misc-list
-                                           (nconc (elt headers 1)
-						  extra-headers)))))
+                    (setq misc-list
+			  (apply 'lyskom-create-misc-list
+				 (nconc (lyskom-text-headers->misc-info headers)
+					extra-headers)))))
 
               ;;
               ;; Check that we don't add ourselves to an anon text
