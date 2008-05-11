@@ -363,6 +363,12 @@ Invalid tests are silently ignored."
 
 (def-aux-item elisp-client-enriched-headers 10002)
 
+(def-aux-item mx-allow-envelope-sender-regexp 10105
+  (text-name aux-mx-allow-envelope-sender-regexp)
+  (info . lyskom-aux-item-info)
+  (status-print . lyskom-print-mx-allow-envelope-sender-regexp))
+
+
 
 ;;; ================================================================
 
@@ -781,5 +787,11 @@ Invalid tests are silently ignored."
                           (aux-item->data item)
                           `(face ,kom-warning-face)
                           (lyskom-aux-item-terminating-button item obj))))
+
+(defun lyskom-print-mx-allow-envelope-sender-regexp (item &optional obj)
+  (lyskom-format-insert 'conf-mx-allow-envelope-sender-regexp
+                        (aux-item->data item)
+                        (lyskom-aux-item-terminating-button item obj)))
+
 
 (provide 'lyskom-aux-items)

@@ -1963,7 +1963,7 @@ This command accepts text number prefix arguments \(see
   (if text-no
       (let ((kom-view-text-hook kom-view-text-hook))
         (unless kom-review-uses-cache (cache-del-text-stat text-no))
-	(add-hook 'kom-view-text-hook 'lyskom-filter-rot13 nil t)
+	(add-hook 'kom-view-text-hook 'lyskom-filter-rot13)
         (lyskom-view-text text-no)
 	)
     (lyskom-insert 'confusion-what-to-view)))
