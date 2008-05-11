@@ -2029,7 +2029,7 @@ version %#3s av elispklienten, medan detta är version %#4s.
     (aux-mx-misc-name . "E-mailheader")
     (aux-mx-allow-filter-name . "E-mail allow-filter")
     (aux-mx-reject-forward-name . "E-mail reject-forward")
-    (anx-mx-allow-envelope-sender-regexp . "Tillåten avsändare vid import:")
+    (aux-mx-allow-envelope-sender-regexp . "Tillåten avsändare vid import:")
     (aux-notify-comments-name . "Meddela kommentarer")
     (aux-faq-for-conf-name . "FAQ för möte")
     (aux-recommended-conf-name . "Mötesrekommendation")
