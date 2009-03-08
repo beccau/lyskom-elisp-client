@@ -1028,7 +1028,7 @@ the LysKOM rules of string matching."
 
     (lyskom-save-excursion
      (set-buffer lyskom-buffer)
-     (mapcar
+     (mapc
       (function 
        (lambda (x)
          (cond ((>= (aref x 0) (aref x 1))

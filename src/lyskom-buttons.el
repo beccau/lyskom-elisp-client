@@ -200,20 +200,16 @@ If there is no active area, then do something else."
                                                     text)
                                               ':active t)))
                                entries))))
-          (t (append (list 'keymap title)
-                     (delq nil 
-                           (mapcar
-			    (lambda (entry)
-			      (and (funcall filter (cdr entry) arg)
-				   (let ((tmp (copy-tree entry)))
-				     (setcar tmp 
-					     (lyskom-menu-encode
-					      (lyskom-get-string (car tmp))
-					      'item))
-				     (cons `(,(cdr entry) ,buf ,arg ,text)
-					   tmp))))
-                                   entries)))))))
-
+          (t (list title
+                   (cons title
+                         (delq nil
+                               (mapcar (lambda (entry)
+                                         (when (funcall filter (cdr entry) arg)
+                                           (cons 
+                                            (lyskom-menu-encode (lyskom-get-string (car entry))
+                                                                'item)
+                                            `(,(cdr entry) ,buf ,arg ,text))))
+                                       entries))))))))
 
 
 (defun lyskom-button-menu (pos event)

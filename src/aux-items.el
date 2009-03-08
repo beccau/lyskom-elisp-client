@@ -40,11 +40,11 @@
   "List of aux item definitions.")
 
 (defmacro def-aux-item (name number &rest data)
-  (` (setq lyskom-aux-item-definitions 
+  ` (setq lyskom-aux-item-definitions 
            (add-to-list 'lyskom-aux-item-definitions
-                        (cons (, number)
-                              (cons (cons 'name (quote (, name)))
-                                    (quote (, data))))))))
+                        (cons ,number
+                              (cons (cons 'name (quote ,name))
+                                    (quote ,data))))))
 
 (defun lyskom-aux-item-definition->name (def)
   (cdr (assq 'name def)))

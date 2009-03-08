@@ -178,21 +178,21 @@ Note that this function must not be called asynchronously."
                                                          'date-and-time
                                                          (text-stat->creation-time text-stat)))))
                    (when kom-show-imported-external-recipients
-                     (mapcar (lambda (el)
-                               (lyskom-format-insert "%#1s: %#2s\n"
-                                                     (lyskom-get-string 'mx-Recipient)
-                                                     (aux-item->data el)))
-                             mx-to)
-                     (mapcar (lambda (el)
-                               (lyskom-format-insert "%#1s: %#2s\n"
-                                                     (lyskom-get-string 'mx-Extra-recipient)
-                                                     (aux-item->data el)))
-                             mx-cc)
-                     (mapcar (lambda (el)
-                               (lyskom-format-insert "%#1s: %#2s\n"
-                                                     (lyskom-get-string 'mx-Extern-reply-to)
-                                                     (aux-item->data el)))
-                             mx-reply-to)
+                     (mapc (lambda (el)
+                             (lyskom-format-insert "%#1s: %#2s\n"
+                                                   (lyskom-get-string 'mx-Recipient)
+                                                   (aux-item->data el)))
+                           mx-to)
+                     (mapc (lambda (el)
+                             (lyskom-format-insert "%#1s: %#2s\n"
+                                                   (lyskom-get-string 'mx-Extra-recipient)
+                                                   (aux-item->data el)))
+                           mx-cc)
+                     (mapc (lambda (el)
+                             (lyskom-format-insert "%#1s: %#2s\n"
+                                                   (lyskom-get-string 'mx-Extern-reply-to)
+                                                   (aux-item->data el)))
+                           mx-reply-to)
                      )
 
 

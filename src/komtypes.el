@@ -133,7 +133,7 @@ Automatically created with def-komtype" type)
     ;; Create accessors and mutators
 
     (let ((field-index 0))
-      (mapcar
+      (mapc
        (lambda (arg)
          (unless (eq arg '&optional)
            (let ((field (or (car-safe arg) arg)))
@@ -346,11 +346,17 @@ Automatically created with def-komtype" type)
                   (text-stat->aux-items text-stat) 1))
            (content-type (and (car item)
                               (lyskom-mime-decode-content-type
-                               (aux-item->data (car item))))))
-      (if (lyskom-mime-content-type-get content-type 'charset)
-          (lyskom-mime-decode-string str (lyskom-mime-content-type-get content-type 'charset))
-        str))))
-
+                               (aux-item->data (car item)))))
+           (charset (lyskom-mime-content-type-get content-type 'charset)))
+      (condition-case nil
+          (cond (charset (lyskom-mime-decode-string str charset))
+                ((and (setq charset (detect-coding-string str t))
+                      (not (memq charset '(raw-text undecided))))
+                 (lyskom-mime-decode-string str charset))
+                ((setq charset lyskom-server-coding-system)
+                 (lyskom-mime-decode-string str charset))
+                (t (lyskom-mime-decode-string str 'iso-8859-1)))
+        (error str)))))
 
 
 ;;; ================================================================

@@ -124,7 +124,7 @@ make any conclusions of your own.
     (lyskom-bug-insert-recent-messages 20)
     (insert "\n\nSaved backtraces:\n\n")
 
-    (mapcar (lambda (el)
+    (mapc (lambda (el)
               (insert (elt el 0))        ; Time
               (insert "\n")
               (insert (elt el 1))        ; Backtrace

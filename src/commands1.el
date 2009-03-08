@@ -1151,7 +1151,7 @@ The default subject is SUBJECT. TYPE is either 'comment or 'footnote."
                                 'kom-tell-write-comment
                               'kom-tell-write-footnote))
       (let (data)
-        (mapcar 
+        (mapc
 	 (lambda (misc-info)
 	   (cond
 	    ((eq 'RECPT (misc-info->type misc-info))
@@ -2513,7 +2513,7 @@ today's name is controlled by `kom-show-namedays'."
          "")
        weekno)
       ;; Mera kult
-      (mapcar (function 
+      (mapc (function 
                (lambda (el)
                  (let ((when (car el))
                        (event (cdr el)))

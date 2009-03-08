@@ -304,9 +304,10 @@ Returns the selected string."
     (while (not done)
 
       ;; Move up one line
-      (condition-case nil
-          (previous-line 1)
-        (beginning-of-buffer (setq done t)))
+      (let ((current-prefix-arg nil))
+        (condition-case nil
+            (call-interactively 'previous-line)
+          (beginning-of-buffer (setq done t))))
 
       ;; Scan the items on this line until we find the one
       ;; just before point or just after point or around
@@ -336,9 +337,10 @@ Returns the selected string."
     (while (not done)
 
       ;; Move up one line
-      (condition-case nil
-          (next-line 1)
-        (end-of-buffer (setq done t)))
+      (let ((current-prefix-arg nil))
+        (condition-case nil
+            (call-interactively 'next-line)
+          (end-of-buffer (setq done t))))
 
       ;; Scan the items on this line until we find the one
       ;; just before point or just after point or around

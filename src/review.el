@@ -1695,10 +1695,10 @@ all review-related functions."
   (cond
    (lyskom-last-review-comments
     (unless kom-review-uses-cache
-      (mapcar 'cache-del-text-stat lyskom-last-review-comments))
+      (mapc 'cache-del-text-stat lyskom-last-review-comments))
     (lyskom-review-comments
      (let ((collector (make-collector)))
-       (mapcar (lambda (text-no)
+       (mapc (lambda (text-no)
                  (initiate-get-text-stat 'main
                                          'collector-push
                                          text-no
@@ -1961,11 +1961,12 @@ This command accepts text number prefix arguments \(see
 `lyskom-read-text-no-prefix-arg')."
   (interactive (list (lyskom-read-text-no-prefix-arg 'review-rot13-q)))
   (if text-no
-      (let ((kom-view-text-hook kom-view-text-hook))
-        (unless kom-review-uses-cache (cache-del-text-stat text-no))
-	(add-hook 'kom-view-text-hook 'lyskom-filter-rot13)
-        (lyskom-view-text text-no)
-	)
+      (unwind-protect
+          (progn (add-hook 'kom-view-text-hook 'lyskom-filter-rot13)
+                 (unless kom-review-uses-cache (cache-del-text-stat text-no))
+                 (lyskom-view-text text-no))
+        (remove-hook 'kom-view-text-hook 'lyskom-filter-rot13)
+        (remove-hook 'kom-view-text-hook 'lyskom-filter-rot13 t))
     (lyskom-insert 'confusion-what-to-view)))
 
 (defun lyskom-review-get-priority ()

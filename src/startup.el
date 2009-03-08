@@ -218,9 +218,9 @@ clients of the event. See lyskom-mode for details on lyskom."
                         (format "CONNECT %s:%d HTTP/1.0\r\n"
                                 host port))
 
-                       (mapcar (lambda (header)
-                                 (lyskom-process-send-string proc header)
-                                 (lyskom-process-send-string proc "\r\n"))
+                       (mapc (lambda (header)
+                               (lyskom-process-send-string proc header)
+                               (lyskom-process-send-string proc "\r\n"))
                                headers)
                        (lyskom-process-send-string proc "\r\n")
 
@@ -627,7 +627,7 @@ shown to other users."
                              (server-info->aux-item-list lyskom-server-info)
                              13)        ; e-mail
                         (lyskom-insert 'wrong-password-help)
-                        (mapcar (lambda (el)
+                        (mapc (lambda (el)
                                   (lyskom-format-insert 'wrong-password-email
                                                         (aux-item->data el)))
                                 (lyskom-get-aux-item 

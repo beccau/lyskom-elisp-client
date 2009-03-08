@@ -104,14 +104,14 @@ See `kom-toggle-auto-reply' and `kom-ansaphone-record-messages'."
       (lyskom-format-insert (lyskom-get-string 'ansaphone-no-messages))
     (progn
       (lyskom-format-insert (lyskom-get-string 'ansaphone-message-list-start))
-      (mapcar (function
-               (lambda (msg)
-                 (lyskom-show-personal-message 
-                  (blocking-do 'get-conf-stat (elt msg 0))
-                  (blocking-do 'get-conf-stat (elt msg 1))
-                  (elt msg 2)
-                  (elt msg 3)
-                  'nobeep)))
+      (mapc (function
+             (lambda (msg)
+               (lyskom-show-personal-message 
+                (blocking-do 'get-conf-stat (elt msg 0))
+                (blocking-do 'get-conf-stat (elt msg 1))
+                (elt msg 2)
+                (elt msg 3)
+                'nobeep)))
               (reverse lyskom-ansaphone-messages))
       (lyskom-format-insert (lyskom-get-string 'ansaphone-message-list-end)))))
 

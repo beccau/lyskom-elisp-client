@@ -290,7 +290,7 @@ CACHE is the name of the variable that points to the cache."
 
 
 (defun clear-all-caches ()
-  (mapcar (function (lambda (cache) (set cache nil)))
+  (mapc (function (lambda (cache) (set cache nil)))
 	  lyskom-caches)
   (setq lyskom-caches nil))
 

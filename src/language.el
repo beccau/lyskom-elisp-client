@@ -146,7 +146,7 @@ parameters to this function."
       (setq lyskom-language-categories
 	    (cons (cons category scope) lyskom-language-categories)))
   (let ((record (get category 'lyskom-language-symbols)))
-    (mapcar (lambda (pair)
+    (mapc (lambda (pair)
               (let* ((symbol (car pair))
                      (string (cdr pair))
                      (llist (get symbol category))
