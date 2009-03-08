@@ -350,7 +350,7 @@ Automatically created with def-komtype" type)
            (charset (lyskom-mime-content-type-get content-type 'charset)))
       (condition-case nil
           (cond (charset (lyskom-mime-decode-string str charset))
-                ((and (setq charset (detect-coding-string str t))
+                ((and (setq charset (lyskom-detect-coding-string str t))
                       (not (memq charset '(raw-text undecided))))
                  (lyskom-mime-decode-string str charset))
                 ((setq charset lyskom-server-coding-system)

@@ -1827,6 +1827,7 @@ not function names."
         (lyskom-insert-before-prompt (concat msg "\n"))
       (message msg))))
 
+
 ;;;============================================================
 ;;;  Visa user-arean                    (kom-show-user-area)
 ;;;

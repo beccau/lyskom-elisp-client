@@ -315,6 +315,12 @@ KEYS should be a string in the format used for saving keyboard macros
             (lyskom-original-string-width (lyskom-string-make-multibyte str)))
            (t (lyskom-original-string-width str))))))
 
+;; XEmacs doesn't have detect-coding-string
+;; Make a version that just plain doesn't do anything
+
+(lyskom-function-alias detect-coding-string (string &optional highest)
+  (if highest 'undecided '(undecided)))
+
 
 ;;; ================================================================
 ;;; Faces and windows and stuff

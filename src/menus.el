@@ -125,6 +125,7 @@
            (hline)
            (item kom-save-text)
            (item kom-save-text-body)
+           (item kom-view-url-in-text)
            (hline)
            (item kom-compare-texts)
            (item kom-diff-texts)
