@@ -4928,11 +4928,6 @@ user with that name.
 Overrides the environment variable `KOMNAME'."
   local)
 
-(def-kom-var lyskom-default-user-name nil
-  "**This variable is reserved for internal use. See 
-`kom-default-user-name' instead."
-  local)
-
 (def-kom-var kom-default-password nil
   "**Default LysKOM password.
 
@@ -4941,7 +4936,7 @@ environment variable `KOMPASSWORD' \(which should never be used)."
   local)
 
 (def-kom-var lyskom-default-password nil
-  "**This variable is resvered for internal use. See 
+  "**This variable is reserved for internal use. See 
 `kom-default-password' instead."
   local)
 

@@ -594,14 +594,13 @@ chosen according to this"
 	 (if (or (eq t kom-relogin-behaviour)
 		 (and (eq 'ask kom-relogin-behaviour) 
 		      (lyskom-j-or-n-p (lyskom-get-string 'resurrect-session))))
-	     (let ((lyskom-default-user-name lyskom-default-user-name))
-	       (lyskom (if (= 4894 lyskom-server-port) ; Should we do this different?
-			   lyskom-server-name
-			 (concat lyskom-server-name 
-				 ":" 
-				 (int-to-string lyskom-server-port)))
-		       lyskom-pers-no
-		       lyskom-default-password))
+	     (lyskom (if (= 4894 lyskom-server-port) ; Should we do this different?
+			 lyskom-server-name
+		       (concat lyskom-server-name 
+			       ":" 
+			       (int-to-string lyskom-server-port)))
+		     lyskom-pers-no
+		     lyskom-default-password)
       (lyskom-error "%s" (lyskom-get-string 'dead-session)))))
 
   (if (and lyskom-is-waiting
