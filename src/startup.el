@@ -619,6 +619,7 @@ shown to other users."
 			  (setq login-successful t))
                       (lyskom-insert-string 'wrong-password)
 		      (setq lyskom-default-password nil)
+                      (setq password nil)
                       (when (lyskom-get-aux-item 
                              (server-info->aux-item-list lyskom-server-info)
                              13)        ; e-mail
