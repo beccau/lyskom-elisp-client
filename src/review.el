@@ -1536,8 +1536,9 @@ just a list of the firt root found."
    (lambda (text-no)
      (unless kom-review-uses-cache
        (cache-del-text-stat text-no))
-     (blocking-do 'get-text-stat text-no))
-   text-stat
+     (or (cache-get-text-stat text-no)
+         (blocking-do 'get-text-stat text-no)))
+   (text-stat->text-no text-stat)
    (not all)))
 
 

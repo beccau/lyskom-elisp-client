@@ -611,8 +611,10 @@ If optional FOOTNOTES is non-nil, include text TEXT-STAT is a footnote to."
   "Return the top-level parent of TEXT-STAT, following attachment
 and footnote (if optional FOOTNOTES is non-nil"
   (lyskom-find-dag-roots  'lyskom-get-text-belongs-to
-			  (lambda (x) (blocking-do 'get-text-stat x))
-			  text-stat
+			  (lambda (x) 
+                            (or (cache-get-text-stat x)
+                                (blocking-do 'get-text-stat x)))
+			  (text-stat->text-no text-stat)
 			  nil
 			  footnotes))
 

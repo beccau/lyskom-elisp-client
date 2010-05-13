@@ -44,19 +44,21 @@
     (lyskom-error "Unable to load required mm-util from gnus")))
 
 (defun lyskom-mime-charset-for-text-gnu (start end)
-  (let ((codings (delq nil 
-		       (mapcar (lambda (cs)
-				 (cond ((eq cs 'undecided) lyskom-server-coding-system)
-				       ((eq cs 'compound-text) nil)
-				       ((or (coding-system-get cs 'mime-charset)
-					    (coding-system-get cs ':mime-charset)))))
-			       (find-coding-systems-region start end)))))
-    (cond ((memq lyskom-server-coding-system codings) lyskom-server-coding-system)
+  (let ((codings
+         (delq nil 
+               (mapcar (lambda (cs)
+                         (cond ((eq cs 'undecided) lyskom-server-coding-system)
+                               ((eq cs 'compound-text) nil)
+                               ((or (coding-system-get cs 'mime-charset)
+                                    (coding-system-get cs ':mime-charset)))))
+                       (find-coding-systems-region start end)))))
+    (cond ((memq lyskom-server-coding-system codings) 
+           lyskom-server-coding-system)
 	  ((lyskom-traverse cs kom-preferred-charsets
 	     (when (memq cs codings)
 	       (lyskom-traverse-break cs))))
 	  (t (car codings)))))
-      
+
 
 (defun lyskom-mime-charset-for-text (start end)
   "Determine which MIME charset to use for region START..END.

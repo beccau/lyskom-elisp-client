@@ -227,6 +227,7 @@ KEYS should be a string in the format used for saving keyboard macros
 (lyskom-function-alias check-coding-system (name) (error "No such coding system"))
 (lyskom-function-alias find-coding-systems-for-charsets (cs) nil)
 (lyskom-function-alias coding-system-get (cs prop) nil)
+(lyskom-function-alias coding-system-aliases (cs) (list cs))
 (lyskom-function-alias char-width (c) 1)
 (lyskom-function-alias find-charset-string (str) (list (or (lyskom-default-value-safe 'lyskom-server-coding-system)
                                                            'ascii)))
