@@ -1174,8 +1174,8 @@ i.e creates the buffer, sets all markers and pointers."
 		 "-replies")))
   (lyskom-set-buffer-parent lyskom-unparsed-buffer lyskom-buffer)
   (lyskom-update-inherited-variables lyskom-unparsed-buffer)
-  (save-excursion (set-buffer lyskom-unparsed-buffer)
-		  (lyskom-set-buffer-multibyte nil))
+  (save-current-buffer (set-buffer lyskom-unparsed-buffer)
+                       (lyskom-set-buffer-multibyte nil))
   (setq lyskom-unparsed-marker 
 	(lyskom-save-excursion
 	 (let ((proc lyskom-proc))

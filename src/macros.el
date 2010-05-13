@@ -132,7 +132,7 @@ Value returned is always nil."
 
 (defmacro lyskom-with-lyskom-buffer (&rest forms)
   "Evaluate FORMS in the current LysKOM buffer."
-  `(save-excursion
+  `(save-current-buffer
      (set-buffer lyskom-buffer)
      ,@forms))
 

@@ -466,7 +466,7 @@ is sent with each packet. If STRING is longer it is splitted."
 				  (min (length string)
 				       (+ i lyskom-max-packet-size)))))
 	   (if lyskom-debug-communications-to-buffer
-	       (save-excursion
+	       (save-current-buffer
 		 (set-buffer (get-buffer-create 
 			      lyskom-debug-communications-to-buffer-buffer))
 		 (save-excursion

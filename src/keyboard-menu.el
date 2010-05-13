@@ -218,7 +218,7 @@ Returns the selected string."
   (let* ((menu (lyskom-keyboard-menu-frob-table table))
          (buffer (get-buffer-create "*Keyboard menu*"))
          (menu-window-height 0))
-    (save-excursion
+    (save-current-buffer
 
       ;; Format the buffer
 

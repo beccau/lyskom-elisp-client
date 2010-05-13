@@ -682,8 +682,8 @@ chosen according to this"
     (run-hooks 'lyskom-after-command-hook)
     (when (and (lyskom-have-feature idle-time)
                (not lyskom-is-anonymous))
-      (save-excursion (set-buffer lyskom-buffer)
-                      (initiate-user-active 'background nil)))
+      (lyskom-with-lyskom-buffer
+        (initiate-user-active 'background nil)))
     (if kom-inhibit-typeahead
         (discard-input))
     ;; lyskom-pending-commands should probably be a queue or a stack.

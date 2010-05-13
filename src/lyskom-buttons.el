@@ -1191,7 +1191,7 @@ existing Mosaic process. Failing that, it starts a new Mosaic."
         tempbuffer
         (filename "/tmp/Mosaic."))
     (if (file-exists-p (expand-file-name "~/.mosaicpid"))
-        (save-excursion
+        (save-current-buffer
           (set-buffer 
            (setq tempbuffer (get-buffer-create " *kom*-mosaicpid")))
           (insert-file-contents (expand-file-name "~/.mosaicpid"))

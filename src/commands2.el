@@ -1626,7 +1626,7 @@ If optional second argument MAY-BE-DEAD is non-nil, this function returns t
 whether the session is alive or not. Otherwise it checks that the session
 is alive."
   (when (buffer-live-p buf)
-    (save-excursion
+    (save-current-buffer
       (set-buffer buf)
       (and (eq major-mode 'lyskom-mode)
            (boundp 'lyskom-proc)
@@ -1767,7 +1767,7 @@ See `kom-next-kom' and `kom-previous-kom' for related commands."
   (when lyskom-sessions-with-unread
     (let ((unreads
            (mapcar (lambda (buffer)
-                     (save-excursion
+                     (save-current-buffer
                        (set-buffer buffer)
                        (vector
                         (lyskom-format "%#1P, %#2s%#3?b%[ (%#4s)%]%[%]"
@@ -2378,10 +2378,10 @@ This command accepts text number prefix arguments \(see
 
 (defun lyskom-keep-alive-callback (buffer)
   (condition-case nil
-    (save-excursion (set-buffer buffer)
-                    (if (eq (process-status lyskom-proc) 'open)
-                        (initiate-get-time 'keep nil)
-                      (lyskom-stop-keep-alive)))
+    (save-current-buffer (set-buffer buffer)
+                         (if (eq (process-status lyskom-proc) 'open)
+                             (initiate-get-time 'keep nil)
+                           (lyskom-stop-keep-alive)))
     (error (lyskom-stop-keep-alive))))
 
 (def-kom-command kom-keep-alive ()

@@ -734,8 +734,7 @@ If NOERROR is non-nil, return nil instead of signaling an error."
                      xtemporary-list
                    xpermanent-list)))
       (setq e (cdr e)))
-    (save-excursion
-      (set-buffer lyskom-buffer)
+    (lyskom-with-lyskom-buffer
       (setq lyskom-filter-list 
             (append
              (setq kom-permanent-filter-list (nreverse xpermanent-list))

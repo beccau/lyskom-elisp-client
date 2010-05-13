@@ -1420,7 +1420,7 @@ Don't ask for confirmation."
                               (lyskom-get-string 'ssh-unknown-host))))
           (delete-process proc)
           (when (get-buffer bufname)
-            (save-excursion
+            (save-current-buffer
               (set-buffer bufname)
               (goto-char (point-max))
               (insert "\n--- closed connection ---\n")))))))

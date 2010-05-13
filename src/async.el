@@ -41,7 +41,7 @@
 
 
 (defun lyskom-is-ignoring-async (buffer message &rest args)
-  (save-excursion 
+  (save-current-buffer
     (set-buffer buffer)
     (let ((tmp (assq message lyskom-ignoring-async-list)))
       (and tmp (equal args (cdr tmp))))))
