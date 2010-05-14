@@ -1927,6 +1927,9 @@ This command accepts text number prefix arguments \(see
       (let ((lyskom-format-special nil)
             (kom-smileys nil)
 	    (kom-show-footnotes-immediately nil)
+            (kom-show-mx-date-as-local nil)
+            (kom-print-relative-dates nil)
+            (kom-print-seconds-in-time-strings t)
             (kom-autowrap nil))
           (unless kom-review-uses-cache
             (cache-del-text-stat text-no))

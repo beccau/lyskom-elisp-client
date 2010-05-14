@@ -1075,6 +1075,13 @@ for future use.
 For this feature to work, the calendar package must be installed."
   server)
 
+(def-kom-var kom-show-mx-date-as-local t
+  "**Controls display of creation date of imported texts.
+
+If set to `t' then display timestamps of imported texts in the local
+timezone instead of the timezone specified in the timestamp."
+  server)
+
 
 (def-kom-var kom-cite-string ">"
   "**String to insert before each line of a commented text.
