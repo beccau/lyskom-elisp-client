@@ -2374,8 +2374,10 @@ reappears."
   (defvar latin-unity-cset-codesys-alist)
 
   (defun lyskom-unity-text (start end &rest args)
-    (condition-case nil
-        (let ((codesys (car latin-unity-preferred-coding-system-list)))
+    (some
+     (lambda (codesys)
+       (condition-case nil
+ 	 (progn
           (when (memq codesys latin-unity-iso-8859-1-aliases)
             (setq codesys 'iso-8859-1))
           (let ((gr (or (car (rassq codesys latin-unity-cset-codesys-alist))
@@ -2385,8 +2387,8 @@ reappears."
             (when gr
               (latin-unity-remap-region start (min (point-max) (1+ end))
                                         gr nil t))))
-      (error nil))))
-
+	  (error nil)))
+     latin-unity-preferred-coding-system-list)))
 
 (defmacro lyskom-format-plaintext-fonts-body ()
   "Internal macro for lyskom-format-plaintext-fonts"
