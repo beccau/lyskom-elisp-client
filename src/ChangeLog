@@ -1,3 +1,11 @@
+2011-06-09  Ulrik Haugen  <ulrik@haugen.se>
+
+	Tuned patch from Marcus Comstedt.
+
+	* edit-text.el (lyskom-edit-send): Only bother with
+	lyskom-unity-text if latin-unity-remap-region is defined as a
+	function.
+
 2011-06-06  Ulrik Haugen  <ulrik@haugen.se>
 
 	Patch from Marcus Comstedt to select charsets latin-x more often.

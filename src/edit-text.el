@@ -574,7 +574,8 @@ This runs `kom-send-text-hook' and (for backwards compatibility)
                                       'charset)))
 		       (mime-charset (with-temp-buffer
 				       (insert full-message)
-                                       (lyskom-unity-text (point-min) (point-max))
+                                       (when (fboundp 'latin-unity-remap-region)
+                                         (lyskom-unity-text (point-min) (point-max)))
 				       (lyskom-mime-charset-for-text (point-min) (point-max)))))
 
                   ;; If the charset isn't already set, encode the string
