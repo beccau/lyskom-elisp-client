@@ -1,3 +1,9 @@
+2012-05-24  Per Cederqvist  <cederp@opera.com>
+
+	Fixed typo in doc-string.
+
+	* vars.el.in (kom-www-proxy): Fixed typo ("POSRT"->"PORT").
+
 2011-06-09  Ulrik Haugen  <ulrik@haugen.se>
 
 	Tuned patch from Marcus Comstedt.

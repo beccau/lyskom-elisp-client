@@ -2906,7 +2906,7 @@ that server (or `nil' to not use a proxy). The special value `t' for
 `SERVER' indicates the proxy to use for unlisted servers.
 
 The proxy string has the form \"`HOST':`PORT'\", where `HOST' is the
-proxy host and `POSRT' is the port on which the proxy is running. The
+proxy host and `PORT' is the port on which the proxy is running. The
 port part is optional. If it is not specified, port 80 is assumed.
 
 Values other than those described are reserved for future use.")
