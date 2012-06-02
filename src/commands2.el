@@ -2381,8 +2381,9 @@ This command accepts text number prefix arguments \(see
     (save-current-buffer (set-buffer buffer)
                          (if (eq (process-status lyskom-proc) 'open)
                              (initiate-get-time 'keep nil)
-                           (lyskom-stop-keep-alive)))
-    (error (lyskom-stop-keep-alive))))
+                           (lyskom-stop-keep-alive)
+                           (message "Terminating keep-alive")))
+    (error (message "ERROR!") (lyskom-stop-keep-alive))))
 
 (def-kom-command kom-keep-alive ()
   "Keep the LysKOM session alive by sending a request every once in a

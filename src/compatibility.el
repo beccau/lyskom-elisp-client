@@ -677,12 +677,14 @@ Emacsen."
 
 (lyskom-function-alias function-obsolete-p (function)
   "Return non-nil if FUNCTION is obsolete"
-  (get function 'byte-obsolete-info))
+  (or (not (fboundp function))
+      (get function 'byte-obsolete-info)))
 
 (eval-and-compile
-  (if (and (lyskom-function-obsolete-p 'process-kill-without-query)
-           (fboundp 'set-process-query-on-exit-flag))
-      (fset 'lyskom-set-process-query-on-exit-flag 'set-process-query-on-exit-flag)
+  (if (lyskom-function-obsolete-p 'process-kill-without-query)
+      (if (fboundp 'set-process-query-on-exit-flag)
+          (fset 'lyskom-set-process-query-on-exit-flag 'set-process-query-on-exit-flag)
+        (defun (lyskom-set-process-query-on-exit-flag (&rest args))))
     (fset 'lyskom-set-process-query-on-exit-flag 'process-kill-without-query)))
 
 (eval-and-compile

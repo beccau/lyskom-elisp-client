@@ -1,3 +1,11 @@
+2011-01-06  David Byers  <davby@ida.liu.se>
+
+	Compatibility with Emacs 24:
+	* compatibility.el (function-obsolete-p): Count functions as
+	obsolete if they are undefined (for Emacs 24).
+	(process-kill-without-query): Handle case where
+	set-process-query-on-exit-flag is undefined.
+
 2012-05-24  Per Cederqvist  <cederp@opera.com>
 
 	Fixed typo in doc-string.
