@@ -435,12 +435,12 @@ If optional NO-CODING is set, assume the string has internal coding."
 
     ;; Strip initial whitespace
 
-    (when (string-match "^\\(\\s-\\|[\n\r]\\)+" string)
+    (when (string-match "\\`\\(\\s-\\|[\n\r]\\)+" string)
       (setq string (substring string (match-end 0))))
 
     ;; Read the explicit coding, if any
 
-    (when (string-match "^[0-9]+C" string)
+    (when (string-match "\\`[0-9]+C" string)
       (let ((len (lyskom-string-to-number string)))
         (setq coding (intern
                       (substring string 

@@ -1,3 +1,12 @@
+2012-10-01  Per Cederqvist  <cederp@opera.com>
+
+	Fix user-area parsing.
+
+	* flags.el (lyskom-get-holerith): Only strip *initial*
+	whitespace. (When given the string "3Hfoo 7Hx\n asdf" as input, it
+	would treat "3Hfoo 7Hx\n " as initial whitespace, and fail when it
+	attempted to parse "asdf" as a Hollerith string.)
+
 2011-01-06  David Byers  <davby@ida.liu.se>
 
 	Compatibility with Emacs 24:
