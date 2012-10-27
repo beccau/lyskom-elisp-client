@@ -3402,6 +3402,11 @@ Values other than `nil' and strings are reserved for future use."
            (save-excursion
              (set-buffer recpt-and-buffer)
              (kom-edit-add-personal-comments))))))
+    (view-pdf
+     nil
+     (lambda (buffer argument text) (lyskom-doc-view-text argument))
+     nil
+     nil)
     )
   "This variable defines valid button types in LysKOM. Each element is a
 list consisting of (TYPE LABEL DEFAULT ACTIONS HINTS).
@@ -4666,6 +4671,7 @@ Values other than those listed are reserved for future use."
     ("^text/"              . lyskom-format-plaintext)
     ("^x-kom/text"         . lyskom-format-plaintext)  ;Archaic alias for text/x-kom-basic.
     ("^x-kom/basic"        . lyskom-format-plaintext)  ;Archaic alias for text/x-kom-basic.
+    ("^application/pdf"    . lyskom-format-pdf)
     ("^x-kom/user-area"    . lyskom-format-x-kom/user-area)
     ("^x-kom/ö\\."      . lyskom-format-ö)
     ("^audio/"		   . lyskom-format-audio)

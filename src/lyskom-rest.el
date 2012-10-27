@@ -2374,21 +2374,25 @@ reappears."
   (defvar latin-unity-cset-codesys-alist)
 
   (defun lyskom-unity-text (start end &rest args)
-    (some
-     (lambda (codesys)
-       (condition-case nil
- 	 (progn
-          (when (memq codesys latin-unity-iso-8859-1-aliases)
-            (setq codesys 'iso-8859-1))
-          (let ((gr (or (car (rassq codesys latin-unity-cset-codesys-alist))
-                        (and codesys
-                             (eq (lyskom-coding-system-type codesys) 'iso2022)
-                             (lyskom-coding-system-property codesys 'charset-g1)))))
-            (when gr
-              (latin-unity-remap-region start (min (point-max) (1+ end))
-                                        gr nil t))))
-	  (error nil)))
-     latin-unity-preferred-coding-system-list)))
+    (lyskom-traverse codesys latin-unity-preferred-coding-system-list
+      (condition-case nil
+          (progn
+            (when (memq codesys latin-unity-iso-8859-1-aliases)
+              (setq codesys 'iso-8859-1))
+            (let ((gr (or (car (rassq codesys latin-unity-cset-codesys-alist))
+                          (and codesys
+                               (eq (lyskom-coding-system-type codesys) 'iso2022)
+                               (lyskom-coding-system-property codesys 'charset-g1)))))
+              (when gr
+                (lyskom-traverse-break 
+                 (latin-unity-remap-region start (min (point-max) (1+ end))
+                                           gr nil t)))))
+        (error nil))
+      latin-unity-preferred-coding-system-list))
+
+)
+
+
 
 (defmacro lyskom-format-plaintext-fonts-body ()
   "Internal macro for lyskom-format-plaintext-fonts"
@@ -2488,6 +2492,12 @@ in lyskom-messages."
 (defun lyskom-format-html-w3m (text text-stat)
   (lyskom-format-html text text-stat 'w3m 'lyskom-w3m-region))
 
+(defun lyskom-format-pdf (text text-stat)
+  (lyskom-signal-reformatted-text 'reformat-pdf)
+  (if (fboundp 'doc-view-mode)
+      (lyskom-format 'view-pdf (lyskom-default-button 'view-pdf (text-stat->text-no text-stat)))
+    (lyskom-format 'pdf-no-show)))
+
 (defun lyskom-format-audio (text text-stat)
   (lyskom-signal-reformatted-text 'reformat-audio)
   (lyskom-format 'audio-no-show (lyskom-text-stat-content-type text text-stat)))
@@ -2585,6 +2595,51 @@ in lyskom-messages."
            (if kom-text-properties
                (lyskom-button-transform-text (buffer-string) text-stat)
              (buffer-substring (point-min) (1- (point-max))))))))
+
+(defvar lyskom-doc-view-text-no)
+(defvar lyskom-doc-view-temp-file)
+
+(defun lyskom-doc-view-end ()
+  (when (boundp 'lyskom-doc-view-temp-file)
+    (condition-case nil
+        (delete-file lyskom-doc-view-temp-file)
+      (error nil))))
+
+(defun lyskom-doc-view-text (text-no)
+  (let ((buf (lyskom-traverse buf (lyskom-buffers-of-category 'doc-view)
+               (save-excursion
+                 (set-buffer buf)
+                 (when (and (boundp 'lyskom-doc-view-text-no)
+                            (eq lyskom-doc-view-text-no text-no))
+                   (lyskom-traverse-break buf))))))
+    (if buf
+        (lyskom-display-buffer buf)
+      (let* ((text (blocking-do 'get-text text-no))
+             (text-stat (blocking-do 'get-text-stat text-no))
+             (buf (lyskom-get-buffer-create 'doc-view "lyskom-view-document"))
+             (str (text->decoded-text-mass text text-stat))
+             (subj "")
+             (temp-file (make-temp-file "lyskom")))
+    
+        (when (string-match "\n" str)
+          (setq subj (substring str 0 (match-beginning 0)))
+          (setq str (substring str (match-end 0))))
+        (lyskom-save-excursion
+          (set-buffer buf)
+          (erase-buffer)
+          (insert str)
+          (set-buffer-file-coding-system 'raw-text)
+          (write-file (or buffer-file-name temp-file))
+          (rename-buffer (lyskom-format 'doc-view-buffer-name text-no subj))
+          (doc-view-mode)
+          (make-local-variable 'lyskom-doc-view-temp-file)
+          (make-local-variable 'lyskom-doc-view-text-no)
+          (setq lyskom-doc-view-temp-file temp-file)
+          (setq lyskom-doc-view-text-no text-no)
+          (add-hook 'kill-buffer-hook 'lyskom-doc-view-end nil t))
+        (lyskom-display-buffer buf)))))
+
+
 
 (defun lyskom-get-holerith-list (text &optional no-coding)
   "Assume that TEXT is a list of holerith strings. Return those strings."

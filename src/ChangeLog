@@ -1,3 +1,15 @@
+2012-10-27  David Byers  <david.byers@liu.se>
+
+	* lyskom-rest.el (lyskom-unity-text): Rewrote without "some"
+	because the code did not require cl, which results in a
+	compilation warning. Note that cl is not loaded by default in Gnu
+	Emacs, and this is the only function that needed cl. Can't test,
+	because I don't have XEmacs.
+	(lyskom-format-pdf): New function to show PDF texts.
+	(lyskom-doc-view-end): New function.
+	(lyskom-doc-view-text): New function that displays PDF texts in
+	doc-view-mode.
+
 2012-10-01  Per Cederqvist  <cederp@opera.com>
 
 	Fix user-area parsing.

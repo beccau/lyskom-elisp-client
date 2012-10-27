@@ -1549,6 +1549,11 @@ On since %#8s%#9s")
 
     (reformat-rot13 . "rot13")
 
+    (pdf-no-show . "< PDF attachments are not supported. Emacs doc-view is required to display in new window. >")
+    (view-pdf . "%#1@< PDF attachments are not supported. > [View PDF in new window]")
+    (reformat-pdf . "pdf")
+    (doc-view-buffer-name . "Text %#1n: %#2s")
+
     (need-library . "The \"%#1s\" package is required for this command.\n")
     (calc-expression . "Expression: ")
 

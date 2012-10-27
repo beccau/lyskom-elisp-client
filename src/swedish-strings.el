@@ -1598,6 +1598,11 @@ Uppkopplad sedan %#8s%#9s")
 
     (reformat-utf-8 . "var UTF-8")
 
+    (pdf-no-show . "< PDF-filer stöds inte. Emacs doc-view krävs för att visa i ny buffert. >")
+    (view-pdf . "%#1@< PDF-filer stöds inte. > [Visa i ny buffert]")
+    (reformat-pdf . "pdf")
+    (doc-view-buffer-name . "Inlägg %#1n: %#2s")
+
     (need-library . "Paketet \"%#1s\" behövs för att utföra detta kommando.\n")
     (calc-expression . "Uttryck: ")
 
@@ -2029,7 +2034,7 @@ version %#3s av elispklienten, medan detta är version %#4s.
     (aux-mx-misc-name . "E-mailheader")
     (aux-mx-allow-filter-name . "E-mail allow-filter")
     (aux-mx-reject-forward-name . "E-mail reject-forward")
-    (aux-mx-allow-envelope-sender-regexp . "Tillåten avsändare vid import:")
+    (aux-mx-allow-envelope-sender-regexp . "Tillåten avsändare vid import")
     (aux-notify-comments-name . "Meddela kommentarer")
     (aux-faq-for-conf-name . "FAQ för möte")
     (aux-recommended-conf-name . "Mötesrekommendation")
