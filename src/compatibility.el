@@ -684,7 +684,7 @@ Emacsen."
   (if (lyskom-function-obsolete-p 'process-kill-without-query)
       (if (fboundp 'set-process-query-on-exit-flag)
           (fset 'lyskom-set-process-query-on-exit-flag 'set-process-query-on-exit-flag)
-        (defun (lyskom-set-process-query-on-exit-flag (&rest args))))
+        (defun lyskom-set-process-query-on-exit-flag (&rest args)))
     (fset 'lyskom-set-process-query-on-exit-flag 'process-kill-without-query)))
 
 (eval-and-compile

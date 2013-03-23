@@ -1,5 +1,12 @@
 2013-03-23  Per Cederqvist  <ceder@lysator.liu.se>
 
+	Emacs 24.3 compatibility.
+
+	* compatibility.el: Fix the definition of
+	lyskom-set-process-query-on-exit-flag, which had an extra set of
+	parentheses that caused a compile-failure with emacs-24.3_rc3.
+	Patch by Christer Ekholm <che@chrekh.se>.
+
 	Make the kom-status-session output easier to read when multiple
 	sessions are found.
 
