@@ -1,3 +1,11 @@
+2013-03-23  Per Cederqvist  <ceder@lysator.liu.se>
+
+	Make the kom-status-session output easier to read when multiple
+	sessions are found.
+
+	* commands1.el (kom-status-session, lyskom-status-session-9):
+	Print a separator between the sessions.
+
 2012-10-27  David Byers  <david.byers@liu.se>
 
 	* lyskom-rest.el (lyskom-unity-text): Rewrote without "some"
