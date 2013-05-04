@@ -1,3 +1,9 @@
+2013-05-04  Per Cederqvist  <ceder@lysator.liu.se>
+
+	* Repository converted from CVS to Git.
+	http://git.lysator.liu.se/lyskom-elisp-client is the new home of
+	the source code.
+
 2013-03-23  Per Cederqvist  <ceder@lysator.liu.se>
 
 	Emacs 24.3 compatibility.
