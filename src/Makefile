@@ -146,7 +146,7 @@ all: $(TARGET)
 
 vars.el: vars.el.in Makefile
 	rm -f $@
-	sed "s/@@CLIENTVERSION@@/$(CLIENTVERSION) (`date +%Y-%m-%d`; CVS)/g" <$< >$@
+	sed "s/@@CLIENTVERSION@@/$(CLIENTVERSION) (`date +%Y-%m-%d`; Git)/g" <$< >$@
 	chmod 444 $@
 
 vars.el-release: vars.el.in Makefile
