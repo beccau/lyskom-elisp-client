@@ -1,5 +1,7 @@
 2013-05-04  Per Cederqvist  <ceder@lysator.liu.se>
 
+	* .gitignore: Ignore files created by running "make".
+
 	* Repository converted from CVS to Git.
 	http://git.lysator.liu.se/lyskom-elisp-client is the new home of
 	the source code.
