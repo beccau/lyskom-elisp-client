@@ -1,6 +1,8 @@
 2013-05-04  Per Cederqvist  <ceder@lysator.liu.se>
 
 	Some basic Git adjustments.
+	* commands1.el (lyskom-list-clients-collect): Handle Git client
+	versions.
 	* Makefile (vars.el): Use "Git" instead of "CVS" in CLIENTVERSION.
 	* .gitignore: Ignore files created by running "make".
 

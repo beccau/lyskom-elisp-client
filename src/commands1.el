@@ -3113,6 +3113,8 @@ prefix argument \(C-u -), list all sessions."
 		((null client) version)
 		((string-match "(.*; CVS)" version)
 		 (replace-in-string version "(.*; CVS)" "(from CVS)"))
+		((string-match "(.*; Git)" version)
+		 (replace-in-string version "(.*; Git)" "(from Git)"))
 		((string-match "\\s-*(build [^)]*)" version)
 		 (replace-in-string version "\\s-*(build [^)]*)" ""))
 		(t version)))
