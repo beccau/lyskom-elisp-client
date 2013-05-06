@@ -1,5 +1,23 @@
 2013-05-06  Per Cederqvist  <ceder@lysator.liu.se>
 
+	Don't process vars.el.in with sed. At least on MacOS X, sed fails
+	with "sed: RE error: illegal byte sequence" if LC_CTYPE is set to
+	an UTF-8 encoding, probably due to the Latin-1 characters in the
+	definition of lyskom-mule-compiled.  Since the substitution of the
+	version number was the only reason to process vars.el.in, stop
+	doing so to avoid this problem.  Thanks to Calle Dybedahl for
+	reporting this problem.
+	* vars.el.in: Renamed to vars.el.
+	* .gitignore: Don't ignore vars.el.
+	* Makefile (HEADER): Include vars.el instead of $(VARS-EL).  Don't
+	set $(VARS-EL).
+	(vars.el): Target removed. This is a regular file now.
+	(vars.el-release): Target removed. This file is no longer used.
+	($(TARGET-EL) lyskom-all-$(CLIENTVERSION).el): Don't handle
+	$(VARS-EL).
+	(release): Don't depend on $(VARS-EL).
+	(clean): Don't remove vars.el or vars.el-release.
+
 	Move the version number from vars.el.in to a separate file.
 	* version.el.in: New file.
 	(lyskom-clientversion): Moved from vars.el.in.

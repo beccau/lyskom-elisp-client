@@ -58,7 +58,7 @@ HEADER = 	header.el \
 		defvar.el \
 		feature.el \
 		$(VERSION-EL) \
-		$(VARS-EL) \
+		vars.el \
 		macros.el \
 		compatibility.el \
 		language.el \
@@ -136,12 +136,6 @@ DEFAULTLISPDIR = /usr/local/share/emacs/site-lisp
 DEFAULTPREFIX = /usr/local
 
 ifeq ($(MAKECMDGOALS),release)
-    VARS-EL = vars.el-release
-else
-    VARS-EL = vars.el
-endif
-
-ifeq ($(MAKECMDGOALS),release)
     VERSION-EL = version.el-release
 else
     VERSION-EL = version.el
@@ -150,14 +144,6 @@ endif
 EMACS-BATCH := $(EMACS) -batch
 
 all: $(TARGET)
-
-vars.el: vars.el.in Makefile
-	rm -f $@
-	sed "s/@@CLIENTVERSION@@/$(CLIENTVERSION) (`date +%Y-%m-%d`; Git)/g" <$< >$@
-	chmod 444 $@
-
-vars.el-release: vars.el.in Makefile
-	sed 's/@@CLIENTVERSION@@/$(CLIENTVERSION)/g' <$< >$@
 
 version.el: version.el.in Makefile
 	rm -f $@
@@ -169,8 +155,8 @@ version.el-release: version.el.in Makefile
 
 $(TARGET-EL) lyskom-all-$(CLIENTVERSION).el: \
 		$(HEADER) $(LANGUAGE-EL) $(SOURCES)
-	rm -f $(VARS-EL) $(VERSION-EL)
-	$(MAKE) $(VARS-EL) $(VERSION-EL)
+	rm -f $(VERSION-EL)
+	$(MAKE) $(VERSION-EL)
 	echo ";;;;; -*-coding: x-ctext;-*-" >$@
 	cat $^ >>$@
 
@@ -242,7 +228,7 @@ RELEASE-DIST-ARCHIVES := \
     $(patsubst %,$(PACKAGENAME)-%-$(CLIENTVERSION).tar.gz,$(RELEASE-DIST-FLAVOURS)) \
     $(patsubst %,$(PACKAGENAME)-%-$(CLIENTVERSION).zip,$(RELEASE-DIST-FLAVOURS))
 
-release: $(VARS-EL) $(VERSION-EL) $(RELEASE-DIST-ARCHIVES)
+release: $(VERSION-EL) $(RELEASE-DIST-ARCHIVES)
 	@echo
 	@echo
 	@echo "Release archives created:"
@@ -355,7 +341,6 @@ debian-packages: $(RELEASE-BASE-SRC).buildstamp
 clean:
 	rm -f *~ *.gz *.zip *.buildstamp *.elc* _header.el $(TARGET-EL)
 	rm -rf $(PACKAGENAME)-*-$(CLIENTVERSION)* lyskom-*-$(CLIENTVERSION).el
-	rm -f vars.el vars.el-release
 	rm -f version.el version.el-release
 	rm -f distribution-README-src distribution-README-nonsrc
 
