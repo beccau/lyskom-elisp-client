@@ -1,3 +1,18 @@
+2013-05-06  Per Cederqvist  <ceder@lysator.liu.se>
+
+	Move the version number from vars.el.in to a separate file.
+	* version.el.in: New file.
+	(lyskom-clientversion): Moved from vars.el.in.
+	* vars.el.in (lyskom-clientversion): Moved to version.el.in.
+	* Makefile (HEADER): Added $(VERSION-EL).
+	(VERSION-EL): Set to version.el or version.el-release.
+	(version.el): New target.
+	(version.el-release): New target.
+	($(TARGET-EL) lyskom-all-$(CLIENTVERSION).el): Rebuild version.el.
+	(release): Depend on $(VERSION-EL).
+	(clean): Remove version.el and version.el-release.
+	* .gitignore: Ignore version.el
+
 2013-05-04  Per Cederqvist  <ceder@lysator.liu.se>
 
 	Some basic Git adjustments.

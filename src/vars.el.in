@@ -3841,9 +3841,6 @@ Users are encouraged to use their best sense of humor."
 ;;;                  Internal variables and constants
 
 
-(defconst lyskom-clientversion "@@CLIENTVERSION@@"
-  "Version of the LysKOM elisp client.")
-
 (def-kom-var lyskom-settings-version lyskom-clientversion
   "Version of saved settings."
   server)
