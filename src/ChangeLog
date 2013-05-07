@@ -1,3 +1,12 @@
+2013-05-07  Per Cederqvist  <ceder@lysator.liu.se>
+
+	Include more info in the version string.
+	* Makefile (version.el): Include the git ref in the version, and
+	add a trailing asterisk to indicate that the working tree has
+	uncommitted changes.
+	* commands1.el (lyskom-list-clients-collect): Handle the new form
+	of the version number.
+
 2013-05-06  Per Cederqvist  <ceder@lysator.liu.se>
 
 	Don't process vars.el.in with sed. At least on MacOS X, sed fails

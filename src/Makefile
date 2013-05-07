@@ -147,7 +147,7 @@ all: $(TARGET)
 
 version.el: version.el.in Makefile
 	rm -f $@
-	sed "s/@@CLIENTVERSION@@/$(CLIENTVERSION) (`date +%Y-%m-%d`; Git)/g" <$< >$@
+	sed "s/@@CLIENTVERSION@@/$(CLIENTVERSION) (`date +%Y-%m-%d`; Git `git rev-parse --short HEAD``git diff --quiet HEAD||echo '*'`)/g" <$< >$@
 	chmod 444 $@
 
 version.el-release: version.el.in Makefile
