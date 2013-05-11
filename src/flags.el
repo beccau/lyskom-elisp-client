@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -31,10 +30,6 @@
 ;;;; This file contains code for editing the user variables and saving
 ;;;; them in the user area.
 ;;;;
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 (eval-when-compile
   (require 'lyskom-command "command"))

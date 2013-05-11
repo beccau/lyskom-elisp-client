@@ -1,6 +1,5 @@
 ;;;;; -*-coding: raw-text;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -31,11 +30,6 @@
 ;;; This file contains functions that have to do with putting
 ;;; a text into the lyskom buffer.
 ;;;
-
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 
 (defvar lyskom-view-text-text)

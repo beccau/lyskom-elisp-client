@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -31,11 +30,6 @@
 ;;;;
 ;;;; This file contains definitions used to define variables
 ;;;;
-
-
-(defvar lyskom-clientversion-long 
-  "$Id$\n"
-  "Version for every file in the client.")
 
 
 (provide 'lyskom)

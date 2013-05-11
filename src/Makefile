@@ -19,8 +19,6 @@
 # MA 02139, USA.
 #
 # Please mail bug reports to bug-lyskom@lysator.liu.se. 
-#
-# $Id$
 
 # Useful targets:
 #

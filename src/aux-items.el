@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -31,10 +30,6 @@
 ;;;; Implementation of aux-item specific stuff.
 ;;;; Hopefulle more of this will be made more general in the future.
 ;;;;
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 (def-kom-var lyskom-aux-item-definitions nil
   "List of aux item definitions.")

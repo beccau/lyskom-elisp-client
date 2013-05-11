@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -31,10 +30,6 @@
 ;;;; This file contains hook functions that users might be interested in.
 ;;;;
 
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 (def-kom-var kom-list-summary-hook-conf-list nil
   "*This variable controls the behavior of kom-list-summary-hook.

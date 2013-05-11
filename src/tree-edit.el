@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 2001 David Byers
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs lisp client
@@ -30,11 +29,6 @@
 ;;;;
 ;;;; This file contains basic code for editing trees.
 ;;;;
-
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 ;;;;
 ;;;; TODO

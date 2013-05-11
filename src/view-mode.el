@@ -1,6 +1,5 @@
 ;;;;; -*-coding: raw-text;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -31,10 +30,6 @@
 ;;;; LysKOM view mode, a simple move for viewing buffers.
 ;;;;
 
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 (defvar lyskom-view-mode-map nil
   "Keymap for LysKOM view mode")

@@ -15,7 +15,6 @@
 ;;;;;
 ;;;;; ================================================================
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -45,10 +44,6 @@
 ;;;;
 ;;;; This file contains code to deal with namedays
 ;;;;
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 (def-komtype nameday-data
   ((code            :read-only t)

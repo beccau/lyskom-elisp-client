@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -31,10 +30,6 @@
 ;;;; This file contains the macros which must be loaded before lyskom can
 ;;;; be compiled.
 ;;;;
-
-(setq lyskom-clientversion-long
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 ;;;
 ;;; Require parts of the widget package. We do this to avoid generating

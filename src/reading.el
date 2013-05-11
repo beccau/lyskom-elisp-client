@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -33,10 +32,6 @@
 ;;;; lyskom-to-do-list. These are called both from prefetch and from
 ;;;; startup procedures.
 ;;;; 
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 
 (defun lyskom-enter-map-in-to-do-list (map conf-stat membership)

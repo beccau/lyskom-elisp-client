@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 2004  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -34,11 +33,6 @@
 ;;;; ----------------------------------------------------------------
 
 
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
-
-;;;; $Id$
 ;;;; This file implements a simple LIFO stack using macros.
 
 ;; Copyright (C) 1991-1995 Free Software Foundation

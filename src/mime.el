@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -28,10 +27,6 @@
 ;;;;
 ;;;; File: mime.el
 ;;;;
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 (lyskom-external-function mm-find-mime-charset-region)
 (defun lyskom-mime-charset-for-text-xemacs (start end)

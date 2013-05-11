@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -56,14 +55,6 @@
 ;;;; user of nil, the "factory default" and a specific face.
 ;;;;
 ;;;; Other than that, it's more or less done.
-
-
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
-
-
 
 ;;; ================================================================
 ;;; Face variables

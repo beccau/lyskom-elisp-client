@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -31,11 +30,6 @@
 ;;;; This file contains functions which lets the LysKOM user edit
 ;;;; a text in a window. It also defines a new mode - lyskom-edit-mode.
 ;;;;
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
-
 
 ;;;; ================================================================
 

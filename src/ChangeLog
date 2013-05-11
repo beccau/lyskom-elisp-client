@@ -1,3 +1,7 @@
+2013-05-11  Per Cederqvist  <cederp@opera.com>
+
+	* <all files>: Removed $Id$ and lyskom-clientversion-long.
+
 2013-05-07  Per Cederqvist  <ceder@lysator.liu.se>
 
 	Include more info in the version string.

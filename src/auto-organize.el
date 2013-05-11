@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 2007 David Byers <davby@ida.liu.se>
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.

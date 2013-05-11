@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -80,11 +79,6 @@
   (require 'lyskom-command "command")
   (require 'lyskom-menus "menus")
   (require 'lyskom-clienttypes "clienttypes.el"))
-
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 
 ;;;; ================================================================

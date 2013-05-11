@@ -1,6 +1,5 @@
 ;;;;; -*-coding: iso-8859-1;-*-
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -32,11 +31,6 @@
 ;;;; lyskom-specific utility functions (such as date formatting and
 ;;;; minibuffer reading)
 ;;;;
-
-
-(setq lyskom-clientversion-long
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 
 (defvar coding-category-list)

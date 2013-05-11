@@ -1,5 +1,4 @@
 ;;;;;
-;;;;; $Id$
 ;;;;; Copyright (C) 1991  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM server.

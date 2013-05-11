@@ -1,5 +1,4 @@
 ;;;;; -*-coding: raw-text;mode: emacs-lisp;-*-
-;;;;; $Id$
 ;;;;; Copyright (C) 1991-2002  Lysator Academic Computer Association.
 ;;;;;
 ;;;;; This file is part of the LysKOM Emacs LISP client.
@@ -36,10 +35,6 @@
 ;;;; Rules for documentation that can be translated to DocBook
 ;;;; is in interndoc/vardoc
 
-
-(setq lyskom-clientversion-long 
-      (concat lyskom-clientversion-long
-	      "$Id$\n"))
 
 (defvar lyskom-dummy-variable-to-fool-the-byte-compiler)
 
