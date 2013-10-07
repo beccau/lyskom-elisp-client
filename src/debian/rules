@@ -23,16 +23,16 @@ binary-indep: build
 #	dh_testversion
 	dh_testdir
 	dh_testroot
-	dh_clean -k
+	dh_prep
 	dh_installdirs
 
 	$(MAKE) lyskom-@@CLIENTVERSION@@.el
-	cp lpath.el debian/tmp/usr/share/emacs/site-lisp/lyskom-elisp-client/
-	gzip -c lyskom-@@CLIENTVERSION@@.el > debian/tmp/usr/share/emacs/site-lisp/lyskom-elisp-client/lyskom.el.gz
+	cp lpath.el debian/lyskom-elisp-client/usr/share/emacs/site-lisp/lyskom-elisp-client/
+	gzip -c lyskom-@@CLIENTVERSION@@.el > debian/lyskom-elisp-client/usr/share/emacs/site-lisp/lyskom-elisp-client/lyskom.el.gz
 
-	install -m 644 debian/50lyskom-elisp-client.el debian/tmp/etc/emacs/site-start.d
-	install -m 755 debian/emacsen-common-install debian/tmp/usr/lib/emacsen-common/packages/install/lyskom-elisp-client
-	install -m 755 debian/emacsen-common-remove debian/tmp/usr/lib/emacsen-common/packages/remove/lyskom-elisp-client
+	install -m 644 debian/50lyskom-elisp-client.el debian/lyskom-elisp-client/etc/emacs/site-start.d
+	install -m 755 debian/emacsen-common-install debian/lyskom-elisp-client/usr/lib/emacsen-common/packages/install/lyskom-elisp-client
+	install -m 755 debian/emacsen-common-remove debian/lyskom-elisp-client/usr/lib/emacsen-common/packages/remove/lyskom-elisp-client
 
 	dh_installdocs
 #	dh_installexamples
