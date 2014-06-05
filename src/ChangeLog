@@ -1,3 +1,11 @@
+2014-06-05  Per Cederqvist  <ceder@lysator.liu.se>
+
+	Fixed "Customize LysKOM" compat in Emacs 24.3.
+	* option-edit.el (lyskom-file-widget): Set the widget size to 1 to
+	avoid an "Overlapping fields" error.  Reported by Mirar, fixed by
+	Christer Ekholm, with help from David Byers.  I just verified and
+	committed the fix.
+
 2013-12-31  Per Cederqvist  <ceder@lysator.liu.se>
 
 	Use utf-8 in menus on Mac.

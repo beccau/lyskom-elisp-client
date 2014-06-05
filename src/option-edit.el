@@ -1166,7 +1166,7 @@ All key bindings:
 
 (defun lyskom-file-widget (type &optional args propl var)
   (lyskom-build-simple-widget-spec 'file
-                                   '(:format "%[%t%] %v" :size 0)
+                                   '(:format "%[%t%] %v" :size 1)
                                    propl))
 
 (defun lyskom-person-widget (type &optional args propl var)
