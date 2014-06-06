@@ -1,3 +1,13 @@
+2014-06-07  Christer Ekholm  <che@chrekh.se>
+
+	Fixed docstrings for "Customize LysKOM".
+	* swedish-strings.el (lyskom-custom-strings): Added helptext for
+	apply. 
+	* english-strings.el (lyskom-custom-strings): Removed duplicated
+	helptext for save-and-quit, and added helptext for apply.
+	* option-edit.el (lyskom-customize-mode): Removed duplicated
+	helptext for save-and-quit, and added helptext for apply.
+
 2014-06-05  Per Cederqvist  <ceder@lysator.liu.se>
 
 	Fixed "Customize LysKOM" compat in Emacs 24.3.

@@ -3515,8 +3515,9 @@ Nuvarande rättigheter för %#1P (%#1p):
     (lyskom-doc . "\
 Dessa tangenter fungerar utanför redigerbara textfält.
 \\[lyskom-customize-save-and-quit] för att spara och avsluta,
-\\[lyskom-customize-save] för att spara utan att avsluta
-\\[lyskom-customize-quit] för att avsluta utan att spara
+\\[lyskom-customize-apply] för att applicera utan att spara eller avsluta,
+\\[lyskom-customize-save] för att spara utan att avsluta,
+\\[lyskom-customize-quit] för att avsluta utan att spara.
 \\[widget-forward] flyttar till nästa inställning
 \\[widget-button-press] ändrar värdet
 Tryck C-h m för en fullständig lista av kommandon.

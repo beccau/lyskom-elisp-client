@@ -3367,7 +3367,7 @@ Select whether to execute command or keyboard macro.")
     (lyskom-doc . "\
 These commands work outside editable text fields.
 \\[lyskom-customize-save-and-quit] to save and quit,
-\\[lyskom-customize-save-and-quit] to save and quit,
+\\[lyskom-customize-apply] to apply without saving or quitting,
 \\[lyskom-customize-save] to save without quitting,
 \\[lyskom-customize-quit] to quit without saving.
 \\[widget-forward] moves to the next setting
