@@ -184,7 +184,7 @@ This command accepts text number prefix arguments (see
   (let ((conf-stat
          (if text-or-conf-no
              (blocking-do 'get-conf-stat
-                          (if (interactive-p)
+                          (if (lyskom-called-interactively-p 'any)
                               (text-stat->author
                                (blocking-do 'get-text-stat text-or-conf-no))
                             text-or-conf-no))
@@ -206,7 +206,7 @@ This command accepts text number prefix arguments (see
   (let ((conf-stat
          (if text-or-conf-no
              (blocking-do 'get-conf-stat
-                          (if (interactive-p)
+                          (if (lyskom-called-interactively-p 'any)
                               (text-stat->author
                                (blocking-do 'get-text-stat text-or-conf-no))
                             text-or-conf-no))
@@ -3251,7 +3251,7 @@ argument is used to find a text whose author's status is shown."
   (interactive (and current-prefix-arg ; only peek at textno:s when prefixed!
                     (list (lyskom-read-text-no-prefix-arg
                            'text-to-see-author-status-of))))
-  (let ((sessions (or (when (and text-or-session-no (interactive-p))
+  (let ((sessions (or (when (and text-or-session-no (lyskom-called-interactively-p 'any))
 			(lyskom-session-from-conf
 			 (text-stat->author
 			  (blocking-do 'get-text-stat text-or-session-no))))

@@ -714,6 +714,25 @@ Emacsen."
   (defalias 'lyskom-pos-visible-in-window-p
     'lyskom-pos-visible-in-window-p-22-1))
 
+;;; ================================================================
+;;; For emacs-23.2 and later.
+
+(defmacro lyskom-called-interactively-p (kind)
+  "Calls called-interactively-p if supported, interactive-p if not."
+  (condition-case nil
+      (progn (called-interactively-p nil)
+             ;; If the call didn't signal an error, then the new form
+             ;; is supported: use it.
+             `(called-interactively-p ,kind))
+    (wrong-number-of-arguments
+     ;; Probably Emacs-23.1.
+     (if (equal (eval kind) 'interactive)
+         `(interactive-p)
+       `(called-interactively-p)))
+    (error
+     ;; called-interactively-p seems not to be supported, fallback
+     ;; on the good ol' interactive-p.
+     `(interactive-p))))
 
 ;;; ================================================================
 ;;; ================================================================

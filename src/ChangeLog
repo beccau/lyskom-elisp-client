@@ -1,3 +1,17 @@
+2014-06-15  Christer Ekholm  <che@chrekh.se>
+
+	Added compatibility macro for called-interactively-p, with a lot
+	of help from David Byers.
+
+	* compatibility.el (lyskom-called-interactively-p): Added
+	compatibility macro lyskom-called-interactively-p
+
+	* commands1.el (kom-status-session, kom-review-presentation)
+	(kom-unread-presentation): Use lyskom-called-interactively-p
+
+	* commands2.el (kom-status-person, lyskom-help): Use
+	lyskom-called-interactively-p
+
 2014-06-07  Christer Ekholm  <che@chrekh.se>
 
 	Fixed docstrings for "Customize LysKOM".

@@ -287,7 +287,7 @@ This command accepts text number prefix arguments \(see
 		    (list (lyskom-read-text-no-prefix-arg
 			   'text-to-see-author-status-of))))
   (let ((pers-no
-         (or (when (interactive-p)
+         (or (when (lyskom-called-interactively-p 'any)
 	       (text-stat->author (blocking-do 'get-text-stat text-or-pers-no)))
 	     text-or-pers-no
              (lyskom-read-conf-no 'pers-for-status '(pers) nil nil t)))
@@ -1222,7 +1222,7 @@ will be prompted for the mark."
                  "\n")))
          ;; next-char
          )
-    (when (interactive-p)
+    (when (lyskom-called-interactively-p 'any)
       (if (eq major-mode 'lyskom-mode)
           (progn
             (lyskom-insert text)
