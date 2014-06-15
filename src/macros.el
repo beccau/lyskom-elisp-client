@@ -275,10 +275,10 @@ All the forms in BIND-LIST are evaluated before any symbols are bound."
 
          (if lyskom-compatibility-definitions
              (message "Compatibility definitions: %s"
-                      (mapconcat '(lambda (sym)
-                                    (symbol-name sym))
-                                 lyskom-compatibility-definitions
-                                 ", ")))))))
+                      (mapconcat (function (lambda (sym)
+					     (symbol-name sym)))
+				 lyskom-compatibility-definitions
+				 ", ")))))))
 
 ;;; ============================================================
 ;;; Keymap handling

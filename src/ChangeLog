@@ -1,5 +1,11 @@
 2014-06-15  Christer Ekholm  <che@chrekh.se>
 
+	Replaced "'(lambda" with "(function (lambda" to avoid warnings about
+	"(lambda (x) ...) quoted with ' rather than with #'" in emacs-24
+
+	* lyskom-rest.el (lyskom-known-texts): Replaced "'(lambda (x)"
+	* macros.el (lyskom-end-of-compilation): Replaced "'(lambda (sym)"
+
 	Added compatibility macro for called-interactively-p, with a lot
 	of help from David Byers.
 

@@ -3744,7 +3744,8 @@ If optional argument NOCHANGE is non-nil then the list wont be altered."
 
 (defun lyskom-known-texts ()
   "Count how many unread texts the user have, that the client knows about."
-  (apply '+ (mapcar '(lambda (x) (text-list->length (read-info->text-list x)))
+  (apply '+ (mapcar (function
+		     (lambda (x) (text-list->length (read-info->text-list x))))
 		    (read-list->all-entries lyskom-to-do-list))))
 
 
