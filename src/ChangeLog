@@ -1,3 +1,7 @@
+2014-06-17  Christer Ekholm  <che@chrekh.se>
+
+	* vars.el: Removed unused function lyskom-inherited-variable.
+
 2014-06-15  Christer Ekholm  <che@chrekh.se>
 
 	Replaced "'(lambda" with "(function (lambda" to avoid warnings about

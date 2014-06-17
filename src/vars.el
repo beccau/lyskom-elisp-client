@@ -68,12 +68,6 @@
   "Define SYM as a buffer-local variable"
   (add-to-list 'lyskom-local-variables sym))
 
-(defun lyskom-inherited-variable (sym)
-  "Define SYM as a variable that is inherited when creating new buffers.
-Inheritance only works with the LysKOM buffer handling functions."
-  (add-to-list 'lyskom-inherited-variable sym)
-  (lyskom-protect-variable sym))
-
 (defun lyskom-setup-local-variables ()
   "Set up all globally defined local variables in the current buffer."
   (mapc 'make-local-variable lyskom-local-variables)
