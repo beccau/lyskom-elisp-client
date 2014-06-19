@@ -574,27 +574,6 @@ truncated. The total width will still be at most END-COLUMN."
                (setq str (concat str trailer)))
              str))))
 
-
-
-(defun lyskom-buffer-display-message (string &optional buffer)
-  (let* ((inhibit-read-only t)
-         (buffer (or buffer (current-buffer)))
-         (window (cdr 
-                  (assoc (selected-frame)
-                         (mapcar (lambda (x) (cons (window-frame x) x))
-                                 (get-buffer-window-list buffer))))))
-    (erase-buffer)
-    (unless window (setq window (display-buffer buffer)))
-    (select-window window)
-    (delete-other-windows window)
-    (insert (make-string (/ (window-height window) 3) ?\n))
-    (insert string)
-    (center-region (point-min) (point-max))
-    (goto-char (point-min))
-    (fundamental-mode)
-    (toggle-read-only t)))
-
-
 (eval-and-compile
   (lyskom-xemacs-or-gnu
    (fset 'lyskom-string= (symbol-function 'string=))

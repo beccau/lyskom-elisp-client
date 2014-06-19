@@ -1,3 +1,7 @@
+2014-06-19  Christer Ekholm  <che@chrekh.se>
+
+	* utilities.el: Removed unused function lyskom-buffer-display-message.
+
 2014-06-17  Christer Ekholm  <che@chrekh.se>
 
 	* vars.el: Removed unused function lyskom-inherited-variable.
