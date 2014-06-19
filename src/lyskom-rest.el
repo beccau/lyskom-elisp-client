@@ -2601,8 +2601,7 @@ in lyskom-messages."
 
 (defun lyskom-doc-view-text (text-no)
   (let ((buf (lyskom-traverse buf (lyskom-buffers-of-category 'doc-view)
-               (save-excursion
-                 (set-buffer buf)
+               (with-current-buffer buf
                  (when (and (boundp 'lyskom-doc-view-text-no)
                             (eq lyskom-doc-view-text-no text-no))
                    (lyskom-traverse-break buf))))))
