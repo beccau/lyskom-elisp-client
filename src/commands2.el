@@ -3614,8 +3614,8 @@ get full documentation.
                 (lyskom-apropos-insert el))
               (toggle-read-only 1))
             (message "Searching for %s...formatting...done" re)
-            (display-buffer buffer)
-            (goto-char (point-min))))
+            (goto-char (point-min))
+            (display-buffer buffer)))
       (message "Nothing found that matches \"%s\"" re))))
 
 

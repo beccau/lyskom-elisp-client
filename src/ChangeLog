@@ -3,6 +3,9 @@
 	* commands2.el (kom-apropos): Use save-selected-window instead of
 	save-window-excursion, to make the buffer *LysKOM-Apropos*
 	visible.
+	(kom-apropos): Move to (point-min) before (display-buffer), or
+	else the buffer shows the cursor at the end when the buffer
+	becomes visible.
 
 	* elib-string.el (elib-string-expand-newtext): Renamed variables
 	newtext and string to elib-newtext and elib-string, to silence
