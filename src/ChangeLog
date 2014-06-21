@@ -1,5 +1,9 @@
 2014-06-21  Christer Ekholm  <che@chrekh.se>
 
+	* commands2.el (kom-apropos): Use save-selected-window instead of
+	save-window-excursion, to make the buffer *LysKOM-Apropos*
+	visible.
+
 	* elib-string.el (elib-string-expand-newtext): Renamed variables
 	newtext and string to elib-newtext and elib-string, to silence
 	warnings about "var `xxx' lacks a prefix" in emacs-24.

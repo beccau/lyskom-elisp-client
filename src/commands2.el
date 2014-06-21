@@ -3599,7 +3599,7 @@ This command is intended primarily for developers and advanced users."
     (message "Searching for %s...formatting..." re)
     (if result
         (let ((buffer (get-buffer-create "*LysKOM-Apropos*")))
-          (save-window-excursion
+          (save-selected-window
             (let ((inhibit-read-only t))
               (set-buffer buffer)
               (help-mode)
