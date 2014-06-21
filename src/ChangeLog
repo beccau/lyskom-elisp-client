@@ -1,5 +1,7 @@
 2014-06-21  Christer Ekholm  <che@chrekh.se>
 
+	* vars.el: Removed unused variable 'output'. 
+
 	* commands2.el (kom-apropos): Use save-selected-window instead of
 	save-window-excursion, to make the buffer *LysKOM-Apropos*
 	visible.

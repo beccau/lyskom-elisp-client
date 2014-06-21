@@ -3954,9 +3954,6 @@ This is not buffer-local.")
   local
   protected)
 
-(def-kom-var output nil
-  "Uaark. Just to omit a warning...")
-
 (def-kom-var lyskom-errno nil
   "Errno of last lyskom error."
   local)
