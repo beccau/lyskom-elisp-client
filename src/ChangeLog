@@ -1,3 +1,9 @@
+2014-06-21  Christer Ekholm  <che@chrekh.se>
+
+	* elib-string.el (elib-string-expand-newtext): Renamed variables
+	newtext and string to elib-newtext and elib-string, to silence
+	warnings about "var `xxx' lacks a prefix" in emacs-24.
+
 2014-06-19  Christer Ekholm  <che@chrekh.se>
 
 	* lyskom-rest.el (lyskom-doc-view-text): Use with-current-buffer
