@@ -1,6 +1,12 @@
+2014-06-22  Christer Ekholm  <che@chrekh.se>
+
+	* compatibility.el: Added compatibility-macro for read-only-mode.
+
+	* commands2.el (kom-apropos): Use lyskom-read-only-mode.
+
 2014-06-21  Christer Ekholm  <che@chrekh.se>
 
-	* vars.el: Removed unused variable 'output'. 
+	* vars.el: Removed unused variable 'output'.
 
 	* commands2.el (kom-apropos): Use save-selected-window instead of
 	save-window-excursion, to make the buffer *LysKOM-Apropos*

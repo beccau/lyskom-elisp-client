@@ -3612,7 +3612,7 @@ get full documentation.
 ")
               (lyskom-traverse el result
                 (lyskom-apropos-insert el))
-              (toggle-read-only 1))
+	      (lyskom-read-only-mode 1))
             (message "Searching for %s...formatting...done" re)
             (goto-char (point-min))
             (display-buffer buffer)))

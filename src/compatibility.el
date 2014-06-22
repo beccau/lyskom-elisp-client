@@ -734,6 +734,11 @@ Emacsen."
      ;; on the good ol' interactive-p.
      `(interactive-p))))
 
+(lyskom-macro-alias read-only-mode (&optional arg)
+  "Compatibility for older emacs that don't have read-only-mode.
+Calls toggle-read-only."
+  `(toggle-read-only ,arg))
+
 ;;; ================================================================
 ;;; ================================================================
 ;;; ================================================================
