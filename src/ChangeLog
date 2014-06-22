@@ -2,6 +2,9 @@
 
 	* compatibility.el: Added compatibility-macro for read-only-mode.
 
+	* compatibility.el: Added compatibility-macro for
+	set-face-underline.
+
 	* commands2.el (kom-apropos): Use lyskom-read-only-mode.
 
 2014-06-21  Christer Ekholm  <che@chrekh.se>

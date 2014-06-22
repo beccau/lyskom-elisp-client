@@ -334,11 +334,16 @@ KEYS should be a string in the format used for saving keyboard macros
   (lyskom-xemacs-or-gnu (make-face name nil temporary)
                         (make-face name)))
 
+(lyskom-macro-alias set-face-underline (face underline &optional frame)
+  "Compatibility for older emacs that don't have set-face-underline
+Calls set-face-underline-p."
+  `(set-face-undeline-p ,face ,underline ,frame))
+
 (if (not (lyskom-find-face 'strikethrough))
     (progn (make-face 'strikethrough)
            (if (eval-when-compile (fboundp 'set-face-strikethrough-p))
                (set-face-strikethru-p 'strikethrough t)
-             (set-face-underline-p 'strikethrough t))))
+             (lyskom-set-face-underline 'strikethrough t))))
 
 
 (defun lyskom-get-buffer-window-list (buffer &optional minibuf frame)
