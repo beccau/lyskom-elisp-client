@@ -223,11 +223,12 @@ the children object"
     "Remove BUFFER from all internal lists.
 If BUFFER is not specified, assume the current buffer"
   (unless buffer (setq buffer (current-buffer)))
-  (lyskom-remove-unread-buffer buffer)  
-  (setq lyskom-buffer-list
-        (delq buffer lyskom-buffer-list))
-  (lyskom-update-unread-mode-line)
-  (lyskom-set-default 'lyskom-need-prompt-update t))
+  (save-match-data
+    (lyskom-remove-unread-buffer buffer)  
+    (setq lyskom-buffer-list
+	  (delq buffer lyskom-buffer-list))
+    (lyskom-update-unread-mode-line)
+    (lyskom-set-default 'lyskom-need-prompt-update t)))
 
 (defun lyskom-remove-unread-buffer (buffer &optional letters-only)
   (unless letters-only

@@ -1,3 +1,12 @@
+2014-06-26  Christer Ekholm  <che@chrekh.se>
+
+	* buffers.el (lyskom-remove-buffer-from-lists): Use
+	save-match-data around code that does regexp matching, since this
+	get's called from kill-buffer-hook.
+
+	This function caused evaluation of python code from org-mode to
+	fail. Reported by Pär Kurlberg in text 2023386.
+
 2014-06-22  Christer Ekholm  <che@chrekh.se>
 
 	* compatibility.el: Added compatibility-macro for read-only-mode.
