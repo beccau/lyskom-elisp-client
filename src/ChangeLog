@@ -1,3 +1,8 @@
+2014-07-02  Christer Ekholm  <che@chrekh.se>
+
+	* commands1.el (kom-list-clients): Fixed the handling of prefix
+	argument to match the doc-string.
+
 2014-06-26  Christer Ekholm  <che@chrekh.se>
 
 	* buffers.el (lyskom-remove-buffer-from-lists): Use
