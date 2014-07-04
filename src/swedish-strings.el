@@ -4504,6 +4504,9 @@ ta fram menyer.")
   \"idag\" alternativt \"igår\" om denna inställning är påslagen och
   inlägget skrevs idag alternativt igår. Om den är avslagen kommer ett
   absolut datum alltid att visas.")
+    (kom-show-mx-date-as-local-doc . "\
+  Om denna inställning är påslagen visas tidstämplar för importerade
+  inlägg i lokal tidzon i stället för tidzonen i tidstämpeln.")
     (kom-print-seconds-in-time-strings-doc . "\
   Om denna inställning är påslagen kommer en del tidsangivelser (till
   exempel för visade inlägg och sända meddelanden) att inkludera
@@ -4867,6 +4870,7 @@ ta fram menyer.")
     (kom-trim-buffer-minimum-tag . "Minsta storlek av LysKOM-bufferten som tas bort:")
     (kom-dont-check-commented-authors-tag . "Författare som inte kontrolleras:")
     (kom-print-relative-dates-tag . "Visa relativa datumangivelser:")
+    (kom-show-mx-date-as-local-tag . "Visa tidstämplar i lokal tidzon:")
     (kom-print-seconds-in-time-strings-tag . "Inkludera sekunder i tidsangivelser:")
     (kom-review-uses-cache-tag . "Återsekommandon använder sparade inlägg:")
     (kom-review-marks-texts-as-read-tag . "Återsekommandon läsmarkerar visade texter:")

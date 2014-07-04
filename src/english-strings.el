@@ -4352,6 +4352,9 @@ up menus.")
   \"today\" or \"yesterday\" if this setting is on and the text was
   written today or yesterday, respectively. If it is off, absolute
   dates will always be shown.")
+    (kom-show-mx-date-as-local-doc . "\
+  If this setting is on, display timestamps of imported texts in the local
+  timezone instead of the timezone specified in the timestamp. ")
     (kom-print-seconds-in-time-strings-doc . "\
   If this setting is on, some time strings (for example the creation
   time of texts and sent messages) will include seconds.")
@@ -4713,6 +4716,7 @@ up menus.")
     (kom-trim-buffer-minimum-tag . "How small parts of the LysKOM buffer are trimmed:")
     (kom-dont-check-commented-authors-tag . "Authors not to check:")
     (kom-print-relative-dates-tag . "Show relative dates:")
+    (kom-show-mx-date-as-local-tag . "Show timestamps in local timezone:")
     (kom-print-seconds-in-time-strings-tag . "Include seconds in time strings:")
     (kom-review-uses-cache-tag . "Review commands use cached texts:")
     (kom-review-marks-texts-as-read-tag . "Review commands mark texts as read:")

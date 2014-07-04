@@ -62,6 +62,7 @@
     [kom-show-namedays]
     [kom-show-week-number]
     [kom-print-relative-dates]
+    [kom-show-mx-date-as-local]
     [kom-print-seconds-in-time-strings]
     "\n"
     [kom-extended-status-information]
@@ -955,6 +956,7 @@ All key bindings:
     (kom-trim-buffer-minimum (number))
     (kom-dont-check-commented-authors (repeat (person nil :tag name)))
     (kom-print-relative-dates (toggle (yes no)))
+    (kom-show-mx-date-as-local (toggle (yes no)))
     (kom-print-seconds-in-time-strings (toggle (yes no)))
     (kom-extended-status-information (choice ((const (yes t))
                                               (repeat (cons ((choice ((const (extended-conf-info server))
