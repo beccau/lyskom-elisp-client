@@ -4354,7 +4354,7 @@ up menus.")
   dates will always be shown.")
     (kom-show-mx-date-as-local-doc . "\
   If this setting is on, display timestamps of imported texts in the local
-  timezone instead of the timezone specified in the timestamp. ")
+  timezone instead of the timezone specified in the timestamp.")
     (kom-print-seconds-in-time-strings-doc . "\
   If this setting is on, some time strings (for example the creation
   time of texts and sent messages) will include seconds.")
