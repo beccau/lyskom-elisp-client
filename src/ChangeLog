@@ -1,5 +1,11 @@
 2014-07-13  Christer Ekholm  <che@chrekh.se>
 
+	* help-compile.el (lyskom-help-compile-to-el): set
+	buffer-file-coding-system in the generated file to 'iso-latin-1.
+	The content currently needs to be latin1 or else the help system
+	displays strings with едц badly. The setting is done here so that
+	we don't depend on the environment when building.
+
 	* help-swedish.xml: Added xml declaration of encoding used in the
 	file (ISO-8859-1).
 
