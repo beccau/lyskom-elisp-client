@@ -1,4 +1,4 @@
-<!-- -*-mode: xml-*- -->
+<?xml version="1.0" encoding="ISO-8859-1"?>
 <help language="sv">
   <section id="help-on-command" prompt="Kommandobeskrivning">
     <call function="lyskom-help-on-command" />

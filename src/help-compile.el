@@ -309,6 +309,7 @@ CONTAINING-SYNTAX is the syntax specification for the containing tag."
 (defun lyskom-help-parse-buffer ()
   (lyskom-help-replace-regexp "[\r\n]" "")
   (lyskom-help-replace-regexp "<!--[^>]*-->" "")
+  (lyskom-help-replace-regexp "<\\?xml[^>]*\\?>" "")
   (lyskom-help-replace-regexp "\\s-+" " ")
   (let ((parse (lyskom-help-parse-string (buffer-string)
                                          '(toplevel nil nil (help)))))
