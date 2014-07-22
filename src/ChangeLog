@@ -1,3 +1,11 @@
+2014-07-22  Christer Ekholm  <che@chrekh.se>
+
+	Fix bug 1701:
+	* view-text.el (lyskom-mx-date-to-time): Removed the use of
+	calendar-iso-from-absolute and calendar-absolute-from-gregorian
+	from calendar. Use instead decode-time and encode-time to complete
+	the result from parse-time-string to include weekday.
+
 2014-07-13  Christer Ekholm  <che@chrekh.se>
 
 	* help-compile.el (lyskom-help-compile-to-el): set
