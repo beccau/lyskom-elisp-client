@@ -1,3 +1,10 @@
+2014-07-23  Christer Ekholm  <che@chrekh.se>
+
+	* view-text.el (lyskom-mx-date-to-time): Fix bug introduced with
+	last commit.  The "(decode-time (encode-time" combination must not
+	be used unless kom-show-mx-date-as-local and must be used on
+	"safe" values, not directly on the result from parse-time-string.
+
 2014-07-22  Christer Ekholm  <che@chrekh.se>
 
 	Fix bug 1701:
