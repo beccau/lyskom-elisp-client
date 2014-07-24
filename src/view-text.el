@@ -1318,7 +1318,9 @@ Args: TEXT-STAT of the text being read."
       (setq date
 	    (if kom-show-mx-date-as-local
 		convdate
-	      (list sec min hour day month year (or wday (elt convdate 6)) dst zone)))
+	      (list sec min hour day month year
+		    (or wday (elt convdate 6))
+		    dst zone)))
       (lyskom-create-time (elt date 0)
                           (elt date 1)
                           (elt date 2)
