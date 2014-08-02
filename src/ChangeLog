@@ -1,3 +1,8 @@
+2014-08-02  Christer Ekholm  <che@chrekh.se>
+
+	* compatibility.el (set-face-underline): Fixed misspelling of
+	set-face-underline-p
+
 2014-07-23  Christer Ekholm  <che@chrekh.se>
 
 	* view-text.el (lyskom-mx-date-to-time): Fix bug introduced with

@@ -337,7 +337,7 @@ KEYS should be a string in the format used for saving keyboard macros
 (lyskom-macro-alias set-face-underline (face underline &optional frame)
   "Compatibility for older emacs that don't have set-face-underline
 Calls set-face-underline-p."
-  `(set-face-undeline-p ,face ,underline ,frame))
+  `(set-face-underline-p ,face ,underline ,frame))
 
 (if (not (lyskom-find-face 'strikethrough))
     (progn (make-face 'strikethrough)
