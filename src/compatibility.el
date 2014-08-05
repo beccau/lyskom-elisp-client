@@ -341,7 +341,7 @@ Calls set-face-underline-p."
 
 (if (not (lyskom-find-face 'strikethrough))
     (progn (make-face 'strikethrough)
-           (if (eval-when-compile (fboundp 'set-face-strikethrough-p))
+           (if (eval-when-compile (fboundp 'set-face-strikethru-p))
                (set-face-strikethru-p 'strikethrough t)
              (lyskom-set-face-underline 'strikethrough t))))
 

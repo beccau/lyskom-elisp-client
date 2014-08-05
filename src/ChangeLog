@@ -1,3 +1,7 @@
+2014-08-05  Christer Ekholm  <che@chrekh.se>
+
+	* compatibility.el: Fixed misspelling of set-face-strikethru-p.
+
 2014-08-02  Christer Ekholm  <che@chrekh.se>
 
 	* compatibility.el (set-face-underline): Fixed misspelling of
