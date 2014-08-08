@@ -58,11 +58,11 @@
 ;; which work on strings instead of a buffer.  The FIXEDCASE parameter
 ;; of replace-match is not implemented.
 
-(defun string-replace-match (regexp string newtext &optional literal global)
-  "Replace first match of REGEXP in STRING with NEWTEXT.
+(defun string-replace-match (regexp elib-string elib-newtext &optional literal global)
+  "Replace first match of REGEXP in ELIB-STRING with ELIB-NEWTEXT.
 If no match is found, nil is returned instead of the new string.
 
-Optional arg LITERAL non-nil means to take NEWTEXT literally. If LITERAL is 
+Optional arg LITERAL non-nil means to take ELIB-NEWTEXT literally. If LITERAL is 
 nil, character `\\' is the start of one of the following sequences:
   \\\\   will be replaced by a single \\.
   \\&   will be replaced by the text which matched the regexp.
@@ -80,34 +80,34 @@ Optional arg GLOBAL means to replace all matches instead of only the first."
 		  (start 0)
 		  matchbeginning
 		  matchend)
-	      (while (string-match regexp string start)
+	      (while (string-match regexp elib-string start)
 		(setq matchbeginning (match-beginning 0)
 		      matchend (match-end 0)
 		      result (concat result
-				     (substring string start matchbeginning)
+				     (substring elib-string start matchbeginning)
 				     (if literal
-					 newtext
+					 elib-newtext
 				       (elib-string-expand-newtext)))
 		      start matchend))
 
 	      (if matchbeginning	; matched at least once
-		  (concat result (substring string start))
+		  (concat result (substring elib-string start))
 		nil))
 
 	  ;; not GLOBAL
-	  (if (not (string-match regexp string 0))
+	  (if (not (string-match regexp elib-string 0))
 	      nil
-	    (concat (substring string 0 (match-beginning 0))
-		    (if literal newtext (elib-string-expand-newtext))
-		    (substring string (match-end 0)))))
+	    (concat (substring elib-string 0 (match-beginning 0))
+		    (if literal elib-newtext (elib-string-expand-newtext))
+		    (substring elib-string (match-end 0)))))
       (store-match-data data))))
 
 
 (defun elib-string-expand-newtext ()
-  ;; Expand \& and \1..\9 (referring to STRING) in NEWTEXT.
-  ;; Uses match data and fluid vars `newtext', `string'.
+  ;; Expand \& and \1..\9 (referring to ELIB-STRING) in ELIB-NEWTEXT.
+  ;; Uses match data and fluid vars `elib-newtext', `elib-string'.
   ;; Note that in Emacs 18 match data are clipped to current buffer
-  ;; size...so the buffer should better not be smaller than STRING.
+  ;; size...so the buffer should better not be smaller than ELIB-STRING.
   (let ((pos 0)
 	(len (length elib-newtext))
 	(expanded-newtext ""))

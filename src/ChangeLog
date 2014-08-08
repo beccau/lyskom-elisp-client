@@ -1,3 +1,12 @@
+2014-08-08  Per Cederqvist  <ceder@lysator.liu.se>
+
+	Fix "void-variable elib-newtext" error message when viewing
+	images.  (Bug introduced in a4b103283.)
+	* elib-string.el (string-replace-match): Track the renamed
+	variables elib-string and elib-newtext.
+	(elib-string-expand-newtext): Fixed the documentation now that the
+	variables are renamed.
+
 2014-08-05  Christer Ekholm  <che@chrekh.se>
 
 	* compatibility.el: Fixed misspelling of set-face-strikethru-p.
