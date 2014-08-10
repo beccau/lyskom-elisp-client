@@ -1,3 +1,12 @@
+2014-08-10  Christer Ekholm  <che@chrekh.se>
+
+	Fix bug 1703 kom-edit-show-commented inserts images in the wrong
+	buffer.
+	* lyskom-rest.el (lyskom-do-format): Don't (set-buffer
+	lyskom-buffer) unless kom-deferred-printing is t. It's not needed
+	then, and kom-edit-show-commented sets it to nil when inserting
+	the commented text in *Commented*
+
 2014-08-08  Per Cederqvist  <ceder@lysator.liu.se>
 
 	Fix "void-variable elib-newtext" error message when viewing

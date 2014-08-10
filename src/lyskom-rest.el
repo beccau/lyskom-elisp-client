@@ -1515,6 +1515,7 @@ reappears."
                                              ": bad format string"))
       (save-excursion
         (if (and (boundp 'lyskom-buffer)
+		 kom-deferred-printing
 		 lyskom-buffer)
             (set-buffer lyskom-buffer))
 	(condition-case error
