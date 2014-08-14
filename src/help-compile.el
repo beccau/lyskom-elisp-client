@@ -344,7 +344,7 @@ CONTAINING-SYNTAX is the syntax specification for the containing tag."
         (error "Unknown language code `%S'" language-code))
     (set-buffer (get-buffer-create "*LysKOM Help Output*"))
     (erase-buffer)
-    (setq buffer-file-coding-system 'iso-latin-1)
+    (setq buffer-file-coding-system 'iso-8859-1)
     (let ((standard-output (current-buffer)))
       (print `(defvar ,sym ',result))
       (write-file (format "%s-help.el" language)))))
