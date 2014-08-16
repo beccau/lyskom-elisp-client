@@ -1,3 +1,8 @@
+2014-08-16  Christer Ekholm  <che@chrekh.se>
+
+	* defvar.el (def-kom-var): Remove (dont-compile), to silence
+	warnings in emacs-24.4
+
 2014-08-14  Joel Rosdahl  <joel@rosdahl.net>
 
 	* help-compile.el (lyskom-help-compile-to-el): Set

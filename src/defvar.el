@@ -34,8 +34,9 @@
 
 (provide 'lyskom)
 
-;; Just to get rid of a compiler warning
+;; Just to get rid of compiler warnings
 (defvar kom-dont-read-saved-variables)
+(defvar lyskom-is-loaded)
 
 (defvar lyskom-local-variables nil
   "List of variables to make local in a LysKOM buffer")
@@ -275,11 +276,10 @@ This variable is normally stored on a per-session basis in the
 LysKOM server, but can be set in your .emacs simply by setting
 it using setq or defvar.")))
 
-      `(progn (dont-compile (if (and (boundp ',name)
-				     (or (not (boundp lyskom-is-loaded))
-					 (not lyskom-is-loaded))
-				     (listp kom-dont-read-saved-variables))
-				(add-to-list 'kom-dont-read-saved-variables ',name)))
+      `(progn (if (and (boundp ',name)
+		       (not lyskom-is-loaded)
+		       (listp kom-dont-read-saved-variables))
+		  (add-to-list 'kom-dont-read-saved-variables ',name))
 	      (defvar ,name ,value ,doc-string)
 	      ,@(apply 'append
 		       (list inherited
