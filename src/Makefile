@@ -175,23 +175,8 @@ verbose-el: $(HEADER) $(LANGUAGE-EL) $(SOURCES)
 		cat $$i >>$(TARGET-EL) ; \
 	    done
 
-%.elc: %.el _header.el
-	$(EMACS-BATCH) -l lpath.el -l _header.el -f batch-byte-compile $<
-
 $(TARGET): $(TARGET-EL)
 	LYSKOM_DEBUG_COMPILE=yes $(EMACS-BATCH) -l lpath.el -f batch-byte-compile $<
-
-HEADER-ELC = $(HEADER:%.el=%.elc)
-LANGUAGE-ELC = $(LANGUAGE-EL:.el%.elc)
-SOURCES-ELC = $(SOURCES:%.el=%.elc)
-
-_header.el: $(HEADER)
-	echo ";;;;; -*-coding: x-ctext;-*-" >_header.el
-	cat $(HEADER) >>_header.el
-
-fast: $(HEADER-ELC) $(LANGUAGE-ELC) $(SOURCES-ELC)
-	cat $^ >$(TARGET)
-
 
 check: $(TARGET-EL) check-eof
 	$(EMACS-BATCH) -l lpath.el -l $< -l check-strings.el \
@@ -337,7 +322,7 @@ debian-packages: $(RELEASE-BASE-SRC).buildstamp
 
 
 clean:
-	rm -f *~ *.gz *.zip *.buildstamp *.elc* _header.el $(TARGET-EL)
+	rm -f *~ *.gz *.zip *.buildstamp *.elc* $(TARGET-EL)
 	rm -rf $(PACKAGENAME)-*-$(CLIENTVERSION)* lyskom-*-$(CLIENTVERSION).el
 	rm -f version.el version.el-release
 	rm -f distribution-README-src distribution-README-nonsrc

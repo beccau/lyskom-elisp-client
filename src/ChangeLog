@@ -1,3 +1,8 @@
+2014-08-25  Christer Ekholm  <che@chrekh.se>
+
+	* Makefile: Removed target fast:  make fast doesn't work anymore,
+	and hasn't for quite some time.
+
 2014-08-16  Christer Ekholm  <che@chrekh.se>
 
 	* defvar.el (def-kom-var): Remove (dont-compile), to silence
