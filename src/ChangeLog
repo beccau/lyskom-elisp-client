@@ -2,6 +2,10 @@
 
 	* Makefile: Removed target fast:  make fast doesn't work anymore,
 	and hasn't for quite some time.
+	* Makefile: Avoid generating version.el multiple times by removing
+	uncontitional "$(MAKE) $(VERSION-EL)" from recipe for
+	$(TARGET-EL), and depend on sources for version.el
+	* distribution-Makefile.in: Adapted for the change i Makefile.
 
 2014-08-16  Christer Ekholm  <che@chrekh.se>
 

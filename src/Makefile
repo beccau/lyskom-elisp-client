@@ -52,11 +52,10 @@ TARGET = lyskom.elc
 TARGET-EL := $(TARGET:%.elc=%.el)
 
 # These will be placed first in lyskom.el.
-HEADER = 	header.el \
+HEADER1 = 	header.el \
 		defvar.el \
-		feature.el \
-		$(VERSION-EL) \
-		vars.el \
+		feature.el
+HEADER2 =	vars.el \
 		macros.el \
 		compatibility.el \
 		language.el \
@@ -143,31 +142,29 @@ EMACS-BATCH := $(EMACS) -batch
 
 all: $(TARGET)
 
-version.el: version.el.in Makefile
+version.el: version.el.in Makefile $(HEADER1) $(HEADER2) $(LANGUAGE-EL) $(SOURCES)
 	rm -f $@
 	sed "s/@@CLIENTVERSION@@/$(CLIENTVERSION) (`date +%Y-%m-%d`; Git `git rev-parse --short HEAD``git diff --quiet HEAD||echo '*'`)/g" <$< >$@
 	chmod 444 $@
 
-version.el-release: version.el.in Makefile
+version.el-release: version.el.in Makefile $(HEADER1) $(HEADER2) $(LANGUAGE-EL) $(SOURCES)
 	sed 's/@@CLIENTVERSION@@/$(CLIENTVERSION)/g' <$< >$@
 
 $(TARGET-EL) lyskom-all-$(CLIENTVERSION).el: \
-		$(HEADER) $(LANGUAGE-EL) $(SOURCES)
-	rm -f $(VERSION-EL)
-	$(MAKE) $(VERSION-EL)
+		$(HEADER1) $(VERSION-EL) $(HEADER2) $(LANGUAGE-EL) $(SOURCES)
 	echo ";;;;; -*-coding: x-ctext;-*-" >$@
 	cat $^ >>$@
 
 %-help.el: help-%.xml
 	$(EMACS) -batch -l help-compile.el $^ -f lyskom-help-compile-to-el
 
-lyskom-%-$(CLIENTVERSION).el: $(HEADER) %-strings.el %-help.el $(SOURCES)
+lyskom-%-$(CLIENTVERSION).el: $(HEADER1) $(VERSION-EL) $(HEADER2) %-strings.el %-help.el $(SOURCES)
 	echo ";;;;; -*-coding: x-ctext;-*-" >$@
 	cat $^ >>$@
 
 verbose: verbose-el $(TARGET)
 
-verbose-el: $(HEADER) $(LANGUAGE-EL) $(SOURCES)
+verbose-el: $(HEADER1) $(VERSION-EL) $(HEADER2) $(LANGUAGE-EL) $(SOURCES)
 	echo ";;;;; -*-coding: x-ctext;-*-" >$(TARGET-EL)
 	for i in $^ ; do \
 		echo '(eval-when-compile (message "Compiling %s" "'$$i'"))' \
@@ -183,7 +180,7 @@ check: $(TARGET-EL) check-eof
 			-f lyskom-check-strings
 
 check-eof:
-	for i in $(HEADER) $(LANGUAGE-EL) $(SOURCES); \
+	for i in $(HEADER1) $(VERSION-EL) $(HEADER2) $(LANGUAGE-EL) $(SOURCES); \
 	do \
 	    sz=`wc -c < $$i`; \
 	    sz=`expr $$sz - 1`; \
@@ -196,7 +193,7 @@ check-eof:
 	done
 
 
-TAGS: $(HEADER) $(LANGUAGE-EL) $(SOURCES)
+TAGS: $(HEADER1) $(VERSION-EL) $(HEADER2) $(LANGUAGE-EL) $(SOURCES)
 	etags $^
 
 distribution-README-%: \
@@ -233,7 +230,7 @@ release: $(VERSION-EL) $(RELEASE-DIST-ARCHIVES)
 ############################################################
 # Source dist.
 
-RELEASE-SOURCE-SRC = $(HEADER) $(LANGUAGE-EL) $(SOURCES) $(MISC)
+RELEASE-SOURCE-SRC = $(HEADER1) $(VERSION-EL) $(HEADER2) $(LANGUAGE-EL) $(SOURCES) $(MISC)
 RELEASE-BASE-SRC = $(PACKAGENAME)-src-$(CLIENTVERSION)
 
 $(RELEASE-BASE-SRC).buildstamp: \
@@ -246,7 +243,9 @@ $(RELEASE-BASE-SRC).buildstamp: \
 		>$(RELEASE-BASE-SRC)/README
 	for i in $(subst distribution-,,$(EXTRA-SRCDIST)); do \
 	    sed -e 's/@@CLIENTVERSION@@/$(CLIENTVERSION)/g' \
-		-e 's/@@HEADER@@/$(HEADER)/g' \
+		-e 's/@@HEADER1@@/$(HEADER1)/g' \
+		-e 's/@@HEADER2@@/$(HEADER2)/g' \
+		-e 's/@@VERSION-EL@@/$(VERSION-EL)/g' \
 		-e 's/@@SOURCES@@/$(SOURCES)/g' \
 		<distribution-$$i \
 		>$(RELEASE-BASE-SRC)/$$i ; \

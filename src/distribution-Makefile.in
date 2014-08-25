@@ -48,7 +48,9 @@ RM = /bin/rm -f
 SHELL = /bin/sh
 LANGUAGE-EL = $(LANGUAGES:=-strings.el) $(LANGUAGES:=-help.el)
 EMACS-BATCH = $(EMACS) -batch
-HEADER = @@HEADER@@
+HEADER1 = @@HEADER1@@
+HEADER2 = @@HEADER2@@
+VERSION-EL = @@VERSION-EL@@
 SOURCES	 = @@SOURCES@@
 
 all: envcheck lyskom-@@CLIENTVERSION@@.elc
@@ -59,8 +61,8 @@ envcheck:
 lyskom-@@CLIENTVERSION@@.elc: lyskom-@@CLIENTVERSION@@.el
 	$(EMACS-BATCH) -l lpath.el -l help-compile.el -f batch-byte-compile lyskom-@@CLIENTVERSION@@.el
 
-lyskom-@@CLIENTVERSION@@.el: $(HEADER) $(LANGUAGE-EL) $(SOURCES)
-	cat $(HEADER) $(LANGUAGE-EL) $(SOURCES) >lyskom-@@CLIENTVERSION@@.el
+lyskom-@@CLIENTVERSION@@.el: $(HEADER1) $(VERSION-EL) $(HEADER2) $(LANGUAGE-EL) $(SOURCES)
+	cat $^ >lyskom-@@CLIENTVERSION@@.el
 
 install: lyskom-@@CLIENTVERSION@@.elc
 	cp lyskom-@@CLIENTVERSION@@.el lyskom-@@CLIENTVERSION@@.elc $(LISPDIR)
