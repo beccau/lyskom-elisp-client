@@ -1,3 +1,8 @@
+2014-08-26  Christer Ekholm  <che@chrekh.se>
+
+	* Makefile (version.el): Don't chmod 444 version.el. There is no
+	need to. And if it's writable we don't need to have rm -f too.
+
 2014-08-25  Christer Ekholm  <che@chrekh.se>
 
 	* Makefile: Removed target fast:  make fast doesn't work anymore,
