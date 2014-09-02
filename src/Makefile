@@ -143,22 +143,32 @@ EMACS-BATCH := $(EMACS) -batch
 all: $(TARGET)
 
 version.el: version.el.in Makefile $(HEADER1) $(HEADER2) $(LANGUAGE-EL) $(SOURCES)
+	rm -f $@
 	sed "s/@@CLIENTVERSION@@/$(CLIENTVERSION) (`date +%Y-%m-%d`; Git `git rev-parse --short HEAD``git diff --quiet HEAD||echo '*'`)/g" <$< >$@
+	chmod 444 $@
 
 version.el-release: version.el.in Makefile $(HEADER1) $(HEADER2) $(LANGUAGE-EL) $(SOURCES)
+	rm -f $@
 	sed 's/@@CLIENTVERSION@@/$(CLIENTVERSION)/g' <$< >$@
+	chmod 444 $@
 
 $(TARGET-EL) lyskom-all-$(CLIENTVERSION).el: \
 		$(HEADER1) $(VERSION-EL) $(HEADER2) $(LANGUAGE-EL) $(SOURCES)
+	rm -f $@
 	echo ";;;;; -*-coding: x-ctext;-*-" >$@
 	cat $^ >>$@
+	chmod 444 $@
 
 %-help.el: help-%.xml
+	rm -f $@
 	$(EMACS) -batch -l help-compile.el $^ -f lyskom-help-compile-to-el
+	chmod 444 $@
 
 lyskom-%-$(CLIENTVERSION).el: $(HEADER1) $(VERSION-EL) $(HEADER2) %-strings.el %-help.el $(SOURCES)
+	rm -f $@
 	echo ";;;;; -*-coding: x-ctext;-*-" >$@
 	cat $^ >>$@
+	chmod 444 $@
 
 verbose: verbose-el $(TARGET)
 

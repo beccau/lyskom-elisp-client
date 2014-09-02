@@ -1,3 +1,10 @@
+2014-09-02  Christer Ekholm  <che@chrekh.se>
+
+	* Makefile: Added back the chmod 444 of version.el, and also chmod
+	444 some more generated files. The reason to write-protect
+	generated files is to make it harder to accidentally edit them by
+	mistake.
+
 2014-08-26  Christer Ekholm  <che@chrekh.se>
 
 	* Makefile (version.el): Don't chmod 444 version.el. There is no
