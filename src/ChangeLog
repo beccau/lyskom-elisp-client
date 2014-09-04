@@ -1,3 +1,8 @@
+2014-09-04  Christer Ekholm  <che@chrekh.se>
+
+	* Makefile: Removed comment about (the removed) target fast, and
+	removed fast from .PHONY
+
 2014-09-02  Christer Ekholm  <che@chrekh.se>
 
 	* Makefile: Added back the chmod 444 of version.el, and also chmod
