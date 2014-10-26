@@ -1,3 +1,10 @@
+2014-10-26  Christer Ekholm  <che@chrekh.se>
+
+	* Makefile: Changed target release. If HEAD is not a tagged
+	commit then construct lyskom-clientversion the same way as wen
+	building default target (lyskom.elc), also use comit-id in
+	filenames instead of only 0.48.
+
 2014-09-04  Christer Ekholm  <che@chrekh.se>
 
 	* Makefile: Removed comment about (the removed) target fast, and

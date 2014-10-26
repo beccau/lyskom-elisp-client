@@ -31,8 +31,17 @@
 
 # Version of the client.
 #
+# LASTRELEASE is the latest released version.
+# NEXTRELEASE is a guess what the next release would be.
+#
+# Remember to change LASTRELEASE to NEXTRELEASE when doing a new
+# release. The commit taged as a release should have LASTRELEASE ==
+# NEXTRELEASE.
+#
 # Also remember to change version number in ../doc/Makefile!
-CLIENTVERSION = 0.48
+LASTRELEASE = 0.48
+NEXTRELEASE = 0.49
+CLIENTVERSION = $(shell (git describe --exact-match --tags HEAD 2>/dev/null || git rev-parse --short HEAD) | sed -e 's/^v//')
 
 ######################################################################
 
@@ -43,7 +52,7 @@ EMACS = xemacs
 LANGUAGES = swedish english
 
 # These files are included in all distribution archives.
-DOCFILES = ../doc/NEWS-$(CLIENTVERSION)
+DOCFILES = ../doc/NEWS-$(NEXTRELEASE)
 
 # Default target.
 TARGET = lyskom.elc
@@ -131,7 +140,11 @@ DEFAULTLISPDIR = /usr/local/share/emacs/site-lisp
 DEFAULTPREFIX = /usr/local
 
 ifeq ($(MAKECMDGOALS),release)
-    VERSION-EL = version.el-release
+    ifeq ($(CLIENTVERSION),$(LASTRELEASE))
+        VERSION-EL = version.el-release
+    else
+        VERSION-EL = version.el
+    endif
 else
     VERSION-EL = version.el
 endif
@@ -142,7 +155,7 @@ all: $(TARGET)
 
 version.el: version.el.in Makefile $(HEADER1) $(HEADER2) $(LANGUAGE-EL) $(SOURCES)
 	rm -f $@
-	sed "s/@@CLIENTVERSION@@/$(CLIENTVERSION) (`date +%Y-%m-%d`; Git `git rev-parse --short HEAD``git diff --quiet HEAD||echo '*'`)/g" <$< >$@
+	sed "s/@@CLIENTVERSION@@/$(LASTRELEASE) (`date +%Y-%m-%d`; Git `git rev-parse --short HEAD``git diff --quiet HEAD||echo '*'`)/g" <$< >$@
 	chmod 444 $@
 
 version.el-release: version.el.in Makefile $(HEADER1) $(HEADER2) $(LANGUAGE-EL) $(SOURCES)
