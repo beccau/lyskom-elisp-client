@@ -1,3 +1,8 @@
+2014-10-30  Christer Ekholm  <che@chrekh.se>
+
+	* Makefile: Use cp -f to copy files to build-directory for target
+	release, to avoid failure for the write protected files.
+
 2014-10-26  Christer Ekholm  <che@chrekh.se>
 
 	* Makefile: Changed target release. If HEAD is not a tagged

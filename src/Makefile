@@ -256,7 +256,7 @@ $(RELEASE-BASE-SRC).buildstamp: \
 		$(RELEASE-SOURCE-SRC) $(EXTRA-SRCDIST) $(EXTRA-SRCVERBATIM) \
 		distribution-README-src
 	mkdir -p $(RELEASE-BASE-SRC)
-	cp $(RELEASE-SOURCE-SRC) $(RELEASE-BASE-SRC)
+	cp -f $(RELEASE-SOURCE-SRC) $(RELEASE-BASE-SRC)
 	sed 's/@@CLIENTVERSION@@/$(CLIENTVERSION)/g' \
 		<distribution-README-src \
 		>$(RELEASE-BASE-SRC)/README
@@ -289,7 +289,7 @@ $(PACKAGENAME)-%-$(CLIENTVERSION).buildstamp: \
 		lyskom-%-$(CLIENTVERSION).el $(EXTRA-NONSRCDIST) \
 		distribution-README-nonsrc
 	mkdir -p $(RELEASE-BASE-NONSRC)
-	cp $< $(RELEASE-BASE-NONSRC)
+	cp -f $< $(RELEASE-BASE-NONSRC)
 	sed -e 's/@@CLIENTVERSION@@/$(CLIENTVERSION)/g' \
 	    -e 's/@@FLAVOUR@@/$*/g' \
 		<distribution-README-nonsrc \
