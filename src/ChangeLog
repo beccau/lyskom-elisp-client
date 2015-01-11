@@ -1,3 +1,8 @@
+2015-12-11  Peter Liljenberg  <peter.liljenberg@gmail.com>
+	* commands2.el: Terminate keep-alive with kill-buffer-hook, as
+	lyskom-keep-alive-callback can't do it once the buffer is killed.
+	Also improve error logging in the callback.
+
 2014-10-30  Christer Ekholm  <che@chrekh.se>
 
 	* Makefile: Use cp -f to copy files to build-directory for target
