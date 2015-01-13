@@ -2373,13 +2373,14 @@ This command accepts text number prefix arguments \(see
   local)
 
 (defun lyskom-keep-alive-callback (buffer)
-  (condition-case nil
+  (condition-case callback-error
     (save-current-buffer (set-buffer buffer)
                          (if (eq (process-status lyskom-proc) 'open)
                              (initiate-get-time 'keep nil)
                            (lyskom-stop-keep-alive)
                            (message "Terminating keep-alive")))
-    (error (message "ERROR!") (lyskom-stop-keep-alive))))
+    (error (message "Error during keep-alive: %s" callback-error)
+           (lyskom-stop-keep-alive))))
 
 (def-kom-command kom-keep-alive ()
   "Keep the LysKOM session alive by sending a request every once in a
@@ -2423,7 +2424,12 @@ See `kom-keep-alive' for more information."
   (mapc 'disable-timeout lyskom-keep-alive-timers)
   (setq lyskom-keep-alive-timers nil))
 
+(defun lyskom-buffer-kill-keep-alive-hook ()
+  (if lyskom-keep-alive-timers
+      (message "Terminating keep-alive for buffer %s" (buffer-name (current-buffer))))
+  (lyskom-stop-keep-alive))
 
+(add-hook 'kill-buffer-hook 'lyskom-buffer-kill-keep-alive-hook)
 
 ;;; ========================================================================
 ;;;   Check (if Person is a) member (of Conference)
