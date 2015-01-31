@@ -61,7 +61,7 @@ settings to your emacs init file."
 
 (def-kom-command kom-copy-options ()
   "Copy settings from one LysKOM session to another. This is useful if
-you have configured on session to your liking and want ths settings to
+you have configured on session to your liking and want this settings to
 be used on other servers as well.
 
 This command will save settings to the LysKOM server, but will not

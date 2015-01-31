@@ -1,3 +1,8 @@
+2015-01-31  Per Cederqvist  <ceder@lysator.liu.se>
+
+	Minor spelling error fixed.
+	* flags.el (kom-copy-options): Fixed spelling error in docstring.
+
 2015-12-11  Peter Liljenberg  <peter.liljenberg@gmail.com>
 	* commands2.el: Terminate keep-alive with kill-buffer-hook, as
 	lyskom-keep-alive-callback can't do it once the buffer is killed.
