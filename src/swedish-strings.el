@@ -580,6 +580,7 @@ i svensk datorhistoria. Läs mer på http://www.lysator.liu.se/history/")
     (allhelgonadag . "Allhelgonadagen.")
     (varnlosdag . "Värnlösa barns dag.")
     (luciaday . "\nLuciadagen! Glöm inte att lussa för dina kollegor.")
+    (towelday . "\nTowel Day! Glöm inte att ta med handduken.")
 
     (total-users . "    Sammanlagt %#1d användare (%#2s).\n")
     (total-users-sans-date . "    Sammanlagt %#1d användare\n")

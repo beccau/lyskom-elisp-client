@@ -2460,6 +2460,7 @@ administrative privileges enabled."
     ((nil  3 25 nil nil nil) . mariebdag)
     ((nil  3 29 nil nil nil) . lysbday)
     ((nil  4 30 nil nil nil) . cgdag)
+    ((nil  5 25 nil nil nil) . towelday)
     ((nil  6  6 nil nil nil) . sixjune)
     ((nil  6 24 nil nil nil) . johannesdday)
     ((nil  8 15 nil nil nil) . holdnose)

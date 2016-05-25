@@ -551,6 +551,7 @@ Leave the conference again to unsubscribe completely.\n")
 On this day, in 1973, the Lysator Academic Computer Society was
 formed, and it was a great day in the history of computing in Sweden.
 Read all about it at http://www.lysator.liu.se/history/")
+    (towelday . "\nTowel Day! Bring your towel.")
 
     (total-users . "    A total of %#1d users (%#2s).\n")
     (total-users-sans-date . "    A total of %#1d users\n")

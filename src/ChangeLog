@@ -1,3 +1,7 @@
+2016-05-25  Christer Ekholm  <che@chrekh.se>
+
+	* commands1.el (lyskom-times): Added Towel Day.
+
 2015-01-31  Per Cederqvist  <ceder@lysator.liu.se>
 
 	Minor spelling error fixed.
