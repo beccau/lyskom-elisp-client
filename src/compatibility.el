@@ -100,11 +100,11 @@ will be defined to be a function with ARGS and BODY."
 ;; will do so if it appears to be misbehaving. Don't like it? Tough!
 
 (eval-and-compile
-  (and (condition-case nil
+  (or (condition-case nil
            (or (equal (kbd (identity "<down-mouse-2>"))
                       [down-mouse-2])
                (error "Bad definition of kbd"))
-         (error t))
+         (error nil))
        (progn (fmakunbound 'kbd)
               (lyskom-provide-macro kbd (keys)
                 "Convert KEYS to the internal Emacs key representation.
