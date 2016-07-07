@@ -1,6 +1,8 @@
 2016-07-07  Christer Ekholm  <che@chrekh.se>
 
-	* compatibility.el (or): Fix condition for redefine kbd.
+	* parse.el: Remove unused function lyskom-parse-coded-string
+
+	* compatibility.el: Fix condition for redefine kbd.
 
 2016-05-25  Christer Ekholm  <che@chrekh.se>
 

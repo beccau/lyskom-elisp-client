@@ -247,19 +247,6 @@ Signal lyskom-protocol-error if the next token is not a string."
             (lyskom-setq-default lyskom-string-bytes-missing 0)
 	    (setq lyskom-parse-pos (+ lyskom-parse-pos len))))))))))
 
-;;UNUSED: lyskom-parse-coded-string
-(defun lyskom-parse-coded-string ()
-  "Parse a string with explicit coding."
-  (let ((coding (intern (lyskom-parse-coding)))
-        (data (lyskom-parse-raw-string)))
-    (condition-case nil
-        (progn (lyskom-check-coding-system coding)
-               (lyskom-decode-coding-string data coding))
-      (nil data))))
-
-
-
-
 
 (defun lyskom-parse-1-or-0 ()
   "Parse next nonwhite char and return t if it was 1, nil if it was 0.
