@@ -3,3 +3,10 @@
 /lyskom.elc
 /swedish-help.el
 /version.el
+/lyskom-elisp-client-src-*.buildstamp
+/lyskom-elisp-client-src-*/
+/lyskom-elisp-client_*.dsc
+/lyskom-elisp-client_*.tar.xz
+/lyskom-elisp-client_*_all.deb
+/lyskom-elisp-client_*_amd64.buildinfo
+/lyskom-elisp-client_*_amd64.changes
