@@ -41,7 +41,7 @@
 # Also remember to change version number in ../doc/Makefile!
 LASTRELEASE = 0.48
 NEXTRELEASE = 0.49
-CLIENTVERSION = $(shell (git describe --exact-match --tags HEAD 2>/dev/null || git rev-parse --short HEAD) | sed -e 's/^v//')
+CLIENTVERSION = $(shell (git describe --exact-match --tags HEAD 2>/dev/null || git describe --tags --match 'v*' --dirty) | sed -e 's/^v//' -e 's/-/-devbuild-/')
 
 ######################################################################
 
