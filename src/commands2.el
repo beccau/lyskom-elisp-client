@@ -948,7 +948,7 @@ See `kom-allow-incompleteness'."
                             lyskom-iter-list-news-total-confs))))
 
 
-(defun lyskom-list-news (&optional callback &optional callback-args)
+(defun lyskom-list-news (&optional callback callback-args)
   "With no arguments, returns a list of tuples (unread . conf-stat).
 When called with a CALLBACK function, this function is called
 iteratively as the list is built up. This function should take the two

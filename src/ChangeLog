@@ -1,3 +1,7 @@
+2018-04-10  Christer Ekholm  <che@chrekh.se>
+
+	* commands2.el (lyskom-list-news): Remove Duplicate &optional
+
 2016-07-07  Christer Ekholm  <che@chrekh.se>
 
 	* parse.el: Remove unused function lyskom-parse-coded-string
