@@ -1,3 +1,11 @@
+2019-08-08  Per Cederqvist  <cederp@opera.com>
+
+	Insert links to jskom when an image cannot be displayed.
+	* lyskom-rest.el (lyskom-format-image): Link to jskom when an
+	image cannot be displayed.
+	* swedish-strings.el, english-strings.el (image-no-show): Now
+	takes two additional arguments (two links to display).
+
 2018-04-10  Christer Ekholm  <che@chrekh.se>
 
 	* commands2.el (lyskom-list-news): Remove Duplicate &optional

@@ -2543,10 +2543,14 @@ in lyskom-messages."
 			   (lyskom-create-image imagedata imagetype t) 
 			   (point-max)))
 	       (setq msg (lyskom-format 'image-no-show
-					(lyskom-text-stat-content-type text text-stat)))))
+					(lyskom-text-stat-content-type text text-stat)
+					(format "https://jskom.osd.se/texts/?text=%d" (text-stat->text-no text-stat))
+					(format "https://jskom.lysator.liu.se/texts/?text=%d" (text-stat->text-no text-stat))))))
 	       ; Errors just marks it as a no show
 	  (error (setq msg (lyskom-format 'image-no-show
-					  (lyskom-text-stat-content-type text text-stat))))) 
+					  (lyskom-text-stat-content-type text text-stat)
+					  (format "https://jskom.osd.se/texts/?text=%d" (text-stat->text-no text-stat))
+					  (format "https://jskom.lysator.liu.se/texts/?text=%d" (text-stat->text-no text-stat)))))) 
 	(lyskom-signal-reformatted-text 'reformat-image)
 	msg)))
 
