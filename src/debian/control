@@ -1,11 +1,13 @@
 Source: lyskom-elisp-client
-Section: misc
+Section: net
 Priority: optional
-Maintainer: Joel Rosdahl <joel@rosdahl.net>
-Standards-Version: 3.1.0
+Maintainer: Joel Rosdahl <joel@debian.org>
+Standards-Version: 4.3.0
+Build-Depends: debhelper (>= 12)
 
 Package: lyskom-elisp-client
 Architecture: all
-Depends: emacsen
-Description: Elisp client for LysKOM.
- This package is not part of the official Debian distribution.
+Depends: emacs | emacsen, ${misc:Depends}
+Description: emacs client for LysKOM
+ A LysKOM client implemented in Emacs LISP. This client is the most
+ used and developed one.

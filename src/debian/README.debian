@@ -1,4 +1,10 @@
 lyskom-elisp-client for Debian
 ------------------------------
 
-Joel Rosdahl <joel@lysator.liu.se>
+To execute the LysKOM client, just "M-x lyskom RET" or choose LysKOM
+from the Tools menu bar, if available.
+
+The default server, com.lysator.liu.se, is a public server that may be
+used to test LysKOM.
+
+Joel Rosdahl <joel@debian.org>
