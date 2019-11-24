@@ -1,6 +1,7 @@
 /english-help.el
 /lyskom.el
 /lyskom.elc
+/lyskom-all-*.*-*.el
 /swedish-help.el
 /version.el
 /lyskom-elisp-client-src-*.buildstamp
@@ -10,3 +11,4 @@
 /lyskom-elisp-client_*_all.deb
 /lyskom-elisp-client_*_amd64.buildinfo
 /lyskom-elisp-client_*_amd64.changes
+/lyskom-elisp-client-*-*.*-*/
