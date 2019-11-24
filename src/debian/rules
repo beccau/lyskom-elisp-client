@@ -4,7 +4,7 @@
 #export DH_VERBOSE=1
 
 PACKAGE = lyskom-elisp-client
-VERSION := 0.48+git.20180410.1d357c67
+VERSION := @@CLIENTVERSION@@
 
 build: build-arch build-indep
 build-arch: build-stamp
