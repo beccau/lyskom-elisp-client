@@ -1,0 +1,36 @@
+# Danish translation lyskom-elisp-client.
+# Copyright (C) lyskom-elisp-client & nedenstående oversættere.
+# This file is distributed under the same license as the lyskom-elisp-client package.
+# Joe Hansen (joedalton2@yahoo.dk), 2011.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: lyskom-elisp-client\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2010-08-05 10:31+0200\n"
+"PO-Revision-Date: 2011-05-24 18:30+01:00\n"
+"Last-Translator: Joe Hansen <joedalton2@yahoo.dk>\n"
+"Language-Team: Danish <debian-l10n-danish@lists.debian.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Type: boolean
+#. Description
+#: ../templates:1001
+msgid "Exclude non-English servers from default server list?"
+msgstr "Ekskluder servere der ikke er engelske fra standardserverlisten?"
+
+#. Type: boolean
+#. Description
+#: ../templates:1001
+msgid ""
+"The LysKOM Elisp Client normally comes with a default server list that "
+"includes one server for communication in English, one Finnish server and a "
+"dozen Swedish servers. If you don't know Swedish (or Finnish), you will have "
+"little or no use for those servers."
+msgstr ""
+"LysKOM Elisp-klienten kommer normalt med en standardserverliste som "
+"inkluderer en server for kommunikation i engelsk, en finsk server og "
+"en dusin svenske servere. Hvis du ikke kan svensk (eller finsk) vil "
+"du have lille eller ingen glæde af disse servere."

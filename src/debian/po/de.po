@@ -1,0 +1,36 @@
+# Translation of lyskom-elisp-client debconf templates to German
+# Copyright (C) Helge Kreutzmann <debian@helgefjell.de>, 2007.
+# This file is distributed under the same license as the lyskom-elisp-client package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: lyskom-elisp-client 0.48-8\n"
+"Report-Msgid-Bugs-To: lyskom-elisp-client@packages.debian.org\n"
+"POT-Creation-Date: 2007-01-30 04:32+0100\n"
+"PO-Revision-Date: 2007-02-19 15:55+0100\n"
+"Last-Translator: Helge Kreutzmann <debian@helgefjell.de>\n"
+"Language-Team: German <debian-l10n-german@lists.debian.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=ISO-8859-15\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Type: boolean
+#. Description
+#: ../templates:1001
+msgid "Exclude non-English servers from default server list?"
+msgstr "Nicht-englische Server von der Standard-Serverliste ausschließen?"
+
+#. Type: boolean
+#. Description
+#: ../templates:1001
+msgid ""
+"The LysKOM Elisp Client normally comes with a default server list that "
+"includes one server for communication in English, one Finnish server and a "
+"dozen Swedish servers. If you don't know Swedish (or Finnish), you will have "
+"little or no use for those servers."
+msgstr ""
+"Der LysKOM Elisp-Client kommt normalerweise mit einer Standard-Serverliste "
+"die einen Server für die Kommunikation auf englisch, einen finnischen Server "
+"und ein Dutzend schwedische Server enthält. Falls Sie kein schwedisch (oder "
+"finnisch) können, werden Sie keine oder nur geringen Nutzen von diesen "
+"Servern haben."

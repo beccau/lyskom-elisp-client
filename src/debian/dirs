@@ -1,4 +1,5 @@
-usr/share/emacs/site-lisp/lyskom-elisp-client
+etc/emacs/site-start.d
 usr/lib/emacsen-common/packages/install
 usr/lib/emacsen-common/packages/remove
-etc/emacs/site-start.d
+usr/share/doc/lyskom-elisp-client
+usr/share/emacs/site-lisp/lyskom-elisp-client

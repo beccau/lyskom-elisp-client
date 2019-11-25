@@ -1,0 +1,39 @@
+# translation of lyskom-elisp-client_0.48-12_ru.po to Russian
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+#
+# Yuri Kozlov <yuray@komyakino.ru>, 2009.
+msgid ""
+msgstr ""
+"Project-Id-Version: lyskom-elisp-client 0.48-12\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2007-12-04 04:31+0100\n"
+"PO-Revision-Date: 2009-09-15 20:46+0400\n"
+"Last-Translator: Yuri Kozlov <yuray@komyakino.ru>\n"
+"Language-Team: Russian <debian-l10n-russian@lists.debian.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.11.4\n"
+"Plural-Forms:  nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. Type: boolean
+#. Description
+#: ../templates:1001
+msgid "Exclude non-English servers from default server list?"
+msgstr "Исключить не английские серверы из списка серверов по умолчанию?"
+
+#. Type: boolean
+#. Description
+#: ../templates:1001
+msgid ""
+"The LysKOM Elisp Client normally comes with a default server list that "
+"includes one server for communication in English, one Finnish server and a "
+"dozen Swedish servers. If you don't know Swedish (or Finnish), you will have "
+"little or no use for those servers."
+msgstr ""
+"LysKOM Elisp Client обычно распространяется со списком серверов по умолчанию, "
+"в который входят: один сервер для связи на английском, один на финском и "
+"несколько шведских серверов. Если вы не знаете шведский (или финский), "
+"то вряд ли будете их использовать."
+

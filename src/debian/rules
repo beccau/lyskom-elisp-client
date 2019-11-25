@@ -3,7 +3,13 @@
 # Uncomment this to turn on verbose mode.
 #export DH_VERBOSE=1
 
-build: build-stamp
+PACKAGE = lyskom-elisp-client
+VERSION := @@CLIENTVERSION@@
+
+build: build-arch build-indep
+build-arch: build-stamp
+build-indep: build-stamp
+
 build-stamp:
 	dh_testdir
 
@@ -14,7 +20,7 @@ clean:
 	dh_testroot
 	rm -f build-stamp
 
-	-$(MAKE) clean
+	$(MAKE) clean
 
 	dh_clean
 
@@ -26,14 +32,18 @@ binary-indep: build
 	dh_prep
 	dh_installdirs
 
-	$(MAKE) lyskom-@@CLIENTVERSION@@.el
-	cp lpath.el debian/lyskom-elisp-client/usr/share/emacs/site-lisp/lyskom-elisp-client/
-	gzip -c lyskom-@@CLIENTVERSION@@.el > debian/lyskom-elisp-client/usr/share/emacs/site-lisp/lyskom-elisp-client/lyskom.el.gz
+	$(MAKE) lyskom-$(VERSION).el
+	cp lpath.el debian/$(PACKAGE)/usr/share/emacs/site-lisp/$(PACKAGE)
+	gzip -nc lyskom-$(VERSION).el >debian/$(PACKAGE)/usr/share/emacs/site-lisp/$(PACKAGE)/$(PACKAGE).el.gz
 
-	install -m 644 debian/50lyskom-elisp-client.el debian/lyskom-elisp-client/etc/emacs/site-start.d
-	install -m 755 debian/emacsen-common-install debian/lyskom-elisp-client/usr/lib/emacsen-common/packages/install/lyskom-elisp-client
-	install -m 755 debian/emacsen-common-remove debian/lyskom-elisp-client/usr/lib/emacsen-common/packages/remove/lyskom-elisp-client
+	install -m 644 debian/50$(PACKAGE).el debian/$(PACKAGE)/etc/emacs/site-start.d
+	install -m 755 debian/emacsen-common-install debian/$(PACKAGE)/usr/lib/emacsen-common/packages/install/$(PACKAGE)
+	install -m 755 debian/emacsen-common-remove debian/$(PACKAGE)/usr/lib/emacsen-common/packages/remove/$(PACKAGE)
+#	cp NEWS-$(VERSION) debian/$(PACKAGE)/usr/share/doc/$(PACKAGE)
+	cp NEWS-0.49 debian/$(PACKAGE)/usr/share/doc/$(PACKAGE)
+	cp debian/fullserverlist.el debian/englishserverlist.el debian/$(PACKAGE)/usr/share/emacs/site-lisp/$(PACKAGE)
 
+	dh_installdebconf
 	dh_installdocs
 #	dh_installexamples
 #	dh_installmenu
@@ -57,7 +67,7 @@ binary-indep: build
 binary-arch: build
 # We have nothing to do by default.
 
-source diff:                                                                  
+source diff:
 	@echo >&2 'source and diff are obsolete - use dpkg-source -b'; false
 
 binary: binary-indep binary-arch

@@ -1,0 +1,8 @@
+Template: lyskom-elisp-client/server-list-query
+Type: boolean
+Default: true
+_Description: Exclude non-English servers from default server list?
+ The LysKOM Elisp Client normally comes with a default server list that
+ includes one server for communication in English, one Finnish server and a
+ dozen Swedish servers. If you don't know Swedish (or Finnish), you
+ will have little or no use for those servers.
