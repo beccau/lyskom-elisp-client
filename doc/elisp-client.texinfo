@@ -1,6 +1,7 @@
 % -*-mode: texinfo; TeX-default-extension: "texinfo"-*-
 \input svensktexinfo
 
+@documentencoding ISO-8859-1
 @setfilename elisp-client
 @settitle Användarhandledning LysKOMs emacslispklient
 
