@@ -78,7 +78,6 @@
   (define-key lyskom-en-edit-mode-map (kbd "=")     'kom-menu-button-press-or-self-insert-command)
   (define-key lyskom-en-edit-mode-map (kbd "TAB")   'kom-edit-next-button-or-self-insert)
   (define-key lyskom-en-edit-mode-map (kbd "M-TAB") 'kom-edit-prev-button)
-  (define-key lyskom-en-edit-mode-map (kbd "<S-tab>") 'kom-edit-prev-button)
   (define-key lyskom-en-edit-mode-map (kbd "<backtab>") 'kom-edit-prev-button)
 
   (define-key lyskom-en-edit-mode-map (kbd "C-c") 'lyskom-en-edit-prefix)
@@ -2773,7 +2772,6 @@ Change privileges for %#1P (%#1p)...")
   (define-key lyskom-en-mode-map (kbd "=") 'kom-menu-button-press)
   (define-key lyskom-en-mode-map (kbd "TAB") 'kom-next-link)
   (define-key lyskom-en-mode-map (kbd "M-TAB") 'kom-previous-link)
-  (define-key lyskom-en-mode-map (kbd "<S-tab>") 'kom-previous-link)
   (define-key lyskom-en-mode-map (kbd "<backtab>") 'kom-previous-link)
 
   ;; These should be first in order to be last in the menu of alternatives.
@@ -3092,7 +3090,6 @@ Change privileges for %#1P (%#1p)...")
   (setq lyskom-en-customize-map (make-sparse-keymap))
   (define-key lyskom-en-customize-map (kbd "TAB") 'widget-forward)
   (define-key lyskom-en-customize-map (kbd "M-TAB") 'widget-backward)
-  (define-key lyskom-en-customize-map (kbd "<S-tab>") 'widget-backward)
   (define-key lyskom-en-customize-map (kbd "<backtab>") 'widget-backward)
   (define-key lyskom-en-customize-map (kbd "C-i") 'widget-forward)
   (define-key lyskom-en-customize-map (kbd "M-C-i") 'widget-backward)
