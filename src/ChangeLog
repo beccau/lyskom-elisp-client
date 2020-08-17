@@ -1,3 +1,12 @@
+2020-08-17  Per Cederqvist  <ceder@lysator.liu.se>
+
+	Emacs 27.1 compatibility.
+	* view-text.el (lyskom-subtract-one-day): Keep any sub-second time
+	elements unchanged, so that we return a valid time format.  Emacs
+	27.1 expects it to be on the (HI LO US PS) form, and decode-time
+	will raise an error if it is on the (HI LO nil) form that
+	lyskom-subtract-one-day previously returned.
+
 2019-08-08  Per Cederqvist  <cederp@opera.com>
 
 	Insert links to jskom when an image cannot be displayed.
