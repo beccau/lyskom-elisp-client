@@ -716,7 +716,7 @@ blocking-do."
         (setq high-x (1- high-x)
               low-x (+ low-x 65536)))
     (setq low-x (- low-x 20864))
-    (list high-x low-x nil)))
+    (cons high-x (cons low-x (cdr (cdr x))))))
 
 (defun lyskom-calculate-day-diff (time)
   (let* ((now (current-time))
