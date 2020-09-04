@@ -1,3 +1,9 @@
+2020-09-04  Per Cederqvist  <ceder@lysator.liu.se>
+
+	Isolate bidi directionality changes to a single text.
+	* view-text.el (lyskom-print-text): Insert a paragraph separator
+	if the bidi directionality was changed by the text.
+
 2020-08-17  Per Cederqvist  <ceder@lysator.liu.se>
 
 	Emacs 27.1 compatibility.
