@@ -1,7 +1,7 @@
 (def-kom-var kom-builtin-server-aliases
   '(("kom.lysator.liu.se" . "LysKOM")
     ("com.lysator.liu.se" . "LysCOM (LysKOM in English)")
-    ("kom.ludd.luth.se" . "LuddKOM")
+    ("kom.ludd.ltu.se" . "LuddKOM")
     ("kom.hem.liu.se" . "RydKOM")
     ("kom.update.uu.se" . "UppKOM")
     ("kom.mds.mdh.se" . "MdS-KOM")

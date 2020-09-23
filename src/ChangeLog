@@ -1,3 +1,12 @@
+2020-09-23  Per Cederqvist  <ceder@lysator.liu.se>
+
+	Update the domain name of LuddKOM.
+	* vars.el (kom-builtin-server-aliases): Change the domain name
+	from kom.ludd.luth.se to kom.ludd.ltu.se.
+	* debian/fullserverlist.el (kom-builtin-server-aliases): Ditto.
+	* src/debian/patches/server_list.patch: Adjust for the above
+	change.
+
 2020-09-04  Per Cederqvist  <ceder@lysator.liu.se>
 
 	Isolate bidi directionality changes to a single text.
