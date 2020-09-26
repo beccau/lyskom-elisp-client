@@ -2928,17 +2928,10 @@ Values other than those described are reserved for future use.")
 
 (def-kom-var kom-builtin-server-aliases
   '(("kom.lysator.liu.se" . "LysKOM")
-    ("com.lysator.liu.se" . "LysCOM (LysKOM in English)")
     ("kom.ludd.ltu.se" . "LuddKOM")
-    ("kom.hem.liu.se" . "RydKOM")
     ("kom.update.uu.se" . "UppKOM")
-    ("kom.mds.mdh.se" . "MdS-KOM")
-    ("kom.stacken.kth.se" . "TokKOM")
     ("com.helsinki.fi" . "HesaKOM")
-    ("kom.cd.chalmers.se" . "CD-KOM")
-    ("community.roxen.com" . "Roxen Community KOM")
-    ("kom.ds.hj.se" . "DSKOM")
-    ("kom.sno.pp.se" . "SnoppKOM")
+    ("kom.dll.nu" . "SnoppKOM")
     ("myskom.kfib.org" . "MysKOM"))
   "**An alist mapping server names to shorter identification strings.
 
