@@ -1,3 +1,9 @@
+2022-01-05  Per Cederqvist  <cederp@opera.com>
+
+	Fix a false protocol error message
+	* parse.el (lyskom-parse-float): Accept floats such as "4e-05"
+	that has an exponent but no dot.
+
 2020-09-23  Per Cederqvist  <ceder@lysator.liu.se>
 
 	Update the domain name of LuddKOM.
