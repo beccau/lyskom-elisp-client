@@ -128,7 +128,13 @@ Signal lyskom-protocol-error if the next token is not a number."
 Signal lyskom-parse-incomplete if the number is not followed by whitespace.
 Signal lyskom-protocol-error if the next token is not a number."
   (goto-char lyskom-parse-pos)
-  (cond ((looking-at "[ \n]*[-+]?[0-9]*\\(\\.\\([0-9]*\\([eE]\\([-+]?[0-9]*\\)?\\)?\\)?\\)?")
+
+  ;; This regexp must match incomplete floating point numbers, because
+  ;; if the server is sending "4e+03" but we have only received "4e+",
+  ;; we must signal lyskom-parse-incomplete rather than parsing the
+  ;; number as "4".  This is why we use "*" instead of "+" after the
+  ;; digits sets, for instance.
+  (cond ((looking-at "[ \n]*[-+]?[0-9]*\\(\\.[0-9]*\\)?\\([eE][-+]?[0-9]*\\)?")
          (if (char-after (match-end 0))
              (progn (setq lyskom-parse-pos (goto-char (match-end 0)))
                     (string-to-number (match-string 0)))
