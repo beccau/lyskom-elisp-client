@@ -6,24 +6,17 @@ Author: Joel Rosdahl <joel@debian.org>
 Index: lyskom-elisp-client/vars.el
 ===================================================================
 --- lyskom-elisp-client.orig/vars.el
-+++ lyskom-elisp-client/vars.el	2010-08-04 17:58:40.654150441 +0200
-@@ -2937,28 +2937,7 @@
++++ lyskom-elisp-client/vars.el	2023-08-16 15:59:50.353306418 +0200
+@@ -2926,21 +2926,7 @@
  
  Values other than those described are reserved for future use.")
  
 -(def-kom-var kom-builtin-server-aliases
 -  '(("kom.lysator.liu.se" . "LysKOM")
--    ("com.lysator.liu.se" . "LysCOM (LysKOM in English)")
 -    ("kom.ludd.ltu.se" . "LuddKOM")
--    ("kom.hem.liu.se" . "RydKOM")
 -    ("kom.update.uu.se" . "UppKOM")
--    ("kom.mds.mdh.se" . "MdS-KOM")
--    ("kom.stacken.kth.se" . "TokKOM")
 -    ("com.helsinki.fi" . "HesaKOM")
--    ("kom.cd.chalmers.se" . "CD-KOM")
--    ("community.roxen.com" . "Roxen Community KOM")
--    ("kom.ds.hj.se" . "DSKOM")
--    ("kom.sno.pp.se" . "SnoppKOM")
+-    ("kom.dll.nu" . "SnoppKOM")
 -    ("myskom.kfib.org" . "MysKOM"))
 -  "**An alist mapping server names to shorter identification strings.
 -
