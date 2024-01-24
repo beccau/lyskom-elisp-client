@@ -2772,7 +2772,7 @@ in lyskom-messages."
                (tab-space "[ \t]*\t [ \t]*")
                (tab-tab "\\S-\\s-*\t\t\\s-*\\S-")
                (multi-dash "----")
-               (log-line "[a-zA-Z0-9.]+\\[[0-9]+\\]")
+               (log-line "[a-zA-Z0-9.]+\\[[0-9]+\\]:")
                (c-comment-start "/\\*")
                (c-comment-end "\\*/")
                (line-comment "[^:]//"))))
