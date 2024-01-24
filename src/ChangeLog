@@ -1,3 +1,10 @@
+2024-01-24  Per Cederqvist  <ceder@lysator.liu.se>
+
+	Reflow some texts that contain footnote-like markers.
+	* lyskom-rest.el (lyskom-fill-disqualifying-regexp): Make log-line
+	more strict: require a colon after the bracketed number to make it
+	less likely that a footnote-style number disqualifies a refill.
+
 2022-01-05  Per Cederqvist  <cederp@opera.com>
 
 	Fix a false protocol error message
