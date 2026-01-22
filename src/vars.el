@@ -4092,6 +4092,10 @@ will be shown."
   "The port we are connected to."
   local)
 
+(def-kom-var lyskom-server-network-type 'plain
+  "Wheteher to use plain or tls"
+  local)
+
 (def-kom-var lyskom-buffer-list nil
   "List of all LysKOM buffers.")
 

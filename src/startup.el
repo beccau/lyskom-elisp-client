@@ -391,7 +391,7 @@ clients of the event. See lyskom-mode for details on lyskom."
     (open-network-stream name
                          buffer
                          host
-                         service))))
+                         service :type lyskom-server-network-type))))
 
 
 (defun lyskom-setup-ssh-relay (server port kom-buffer)
